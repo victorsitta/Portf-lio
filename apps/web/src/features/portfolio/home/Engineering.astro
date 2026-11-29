@@ -1,0 +1,126 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import CapabilityArt from "../art/CapabilityArt.astro";
+import { companyLogo } from "../companyLogo";
+import TechIcon from "../TechIcon.astro";
+
+interface Props {
+  experiences: CollectionEntry<"experiences">[];
+}
+
+const { experiences } = Astro.props;
+
+/** Distribui os cards na grade de 6 colunas sem deixar buraco no fim. */
+const spanFor = (n: number, i: number) => {
+  if (n % 3 === 0) return "lg:col-span-2";
+  if (n % 2 === 0) return "lg:col-span-3";
+  return i < 2 ? "lg:col-span-3" : "lg:col-span-2";
+};
+---
+
+<section data-numbered id="engenharia" data-audience="r e d" class="relative overflow-hidden z-10 bg-ink-950" aria-labelledby="engenharia-title">
+  <span class="bg-word" aria-hidden="true">TRABALHO</span>
+  <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-40">
+    <p class="eyebrow"><span data-num></span> — <span data-scramble>Experiência</span></p>
+    <h2
+      id="engenharia-title"
+      data-split
+      class="display mt-5 max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)]"
+    >
+      Onde eu trabalho <span class="accent-serif">e o que entrego.</span>
+    </h2>
+
+    <div class="mt-20 space-y-28 md:mt-28 md:space-y-40">
+      {
+        experiences.map((exp) => (
+          <article aria-labelledby={`exp-${exp.id}`} data-experience>
+            <header class="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p class="flex flex-wrap items-center gap-3 font-mono text-xs">
+                  <span class="text-accent-soft">{exp.data.role}</span>
+                  <span class="text-fg-subtle">{exp.data.until ? `${exp.data.since} – ${exp.data.until}` : `desde ${exp.data.since}`}</span>
+                  {exp.data.current && (
+                    <span class="flex items-center gap-1.5 rounded-full border border-ok/40 px-2.5 py-0.5 text-ok">
+                      <span class="h-1.5 w-1.5 rounded-full bg-ok" />
+                      atual
+                    </span>
+                  )}
+                </p>
+                {companyLogo(exp.id) && (
+                  <Image src={companyLogo(exp.id)!} alt={`Logo da ${exp.data.org}`} height={40} class="mt-5 h-10 w-auto" />
+                )}
+                <h3
+                  id={`exp-${exp.id}`}
+                  class="display mt-4 text-[clamp(3rem,10vw,8rem)]"
+                  data-split
+                  style={`view-transition-name: exp-${exp.id}`}
+                >
+                  {exp.data.org}
+                </h3>
+                {exp.data.about && (
+                  <p class="mt-5 max-w-2xl border-l-2 border-accent-soft/50 pl-4 text-sm leading-relaxed text-fg-subtle" data-reveal>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-soft">A empresa</span>
+                    <br />
+                    {exp.data.about}
+                  </p>
+                )}
+                <p class="mt-5 max-w-xl text-lg text-fg-muted md:text-xl" data-reveal>
+                  {exp.data.summary}
+                </p>
+              </div>
+              <a
+                href={`/experience/${exp.id}`}
+                data-magnetic
+                class="group inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-3 text-sm transition-colors hover:border-accent-soft hover:bg-accent-soft hover:text-ink-950"
+              >
+                Ver case completo
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            </header>
+
+            <ul
+              class:list={[
+                "mt-12 grid gap-4",
+                exp.data.capabilities.length > 1 ? "sm:grid-cols-2 lg:grid-cols-6" : "",
+              ]}
+            >
+              {exp.data.capabilities.map((c, i) => {
+                const single = exp.data.capabilities.length === 1;
+                return (
+                  <li
+                    class:list={[
+                      "group overflow-hidden rounded-[1.75rem] border border-line bg-ink-900 p-5 transition-colors duration-300 hover:border-line-strong md:p-6",
+                      !single && spanFor(exp.data.capabilities.length, i),
+                      single && "md:grid md:grid-cols-2 md:items-center md:gap-10",
+                    ]}
+                    data-cap data-spotlight
+                  >
+                    <div class="rounded-2xl bg-ink-950/60 p-3">
+                      <CapabilityArt art={c.art} label={c.title} />
+                    </div>
+                    <div>
+                      <h4 class:list={["mt-5 font-medium tracking-[-0.015em]", single ? "text-[clamp(1.5rem,3vw,2.5rem)] md:mt-0" : "text-xl"]}>
+                        {c.title}
+                      </h4>
+                      <p class:list={["mt-2 text-fg-muted", single && "text-lg"]}>{c.body}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <ul class="mt-8 flex flex-wrap gap-2" data-chips>
+              {exp.data.stack.map((s) => (
+                <li class="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 font-mono text-xs text-fg-muted">
+                  <TechIcon name={s} />
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

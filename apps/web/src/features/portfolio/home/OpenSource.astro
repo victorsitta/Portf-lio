@@ -1,0 +1,131 @@
+---
+import { type CollectionEntry, getCollection } from "astro:content";
+import { githubUser } from "../../../lib/site";
+import ProjectFeature from "../ProjectFeature.astro";
+import RepoCard from "../RepoCard.astro";
+
+interface Props {
+  repos: CollectionEntry<"repos">[];
+}
+
+const { repos } = Astro.props;
+const showcases = await getCollection("showcases");
+const intro = new Map(showcases.map((s) => [s.id, s.data.intro]));
+// Vitrine: projetos com página completa (prints explicados), em linhas largas.
+const spotlight = repos
+  .filter((r) => intro.has(r.id))
+  .sort((a, b) => Number(Boolean(b.data.demo)) - Number(Boolean(a.data.demo)))
+  .slice(0, 4);
+// Trilho: os outros destaques, rolando para o lado.
+const rail = repos.filter((r) => r.data.featured && !spotlight.includes(r)).slice(0, 8);
+---
+
+<section data-numbered id="codigo" data-audience="r d" class="relative overflow-hidden z-10 bg-ink-900" aria-labelledby="codigo-title">
+  <span class="bg-word" aria-hidden="true">PROJETOS</span>
+  <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-36">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow"><span data-num></span> — <span data-scramble>Projetos</span></p>
+        <h2 id="codigo-title" data-split class="display mt-5 max-w-3xl text-[clamp(2.25rem,6vw,4.5rem)]">
+          Agentes, cloud e <span class="accent-serif">produtos.</span>
+        </h2>
+      </div>
+      <a
+        href={`https://github.com/${githubUser}`}
+        class="font-mono text-sm text-fg-muted underline-offset-4 transition-colors hover:text-fg hover:underline"
+        >github.com/{githubUser} ↗</a
+      >
+    </div>
+
+    <div class="mt-20 space-y-28 md:mt-24 md:space-y-36">
+      {spotlight.map((r, i) => <ProjectFeature repo={r} index={i} total={spotlight.length} intro={intro.get(r.id)} />)}
+    </div>
+
+    {
+      rail.length > 0 && (
+        <div class="mt-32">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <h3 class="text-2xl font-medium tracking-[-0.02em]">Mais projetos</h3>
+            <div class="flex items-center gap-2">
+              <button type="button" data-rail-prev aria-label="Projetos anteriores" class="rail-btn">←</button>
+              <button type="button" data-rail-next aria-label="Próximos projetos" class="rail-btn">→</button>
+            </div>
+          </div>
+          <ul class="rail -mx-6 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-6 md:-mx-10 md:px-10" data-rail>
+            {rail.map((r) => (
+              <li class="w-[82vw] shrink-0 snap-start sm:w-[22rem]">
+                <RepoCard repo={r} hasPage={intro.has(r.id)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    <a
+      href="/projetos"
+      data-magnetic
+      class="mt-10 inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3.5 text-sm transition-colors hover:border-accent-soft hover:bg-accent-soft hover:text-ink-950"
+    >
+      Ver todos os {repos.length} projetos <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .rail-btn {
+    display: inline-flex;
+    height: 2.75rem;
+    width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-fg);
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s, opacity 0.3s;
+  }
+  .rail-btn:hover:not(:disabled) {
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent-soft);
+    color: var(--color-ink-950);
+  }
+  .rail-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .rail {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+</style>
+
+<script>
+  // Setas do trilho: andam um card por vez e se apagam nas pontas.
+  const rail = document.querySelector<HTMLElement>("[data-rail]");
+  const prev = document.querySelector<HTMLButtonElement>("[data-rail-prev]");
+  const next = document.querySelector<HTMLButtonElement>("[data-rail-next]");
+  const step = () => (rail?.querySelector<HTMLElement>(":scope > li")?.offsetWidth ?? 320) + 16;
+  const sync = () => {
+    if (!rail || !prev || !next) return;
+    const box = rail.getBoundingClientRect();
+    const first = rail.querySelector(":scope > li")?.getBoundingClientRect();
+    const last = rail.querySelector(":scope > li:last-child")?.getBoundingClientRect();
+    prev.disabled = !first || first.left >= box.left - 8;
+    next.disabled = !last || last.right <= box.right + 8;
+  };
+  const move = (dir: 1 | -1) => {
+    if (!rail) return;
+    const from = rail.scrollLeft;
+    rail.scrollBy({ left: dir * step(), behavior: "smooth" });
+    // Se a rolagem suave não andar (aba em segundo plano, por exemplo), pula direto.
+    setTimeout(() => {
+      if (Math.abs(rail.scrollLeft - from) < 4) rail.scrollLeft = from + dir * step();
+    }, 450);
+  };
+  prev?.addEventListener("click", () => move(-1));
+  next?.addEventListener("click", () => move(1));
+  rail?.addEventListener("scroll", sync, { passive: true });
+  rail?.addEventListener("scrollend", sync);
+  window.addEventListener("resize", sync);
+  sync();
+</script>

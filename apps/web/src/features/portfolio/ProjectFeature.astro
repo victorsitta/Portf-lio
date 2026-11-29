@@ -1,0 +1,133 @@
+---
+/**
+ * Destaque de projeto em linha larga: telas empilhadas num "navegador" com profundidade,
+ * e o texto ao lado. Alterna o lado a cada projeto.
+ */
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { githubUser } from "../../lib/site";
+import ProjectCover from "./ProjectCover.astro";
+import { projectShots } from "./projectShots";
+import TechIcon from "./TechIcon.astro";
+
+interface Props {
+  repo: CollectionEntry<"repos">;
+  index: number;
+  total: number;
+  /** Frase de abertura da página do projeto (showcases.yaml). */
+  intro?: string | undefined;
+}
+
+const { repo, index, total, intro } = Astro.props;
+const d = repo.data;
+const shots = projectShots(repo.id);
+const [main, back] = shots;
+const flip = index % 2 === 1;
+const host = d.demo ? new URL(d.demo).host : `${repo.id}.local`;
+const themeLabel = {
+  ia: "IA e dados",
+  cloud: "Cloud",
+  produto: "Produto",
+  estudos: "Estudos",
+} as const;
+---
+
+<article class="group/feature relative grid items-center gap-10 lg:grid-cols-12 lg:gap-14" data-feature>
+  <a
+    href={`/projetos/${repo.id}`}
+    class:list={["relative block lg:col-span-7", flip && "lg:order-2"]}
+    aria-label={`Ver o projeto ${d.name}`}
+    data-feature-media
+  >
+    {
+      back && (
+        <div
+          aria-hidden="true"
+          class:list={[
+            "absolute inset-x-8 -top-5 bottom-8 overflow-hidden rounded-2xl border border-line bg-ink-850 opacity-60 transition-transform duration-700 ease-out",
+            flip ? "-rotate-2 group-hover/feature:-translate-x-3" : "rotate-2 group-hover/feature:translate-x-3",
+          ]}
+        >
+          <Image src={back.image} alt="" widths={[480, 800]} sizes="40vw" class="h-full w-full object-cover object-top" />
+        </div>
+      )
+    }
+    <div class="relative overflow-hidden rounded-2xl border border-line-strong bg-ink-950 shadow-[0_40px_120px_-40px_rgba(139,92,246,0.45)]" data-tilt>
+      <div class="flex items-center gap-2 border-b border-line bg-ink-900 px-4 py-2.5">
+        <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
+        <span class="ml-3 truncate rounded-full bg-ink-850 px-3 py-0.5 font-mono text-[10px] text-fg-subtle">{host}</span>
+      </div>
+      <div class="aspect-[16/10] overflow-hidden">
+        {
+          main ? (
+            <Image
+              src={main.image}
+              alt={`Tela do projeto ${d.name}`}
+              widths={[640, 960, 1400]}
+              sizes="(min-width: 1024px) 58vw, 92vw"
+              class="h-full w-full object-cover object-top transition-transform duration-[1.2s] ease-out group-hover/feature:scale-[1.03]"
+              data-feature-shot
+            />
+          ) : (
+            <ProjectCover id={repo.id} name={d.name} theme={d.theme} />
+          )
+        }
+      </div>
+    </div>
+    {shots.length > 1 && (
+      <span class="absolute -bottom-3 left-6 rounded-full border border-line-strong bg-ink-950/90 px-3 py-1 font-mono text-[10px] text-fg-muted backdrop-blur-md">
+        {shots.length} telas explicadas
+      </span>
+    )}
+  </a>
+
+  <div class:list={["relative lg:col-span-5", flip && "lg:order-1"]}>
+    <p class="flex items-center gap-3 font-mono text-[11px]">
+      <span class="text-accent-soft">{String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
+      <span class="h-px w-8 bg-line-strong"></span>
+      <span class="text-fg-subtle">{themeLabel[d.theme]}</span>
+      {d.demo && <span class="rounded-full border border-ok/40 px-2 py-0.5 text-ok">no ar</span>}
+    </p>
+    <h3 class="display mt-4 text-[clamp(2rem,4vw,3.25rem)]" data-split>{d.name}</h3>
+    <p class="mt-4 text-lg leading-relaxed text-fg-muted" data-reveal>{intro ?? d.description}</p>
+    {
+      d.stack.length > 0 && (
+        <ul class="mt-6 flex flex-wrap gap-1.5" data-chips>
+          {d.stack.slice(0, 6).map((s) => (
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 font-mono text-[11px] text-fg-muted">
+              <TechIcon name={s} size={12} />
+              {s}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <div class="mt-8 flex flex-wrap items-center gap-2 text-sm">
+      <a
+        href={`/projetos/${repo.id}`}
+        data-magnetic
+        class="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 font-medium text-ink-950 transition-colors hover:bg-accent-soft"
+        >Ver por dentro <span aria-hidden="true">→</span></a
+      >
+      {
+        d.demo && (
+          <a href={d.demo} class="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-2.5 transition-colors hover:border-accent-soft hover:text-accent-soft">
+            Abrir demo <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+      {
+        d.repo && (
+          <a
+            href={`https://github.com/${githubUser}/${d.repo}`}
+            class="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-2.5 transition-colors hover:border-accent-soft hover:text-accent-soft"
+          >
+            Código <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

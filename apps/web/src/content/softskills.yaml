@@ -1,0 +1,61 @@
+# Soft skills com prova de onde aparecem (fatos enviados pelo proprietário). Rascunho.
+- id: colaboracao
+  order: 1
+  name: Colaboração
+  proof: Prêmio "Colega para Toda Hora", escolhido pela turma do Transforme-se.
+  href: /blog/01-transforme-se-premios
+  status: draft
+- id: lideranca
+  order: 2
+  name: Liderança
+  proof: Liderei o projeto CPF Invisível, que virou o Renda Visível.
+  href: /blog/02-cpf-invisivel-e-ecos
+  status: draft
+- id: comunicacao
+  order: 3
+  name: Comunicação
+  proof: Convidado para falar à 5ª turma do Transforme-se sobre a minha trajetória.
+  href: /blog/05-boas-vindas-5a-turma
+  status: draft
+- id: atendimento
+  order: 4
+  name: Foco no cliente
+  proof: Atendo, vendo e entrego no Menino do Vaso desde 2018.
+  href: /products/menino-do-vaso
+  status: draft
+- id: senso-de-dono
+  order: 5
+  name: Senso de dono
+  proof: Levei o CRM da Entende.ai de cerca de 20% a 100%.
+  href: /experience/entende-ai
+  status: draft
+- id: aprendizado
+  order: 6
+  name: Aprendizado contínuo
+  proof: Certificações AWS, badges do Google Cloud e dezenas de cursos concluídos.
+  href: /certificacoes
+  status: draft
+- id: resiliencia
+  order: 7
+  name: Resiliência e gestão do tempo
+  proof: Fiz ADS de dia e o técnico em Mecatrônica à noite.
+  href: /#trajetoria
+  status: draft
+- id: atencao
+  order: 8
+  name: Atenção a detalhes
+  proof: Formação em aviônica, com procedimentos rígidos de segurança.
+  href: /#trajetoria
+  status: draft
+- id: desempenho
+  order: 9
+  name: Dedicação
+  proof: Prêmio "Desempenho Nota 1000" no Transforme-se.
+  href: /blog/01-transforme-se-premios
+  status: draft
+- id: mentoria
+  order: 10
+  name: Abertura a feedback
+  proof: Ciclo de mentoria de carreira com a Serasa Experian.
+  href: /blog/03-mentoria
+  status: draft

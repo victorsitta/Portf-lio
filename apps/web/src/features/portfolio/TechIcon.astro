@@ -1,0 +1,59 @@
+---
+/** Logo de uma tecnologia (Simple Icons). Sem ícone conhecido, não mostra nada (ou um monograma com `fallback`). */
+import { monogram, readableHex, techIcon } from "./tech-icons";
+
+interface Props {
+  name: string;
+  size?: number;
+  /** Mostra um monograma quando não houver logo. */
+  fallback?: boolean;
+  /** Logo cinza que ganha a cor da marca no hover do grupo. */
+  muted?: boolean;
+  class?: string;
+}
+
+const { name, size = 14, fallback = false, muted = false, class: cls } = Astro.props;
+const icon = techIcon(name);
+const color = icon ? (readableHex(icon.hex) ?? "var(--color-fg)") : undefined;
+---
+
+{
+  icon ? (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      aria-hidden="true"
+      class:list={["tech-icon shrink-0", muted && "is-muted", cls]}
+      style={`--brand:${color}`}
+    >
+      <path d={icon.path} />
+    </svg>
+  ) : (
+    fallback && (
+      <span
+        aria-hidden="true"
+        class:list={["inline-flex shrink-0 items-center justify-center rounded-md border border-line-strong font-mono text-fg-subtle", cls]}
+        style={`width:${size}px;height:${size}px;font-size:${Math.max(7, size * 0.38)}px`}
+      >
+        {monogram(name)}
+      </span>
+    )
+  )
+}
+
+<style>
+  .tech-icon {
+    fill: var(--brand);
+    transition: fill 0.3s, opacity 0.3s;
+  }
+  .tech-icon.is-muted {
+    fill: var(--color-fg-muted);
+    opacity: 0.7;
+  }
+  :global(.group:hover) .tech-icon.is-muted,
+  .tech-icon.is-muted:hover {
+    fill: var(--brand);
+    opacity: 1;
+  }
+</style>

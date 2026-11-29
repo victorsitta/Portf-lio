@@ -1,0 +1,170 @@
+# Repositórios públicos de github.com/victorsitta, lidos em 2026-11-28.
+# Descrições resumidas a partir do README (ou do campo About, quando não há README).
+# Rascunho: o proprietário decide o que fica. `featured: true` aparece na home.
+- id: cloudscale-saas
+  order: 1
+  name: CloudScale · agente RAG corporativo
+  repo: CloudScale-SaaS-Solutions
+  description: Responde perguntas sobre documentos internos citando as fontes.
+  stack: [Python, Streamlit, FAISS, RAG, Cohere]
+  demo: https://cloudscalesolutions.streamlit.app
+  theme: ia
+  featured: true
+  status: draft
+# Projeto da Imersão Agentes de IA (Alura + ONE), sem repositório público. Prints em src/assets/projetos/agente-rag-n8n/.
+- id: menino-do-vaso-loja
+  order: 0
+  name: Menino do Vaso · e-commerce
+  description: Loja online do meu próprio negócio, com catálogo, coleções, carrinho, cupons e versão para celular.
+  stack: [E-commerce, Catálogo, Mobile-first]
+  demo: https://meninodovaso.com.br
+  theme: produto
+  featured: true
+  status: draft
+- id: agente-rag-n8n
+  order: 0
+  name: Agente RAG no n8n · chat e Telegram
+  description: Ingestão de documentos em base vetorial, agente com memória, consulta a MySQL e atendimento pelo Telegram.
+  stack: [n8n, RAG, Cohere, Embeddings, MySQL, Telegram]
+  theme: ia
+  featured: true
+  status: draft
+- id: agentes-langchain-langgraph
+  order: 2
+  name: Agentes com LangChain e LangGraph
+  repo: Agentes-inteligentes-langchain-langgraph
+  description: Supervisor que coordena agentes de busca na web e em artigos científicos, com interface Gradio.
+  stack: [Python, LangGraph, Gemini, Gradio]
+  theme: ia
+  featured: true
+  status: draft
+- id: cloudformation-tcc
+  order: 3
+  name: SaaS serverless na AWS (TCC)
+  repo: CloudFormation-TCC
+  description: Infraestrutura como código para gestão de documentos multi-tenant.
+  stack: [CloudFormation, Lambda, API Gateway, DynamoDB, S3, KMS]
+  theme: cloud
+  featured: true
+  status: draft
+- id: vida-acolhimento
+  order: 4
+  name: VIDA+ · acolhimento digital
+  repo: vida-acolhimento-digital
+  description: Plataforma de acolhimento emocional com classificação de risco, suporte anônimo e comunidades; backend em Supabase Edge Functions.
+  stack: [React 19, TypeScript, TanStack, Supabase, Supabase Edge Functions, Cloudflare]
+  demo: https://vida-acolhimento-digital.vercel.app
+  theme: produto
+  featured: true
+  status: draft
+# VIDA+ API retirada: o backend agora roda em Supabase Edge Functions (dentro do VIDA+).
+# AgroMonitor e AgroMonitorBackend: fora por enquanto, a pedido do proprietário (em desenvolvimento).
+- id: n8n-projeto
+  order: 8
+  name: Painel de automações n8n
+  repo: n8n-projeto
+  description: Botões que disparam webhooks do n8n e iniciam automações de WhatsApp.
+  stack: [Node.js, n8n, Unnichat]
+  theme: produto
+  featured: true
+  status: draft
+- id: studyquest
+  order: 9
+  name: StudyQuest
+  repo: StudyQuest
+  description: Estudos gamificados de Física, Química e Biologia para estudantes com TDAH e Autismo nível 1.
+  stack: [React, TypeScript, Framer Motion, Node.js, JWT]
+  theme: produto
+  featured: true
+  status: draft
+- id: pneumologic-ai
+  order: 10
+  name: PneumoLogic AI
+  repo: PneumoLogic-AI
+  description: Sistema especialista com lógica proposicional e encadeamento para frente.
+  stack: [Python]
+  theme: ia
+  featured: false
+  status: draft
+- id: bayesian-customer-intelligence
+  order: 11
+  name: Bayesian Customer Intelligence
+  repo: Bayesian-Customer-Intelligence-BCI-
+  description: Probabilidade de compra a partir de histórico, tempo no site e clique em promoção.
+  stack: [Python, Redes Bayesianas]
+  theme: ia
+  featured: false
+  status: draft
+- id: recomendacao-a-star
+  order: 12
+  name: Recomendação com A*
+  repo: Sistema-recomendacao-produtos-a-star
+  description: Recomendação de produtos com A* e heurística de probabilidade de conversão.
+  stack: [Python, grafos]
+  theme: ia
+  featured: false
+  status: draft
+- id: nuvem-de-markov
+  order: 13
+  name: Nuvem de Markov
+  repo: NuvemDeMarkov
+  description: Previsão do tempo com Cadeias de Markov e matriz de transição.
+  stack: [Python, NumPy]
+  theme: ia
+  featured: false
+  status: draft
+- id: reconhecimento-facial
+  order: 14
+  name: Reconhecimento facial
+  repo: Reconhecimento-Facial-Python
+  description: Análise de idade e emoções em imagens.
+  stack: [Python, DeepFace, OpenCV, Pandas]
+  theme: ia
+  featured: false
+  status: draft
+- id: aws-cloud-engineering
+  order: 15
+  name: AWS Cloud Engineering
+  repo: Aws-cloud-engineering
+  description: Estudos e documentação de computação, armazenamento, rede, segurança e monitoramento na AWS.
+  stack: [AWS]
+  theme: cloud
+  featured: false
+  status: draft
+- id: ecos
+  order: 16
+  name: Ecos · sustentabilidade
+  repo: Ecos-Projeto-Integrador
+  description: Projeto integrador em grupo, gamificado, com denúncias por foto e localização e chatbot.
+  stack: [React, TypeScript, Supabase]
+  demo: https://ecosustentabilidade.netlify.app
+  theme: produto
+  featured: false
+  status: draft
+- id: cpf-invisivel
+  order: 17
+  name: Renda Visível
+  description: Avalia a regularidade financeira de trabalhadores informais para abrir caminho ao crédito.
+  repo: CPF-Invisivel
+  stack: [React, TypeScript, Vite]
+  demo: https://cpf-invisivel.vercel.app
+  theme: produto
+  featured: true
+  status: draft
+- id: relogio-digital
+  order: 18
+  name: Relógio digital
+  repo: RelogioDigital
+  description: Primeiros passos com HTML, CSS e JavaScript.
+  stack: [HTML, CSS, JavaScript]
+  theme: estudos
+  featured: true
+  status: draft
+- id: sistema-bancario
+  order: 19
+  name: Sistema bancário
+  repo: SistemaBancario-Python
+  stack: [Python]
+  theme: estudos
+  featured: true
+  status: draft

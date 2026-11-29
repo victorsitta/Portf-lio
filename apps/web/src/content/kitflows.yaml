@@ -1,0 +1,498 @@
+# Detalhes de cada sistema por ramo (id = id em kits.yaml). Ilustrativo: descreve o que
+# o sistema faria; nomes e números da demonstração são fictícios. Rascunho para revisão.
+
+- id: deposito-bebidas
+  accent: "#f59e0b"
+  view: list
+  journey:
+    - title: O cliente chama no WhatsApp, a qualquer hora
+      text: "Às 23h, alguém pergunta se tem cerveja gelada. O atendimento responde na hora, com o cardápio e o horário de entrega."
+      auto: Responde 24h, reconhece cliente que já comprou e mostra o último pedido.
+      channel: WhatsApp
+    - title: Pedido montado pelo link
+      text: "O cliente escolhe marcas, quantidade, gelada ou quente, gelo e carvão. Retornáveis entram com o vasilhame."
+      auto: Calcula total, taxa por bairro e confere se há estoque gelado suficiente.
+      channel: Cardápio
+    - title: Pagamento sem conferir na mão
+      text: Pix gerado na hora ou cartão e dinheiro na entrega, com troco anotado.
+      auto: Confirma o Pix sozinho e libera o pedido para separação.
+      channel: Pix
+    - title: Separação com checklist
+      text: "O balcão vê a fila de pedidos na ordem certa e marca cada item separado, inclusive o vasilhame a recolher."
+      auto: Baixa o estoque e avisa quando a gelada passa do mínimo.
+      channel: Painel
+    - title: Rota do motoboy
+      text: "Pedidos do mesmo bairro saem juntos. O motoboy vê endereços, troco e a ordem das paradas no celular."
+      auto: Agrupa por bairro e envia ao cliente o aviso de saiu para entrega.
+      channel: App do entregador
+    - title: Entrega e vasilhame
+      text: "Na porta, o motoboy confirma a entrega e os vasilhames recolhidos."
+      auto: Atualiza o saldo de vasilhames do cliente e o caixa do dia.
+      channel: App do entregador
+    - title: Caixa e financeiro
+      text: "No fim da noite, o caixa fecha separado por Pix, cartão e dinheiro, com o que cada motoboy recebeu."
+      auto: Gera o fechamento e lança as vendas no financeiro.
+      channel: Financeiro
+    - title: Volta a comprar
+      text: "Na sexta à tarde, quem compra todo fim de semana recebe uma oferta."
+      auto: Campanha automática para clientes frequentes e aviso de promoção relâmpago.
+      channel: WhatsApp
+  automations:
+    - {
+        when: "Cliente manda mensagem fora do horário",
+        action: "Responde com o horário e já deixa o pedido agendado",
+      }
+    - {
+        when: "Pix do pedido é pago",
+        action: "Libera o pedido para separação, sem ninguém conferir o banco",
+      }
+    - {
+        when: "Cerveja gelada fica abaixo do mínimo",
+        action: "Avisa o balcão para repor a câmara fria",
+      }
+    - {
+        when: "Pedido sai com o motoboy",
+        action: "Manda o aviso de saiu para entrega com previsão",
+      }
+    - {
+        when: "Motoboy confirma a entrega",
+        action: "Atualiza vasilhames do cliente e o caixa do dia",
+      }
+    - { when: "Cliente não compra há 15 dias", action: "Envia um cupom para voltar" }
+    - { when: "Fim do expediente", action: "Fecha o caixa e manda o resumo para o dono" }
+  features:
+    - {
+        group: Atendimento,
+        items: [WhatsApp 24h, Cardápio por link, Cadastro do cliente, Histórico de pedidos],
+      }
+    - {
+        group: Operação,
+        items:
+          [Fila de separação, Estoque gelado e quente, Controle de vasilhames, Alerta de reposição],
+      }
+    - {
+        group: Entregas,
+        items: [Rota por bairro, App do motoboy, Aviso de saiu e entregue, Taxa por bairro],
+      }
+    - {
+        group: Financeiro,
+        items:
+          [Pix automático, Caixa por forma de pagamento, Fechamento do dia, Relatório de margem],
+      }
+
+- id: logistica
+  accent: "#3b82f6"
+  view: kanban
+  columns: [Agendadas, Em rota, Entregues]
+  journey:
+    - title: Pedido de coleta pelo site ou pela API
+      text: "O cliente informa origem, destino, peso e volumes. Empresas grandes mandam direto do sistema delas."
+      auto: Calcula o frete pela tabela e confirma a coleta por e-mail.
+      channel: Site / API
+    - title: Programação do dia
+      text: "O despacho vê todas as coletas e distribui por veículo, respeitando capacidade e região."
+      auto: Sugere a divisão por rota e avisa quando um veículo passa do peso.
+      channel: Painel
+    - title: Coleta com etiqueta
+      text: "O motorista coleta, lê o código e fotografa os volumes."
+      auto: Gera etiquetas e muda o status para coletado.
+      channel: App do motorista
+    - title: Rastreio para o cliente
+      text: "O cliente acompanha a carga por um link, sem precisar ligar."
+      auto: Envia avisos de coletado, em rota e chegando.
+      channel: Rastreio
+    - title: Entrega com comprovante
+      text: "Na entrega, foto, nome de quem recebeu e assinatura no celular."
+      auto: Anexa o comprovante e avisa o cliente na hora.
+      channel: App do motorista
+    - title: Ocorrências
+      text: "Destinatário ausente, avaria ou endereço errado ficam registrados com foto."
+      auto: Abre a ocorrência e avisa o cliente com a nova data.
+      channel: Painel
+    - title: Faturamento do frete
+      text: "As entregas do período viram uma fatura por cliente, com os comprovantes anexos."
+      auto: Gera a fatura e o boleto ou Pix e acompanha o pagamento.
+      channel: Financeiro
+  automations:
+    - { when: "Cliente pede uma coleta", action: "Calcula o frete e confirma a data por e-mail" }
+    - { when: "Veículo passa da capacidade", action: "Alerta o despacho antes de sair" }
+    - { when: "Carga sai para entrega", action: "Envia o link de rastreio ao destinatário" }
+    - { when: "Motorista está a 2 paradas", action: "Avisa que está chegando" }
+    - { when: "Entrega confirmada", action: "Anexa foto e assinatura e avisa o cliente" }
+    - { when: "Fim do mês", action: "Gera a fatura de cada cliente com os comprovantes" }
+  features:
+    - {
+        group: Comercial,
+        items: [Cotação de frete, Tabela por região e peso, Portal do cliente, API para integrar],
+      }
+    - {
+        group: Operação,
+        items: [Programação de coletas, Rotas por veículo, Capacidade da frota, Ocorrências],
+      }
+    - {
+        group: Rastreio,
+        items:
+          [Link de acompanhamento, Avisos automáticos, Comprovante com foto, Assinatura digital],
+      }
+    - {
+        group: Financeiro,
+        items: [Fatura por cliente, Boleto e Pix, Inadimplência, Custo por rota],
+      }
+
+- id: oficina-mecanica
+  accent: "#ef4444"
+  view: kanban
+  columns: [Na fila, Em serviço, Pronto]
+  journey:
+    - title: Cliente agenda pelo WhatsApp
+      text: "O cliente conta o problema e escolhe um horário para deixar o carro."
+      auto: Agenda, confirma e lembra na véspera.
+      channel: WhatsApp
+    - title: Recepção com checklist
+      text: "Placa, quilometragem, combustível e fotos do carro na entrada, para não haver discussão depois."
+      auto: Abre a ordem de serviço com o histórico do veículo.
+      channel: Tablet da recepção
+    - title: Diagnóstico com fotos
+      text: "O mecânico registra o que encontrou, com fotos e peças necessárias."
+      auto: Monta o orçamento com peças e mão de obra.
+      channel: App do mecânico
+    - title: Orçamento aprovado no celular
+      text: "O cliente recebe o orçamento com as fotos e aprova item por item."
+      auto: Reserva as peças e coloca o carro na fila de serviço.
+      channel: WhatsApp
+    - title: Peças e serviço
+      text: "Peça faltando vira pedido ao fornecedor; o quadro mostra cada carro e quem está trabalhando nele."
+      auto: Baixa as peças do estoque e avisa quando falta alguma.
+      channel: Painel
+    - title: Carro pronto
+      text: "O cliente recebe o aviso com o valor final e a forma de pagamento."
+      auto: Envia o aviso de pronto e o link de pagamento.
+      channel: WhatsApp
+    - title: Revisão no futuro
+      text: "Daqui a 6 meses ou 10 mil km, o cliente é lembrado da próxima revisão."
+      auto: Agenda o lembrete e pede uma avaliação do serviço.
+      channel: WhatsApp
+  automations:
+    - {
+        when: "Cliente pede horário no WhatsApp",
+        action: "Mostra as vagas e confirma o agendamento",
+      }
+    - { when: "Mecânico termina o diagnóstico", action: "Monta e envia o orçamento com fotos" }
+    - { when: "Cliente aprova o orçamento", action: "Reserva as peças e coloca o carro na fila" }
+    - { when: "Peça fica abaixo do mínimo", action: "Gera o pedido ao fornecedor" }
+    - { when: "Ordem de serviço é concluída", action: "Avisa o cliente que o carro está pronto" }
+    - { when: "6 meses depois do serviço", action: "Lembra da próxima revisão" }
+  features:
+    - {
+        group: Atendimento,
+        items:
+          [
+            Agenda pelo WhatsApp,
+            Checklist de entrada com fotos,
+            Histórico por placa,
+            Avaliação pós-serviço,
+          ],
+      }
+    - {
+        group: Orçamento,
+        items:
+          [
+            Diagnóstico com fotos,
+            Aprovação item a item,
+            Tabela de mão de obra,
+            Validade do orçamento,
+          ],
+      }
+    - {
+        group: Oficina,
+        items: [Quadro de serviços, Mecânico por carro, Estoque de peças, Pedido ao fornecedor],
+      }
+    - {
+        group: Financeiro,
+        items: [Pagamento por link, Comissão por mecânico, Contas a pagar, Faturamento do mês],
+      }
+
+- id: academia
+  accent: "#22c55e"
+  view: agenda
+  columns: [Funcional, Pilates, Spinning]
+  journey:
+    - title: Interessado chama no Instagram ou WhatsApp
+      text: "Pergunta preço e horários. Recebe os planos e um convite para aula experimental."
+      auto: Responde com planos e agenda a aula experimental.
+      channel: WhatsApp
+    - title: Aula experimental
+      text: "No dia, o professor sabe que é aluno novo e recebe com atenção."
+      auto: Lembra o interessado e avisa o professor.
+      channel: Agenda
+    - title: Matrícula sem papel
+      text: "Plano, contrato e dados do aluno pelo celular, com assinatura digital."
+      auto: Cria o aluno, o contrato e a primeira cobrança.
+      channel: Site
+    - title: Mensalidade por Pix
+      text: "Todo mês a cobrança sai sozinha, com lembrete antes do vencimento."
+      auto: Baixa o pagamento sozinho e bloqueia o check-in só depois de um prazo combinado.
+      channel: Financeiro
+    - title: Reserva de aulas e check-in
+      text: "O aluno reserva a vaga na aula e faz check-in pelo QR code na entrada."
+      auto: Controla vagas e libera a lista de espera quando alguém cancela.
+      channel: App do aluno
+    - title: Aluno sumido
+      text: "Quem para de vir aparece numa lista para a equipe chamar de volta."
+      auto: Manda mensagem depois de 10 dias sem check-in.
+      channel: WhatsApp
+    - title: Renovação e indicação
+      text: "Perto do fim do plano, o aluno recebe a renovação e um convite para indicar amigos."
+      auto: Oferece renovação e dá desconto por indicação.
+      channel: WhatsApp
+  automations:
+    - {
+        when: "Interessado pergunta o preço",
+        action: "Envia os planos e agenda a aula experimental",
+      }
+    - { when: "Matrícula assinada", action: "Cria a cobrança recorrente por Pix" }
+    - { when: "Mensalidade vence em 2 dias", action: "Envia o lembrete com o Pix" }
+    - { when: "Alguém cancela a reserva", action: "Libera a vaga para a lista de espera" }
+    - { when: "Aluno fica 10 dias sem treinar", action: "Manda uma mensagem para trazer de volta" }
+    - { when: "Plano acaba em 15 dias", action: "Oferece a renovação" }
+  features:
+    - {
+        group: Vendas,
+        items: [Planos e promoções, Aula experimental, Matrícula online, Indicação com desconto],
+      }
+    - {
+        group: Aulas,
+        items: [Grade de horários, Reserva de vagas, Lista de espera, Check-in por QR code],
+      }
+    - {
+        group: Financeiro,
+        items: [Cobrança recorrente, Pix automático, Inadimplência, Receita por plano],
+      }
+    - {
+        group: Retenção,
+        items: [Alerta de aluno sumido, Aniversários, Renovação, Pesquisa de satisfação],
+      }
+
+- id: pet-shop
+  accent: "#ec4899"
+  view: agenda
+  columns: [Banho, Tosa, Leva e traz]
+  journey:
+    - title: Tutor agenda pelo WhatsApp
+      text: "Escolhe serviço, porte do pet e horário. Pode pedir para buscar em casa."
+      auto: Mostra os horários livres por porte e confirma.
+      channel: WhatsApp
+    - title: Ficha do pet
+      text: "Raça, alergias, comportamento e vacinas ficam na ficha, para a equipe cuidar direito."
+      auto: Alerta a equipe sobre alergia ou pet que morde.
+      channel: Painel
+    - title: Leva e traz
+      text: "O motorista busca o pet e o tutor acompanha pelo celular."
+      auto: Avisa quando o motorista sai e quando o pet chega.
+      channel: App do motorista
+    - title: Banho e tosa com foto
+      text: "Quando o pet fica pronto, o tutor recebe uma foto dele cheiroso."
+      auto: Envia a foto e o aviso de pronto para buscar.
+      channel: WhatsApp
+    - title: Loja e ração
+      text: "Ração, petiscos e remédios pelo catálogo, com entrega junto do pet."
+      auto: Calcula quando a ração vai acabar e oferece a recompra.
+      channel: Catálogo
+    - title: Lembrete de vacina
+      text: "Vacinas e vermífugos com data na ficha geram lembretes antes de vencer."
+      auto: Lembra o tutor e já oferece o horário.
+      channel: WhatsApp
+    - title: Pacote mensal
+      text: "Tutores que vêm toda semana fecham um pacote com desconto."
+      auto: Controla os banhos usados e renova o pacote.
+      channel: Financeiro
+  automations:
+    - { when: "Tutor pede horário", action: "Mostra vagas pelo porte do pet e confirma" }
+    - { when: "Pet com alergia é agendado", action: "Alerta a equipe no dia" }
+    - { when: "Banho termina", action: "Envia a foto do pet e o aviso de pronto" }
+    - { when: "Ração do cliente está para acabar", action: "Oferece a recompra com entrega" }
+    - { when: "Vacina vence em 7 dias", action: "Lembra o tutor e oferece horário" }
+    - { when: "Pacote mensal acaba", action: "Envia a renovação" }
+  features:
+    - {
+        group: Agenda,
+        items: [Agenda por porte, Banho e tosa, Leva e traz, Confirmação automática],
+      }
+    - {
+        group: Cuidado,
+        items: [Ficha do pet, Alergias e comportamento, Carteira de vacinas, Fotos do atendimento],
+      }
+    - { group: Loja, items: [Catálogo de produtos, Recompra de ração, Entrega, Estoque] }
+    - {
+        group: Financeiro,
+        items: [Pacotes mensais, Pix e cartão, Comissão por tosador, Faturamento],
+      }
+
+- id: lanchonete
+  accent: "#f97316"
+  view: tickets
+  journey:
+    - title: Pedido direto, sem comissão
+      text: "O cliente pede pelo cardápio digital ou pelo WhatsApp, sem passar por aplicativo de entrega."
+      auto: Responde com o cardápio e o tempo de espera atual.
+      channel: WhatsApp
+    - title: Montagem do lanche
+      text: "Ponto da carne, adicionais e o que tirar ficam claros no pedido."
+      auto: Calcula o preço com adicionais e taxa de entrega.
+      channel: Cardápio
+    - title: Comanda na tela da cozinha
+      text: "Cada pedido vira uma comanda com cronômetro. O que atrasa fica vermelho."
+      auto: Ordena por horário e destaca observações como sem cebola.
+      channel: Tela da cozinha
+    - title: Insumos baixando sozinhos
+      text: "Cada lanche vendido baixa pão, blend e queijo do estoque."
+      auto: Avisa antes de acabar no meio do sábado.
+      channel: Painel
+    - title: Delivery próprio
+      text: "O entregador recebe os pedidos prontos por região."
+      auto: Avisa o cliente que saiu e quanto falta.
+      channel: App do entregador
+    - title: Caixa e taxas
+      text: "Fechamento do dia separado por canal e forma de pagamento."
+      auto: Mostra quanto economizou de comissão de aplicativo.
+      channel: Financeiro
+    - title: Fidelidade
+      text: "A cada 10 lanches, um grátis. O cliente acompanha pelo celular."
+      auto: Conta os pontos e avisa quando ganhar.
+      channel: WhatsApp
+  automations:
+    - { when: "Cliente manda oi", action: "Responde com o cardápio e o tempo de espera" }
+    - { when: "Pedido é confirmado", action: "Imprime ou mostra a comanda na cozinha" }
+    - { when: "Comanda passa de 20 minutos", action: "Fica vermelha e avisa o gerente" }
+    - { when: "Blend fica abaixo do mínimo", action: "Avisa para descongelar mais" }
+    - { when: "Pedido sai para entrega", action: "Avisa o cliente com a previsão" }
+    - { when: "Cliente completa 10 pedidos", action: "Libera o lanche grátis" }
+  features:
+    - {
+        group: Vendas,
+        items: [Cardápio digital, Pedido pelo WhatsApp, Adicionais e combos, Cupons],
+      }
+    - {
+        group: Cozinha,
+        items: [Tela de comandas, Cronômetro por pedido, Observações em destaque, Ficha técnica],
+      }
+    - {
+        group: Entrega,
+        items: [Taxa por bairro, App do entregador, Aviso de saiu, Retirada no balcão],
+      }
+    - { group: Gestão, items: [Baixa de insumos, Caixa do dia, Economia de comissão, Fidelidade] }
+
+- id: loja-roupas
+  accent: "#a855f7"
+  view: list
+  journey:
+    - title: A cliente vê no Instagram
+      text: "Comenta 'quero' no post da coleção nova."
+      auto: Responde no direct com o link e os tamanhos disponíveis.
+      channel: Instagram
+    - title: Tamanho e cor na hora
+      text: "A vendedora vê a grade (tamanho e cor) da loja e do online numa tela só."
+      auto: Reserva a peça por 24 horas.
+      channel: Painel
+    - title: Venda em qualquer canal
+      text: "Loja física, Instagram, WhatsApp ou site: tudo entra no mesmo estoque."
+      auto: Baixa a peça em todos os canais na hora.
+      channel: PDV
+    - title: Pagamento e envio
+      text: "Pix, cartão ou link. Para quem é de longe, etiqueta de envio pronta."
+      auto: Gera a etiqueta e envia o código de rastreio.
+      channel: Envios
+    - title: Troca sem dor de cabeça
+      text: "A troca volta para o estoque e vira crédito ou nova peça."
+      auto: Registra a troca e devolve a peça para a grade.
+      channel: PDV
+    - title: Cliente fiel
+      text: "O histórico mostra o estilo e o tamanho de cada cliente."
+      auto: Avisa quando chega peça no tamanho dela.
+      channel: WhatsApp
+    - title: Coleção nova
+      text: "As melhores clientes veem a coleção antes de todo mundo."
+      auto: Envia a pré-venda para quem mais compra.
+      channel: WhatsApp
+  automations:
+    - { when: "Cliente comenta 'quero' no post", action: "Manda o link no direct com os tamanhos" }
+    - { when: "Peça é vendida em qualquer canal", action: "Baixa da grade em todos os canais" }
+    - { when: "Tamanho M acaba", action: "Avisa para repor com o fornecedor" }
+    - { when: "Venda online é paga", action: "Gera a etiqueta e envia o rastreio" }
+    - { when: "Chega peça no tamanho da cliente", action: "Avisa as clientes daquele tamanho" }
+    - { when: "Coleção nova cadastrada", action: "Envia pré-venda para as melhores clientes" }
+  features:
+    - {
+        group: Vendas,
+        items: [PDV da loja, Instagram e WhatsApp, Reserva de peças, Troca e crédito],
+      }
+    - {
+        group: Estoque,
+        items: [Grade de tamanho e cor, Estoque único, Reposição, Etiquetas com código],
+      }
+    - {
+        group: Envios,
+        items: [Etiqueta de frete, Rastreio, Retirada na loja, Frete grátis por valor],
+      }
+    - {
+        group: Clientes,
+        items: [Histórico e tamanho, Aviso de chegada, Pré-venda VIP, Aniversário],
+      }
+
+- id: clinica
+  accent: "#14b8a6"
+  view: agenda
+  columns: [Sala 1, Sala 2, Sala 3]
+  journey:
+    - title: Paciente marca pelo link
+      text: "Escolhe profissional, tipo de consulta e horário, sem esperar a recepção atender."
+      auto: Mostra só os horários livres e envia a confirmação.
+      channel: Site / WhatsApp
+    - title: Confirmação na véspera
+      text: "O paciente confirma ou remarca com um toque."
+      auto: Libera o horário de quem remarcou para a lista de espera.
+      channel: WhatsApp
+    - title: Recepção sem fila
+      text: "Na chegada, a recepção vê quem confirmou e o que falta assinar."
+      auto: Envia o termo e o cadastro antes da consulta.
+      channel: Painel
+    - title: Atendimento e ficha
+      text: "O profissional vê o histórico e registra a consulta, com acesso só de quem pode."
+      auto: Guarda tudo na ficha, com permissão por profissional.
+      channel: Prontuário
+    - title: Pagamento e recibo
+      text: "Particular ou convênio, com recibo enviado ao paciente."
+      auto: Gera o recibo e lança no financeiro.
+      channel: Financeiro
+    - title: Retorno e cuidado
+      text: "Retorno e exames agendados antes do paciente sair."
+      auto: Lembra do retorno na data certa.
+      channel: WhatsApp
+    - title: Satisfação
+      text: "Depois da consulta, o paciente dá uma nota."
+      auto: Nota baixa avisa a clínica; nota alta convida para avaliar no Google.
+      channel: WhatsApp
+  automations:
+    - { when: "Paciente agenda pelo link", action: "Confirma e envia o endereço com mapa" }
+    - { when: "Véspera da consulta", action: "Pede confirmação ou remarcação" }
+    - { when: "Paciente cancela", action: "Oferece o horário para a lista de espera" }
+    - { when: "Consulta termina", action: "Envia recibo e agenda o retorno" }
+    - { when: "Nota de satisfação baixa", action: "Avisa a gestão no mesmo dia" }
+    - { when: "Retorno se aproxima", action: "Lembra o paciente e confirma o horário" }
+  features:
+    - {
+        group: Agenda,
+        items: [Agendamento online, Confirmação automática, Lista de espera, Agenda por sala],
+      }
+    - {
+        group: Atendimento,
+        items: [Ficha do paciente, Permissão por profissional, Termos digitais, Histórico],
+      }
+    - {
+        group: Financeiro,
+        items: [Particular e convênio, Recibos, Repasse por profissional, Faturamento],
+      }
+    - {
+        group: Relacionamento,
+        items: [Lembrete de retorno, Pesquisa de satisfação, Aniversários, Avaliações no Google],
+      }

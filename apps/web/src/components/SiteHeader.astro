@@ -1,0 +1,416 @@
+---
+import { githubUser } from "../lib/site";
+
+const isHome = Astro.url.pathname === "/";
+const prefix = isHome ? "" : "/";
+const home = { label: "Início", href: isHome ? "#topo" : "/" };
+
+interface Link {
+  label: string;
+  href: string;
+  hint?: string;
+}
+interface Item {
+  label: string;
+  href?: string;
+  children?: Link[];
+}
+
+/** Cada visão tem o seu menu: no máximo 5 itens no topo; o resto fica em submenus. */
+const menus: Record<"all" | "r" | "e" | "d", Item[]> = {
+  all: [
+    home,
+    {
+      label: "Sobre mim",
+      children: [
+        {
+          label: "Trajetória",
+          href: `${prefix}#trajetoria`,
+          hint: "Do vaso ao algoritmo, em 7 peças",
+        },
+        {
+          label: "Experiência",
+          href: `${prefix}#engenharia`,
+          hint: "Onde trabalho e o que entrego",
+        },
+        { label: "Formação", href: `${prefix}#formacao`, hint: "Certificações, cursos e badges" },
+        { label: "Blog", href: "/blog", hint: "Diário e artigos" },
+        { label: "Sobre", href: "/sobre", hint: "Quem sou, em poucas linhas" },
+      ],
+    },
+    {
+      label: "Projetos",
+      children: [
+        { label: "Destaques", href: `${prefix}#codigo`, hint: "Os projetos com telas explicadas" },
+        { label: "Todos os projetos", href: "/projetos", hint: "Código, demos e negócio" },
+        { label: "Área dev", href: "/ferramentas", hint: "Ferramentas que rodam no navegador" },
+      ],
+    },
+    {
+      label: "Para empresas",
+      children: [
+        { label: "Soluções", href: `${prefix}#empresas`, hint: "O que eu construo para você" },
+        { label: "Catálogo", href: "/solucoes", hint: "27 produtos por setor" },
+        {
+          label: "Abrir um negócio",
+          href: "/negocios",
+          hint: "O sistema do seu ramo, funcionando",
+        },
+        { label: "IA na AWS", href: `${prefix}#ia-aws`, hint: "Inteligência artificial na nuvem" },
+      ],
+    },
+    { label: "Contato", href: `${prefix}#contato` },
+  ],
+  r: [
+    home,
+    {
+      label: "Quem sou",
+      children: [
+        { label: "Resumo", href: `${prefix}#resumo`, hint: "O essencial em 30 segundos" },
+        {
+          label: "Por que eu",
+          href: `${prefix}#recrutador`,
+          hint: "Pontos fortes e reconhecimentos",
+        },
+        { label: "Trajetória", href: `${prefix}#trajetoria`, hint: "7 fases, com soft skills" },
+        {
+          label: "Competências",
+          href: `${prefix}#competencias`,
+          hint: "Stack e soft skills com prova",
+        },
+      ],
+    },
+    {
+      label: "Experiência",
+      children: [
+        {
+          label: "Onde trabalho",
+          href: `${prefix}#engenharia`,
+          hint: "Entende.ai, Draiven, Nanomed e Menino do Vaso",
+        },
+        { label: "Projetos", href: `${prefix}#codigo`, hint: "Projetos com telas explicadas" },
+        {
+          label: "Como eu construo",
+          href: `${prefix}#como-construo`,
+          hint: "Arquitetura e clean code",
+        },
+      ],
+    },
+    {
+      label: "Provas",
+      children: [
+        { label: "Formação", href: `${prefix}#formacao`, hint: "Credencial AWS em destaque" },
+        { label: "Certificações", href: "/certificacoes", hint: "Todas, com verificação" },
+        { label: "Blog", href: "/blog", hint: "Prêmios, mentoria e artigos" },
+        { label: "Currículo", href: "/resumo", hint: "Uma página, pronto para PDF" },
+      ],
+    },
+    { label: "Contato", href: `${prefix}#contato` },
+  ],
+  e: [
+    home,
+    {
+      label: "Soluções",
+      children: [
+        { label: "Para empresas", href: `${prefix}#empresas`, hint: "O que eu construo para você" },
+        { label: "Catálogo completo", href: "/solucoes", hint: "27 produtos por setor" },
+        { label: "Abrir um negócio", href: "/negocios", hint: "8 ramos com demonstração ao vivo" },
+        { label: "IA para empresas", href: `${prefix}#ia-aws`, hint: "Serviços de IA da AWS" },
+      ],
+    },
+    { label: "Cases", href: `${prefix}#engenharia` },
+    { label: "Como funciona", href: `${prefix}#como-trabalhamos` },
+    { label: "Orçamento", href: `${prefix}#contato` },
+  ],
+  d: [
+    home,
+    {
+      label: "Ferramentas",
+      children: [
+        { label: "Bancada", href: `${prefix}#bancada`, hint: "JSON, JWT, UUID, PIX e mais" },
+        { label: "Área dev completa", href: "/ferramentas", hint: "Todas as ferramentas" },
+        {
+          label: "Laboratório",
+          href: `${prefix}#laboratorio`,
+          hint: "Retries e jitter na prática",
+        },
+      ],
+    },
+    {
+      label: "Projetos",
+      children: [
+        { label: "Destaques", href: `${prefix}#codigo`, hint: "Com telas explicadas" },
+        { label: "Todos os projetos", href: "/projetos", hint: "Filtre por tema" },
+        {
+          label: "GitHub ↗",
+          href: `https://github.com/${githubUser}`,
+          hint: `github.com/${githubUser}`,
+        },
+      ],
+    },
+    {
+      label: "Arquitetura",
+      children: [
+        {
+          label: "Por dentro do site",
+          href: `${prefix}#como-foi-feito`,
+          hint: "Camadas e decisões",
+        },
+        {
+          label: "Como eu construo",
+          href: `${prefix}#como-construo`,
+          hint: "Um pedido atravessa o sistema",
+        },
+        { label: "IA na AWS", href: `${prefix}#ia-aws`, hint: "Qual serviço usar" },
+        { label: "Stack", href: `${prefix}#competencias`, hint: "Tecnologias que uso" },
+      ],
+    },
+    { label: "Artigos", href: "/blog" },
+  ],
+};
+
+const lensOptions = [
+  { lens: "all", title: "Tudo" },
+  { lens: "r", title: "Recrutador" },
+  { lens: "e", title: "Empresa" },
+  { lens: "d", title: "Dev" },
+] as const;
+---
+
+<header class="fixed inset-x-0 top-0 z-50" data-header>
+  <nav aria-label="Principal" class="mx-auto mt-3 flex h-12 max-w-7xl items-center justify-between gap-3 px-4 md:px-10">
+    <div class="flex items-center gap-2">
+      <a
+        href={isHome ? "#topo" : "/"}
+        class="rounded-full border border-line bg-ink-950/70 px-3.5 py-1.5 font-mono text-xs tracking-wide text-fg backdrop-blur-md"
+        >JVS</a
+      >
+      <div class="hidden items-center rounded-full border border-line bg-ink-950/70 p-0.5 backdrop-blur-md md:inline-flex" role="group" aria-label="Ver o site como">
+        {
+          lensOptions.map((o) => (
+            <button
+              type="button"
+              data-lens-option={o.lens}
+              aria-pressed="false"
+              class="rounded-full px-2.5 py-1 font-mono text-[10px] text-fg-muted transition-colors duration-300 hover:text-fg aria-pressed:bg-accent-soft aria-pressed:text-ink-950"
+            >
+              {o.title}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    {
+      Object.entries(menus).map(([lens, items]) => (
+        <ul data-menu-lens={lens} class="hidden items-center gap-0.5 rounded-full border border-line bg-ink-950/70 p-1 text-[13px] text-fg-muted backdrop-blur-md lg:flex">
+          {items.map((it) =>
+            it.children ? (
+              <li class="menu-group relative" data-menu-group>
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  data-menu-toggle
+                  class="flex items-center gap-1 rounded-full px-3.5 py-1.5 transition-colors duration-200 hover:bg-ink-800 hover:text-fg"
+                >
+                  {it.label}
+                  <span aria-hidden="true" class="chev text-[9px] opacity-60 transition-transform duration-300">▾</span>
+                </button>
+                <div class="menu-panel absolute left-1/2 top-full pt-3">
+                  <ul class="w-72 rounded-2xl border border-line-strong bg-ink-900/95 p-2 shadow-2xl backdrop-blur-xl">
+                    {it.children.map((c) => (
+                      <li>
+                        <a href={c.href} class="block rounded-xl px-3 py-2.5 transition-colors hover:bg-ink-800" data-menu-sub>
+                          <span class="block text-sm text-fg">{c.label}</span>
+                          {c.hint && <span class="mt-0.5 block text-xs text-fg-subtle">{c.hint}</span>}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ) : (
+              <li>
+                <a class="block rounded-full px-3.5 py-1.5 transition-colors duration-200 hover:bg-ink-800 hover:text-fg" href={it.href}>
+                  {it.label}
+                </a>
+              </li>
+            ),
+          )}
+        </ul>
+      ))
+    }
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-motion-toggle
+        aria-pressed="false"
+        class="hidden rounded-full border border-line bg-ink-950/70 px-3.5 py-1.5 font-mono text-[11px] text-fg-muted backdrop-blur-md transition-colors hover:border-line-strong hover:text-fg 2xl:block"
+      >
+        <span data-motion-label>Reduzir movimento</span>
+      </button>
+      <button
+        type="button"
+        data-menu-open
+        aria-expanded="false"
+        aria-controls="menu-mobile"
+        class="rounded-full border border-line bg-ink-950/70 px-3.5 py-1.5 font-mono text-[11px] text-fg backdrop-blur-md lg:hidden"
+        >Menu</button
+      >
+    </div>
+  </nav>
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-accent-soft" data-progress aria-hidden="true"></div>
+</header>
+
+<!-- Menu do celular/tablet: tela cheia, grupos com os links. -->
+<div id="menu-mobile" hidden class="fixed inset-0 z-[55] flex flex-col justify-between overflow-y-auto bg-ink-950/95 px-6 pb-10 pt-24 backdrop-blur-xl" data-menu>
+  <div>
+    <div class="flex flex-wrap gap-1.5" role="group" aria-label="Ver o site como">
+      {
+        lensOptions.map((o) => (
+          <button
+            type="button"
+            data-lens-option={o.lens}
+            aria-pressed="false"
+            class="rounded-full border border-line-strong px-3.5 py-1.5 font-mono text-xs text-fg-muted aria-pressed:border-accent-soft aria-pressed:bg-accent-soft aria-pressed:text-ink-950"
+          >
+            {o.title}
+          </button>
+        ))
+      }
+    </div>
+    {
+      Object.entries(menus).map(([lens, items]) => (
+        <ul class="mt-8 space-y-5" data-menu-lens={lens}>
+          {items.map((it, i) => (
+            <li style={`--i:${i}`} class="menu-item">
+              {it.children ? (
+                <>
+                  <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent-soft">{it.label}</p>
+                  <ul class="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2">
+                    {it.children.map((c) => (
+                      <li>
+                        <a href={c.href} data-menu-link class="block py-1 text-2xl font-medium tracking-[-0.02em]">
+                          {c.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <a href={it.href} data-menu-link class="display block text-[clamp(2rem,9vw,3rem)]">
+                  {it.label}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+  <div class="mt-10 flex items-center justify-between">
+    <button type="button" data-motion-toggle aria-pressed="false" class="rounded-full border border-line px-4 py-2 font-mono text-xs text-fg-muted">
+      <span data-motion-label>Reduzir movimento</span>
+    </button>
+    <button type="button" data-menu-close class="rounded-full border border-line px-4 py-2 font-mono text-xs">Fechar ✕</button>
+  </div>
+</div>
+
+<style>
+  /* Só o menu da visão atual aparece. */
+  :global(html:not([data-lens="r"]):not([data-lens="e"]):not([data-lens="d"])) [data-menu-lens]:not([data-menu-lens="all"]),
+  :global(html[data-lens="r"]) [data-menu-lens]:not([data-menu-lens="r"]),
+  :global(html[data-lens="e"]) [data-menu-lens]:not([data-menu-lens="e"]),
+  :global(html[data-lens="d"]) [data-menu-lens]:not([data-menu-lens="d"]) {
+    display: none !important;
+  }
+  /* Submenu: abre ao passar o mouse, com o teclado (foco) ou com clique. */
+  .menu-panel {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 6px);
+    transition:
+      opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .menu-group:hover .menu-panel,
+  .menu-group:focus-within .menu-panel,
+  .menu-group[data-open] .menu-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+  }
+  .menu-group:hover .chev,
+  .menu-group[data-open] .chev {
+    transform: rotate(180deg);
+  }
+  .menu-item {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i) * 50ms);
+  }
+  [data-menu].is-open .menu-item {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+
+<script>
+  import { bindLensControls } from "../features/audience/lens";
+  import { bindMotionToggle } from "../features/immersive/motion-preference";
+  bindMotionToggle();
+  bindLensControls();
+
+  // Submenus: clique abre/fecha; clicar fora ou Esc fecha.
+  const groups = [...document.querySelectorAll<HTMLElement>("[data-menu-group]")];
+  const closeAll = (except?: HTMLElement) => {
+    for (const g of groups) {
+      if (g === except) continue;
+      g.removeAttribute("data-open");
+      g.querySelector("[data-menu-toggle]")?.setAttribute("aria-expanded", "false");
+    }
+  };
+  for (const g of groups) {
+    const btn = g.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+    btn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = !g.hasAttribute("data-open");
+      closeAll(g);
+      g.toggleAttribute("data-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    for (const a of g.querySelectorAll("[data-menu-sub]")) a.addEventListener("click", () => closeAll());
+  }
+  document.addEventListener("click", () => closeAll());
+
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  const openBtn = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+  const close = () => {
+    if (!menu) return;
+    menu.classList.remove("is-open");
+    menu.hidden = true;
+    openBtn?.setAttribute("aria-expanded", "false");
+    document.documentElement.style.overflow = "";
+    openBtn?.focus();
+  };
+  openBtn?.addEventListener("click", () => {
+    if (!menu) return;
+    menu.hidden = false;
+    requestAnimationFrame(() => menu.classList.add("is-open"));
+    openBtn.setAttribute("aria-expanded", "true");
+    document.documentElement.style.overflow = "hidden";
+    menu.querySelector<HTMLElement>("[data-lens-option]")?.focus();
+  });
+  menu?.querySelector("[data-menu-close]")?.addEventListener("click", close);
+  for (const a of menu?.querySelectorAll("[data-menu-link]") ?? []) a.addEventListener("click", close);
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    closeAll();
+    if (menu && !menu.hidden) close();
+  });
+</script>

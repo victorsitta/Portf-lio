@@ -1,0 +1,80 @@
+---
+import { getCollection } from "astro:content";
+import PageHero from "../../components/PageHero.astro";
+import CapabilityArt from "../../features/portfolio/art/CapabilityArt.astro";
+import KitDemo from "../../features/portfolio/KitDemo.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { visibleCollection } from "../../lib/content";
+
+const kits = await visibleCollection("kits");
+const [first] = kits;
+const flows = await getCollection("kitflows");
+const flowOf = (id: string) => flows.find((f) => f.id === id);
+---
+
+<BaseLayout
+  title="Sistemas para abrir o seu negócio · João Victor Sitta"
+  description="Depósito de bebidas, transportadora, oficina, academia, pet shop, lanchonete, loja e clínica: um sistema sob medida para cada negócio."
+>
+  <div class="relative z-10">
+    <PageHero eyebrow="Vai abrir um negócio?">
+      <Fragment slot="title">Comece já <span class="accent-serif">organizado.</span></Fragment>
+      Um sistema sob medida para o seu tipo de negócio: pedidos, estoque, entregas, mensagens e caixa num lugar só. Escolha o seu e veja funcionando.
+    </PageHero>
+
+    <div class="mx-auto max-w-7xl px-6 pb-16 md:px-10">
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          kits.map((k) => (
+            <li data-reveal>
+              <a
+                href={`/negocios/${k.id}`}
+                class="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-ink-900 p-5 transition-colors duration-300 hover:border-[var(--kit)]"
+                style={`--kit:${flowOf(k.id)?.data.accent ?? "#b4a2fb"}`}
+                data-spotlight
+                data-tilt
+              >
+                <div class="rounded-2xl bg-ink-950/60 p-3">
+                  <CapabilityArt art={k.data.art} label={k.data.name} />
+                </div>
+                <h2 class="mt-5 flex items-center gap-2.5 text-xl font-medium tracking-[-0.015em]">
+                  <span class="h-2.5 w-2.5 rounded-full" style="background: var(--kit)" />
+                  {k.data.name}
+                </h2>
+                <p class="mt-1 font-mono text-[10px] text-fg-subtle">
+                  {flowOf(k.id)?.data.journey.length ?? 0} etapas · {flowOf(k.id)?.data.automations.length ?? 0} automações
+                </p>
+                <p class="mt-2 flex-1 text-sm text-fg-muted">{k.data.tagline}</p>
+                <span class="mt-4 inline-flex items-center gap-2 text-sm transition-colors group-hover:text-accent-soft">
+                  Ver o sistema funcionando <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    {
+      first && (
+        <section class="mx-auto max-w-7xl px-6 pb-28 md:px-10" aria-labelledby="demo-title">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="demo-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+              Veja um <span class="accent-serif">ao vivo.</span>
+            </h2>
+            <p class="font-mono text-xs text-fg-subtle">{first.data.name} · pedidos chegam sozinhos · clique nas telas</p>
+          </div>
+          <div class="mt-8">
+            <KitDemo kit={first} flow={flowOf(first.id)} />
+          </div>
+          <p class="mt-4 font-mono text-[10px] text-fg-subtle">Demonstração com dados fictícios. Cada sistema é construído sob medida para o seu negócio.</p>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<script>
+  import { startMotion } from "../../features/immersive/home-motion";
+  startMotion("page");
+</script>

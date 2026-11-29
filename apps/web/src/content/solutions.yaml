@@ -1,0 +1,522 @@
+# Catálogo de soluções para empresas: o que João constrói sob medida.
+# Regra: sem preço, sem cliente inventado, sem promessa de resultado. "proof" só aponta para algo real.
+# Rascunho: aguarda revisão do proprietário.
+- id: crm-sob-medida
+  order: 1
+  name: CRM sob medida
+  category: Vendas
+  sectors: [Comércio e varejo, Serviços e agenda, Indústria e distribuição]
+  tagline: Seu funil de vendas organizado, do primeiro contato ao fechamento.
+  problem: Clientes em planilhas, conversas espalhadas e ninguém sabe em que etapa cada negócio está.
+  outcomes:
+    - Pipeline visual com as etapas do seu processo
+    - Importação de contatos por planilha ou foto de cartão de visita
+    - Tarefas e lembretes automáticos
+    - Histórico completo de cada cliente
+  steps:
+    - Entendo como sua equipe vende hoje
+    - Desenho as etapas e as regras com você
+    - Construo, importo seus dados e treino a equipe
+  proofLabel: Já levei um CRM empresarial de ~20% a 100%
+  proofHref: /experience/entende-ai
+  art: pipeline
+  status: draft
+- id: atendimento-whatsapp
+  order: 2
+  name: Atendimento e vendas no WhatsApp
+  category: Atendimento
+  sectors: [Comércio e varejo, Restaurantes e delivery, Serviços e agenda]
+  tagline: Respostas rápidas, qualificação automática e nada de cliente esquecido.
+  problem: Mensagens demais, respostas atrasadas e oportunidades perdidas no meio da conversa.
+  outcomes:
+    - Fluxos de atendimento e qualificação
+    - Campanhas para contatos que autorizaram receber
+    - Integração com seu CRM ou planilha
+    - Avisos para a equipe quando um humano precisa entrar
+  steps:
+    - Mapeio as perguntas e etapas mais comuns
+    - Monto os fluxos com ferramentas como n8n e Typebot
+    - Conecto ao seu sistema e acompanho os primeiros dias
+  proofLabel: Faço isso hoje como freelancer na Draiven
+  proofHref: /experience/draiven
+  art: broadcast
+  status: draft
+- id: agente-ia
+  order: 3
+  name: Agente de IA para sua empresa
+  category: Inteligência artificial
+  sectors: [Qualquer empresa]
+  tagline: Um assistente que conhece seus documentos e responde com fonte.
+  problem: A equipe perde tempo procurando informação em manuais, PDFs e conversas antigas.
+  outcomes:
+    - Respostas baseadas nos seus documentos (RAG), citando a origem
+    - Regras do que o agente pode ou não fazer
+    - Melhoria contínua a partir dos erros apontados
+    - Histórico e controle de custo de uso
+  steps:
+    - Reúno os documentos e definimos juntos os limites
+    - Monto e testo o agente com perguntas reais
+    - Coloco em produção e acompanho a qualidade
+  proofLabel: Construí um agente autônomo que está em produção na Entende.ai
+  proofHref: /experience/entende-ai
+  art: agent
+  status: draft
+- id: loja-online
+  order: 4
+  name: Loja online com catálogo
+  category: Presença digital
+  sectors: [Comércio e varejo]
+  tagline: Seus produtos vendendo 24 horas, bonito no celular.
+  problem: Vender só pelo WhatsApp ou pela vitrine física limita quantas pessoas conhecem seus produtos.
+  outcomes:
+    - Catálogo com categorias, variações e busca
+    - Carrinho, cupons e formas de pagamento
+    - Versão pensada primeiro para o celular
+    - Painel para você atualizar produtos sozinho
+  steps:
+    - Organizo seus produtos, fotos e categorias
+    - Monto a loja com a identidade do seu negócio
+    - Publico e ensino a manter tudo atualizado
+  proofLabel: Construí a loja do meu próprio negócio, o Menino do Vaso
+  proofHref: /products/menino-do-vaso
+  art: store
+  status: draft
+- id: automacao-email
+  order: 5
+  name: E-mail que se organiza sozinho
+  category: Operação
+  sectors: [Indústria e distribuição, Qualquer empresa]
+  tagline: Cada e-mail chega ao lugar certo, sem ninguém triar a caixa.
+  problem: Pedidos, cotações e documentos chegam por e-mail e alguém precisa ler, separar e repassar.
+  outcomes:
+    - Leitura e classificação automática dos e-mails
+    - Encaminhamento para o sistema ou a pessoa certa
+    - Extração de dados importantes (anexos, valores, datas)
+    - Registro do que foi feito com cada mensagem
+  steps:
+    - Levanto os tipos de e-mail que chegam
+    - Defino as regras e os destinos com você
+    - Automatizo e monitoro os casos que fogem da regra
+  proofLabel: Construí uma automação assim na Entende.ai
+  proofHref: /experience/entende-ai
+  art: mail-router
+  status: draft
+- id: integracoes
+  order: 6
+  name: Integração entre sistemas e APIs
+  category: Operação
+  sectors: [Comércio e varejo, Indústria e distribuição]
+  tagline: Seus sistemas conversando, sem copiar e colar entre telas.
+  problem: Os mesmos dados são digitados em dois, três sistemas, e alguém sempre erra.
+  outcomes:
+    - Conexão entre ERP, CRM, planilhas e serviços externos
+    - Integração com APIs de parceiros e fornecedores
+    - Filas e retentativas para nada se perder
+    - Alertas quando uma integração falha
+  steps:
+    - Mapeio de onde vêm e para onde vão os dados
+    - Construo a integração com tratamento de falhas
+    - Monitoro e ajusto com uso real
+  proofLabel: Integrei ERP, Shopify e marketplaces na Nanomed
+  proofHref: /experience/nanomed
+  art: api
+  status: draft
+- id: paineis
+  order: 7
+  name: Painéis e dados em tempo real
+  category: Gestão
+  sectors: [Qualquer empresa, Indústria e distribuição]
+  tagline: Os números do seu negócio numa tela só, atualizados sozinhos.
+  problem: Relatórios montados à mão, sempre atrasados, que ninguém confia.
+  outcomes:
+    - Painel com os indicadores que importam para você
+    - Dados puxados direto das fontes (sistemas, sensores, planilhas)
+    - Acesso pelo celular
+    - Alertas quando algo sai do normal
+  steps:
+    - Defino com você o que precisa ser acompanhado
+    - Conecto as fontes de dados
+    - Entrego o painel e ajusto com o uso
+  art: dashboard
+  status: draft
+- id: sistema-escolas-ongs
+  order: 8
+  name: Site e sistema para escolas e ONGs
+  category: Impacto
+  sectors: [Educação e ONGs]
+  tagline: Inscrições, turmas e transparência num lugar só.
+  problem: Inscrições por formulário solto, listas em planilha e pouca visibilidade do trabalho feito.
+  outcomes:
+    - Site institucional com inscrições online
+    - Gestão de turmas, alunos e voluntários
+    - Página de transparência e prestação de contas
+    - Cuidado redobrado com dados de alunos
+  steps:
+    - Entendo a rotina da instituição
+    - Construo site e sistema juntos
+    - Treino a equipe e acompanho o primeiro semestre
+  proofLabel: Estou construindo uma proposta assim para a ONG Fênix
+  proofHref: /products/ong-fenix
+  art: school
+  status: draft
+
+# ── Produtos sob encomenda: ainda não construídos, feitos depois que fechamos o projeto. ──
+- id: cardapio-digital
+  order: 9
+  name: Cardápio digital com pedidos
+  category: Vendas
+  sectors: [Restaurantes e delivery]
+  tagline: O cliente escolhe no celular e o pedido chega pronto no seu WhatsApp ou painel.
+  problem: Pedidos anotados à mão, cardápio em foto desatualizada e erro na hora de fechar a conta.
+  outcomes:
+    - Cardápio online com fotos, adicionais e horários
+    - Pedido enviado organizado para o WhatsApp ou um painel da cozinha
+    - Delivery por região, com taxa e tempo estimado
+    - Você atualiza preços e itens sozinho
+  steps:
+    - Organizo seu cardápio e as regras de pedido
+    - Monto o cardápio com a cara do seu restaurante
+    - Coloco no ar e ajusto com os primeiros pedidos
+  art: menu
+  status: draft
+- id: agenda-online
+  order: 10
+  name: Agendamento online
+  category: Atendimento
+  sectors: [Serviços e agenda]
+  tagline: Seus clientes marcam horário sozinhos e recebem lembrete antes.
+  problem: Agenda no caderno ou no WhatsApp, horários duplicados e clientes que esquecem e não aparecem.
+  outcomes:
+    - Página de agendamento com serviços, profissionais e horários livres
+    - Lembretes automáticos por WhatsApp ou e-mail
+    - Reagendamento e cancelamento pelo próprio cliente
+    - Visão do dia e da semana para a equipe
+  steps:
+    - Mapeio serviços, durações e regras da agenda
+    - Construo a agenda e conecto os lembretes
+    - Coloco no ar e ensino a equipe
+  art: calendar
+  status: draft
+- id: fidelidade
+  order: 11
+  name: Fidelidade e cashback
+  category: Vendas
+  sectors: [Comércio e varejo, Restaurantes e delivery]
+  tagline: Cliente que volta ganha recompensa, e você sabe quem são os melhores clientes.
+  problem: Clientes compram uma vez e somem, e não há como saber quem compra mais.
+  outcomes:
+    - Pontos ou cashback por compra, sem cartão de papel
+    - Consulta de saldo pelo celular
+    - Campanhas para quem está há tempo sem comprar
+    - Relatório dos clientes mais fiéis
+  steps:
+    - Defino com você as regras de recompensa
+    - Construo o programa e conecto ao caixa ou à loja
+    - Lanço e acompanho os primeiros resultados
+  art: loyalty
+  status: draft
+- id: cobranca-automatica
+  order: 12
+  name: Cobrança e lembretes automáticos
+  category: Operação
+  sectors: [Serviços e agenda, Educação e ONGs, Qualquer empresa]
+  tagline: Mensalidades e boletos lembrados sozinhos, com Pix e baixa automática.
+  problem: Alguém precisa lembrar quem pagou, quem atrasou e mandar mensagem um por um.
+  outcomes:
+    - Lembretes antes e depois do vencimento
+    - Link de pagamento com Pix
+    - Baixa automática quando o pagamento entra
+    - Relatório de inadimplência
+  steps:
+    - Levanto como você cobra hoje
+    - Conecto a cobrança ao meio de pagamento
+    - Automatizo os lembretes e acompanho
+  art: invoice
+  status: draft
+- id: orcamento-automatico
+  order: 13
+  name: Orçamento automático
+  category: Vendas
+  sectors: [Indústria e distribuição, Serviços e agenda]
+  tagline: O cliente preenche o pedido e recebe a proposta pronta em minutos.
+  problem: Orçamentos montados à mão em planilha demoram dias e o cliente compra de outro.
+  outcomes:
+    - Formulário que calcula preço com as suas regras
+    - Proposta em PDF com a sua marca
+    - Aviso para o vendedor fazer o acompanhamento
+    - Histórico de propostas e taxa de fechamento
+  steps:
+    - Traduzo suas regras de preço
+    - Monto o formulário e o modelo de proposta
+    - Integro ao seu CRM ou WhatsApp
+  art: quote
+  status: draft
+- id: estoque-pedidos
+  order: 14
+  name: Estoque e pedidos em um lugar só
+  category: Operação
+  sectors: [Comércio e varejo, Indústria e distribuição]
+  tagline: Estoque e pedidos sincronizados entre loja, marketplaces e ERP.
+  problem: Vendeu no marketplace e o estoque da loja não baixou, e o cliente comprou o que não tinha.
+  outcomes:
+    - Estoque único para loja, marketplaces e ERP
+    - Pedidos de todos os canais numa tela
+    - Alertas de estoque baixo
+    - Menos erro de digitação entre sistemas
+  steps:
+    - Mapeio seus canais de venda e o ERP
+    - Integro e sincronizo produtos, estoque e pedidos
+    - Monitoro e ajusto as regras
+  proofLabel: Já sincronizei ERP, Shopify e marketplaces na Nanomed
+  proofHref: /experience/nanomed
+  art: stock
+  status: draft
+- id: assistente-whatsapp-ia
+  order: 15
+  name: Assistente de IA no WhatsApp 24h
+  category: Inteligência artificial
+  sectors: [Comércio e varejo, Restaurantes e delivery, Serviços e agenda]
+  tagline: Responde dúvidas, mostra produtos e encaminha para um humano quando precisa.
+  problem: Clientes perguntam a mesma coisa o dia inteiro e fora do horário ninguém responde.
+  outcomes:
+    - Respostas com base nas informações da sua empresa
+    - Funciona de madrugada e no fim de semana
+    - Passa a conversa para a equipe quando é preciso
+    - Registro das perguntas mais frequentes
+  steps:
+    - Reúno as perguntas e respostas da empresa
+    - Treino e testo o assistente com conversas reais
+    - Coloco no WhatsApp e acompanho a qualidade
+  proofLabel: Construí um agente RAG que atende pelo Telegram
+  proofHref: /projetos/agente-rag-n8n
+  art: ai-chat
+  status: draft
+- id: instagram-automatico
+  order: 16
+  name: Resposta automática no Instagram
+  category: Marketing
+  sectors: [Comércio e varejo, Restaurantes e delivery, Serviços e agenda]
+  tagline: Comentou a palavra-chave, recebeu o link no direct. Em segundos, a qualquer hora.
+  problem: Posts com centenas de comentários pedindo preço e link, e ninguém dá conta de responder.
+  outcomes:
+    - Resposta no direct por palavra-chave em posts, reels e stories
+    - Link, cupom ou catálogo entregue na hora
+    - Contato salvo para campanhas futuras
+    - Menos curiosos, mais conversas que viram venda
+  steps:
+    - Escolho com você os gatilhos e as respostas
+    - Configuro a automação e os fluxos de conversa
+    - Testo, publico e acompanho os números
+  proofLabel: Faço isso hoje como freelancer na Draiven
+  proofHref: /experience/draiven
+  art: instagram
+  status: draft
+- id: chatbot-qualificacao
+  order: 17
+  name: Chatbot que qualifica leads
+  category: Vendas
+  sectors: [Serviços e agenda, Indústria e distribuição, Qualquer empresa]
+  tagline: O robô faz as perguntas certas e entrega ao vendedor só quem está pronto para comprar.
+  problem: Vendedor perde horas com contatos que só queriam saber o preço.
+  outcomes:
+    - Perguntas de qualificação no site, WhatsApp ou Instagram
+    - Lead classificado (quente, morno, frio) automaticamente
+    - Envio direto para o CRM e para o vendedor certo
+    - Relatório de onde vêm os melhores clientes
+  steps:
+    - Defino com o time de vendas o que é um bom lead
+    - Monto o fluxo de conversa e as integrações
+    - Coloco no ar e ajusto pelas conversas reais
+  proofLabel: Construo esses fluxos com Typebot na Draiven
+  proofHref: /experience/draiven
+  art: chatbot
+  status: draft
+- id: automacao-tarefas
+  order: 18
+  name: Automação de tarefas repetitivas
+  category: Operação
+  sectors: [Qualquer empresa]
+  tagline: Aquela tarefa que alguém faz todo dia na mão passa a rodar sozinha.
+  problem: Planilhas atualizadas à mão, cópia entre sistemas e relatórios montados toda segunda-feira.
+  outcomes:
+    - Workflows que ligam planilhas, CRM, e-mail e WhatsApp
+    - Rodam 24h, com aviso quando algo falha
+    - Horas do time liberadas para o que importa
+    - Tudo documentado para você entender o que roda
+  steps:
+    - Acompanho a tarefa e meço quanto tempo ela custa
+    - Automatizo com n8n, webhooks ou código
+    - Monitoro e entrego a documentação
+  proofLabel: Workflows com n8n e webhooks na Draiven
+  proofHref: /experience/draiven
+  art: workflow
+  status: draft
+- id: carrinho-abandonado
+  order: 19
+  name: Recuperação de carrinho abandonado
+  category: Vendas
+  sectors: [Comércio e varejo]
+  tagline: Quem desistiu da compra recebe um lembrete gentil, e muita gente volta.
+  problem: Clientes enchem o carrinho e vão embora, e a loja nunca fica sabendo quem eram.
+  outcomes:
+    - Lembrete por WhatsApp ou e-mail no momento certo
+    - Cupom opcional para fechar a compra
+    - Relatório de vendas recuperadas
+    - Funciona com a sua loja atual
+  steps:
+    - Conecto a loja e defino o tempo dos lembretes
+    - Escrevo as mensagens com você
+    - Ativo e acompanho as vendas recuperadas
+  art: cart
+  status: draft
+- id: pesquisa-satisfacao
+  order: 20
+  name: Pesquisa de satisfação automática
+  category: Atendimento
+  sectors: [Restaurantes e delivery, Serviços e agenda, Educação e ONGs]
+  tagline: Depois de cada atendimento, o cliente dá a nota em um toque, e você vê tudo num painel.
+  problem: Você só descobre que o cliente ficou insatisfeito quando ele já foi para o concorrente.
+  outcomes:
+    - Pesquisa curta enviada sozinha após a compra ou o atendimento
+    - Painel com nota média e comentários
+    - Alerta na hora para notas baixas
+    - Pedido de avaliação no Google para quem gostou
+  steps:
+    - Defino as perguntas e o momento do envio
+    - Monto o envio automático e o painel
+    - Acompanho e ajusto com você
+  art: rating
+  status: draft
+
+- id: sistema-administrativo
+  order: 21
+  name: Sistema administrativo sob medida
+  category: Operação
+  sectors: [Qualquer empresa, Serviços e agenda, Indústria e distribuição]
+  tagline: Cadastros, aprovações, financeiro e relatórios num sistema com a cara do seu processo.
+  problem: A empresa roda em planilhas soltas, e-mails e papel. Ninguém sabe qual é a versão certa de nada.
+  outcomes:
+    - Cadastros de clientes, fornecedores, produtos e contratos num lugar só
+    - Permissões por pessoa e por área
+    - Fluxos de aprovação com histórico de quem fez o quê
+    - Relatórios prontos e exportação para planilha
+  steps:
+    - Mapeio o processo de ponta a ponta com quem faz
+    - Entrego o sistema em módulos, começando pelo que mais dói
+    - Migro os dados das planilhas e treino a equipe
+  proofLabel: Levei o CRM da Entende.ai de cerca de 20% a 100%
+  proofHref: /experience/entende-ai
+  art: admin
+  status: draft
+- id: landing-page
+  order: 22
+  name: Landing page que vende
+  category: Marketing
+  sectors: [Qualquer empresa, Serviços e agenda, Comércio e varejo]
+  tagline: Uma página rápida, bonita e feita para virar contato, com tudo medido.
+  problem: O anúncio leva para um site lento e confuso, e o visitante vai embora sem deixar contato.
+  outcomes:
+    - Página rápida no celular, com texto direto e um botão claro
+    - Formulário ou WhatsApp que cai direto no seu CRM
+    - Medição de visitas, cliques e contatos
+    - Versões para testar qual converte mais
+  steps:
+    - Entendo a oferta e quem é o cliente
+    - Escrevo, desenho e publico a página
+    - Meço e ajusto com os primeiros resultados
+  proofLabel: Este portfólio e a loja do Menino do Vaso
+  proofHref: /projetos/menino-do-vaso-loja
+  art: landing
+  status: draft
+- id: api-sob-medida
+  order: 23
+  name: API para a sua empresa
+  category: Integrações
+  sectors: [Qualquer empresa, Indústria e distribuição, Comércio e varejo]
+  tagline: Uma porta segura para os seus sistemas conversarem com parceiros, apps e clientes.
+  problem: Parceiros pedem dados por e-mail e planilha, e cada integração nova vira um projeto do zero.
+  outcomes:
+    - Endpoints documentados, com exemplos prontos para copiar
+    - Acesso por chave, com limite de uso e registro de cada chamada
+    - Parceiros consultam preço, estoque ou status sozinhos
+    - Base para app, site e automações usarem os mesmos dados
+  steps:
+    - Defino com você o que pode ser exposto e para quem
+    - Construo, testo e documento a API
+    - Publico com monitoramento e acompanho o uso
+  proofLabel: Integrei a API de uma consolidadora aérea na Entende.ai
+  proofHref: /experience/entende-ai
+  art: endpoint
+  status: draft
+- id: fluxo-de-caixa
+  order: 24
+  name: Fluxo de caixa sem planilha
+  category: Operação
+  sectors: [Qualquer empresa, Comércio e varejo, Serviços e agenda]
+  tagline: Entradas, saídas e o saldo dos próximos 30 dias, atualizados sozinhos.
+  problem: O dono só descobre que o caixa vai apertar quando a conta já venceu.
+  outcomes:
+    - Contas a pagar e a receber num painel
+    - Previsão do saldo para os próximos 30, 60 e 90 dias
+    - Alerta antes do caixa ficar negativo
+    - Categorias para saber para onde vai o dinheiro
+  steps:
+    - Organizo as contas e categorias com você
+    - Conecto às planilhas, ao banco ou ao sistema atual
+    - Ativo os alertas e acompanho o primeiro mês
+  art: cashflow
+  status: draft
+- id: ordem-de-servico
+  order: 25
+  name: Ordens de serviço no celular
+  category: Operação
+  sectors: [Serviços e agenda, Indústria e distribuição]
+  tagline: O técnico recebe, executa, fotografa e o cliente assina, tudo no celular.
+  problem: Ordens em papel se perdem, o técnico volta ao escritório para entregar e o cliente não sabe o status.
+  outcomes:
+    - Ordem criada e enviada ao técnico na hora
+    - Fotos, checklist e assinatura do cliente no celular
+    - Cliente acompanha o status por link
+    - Relatório de tempo e custo por serviço
+  steps:
+    - Desenho o fluxo do serviço com a equipe de campo
+    - Construo o app e o painel do escritório
+    - Testo em campo e ajusto
+  art: service-order
+  status: draft
+- id: escala-equipe
+  order: 26
+  name: Escala e ponto da equipe
+  category: Operação
+  sectors: [Restaurantes e delivery, Comércio e varejo, Serviços e agenda]
+  tagline: Escala montada em minutos, trocas pelo celular e horas somadas sozinhas.
+  problem: A escala é refeita toda semana no grupo do WhatsApp, e as trocas viram confusão.
+  outcomes:
+    - Escala da semana visível para todos
+    - Pedido de troca com aprovação do gerente
+    - Registro de entrada e saída
+    - Soma de horas para a folha
+  steps:
+    - Levanto turnos, funções e regras da equipe
+    - Monto a escala e o app da equipe
+    - Treino o gerente e acompanho as primeiras semanas
+  art: shifts
+  status: draft
+- id: rastreio-entregas
+  order: 27
+  name: Rastreio de entregas
+  category: Atendimento
+  sectors: [Comércio e varejo, Restaurantes e delivery, Indústria e distribuição]
+  tagline: O cliente acompanha a entrega por link e para de ligar perguntando onde está.
+  problem: A equipe passa o dia respondendo "cadê meu pedido?" e o entregador não sabe a melhor ordem de rota.
+  outcomes:
+    - Link de acompanhamento enviado ao cliente
+    - Avisos automáticos de saiu para entrega e entregue
+    - Comprovante com foto e horário
+    - Rotas organizadas para o entregador
+  steps:
+    - Mapeio como a entrega funciona hoje
+    - Construo o app do entregador e os avisos
+    - Ligo à loja ou ao sistema de pedidos
+  art: delivery
+  status: draft

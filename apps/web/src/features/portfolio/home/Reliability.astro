@@ -1,0 +1,34 @@
+---
+import RetryLab from "../../reliability/RetryLab.astro";
+
+interface Props {
+  /** Fora da home: sem número de seção e sem filtro de visão. */
+  standalone?: boolean;
+}
+const { standalone = false } = Astro.props;
+---
+
+<section data-numbered={standalone ? undefined : ""} id="laboratorio" data-audience={standalone ? undefined : "r d"} class="relative overflow-hidden z-10 bg-ink-900" aria-labelledby="laboratorio-title">
+  <span class="bg-word" aria-hidden="true">LABORATÓRIO</span>
+  <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-40">
+    <p class="eyebrow">{!standalone && <><span data-num></span> — </>}<span data-scramble>Laboratório de resiliência</span></p>
+    <div class="mt-5 grid gap-12 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16">
+      <div>
+        <h2
+          id="laboratorio-title"
+          data-split
+          class="display text-[clamp(2.25rem,6vw,4.5rem)]"
+        >
+          O servidor voltou. Por que caiu <span class="accent-serif">de novo?</span>
+        </h2>
+        <p class="mt-6 max-w-sm text-lg leading-relaxed text-fg-muted" data-reveal>
+          100 clientes tentam de novo ao mesmo tempo. Troque a estratégia e veja.
+        </p>
+        <p class="mt-8 font-mono text-xs text-fg-subtle">Ep. 1 · Retries e jitter (prévia)</p>
+      </div>
+      <div data-reveal>
+        <RetryLab />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,400 @@
+# Kits "abra seu negócio": sistema sob medida por tipo de negócio, com demonstração ao vivo.
+# TODOS os nomes, pedidos, valores e mensagens são fictícios e aparecem marcados como demonstração.
+# Rascunho: aguarda revisão do proprietário.
+
+- id: deposito-bebidas
+  order: 1
+  name: Depósito de bebidas
+  tagline: Pedido pelo WhatsApp, estoque gelado e quente, entrega por motoboy e caixa fechado no fim da noite.
+  art: stock
+  sectors: [Comércio e varejo, Restaurantes e delivery]
+  pains:
+    - Pedido anotado no papel, entregue errado ou esquecido.
+    - Não sabe quanto tem de cerveja gelada nem de vasilhame.
+    - Motoboy sai sem rota e o cliente liga perguntando.
+  modules:
+    - {
+        name: Pedidos pelo WhatsApp,
+        text: "Cardápio por link; o pedido chega organizado, com endereço e pagamento.",
+      }
+    - { name: Estoque e vasilhames, text: "Gelada, quente e retornáveis; alerta antes de acabar." }
+    - { name: Entregas, text: "Fila de entregas por bairro e aviso de saiu para entrega." }
+    - { name: Caixa do dia, text: "Pix, cartão e dinheiro separados; fechamento em um clique." }
+  kpis:
+    - { label: Pedidos hoje, value: 37 }
+    - { label: Faturamento, value: 4280, money: true }
+    - { label: Ticket médio, value: 116, money: true }
+  chart: [12, 18, 15, 26, 31, 44, 52]
+  orders:
+    - { code: "#1042", who: Carlos M., items: 2 fardos Brahma + gelo, total: 168, status: saiu }
+    - { code: "#1043", who: Ana P., items: 12 Heineken long neck, total: 96, status: separando }
+    - { code: "#1044", who: Bar do Zé, items: 5 caixas retornáveis, total: 410, status: novo }
+  incoming:
+    - { who: Paula R., items: 1 fardo Skol + carvão, total: 74 }
+    - { who: Rafa T., items: 2 energéticos + gelo, total: 38 }
+    - { who: Festa Jardins, items: 8 fardos + 10 gelos, total: 690 }
+  stock:
+    - { item: Brahma lata (gelada), qty: 46, min: 60, unit: latas }
+    - { item: Heineken long neck, qty: 120, min: 48 }
+    - { item: Gelo 5 kg, qty: 14, min: 20, unit: sacos }
+    - { item: Vasilhame 600 ml, qty: 210, min: 100 }
+  deliveries:
+    - { who: Motoboy Léo, where: Centro · 3 paradas, eta: 18 min }
+    - { who: Motoboy Dani, where: Vila Nery · 2 paradas, eta: 25 min }
+  chat:
+    - { from: cliente, text: "Boa noite! Tem Brahma gelada?" }
+    - { from: bot, text: "Tem sim 🍺 Monte seu pedido: deposito.exemplo/pedir" }
+    - { from: sistema, text: "Pedido #1045 · 2 fardos + gelo · R$ 168" }
+    - { from: bot, text: "Recebido! Entrega em até 40 min. Pix ou cartão na entrega?" }
+    - { from: cliente, text: "Pix" }
+    - { from: equipe, text: "Saiu para entrega com o Léo 🛵" }
+  status: draft
+
+- id: logistica
+  order: 2
+  name: Transportadora e logística
+  tagline: Coletas, rotas, rastreio para o cliente e comprovante de entrega com foto.
+  art: delivery
+  sectors: [Indústria e distribuição]
+  labels: { orders: Coletas, stock: Frota, deliveries: Rotas, chat: Rastreio }
+  pains:
+    - Coletas combinadas por telefone e anotadas em planilha.
+    - Cliente liga o dia todo perguntando onde está a carga.
+    - Comprovante em papel que some antes do faturamento.
+  modules:
+    - { name: Coletas, text: "Pedido de coleta pelo site ou API, já com peso e volume." }
+    - { name: Rotas, text: "Rotas do dia por motorista, em ordem de parada." }
+    - { name: Rastreio, text: "Link para o cliente acompanhar e avisos automáticos." }
+    - { name: Comprovantes e frete, text: "Foto, assinatura e faturamento do frete sem papel." }
+  kpis:
+    - { label: Coletas hoje, value: 23 }
+    - { label: Entregas no prazo, value: 96, suffix: "%" }
+    - { label: Frete do dia, value: 18900, money: true }
+  chart: [40, 38, 52, 47, 61, 58, 70]
+  orders:
+    - {
+        code: "CT-881",
+        who: Metalúrgica Alfa,
+        items: 12 volumes · 340 kg,
+        total: 1240,
+        status: saiu,
+      }
+    - { code: "CT-882", who: Loja Bom Lar, items: 4 volumes · 80 kg, total: 310, status: separando }
+    - { code: "CT-883", who: Agro Sul, items: 1 pallet · 600 kg, total: 1980, status: novo }
+  incoming:
+    - { who: Distribuidora Rio, items: 6 volumes · 150 kg, total: 520 }
+    - { who: Farma Center, items: 2 caixas refrigeradas, total: 390 }
+    - { who: Eletro Max, items: 3 pallets · 1, 2 t, total: 3400 }
+  stock:
+    - { item: Caminhão 3/4 (ABC-1A23), qty: 1, min: 1, unit: em rota }
+    - { item: Van (DEF-4B56), qty: 1, min: 1, unit: na base }
+    - { item: Truck (GHI-7C89), qty: 0, min: 1, unit: revisão }
+  deliveries:
+    - { who: Rota Norte · Marcos, where: 8 paradas · Ribeirão Preto, eta: 2h10 }
+    - { who: Rota Sul · Bia, where: 5 paradas · Araraquara, eta: 1h20 }
+  chat:
+    - { from: sistema, text: "Coleta CT-884 agendada · hoje 14h" }
+    - { from: bot, text: "Sua carga saiu para entrega. Acompanhe: rastreio.exemplo/CT-881" }
+    - { from: sistema, text: "Motorista a 3 paradas do destino" }
+    - { from: sistema, text: "Entregue 15:42 · recebido por J. Souza · foto anexada" }
+    - { from: cliente, text: "Recebido, obrigado!" }
+  status: draft
+
+- id: oficina-mecanica
+  order: 3
+  name: Oficina mecânica
+  tagline: Orçamento aprovado pelo WhatsApp, ordem de serviço, peças e aviso de carro pronto.
+  art: service-order
+  sectors: [Serviços e agenda]
+  labels: { orders: Ordens de serviço, stock: Peças, deliveries: Agenda, chat: WhatsApp }
+  pains:
+    - Orçamento por telefone, sem registro do que foi aprovado.
+    - Peça que falta só é descoberta com o carro aberto.
+    - Cliente liga o dia inteiro perguntando se o carro está pronto.
+  modules:
+    - {
+        name: Orçamento e aprovação,
+        text: "O cliente aprova o orçamento com um toque, com fotos do problema.",
+      }
+    - { name: Ordens de serviço, text: "Status de cada carro: na fila, em serviço, pronto." }
+    - { name: Peças, text: "Estoque de peças e pedido ao fornecedor." }
+    - { name: Avisos, text: "Carro pronto e lembrete de revisão pelo WhatsApp." }
+  kpis:
+    - { label: Carros no pátio, value: 9 }
+    - { label: Faturamento do mês, value: 48700, money: true }
+    - { label: Orçamentos aprovados, value: 82, suffix: "%" }
+  chart: [20, 24, 22, 30, 28, 35, 41]
+  orders:
+    - {
+        code: "OS-310",
+        who: Gol 2015 · revisão,
+        items: "óleo, filtros e freios",
+        total: 780,
+        status: saiu,
+      }
+    - {
+        code: "OS-311",
+        who: HB20 · barulho na suspensão,
+        items: amortecedores,
+        total: 1460,
+        status: separando,
+      }
+    - { code: "OS-312", who: Onix · ar-condicionado, items: diagnóstico, total: 180, status: novo }
+  incoming:
+    - { who: Corolla · troca de pastilhas, items: pastilhas + mão de obra, total: 420 }
+    - { who: Strada · revisão 60 mil, items: kit revisão, total: 1150 }
+  stock:
+    - { item: Óleo 5W30, qty: 18, min: 12, unit: litros }
+    - { item: Pastilha dianteira (HB20), qty: 2, min: 4, unit: jogos }
+    - { item: Filtro de ar (Gol), qty: 7, min: 3 }
+  deliveries:
+    - { who: Seg 8h · Gol 2015, where: revisão, eta: 2h }
+    - { who: Seg 10h · Onix, where: diagnóstico do ar, eta: 1h }
+  chat:
+    - {
+        from: bot,
+        text: "Olá! Seu orçamento da OS-311 ficou em R$ 1.460. Veja as fotos: oficina.exemplo/os311",
+      }
+    - { from: cliente, text: "Pode fazer" }
+    - { from: sistema, text: "Orçamento aprovado · OS-311 em serviço" }
+    - { from: bot, text: "Seu HB20 está pronto! Pode retirar até as 18h 🚗" }
+  status: draft
+
+- id: academia
+  order: 4
+  name: Academia e estúdio
+  tagline: Matrícula, mensalidade por Pix, check-in e agenda de aulas no celular do aluno.
+  art: calendar
+  sectors: [Serviços e agenda]
+  labels: { orders: Alunos, stock: Aulas, deliveries: Agenda, chat: WhatsApp }
+  pains:
+    - Mensalidade cobrada no boca a boca e anotada no caderno.
+    - Aula lotada ou vazia sem ninguém saber antes.
+    - Aluno some e ninguém percebe até cancelar.
+  modules:
+    - { name: Matrícula online, text: "Plano, contrato e pagamento sem papel." }
+    - { name: Mensalidades, text: "Cobrança por Pix e lembrete automático." }
+    - { name: Agenda de aulas, text: "Vagas por horário e reserva pelo celular." }
+    - { name: Retenção, text: "Alerta de aluno sumido e mensagem para trazer de volta." }
+  kpis:
+    - { label: Alunos ativos, value: 214 }
+    - { label: Mensalidades do mês, value: 26800, money: true }
+    - { label: Check-ins hoje, value: 96 }
+  chart: [180, 185, 190, 198, 203, 209, 214]
+  orders:
+    - { code: "A-201", who: Juliana S., items: Plano mensal, total: 129, status: entregue }
+    - { code: "A-202", who: Pedro H., items: Plano trimestral, total: 349, status: saiu }
+    - { code: "A-203", who: Marina L., items: Aula experimental, total: 0, status: novo }
+  incoming:
+    - { who: Lucas F., items: Plano anual, total: 1190 }
+    - { who: Bruna C., items: Plano mensal, total: 129 }
+  stock:
+    - { item: Funcional 7h, qty: 3, min: 2, unit: vagas }
+    - { item: Pilates 18h, qty: 0, min: 1, unit: vagas }
+    - { item: Spinning 19h, qty: 8, min: 2, unit: vagas }
+  deliveries:
+    - { who: 07:00 · Funcional, where: Sala 1 · prof. Rita, eta: 12/15 }
+    - { who: 18:00 · Pilates, where: Estúdio · prof. Leo, eta: lotado }
+  chat:
+    - { from: bot, text: "Oi, Pedro! Sua mensalidade vence amanhã. Pix: copie o código abaixo 💪" }
+    - { from: sistema, text: "Pagamento recebido · R$ 129" }
+    - { from: bot, text: "Faz 12 dias que não te vemos. Bora voltar? Sua aula de 7h tem vaga." }
+    - { from: cliente, text: "Reservei!" }
+  status: draft
+
+- id: pet-shop
+  order: 5
+  name: Pet shop
+  tagline: Banho e tosa agendados, lembrete de vacina e lojinha com entrega.
+  art: rating
+  sectors: [Serviços e agenda, Comércio e varejo]
+  labels: { orders: Agendamentos, stock: Produtos, deliveries: Leva e traz, chat: WhatsApp }
+  pains:
+    - Agenda de banho no papel e horário duplicado.
+    - Tutor esquece a vacina e o pet atrasa.
+    - Ração acaba e o cliente compra em outro lugar.
+  modules:
+    - { name: Agenda de banho e tosa, text: "Horários por profissional e porte do pet." }
+    - { name: Ficha do pet, text: "Vacinas, alergias e histórico de serviços." }
+    - { name: Lembretes, text: "Vacina, vermífugo e ração acabando." }
+    - { name: Loja e leva e traz, text: "Pedidos com entrega e busca do pet em casa." }
+  kpis:
+    - { label: Banhos hoje, value: 18 }
+    - { label: Vendas do dia, value: 2340, money: true }
+    - { label: Lembretes enviados, value: 42 }
+  chart: [10, 14, 12, 16, 18, 22, 18]
+  orders:
+    - { code: "PB-55", who: Thor (golden), items: Banho + tosa higiênica, total: 95, status: saiu }
+    - {
+        code: "PB-56",
+        who: Mel (shih-tzu),
+        items: Banho + hidratação,
+        total: 80,
+        status: separando,
+      }
+    - { code: "PB-57", who: Nina (gata), items: Banho, total: 60, status: novo }
+  incoming:
+    - { who: Bob (beagle), items: Banho + leva e traz, total: 85 }
+    - { who: Luna (poodle), items: Tosa completa, total: 110 }
+  stock:
+    - { item: Ração premium 15 kg, qty: 6, min: 5, unit: sacos }
+    - { item: Antipulgas (médio), qty: 3, min: 6 }
+    - { item: Shampoo neutro 5 L, qty: 2, min: 2, unit: galões }
+  deliveries:
+    - { who: Leva e traz · Bob, where: Jardim Paulista, eta: 15 min }
+    - { who: Entrega · ração, where: Vila Prado, eta: 30 min }
+  chat:
+    - { from: bot, text: "Oi! A vacina V10 do Thor vence semana que vem. Quer agendar? 🐶" }
+    - { from: cliente, text: "Quero, sábado de manhã" }
+    - { from: sistema, text: "Agendado · sábado 9h · V10 · Thor" }
+    - { from: bot, text: "O Thor já está cheiroso e pronto para buscar! ✨" }
+  status: draft
+
+- id: lanchonete
+  order: 6
+  name: Lanchonete e hamburgueria
+  tagline: Cardápio digital, tela da cozinha, delivery próprio e caixa do dia.
+  art: menu
+  sectors: [Restaurantes e delivery]
+  labels: { orders: Pedidos, stock: Insumos, deliveries: Delivery, chat: WhatsApp }
+  pains:
+    - Pedido no papel e a cozinha erra o ponto da carne.
+    - Taxa alta de aplicativo de entrega.
+    - Insumo acaba no meio do sábado.
+  modules:
+    - { name: Cardápio digital, text: "Pedido direto, sem comissão de aplicativo." }
+    - { name: Tela da cozinha, text: "Pedidos na ordem, com observações em destaque." }
+    - { name: Delivery próprio, text: "Bairros, taxa e tempo de entrega." }
+    - { name: Insumos e caixa, text: "Baixa de insumos por venda e fechamento do caixa." }
+  kpis:
+    - { label: Pedidos hoje, value: 64 }
+    - { label: Faturamento, value: 3920, money: true }
+    - { label: Tempo médio, value: 32, suffix: " min" }
+  chart: [22, 30, 28, 41, 55, 72, 64]
+  orders:
+    - { code: "#507", who: Mesa 4, items: 2 smash + batata, total: 78, status: saiu }
+    - {
+        code: "#508",
+        who: Gabi (delivery),
+        items: Combo duplo (sem cebola),
+        total: 46,
+        status: separando,
+      }
+    - {
+        code: "#509",
+        who: Caio (delivery),
+        items: 3 cheeseburgers + refri,
+        total: 92,
+        status: novo,
+      }
+  incoming:
+    - { who: Duda (delivery), items: Burger veggie + suco, total: 39 }
+    - { who: Mesa 7, items: 4 smash + 2 batatas, total: 142 }
+  stock:
+    - { item: Blend 120 g, qty: 34, min: 40, unit: unid. }
+    - { item: Pão brioche, qty: 60, min: 40 }
+    - { item: Cheddar, qty: 1, min: 2, unit: kg }
+  deliveries:
+    - { who: Entregador Vini, where: Centro · 2 pedidos, eta: 12 min }
+    - { who: Entregador Ju, where: Santa Felícia · 1 pedido, eta: 20 min }
+  chat:
+    - { from: cliente, text: "Oi, quero pedir" }
+    - { from: bot, text: "Bora! 🍔 Monte aqui: lanche.exemplo/cardapio" }
+    - { from: sistema, text: "Pedido #510 · Combo duplo (sem cebola) · R$ 46" }
+    - { from: sistema, text: "Enviado para a cozinha · previsão 35 min" }
+    - { from: equipe, text: "Saiu! O Vini chega em 12 minutos 🛵" }
+  status: draft
+
+- id: loja-roupas
+  order: 7
+  name: Loja de roupas
+  tagline: Estoque por tamanho e cor, vendas na loja e no Instagram, e clientes que voltam.
+  art: store
+  sectors: [Comércio e varejo]
+  labels: { orders: Vendas, stock: Grade, deliveries: Envios, chat: Instagram }
+  pains:
+    - Não sabe se tem o M da blusa sem ir até o estoque.
+    - Vendas do Instagram anotadas no celular de cada vendedora.
+    - Cliente fiel some e ninguém percebe.
+  modules:
+    - { name: Grade de estoque, text: "Tamanho e cor de cada peça, na loja e online." }
+    - { name: Vendas em todos os canais, text: "Loja, Instagram e WhatsApp num lugar só." }
+    - { name: Envios, text: "Etiqueta e rastreio para quem compra de longe." }
+    - { name: Clientes, text: "Histórico de compras e aviso de coleção nova." }
+  kpis:
+    - { label: Vendas hoje, value: 28 }
+    - { label: Faturamento, value: 5640, money: true }
+    - { label: Clientes que voltaram, value: 61 }
+  chart: [14, 18, 16, 22, 30, 41, 28]
+  orders:
+    - { code: "V-901", who: Camila (loja), items: Vestido midi M, total: 189, status: entregue }
+    - {
+        code: "V-902",
+        who: "@bia.f (Instagram)",
+        items: Blusa linho P + calça,
+        total: 248,
+        status: separando,
+      }
+    - { code: "V-903", who: Renata (WhatsApp), items: Jaqueta jeans G, total: 229, status: novo }
+  incoming:
+    - { who: "@lu.moda (Instagram)", items: Conjunto tricô M, total: 279 }
+    - { who: Paula (loja), items: Camisa social P, total: 139 }
+  stock:
+    - { item: Blusa linho · M · areia, qty: 1, min: 2 }
+    - { item: Vestido midi · P · preto, qty: 4, min: 2 }
+    - { item: Jaqueta jeans · G, qty: 0, min: 1 }
+  deliveries:
+    - { who: Envio V-899, where: Campinas · SEDEX, eta: 2 dias }
+    - { who: Envio V-900, where: São Paulo · PAC, eta: 4 dias }
+  chat:
+    - { from: cliente, text: "Tem essa blusa no M?" }
+    - { from: bot, text: "Tem 1 no M na cor areia 😍 Quer que eu separe?" }
+    - { from: cliente, text: "Quero!" }
+    - { from: sistema, text: "Peça reservada por 24h · @bia.f" }
+  status: draft
+
+- id: clinica
+  order: 8
+  name: Clínica e consultório
+  tagline: Agenda online, confirmação automática, prontuário organizado e pesquisa pós-consulta.
+  art: admin
+  sectors: [Serviços e agenda]
+  labels: { orders: Consultas, stock: Salas, deliveries: Agenda, chat: WhatsApp }
+  pains:
+    - Paciente falta e o horário fica vazio.
+    - Recepção passa a manhã confirmando consulta por telefone.
+    - Ficha em papel difícil de achar.
+  modules:
+    - { name: Agenda online, text: "O paciente marca pelo link; a recepção vê tudo." }
+    - { name: Confirmação automática, text: "Lembrete com confirmar ou remarcar." }
+    - { name: Ficha do paciente, text: "Histórico organizado e com acesso por permissão." }
+    - { name: Satisfação, text: "Nota após a consulta e pedido de avaliação." }
+  kpis:
+    - { label: Consultas hoje, value: 26 }
+    - { label: Confirmadas, value: 92, suffix: "%" }
+    - { label: Faturamento do mês, value: 61200, money: true }
+  chart: [18, 22, 25, 21, 26, 28, 26]
+  orders:
+    - { code: "C-77", who: 08:00 · Marta A., items: Retorno, total: 0, status: entregue }
+    - { code: "C-78", who: 08:40 · João P., items: Primeira consulta, total: 250, status: saiu }
+    - { code: "C-79", who: 09:20 · Lia S., items: Avaliação, total: 180, status: novo }
+  incoming:
+    - { who: 10:00 · Rui M., items: Primeira consulta, total: 250 }
+    - { who: 10:40 · Ana G., items: Retorno, total: 0 }
+  stock:
+    - { item: Sala 1 · Dra. Carla, qty: 6, min: 1, unit: horários livres }
+    - { item: Sala 2 · Dr. Paulo, qty: 0, min: 1, unit: horários livres }
+    - { item: Sala 3 · fisioterapia, qty: 3, min: 1, unit: horários livres }
+  deliveries:
+    - { who: 08:40 · João P., where: Sala 1, eta: em atendimento }
+    - { who: 09:20 · Lia S., where: Sala 3, eta: aguardando }
+  chat:
+    - {
+        from: bot,
+        text: "Olá, Lia! Sua consulta é amanhã às 9h20. Responda 1 para confirmar ou 2 para remarcar.",
+      }
+    - { from: cliente, text: "1" }
+    - { from: sistema, text: "Consulta confirmada · Lia S. · 9h20" }
+    - { from: bot, text: "Como foi a consulta hoje? De 1 a 5 ⭐" }
+    - { from: cliente, text: "5" }
+  status: draft

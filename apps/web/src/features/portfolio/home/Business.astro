@@ -1,0 +1,127 @@
+---
+import type { CollectionEntry } from "astro:content";
+import SolutionCard from "../SolutionCard.astro";
+
+interface Props {
+  solutions: CollectionEntry<"solutions">[];
+}
+
+const { solutions } = Astro.props;
+const steps = ["Formulário", "Validação", "Qualificação", "Fila", "WhatsApp"];
+const xs = [60, 255, 450, 645, 840];
+const path = `M ${xs[0]} 90 L ${xs[4]} 90`;
+---
+
+<section data-numbered
+  id="empresas" data-audience="e"
+  class="relative z-10 overflow-hidden bg-ink-900"
+  aria-labelledby="empresas-title"
+  data-business
+>
+  <span class="bg-word" aria-hidden="true">SOLUÇÕES</span>
+  <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-40">
+    <p class="eyebrow"><span data-num></span> — <span data-scramble>Para empresas</span></p>
+    <h2
+      id="empresas-title"
+      data-split
+      class="display mt-5 max-w-5xl text-[clamp(2.25rem,6.5vw,5rem)]"
+    >
+      Do formulário ao WhatsApp, <span class="accent-serif">sem copiar e colar.</span>
+    </h2>
+
+    <!-- Desktop/tablet: a mensagem percorre o fluxo acompanhando o scroll. -->
+    <div class="mt-20 hidden md:block" aria-hidden="true">
+      <svg viewBox="0 0 900 170" class="h-auto w-full overflow-visible">
+        <path d={path} id="business-path" fill="none" class="stroke-line-strong" stroke-width="1.5" />
+        <path d={path} fill="none" class="stroke-accent-soft" stroke-width="2" data-business-progress />
+        {
+          xs.map((x, i) => (
+            <g data-business-node={i}>
+              <circle cx={x} cy="90" r="30" class="fill-ink-900 stroke-line-strong transition-colors duration-300" stroke-width="1.5" data-business-ring />
+              <text x={x} y="95" text-anchor="middle" class="fill-fg-muted font-mono text-[13px]">
+                {String(i + 1).padStart(2, "0")}
+              </text>
+              <text x={x} y="150" text-anchor="middle" class="fill-fg text-[17px]" data-business-label>
+                {steps[i]}
+              </text>
+            </g>
+          ))
+        }
+        {
+          [0.35, 0.55, 0.75, 1].map((o, i) => (
+            <circle r={4 + i * 1.5} cx={xs[0]} cy="90" class="fill-accent-soft" opacity={o} data-business-dot />
+          ))
+        }
+      </svg>
+    </div>
+
+    <!-- Celular: linha vertical que se preenche. -->
+    <ol class="relative mt-14 space-y-9 pl-10 md:hidden" data-business-mobile>
+      <span aria-hidden="true" class="absolute bottom-2 left-[11px] top-2 w-px bg-line-strong"></span>
+      <span
+        aria-hidden="true"
+        class="absolute bottom-2 left-[11px] top-2 w-px origin-top bg-accent-soft"
+        data-business-fill></span>
+      {
+        steps.map((s, i) => (
+          <li class="relative" data-business-step>
+            <span class="absolute -left-10 top-0.5 flex h-6 w-6 items-center justify-center rounded-full border border-line-strong bg-ink-950 font-mono text-[10px] text-fg-muted">
+              {i + 1}
+            </span>
+            <span class="text-2xl font-medium tracking-[-0.02em]">{s}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="mt-8 font-mono text-xs text-fg-subtle">Ilustração · nenhuma mensagem é enviada</p>
+
+    <div class="mt-28 flex flex-wrap items-end justify-between gap-6">
+      <h3 class="display max-w-3xl text-[clamp(2rem,5vw,3.75rem)]" data-split>
+        O que eu construo <span class="accent-serif">para você.</span>
+      </h3>
+      <p class="max-w-sm text-fg-muted" data-reveal>
+        Sob medida para o seu processo. Cada solução mostra onde eu já fiz algo parecido.
+      </p>
+    </div>
+    <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        solutions.slice(0, 6).map((s) => (
+          <li data-reveal>
+            <SolutionCard solution={s} />
+          </li>
+        ))
+      }
+    </ul>
+
+    <a
+      href="/negocios"
+      class="group mt-16 grid gap-6 overflow-hidden rounded-[2rem] border border-accent-soft/40 bg-accent/10 p-7 transition-colors hover:border-accent-soft md:grid-cols-[1.4fr_1fr] md:items-center md:p-10"
+      data-reveal
+      data-spotlight
+    >
+      <div>
+        <p class="font-mono text-xs text-accent-soft">Vai abrir um negócio?</p>
+        <p class="display mt-3 text-[clamp(1.75rem,4vw,3rem)]">Comece já com o sistema <span class="accent-serif">do seu ramo.</span></p>
+        <p class="mt-3 text-fg-muted">Depósito de bebidas, transportadora, oficina, academia, pet shop, lanchonete, loja e clínica. Veja cada um funcionando.</p>
+      </div>
+      <span class="inline-flex items-center gap-2 justify-self-start rounded-full bg-fg px-6 py-3.5 text-sm font-medium text-ink-950 transition-colors group-hover:bg-accent-soft md:justify-self-end">
+        Ver os sistemas <span aria-hidden="true">→</span>
+      </span>
+    </a>
+
+    <div class="mt-12 flex flex-wrap items-center gap-3" data-reveal>
+      <a
+        href="/solucoes"
+        data-magnetic
+        class="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft"
+        >Ver catálogo completo ({solutions.length}) <span aria-hidden="true">→</span></a
+      >
+      <a
+        href="#contato"
+        class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3.5 text-sm transition-colors hover:border-accent-soft"
+        >Conversar sobre um projeto</a
+      >
+    </div>
+  </div>
+</section>

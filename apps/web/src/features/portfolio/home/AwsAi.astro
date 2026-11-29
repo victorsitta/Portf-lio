@@ -1,0 +1,307 @@
+---
+/**
+ * IA na AWS: uma seção, três olhares. A aba abre sozinha conforme a visão
+ * (Recrutador: credenciais e serviços; Dev: "qual serviço usar?"; Empresa: o que isso resolve).
+ */
+const services = [
+  {
+    id: "bedrock",
+    name: "Amazon Bedrock",
+    need: "Um assistente que responde com os documentos da empresa",
+    how: "Modelos de base prontos (Claude, Llama, Titan…) e Knowledge Bases para RAG, sem treinar nada.",
+    flow: ["Pergunta", "Busca nos documentos", "Modelo responde com a fonte"],
+    biz: "Atendimento e suporte que respondem 24h com base nos seus manuais.",
+    href: "/solucoes/agente-ia",
+  },
+  {
+    id: "guardrails",
+    name: "Bedrock Guardrails",
+    need: "Impedir que a IA fale o que não deve",
+    how: "Filtros de tema, palavras e dados pessoais aplicados antes e depois da resposta.",
+    flow: ["Pergunta", "Filtro de entrada", "Modelo", "Filtro de saída"],
+    biz: "IA no atendimento sem risco de expor dados ou sair do assunto.",
+    href: "/solucoes/assistente-whatsapp-ia",
+  },
+  {
+    id: "textract",
+    name: "Amazon Textract",
+    need: "Ler notas fiscais, contratos e formulários sozinho",
+    how: "Extrai texto, tabelas e campos de PDFs e fotos, já estruturados.",
+    flow: ["PDF ou foto", "Textract", "Campos prontos no sistema"],
+    biz: "Fim da digitação de notas e documentos.",
+    href: "/solucoes/automacao-email",
+  },
+  {
+    id: "comprehend",
+    name: "Amazon Comprehend",
+    need: "Saber se os clientes estão satisfeitos",
+    how: "Analisa sentimento, tema e entidades em textos como avaliações e chamados.",
+    flow: ["Avaliações", "Sentimento e temas", "Painel"],
+    biz: "Descobrir a reclamação antes de virar avaliação ruim.",
+    href: "/solucoes/pesquisa-satisfacao",
+  },
+  {
+    id: "rekognition",
+    name: "Amazon Rekognition",
+    need: "Reconhecer objetos, textos ou rostos em imagens",
+    how: "Visão computacional pronta para imagens e vídeos.",
+    flow: ["Imagem", "Rekognition", "Rótulos e alertas"],
+    biz: "Conferir produtos, documentos ou entradas por imagem.",
+    href: "/solucoes",
+  },
+  {
+    id: "lex",
+    name: "Amazon Lex + Transcribe/Polly",
+    need: "Um robô que conversa por texto ou voz",
+    how: "Lex entende a intenção; Transcribe vira voz em texto; Polly vira texto em voz.",
+    flow: ["Voz ou texto", "Intenção", "Ação e resposta falada"],
+    biz: "Atendimento por telefone que resolve o simples sozinho.",
+    href: "/solucoes/chatbot-qualificacao",
+  },
+  {
+    id: "sagemaker",
+    name: "Amazon SageMaker",
+    need: "Treinar um modelo com os meus próprios dados",
+    how: "Plataforma completa para preparar dados, treinar, publicar e monitorar modelos.",
+    flow: ["Dados", "Treino", "Modelo publicado", "Monitoramento"],
+    biz: "Previsão de demanda, risco ou churn feita sob medida.",
+    href: "/solucoes/paineis",
+  },
+  {
+    id: "q",
+    name: "Amazon Q",
+    need: "Um assistente para o time de desenvolvimento e de negócio",
+    how: "Q Developer ajuda a escrever e entender código; Q Business responde sobre dados internos.",
+    flow: ["Pergunta do time", "Fontes da empresa", "Resposta com contexto"],
+    biz: "Equipe encontra informação interna em segundos.",
+    href: "/solucoes/sistema-administrativo",
+  },
+];
+
+const credentials = [
+  { name: "AWS Certified Cloud Practitioner", state: "Conquistada · ago 2026", ok: true },
+  { name: "AWS re/Start Graduate", state: "Conquistada · jul 2026", ok: true },
+  { name: "AWS Certified AI Practitioner", state: "Em preparação", ok: false },
+];
+
+const devQa = [
+  {
+    q: "RAG ou fine-tuning?",
+    a: "RAG quando a resposta depende de documentos que mudam; fine-tuning quando é preciso mudar o estilo ou ensinar uma tarefa muito específica.",
+  },
+  {
+    q: "Bedrock ou SageMaker?",
+    a: "Bedrock para usar modelos prontos por API; SageMaker para treinar e operar o seu próprio modelo.",
+  },
+  {
+    q: "Como evitar alucinação?",
+    a: "Dar a fonte (RAG), baixar a temperatura, pedir citação e usar Guardrails. E medir com perguntas reais.",
+  },
+  {
+    q: "Quanto custa?",
+    a: "Por uso: tokens nos modelos, páginas no Textract, minutos no Transcribe. Vale estimar com volume real antes.",
+  },
+];
+---
+
+<section data-numbered id="ia-aws" data-audience="r e d" class="relative z-10 overflow-hidden bg-ink-950" aria-labelledby="ia-aws-title" data-aws>
+  <span class="bg-word" aria-hidden="true">AWS</span>
+  <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-36">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow"><span data-num></span> — <span data-scramble>IA na AWS</span></p>
+        <h2 id="ia-aws-title" data-split class="display mt-5 max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)]">
+          Inteligência artificial <span class="accent-serif">na nuvem.</span>
+        </h2>
+      </div>
+      <div class="inline-flex rounded-full border border-line-strong bg-ink-900 p-1" role="tablist" aria-label="Ver a IA na AWS como">
+        <button type="button" role="tab" data-aws-tab="r" aria-selected="true" class="aws-tab">Credenciais</button>
+        <button type="button" role="tab" data-aws-tab="d" aria-selected="false" class="aws-tab">Qual serviço usar?</button>
+        <button type="button" role="tab" data-aws-tab="e" aria-selected="false" class="aws-tab">Para empresas</button>
+      </div>
+    </div>
+
+    <!-- Recrutador: credenciais e serviços que conheço -->
+    <div data-aws-panel="r" role="tabpanel" class="aws-panel mt-12 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+      <ul class="space-y-3">
+        {
+          credentials.map((c) => (
+            <li class="flex items-center gap-4 rounded-2xl border border-line bg-ink-900 p-5">
+              <span class:list={["flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-mono text-[11px] font-bold", c.ok ? "bg-[#ff9900]/15 text-[#ff9900]" : "border border-dashed border-line-strong text-fg-subtle"]}>
+                aws
+              </span>
+              <div>
+                <p class="font-medium">{c.name}</p>
+                <p class:list={["font-mono text-xs", c.ok ? "text-ok" : "text-accent-soft"]}>{c.state}</p>
+              </div>
+            </li>
+          ))
+        }
+        <li>
+          <a href="/certificacoes" class="inline-flex items-center gap-2 font-mono text-xs text-fg-muted transition-colors hover:text-fg">Ver certificados e como verificar <span aria-hidden="true">→</span></a>
+        </li>
+      </ul>
+      <div class="rounded-[1.75rem] border border-line bg-ink-900 p-6 md:p-8">
+        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-subtle">Serviços de IA que estudei</p>
+        <ul class="mt-5 grid gap-2 sm:grid-cols-2">
+          {
+            services.map((s) => (
+              <li class="flex items-center gap-3 rounded-xl border border-line px-3 py-2.5 text-sm">
+                <span class="h-2 w-2 rounded-full bg-[#ff9900]" />
+                {s.name}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-5 text-sm text-fg-muted">
+          Base de estudo: tokens, janela de contexto, embeddings, RAG vs. fine-tuning, agentes, IA responsável e governança.
+          <a href="/blog/11-tokens-contexto-temperatura" class="text-accent-soft underline underline-offset-4">Leia um resumo</a>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Dev e Empresa: escolha a necessidade e veja o serviço funcionando -->
+    {
+      (["d", "e"] as const).map((mode) => (
+        <div data-aws-panel={mode} role="tabpanel" hidden class="aws-panel mt-12 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-subtle">
+              {mode === "d" ? "Eu preciso de…" : "Sua empresa quer…"}
+            </p>
+            <ul class="mt-4 space-y-2" role="listbox" aria-label="Necessidades">
+              {services.map((s, i) => (
+                <li>
+                  <button
+                    type="button"
+                    data-aws-need={s.id}
+                    aria-pressed={i === 0 ? "true" : "false"}
+                    class="w-full rounded-2xl border border-line bg-ink-900 px-4 py-3 text-left text-[15px] text-fg-muted transition-colors duration-300 hover:border-line-strong hover:text-fg aria-pressed:border-[#ff9900]/60 aria-pressed:bg-[#ff9900]/10 aria-pressed:text-fg"
+                  >
+                    {mode === "d" ? s.need : s.biz}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="relative">
+            {services.map((s, i) => (
+              <article data-aws-service={s.id} hidden={i !== 0} class="aws-card sticky top-28 rounded-[1.75rem] border border-line bg-ink-900 p-6 md:p-8">
+                <p class="font-mono text-[11px] text-[#ff9900]">Serviço indicado</p>
+                <h3 class="mt-2 text-[clamp(1.75rem,3.5vw,2.5rem)] font-medium tracking-[-0.02em]">{s.name}</h3>
+                <p class="mt-3 text-fg-muted">{mode === "d" ? s.how : s.biz}</p>
+                <ol class="mt-8 flex flex-wrap items-center gap-2" aria-label="Como funciona">
+                  {s.flow.map((f, k) => (
+                    <>
+                      <li class="flow-step rounded-xl border border-line-strong bg-ink-950 px-3.5 py-2 font-mono text-xs" style={`--k:${k}`}>
+                        {f}
+                      </li>
+                      {k < s.flow.length - 1 && (
+                        <li aria-hidden="true" class="flow-arrow text-[#ff9900]" style={`--k:${k}`}>
+                          →
+                        </li>
+                      )}
+                    </>
+                  ))}
+                </ol>
+                <a href={s.href} class="mt-8 inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">
+                  {mode === "d" ? "Ver uma solução que usa isso" : "Quero isso na minha empresa"} <span aria-hidden="true">→</span>
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+
+    <!-- Dúvidas de dev -->
+    <div data-aws-panel-extra="d" hidden class="mt-10 grid gap-3 md:grid-cols-2">
+      {
+        devQa.map((d) => (
+          <details class="group rounded-2xl border border-line bg-ink-900 px-6 py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
+              {d.q}
+              <span aria-hidden="true" class="font-mono text-[#ff9900] transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-fg-muted">{d.a}</p>
+          </details>
+        ))
+      }
+    </div>
+    <p class="mt-8 font-mono text-[10px] text-fg-subtle">Indicações gerais de estudo; a escolha final depende do caso e dos custos.</p>
+  </div>
+</section>
+
+<style>
+  .aws-tab {
+    border-radius: 9999px;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    color: var(--color-fg-muted);
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .aws-tab[aria-selected="true"] {
+    background: #ff9900;
+    color: var(--color-ink-950);
+  }
+  .aws-panel:not([hidden]),
+  .aws-card:not([hidden]) {
+    animation: aws-in 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .aws-card:not([hidden]) .flow-step,
+  .aws-card:not([hidden]) .flow-arrow {
+    animation: aws-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--k) * 140ms + 150ms);
+  }
+  @keyframes aws-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  :global(html[data-motion="reduced"]) .aws-panel,
+  :global(html[data-motion="reduced"]) .aws-card,
+  :global(html[data-motion="reduced"]) .flow-step,
+  :global(html[data-motion="reduced"]) .flow-arrow {
+    animation: none !important;
+  }
+</style>
+
+<script>
+  import { currentLens, onLensChange } from "../../audience/lens";
+
+  const root = document.querySelector<HTMLElement>("[data-aws]");
+  const tabs = [...(root?.querySelectorAll<HTMLButtonElement>("[data-aws-tab]") ?? [])];
+  const select = (mode: string) => {
+    for (const t of tabs) t.setAttribute("aria-selected", String(t.dataset.awsTab === mode));
+    for (const p of root?.querySelectorAll<HTMLElement>("[data-aws-panel]") ?? []) p.hidden = p.dataset.awsPanel !== mode;
+    for (const p of root?.querySelectorAll<HTMLElement>("[data-aws-panel-extra]") ?? []) p.hidden = p.dataset.awsPanelExtra !== mode;
+  };
+  for (const t of tabs) t.addEventListener("click", () => select(t.dataset.awsTab ?? "r"));
+
+  // Cada painel de necessidades troca o serviço mostrado ao lado.
+  for (const panel of root?.querySelectorAll<HTMLElement>("[data-aws-panel]") ?? []) {
+    const needs = [...panel.querySelectorAll<HTMLButtonElement>("[data-aws-need]")];
+    for (const n of needs) {
+      n.addEventListener("click", () => {
+        for (const o of needs) o.setAttribute("aria-pressed", String(o === n));
+        for (const card of panel.querySelectorAll<HTMLElement>("[data-aws-service]")) {
+          card.hidden = card.dataset.awsService !== n.dataset.awsNeed;
+        }
+      });
+    }
+  }
+
+  // A aba inicial segue a visão escolhida no site.
+  // Em uma visão específica, só a parte dela aparece (sem abas); em "Tudo", as três abas.
+  const tablist = root?.querySelector<HTMLElement>("[role=tablist]");
+  const fromLens = () => {
+    const lens = currentLens();
+    if (tablist) tablist.hidden = lens !== "all";
+    select(lens === "all" ? "r" : lens);
+  };
+  fromLens();
+  onLensChange(fromLens);
+</script>

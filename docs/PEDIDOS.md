@@ -1,0 +1,121 @@
+# Pedidos do proprietário (registro contínuo)
+
+Tudo o que o proprietário pede fica anotado aqui, com o status. Atualizar a cada pedido novo.
+Regra fixa: **tudo fica nesta máquina e nesta pasta** (nada de memória do Claude, artefato,
+e-mail ou notificação). Navegador só para `http://localhost:4321`, no painel interno, nesta máquina.
+
+Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depende do proprietário)
+
+## Sessão de 2026-11-28 (noite e madrugada)
+
+### Capa e home
+- ✅ Hero menor, mais limpo e bonito; frases melhores.
+- ✅ Frase da capa: **"Do vaso ao algoritmo"** (corrigido em 2026-11-29: eu tinha entendido ao contrário). "Do avião ao algoritmo" fica só no caminho da formação.
+- ✅ Letreiro que passa para o lado com frases melhores (saiu "Sistemas que não caem").
+- ✅ Botão voltar ao topo.
+- ✅ Esfera da capa sem buracos nas linhas.
+- ✅ Tecnologias em balões coloridos com logo, aparecendo e sumindo em pontos aleatórios, mais rápido.
+- ✅ Girar a esfera 360°: passando o mouse por cima e clicando e arrastando. Velocidade reduzida (estava rápido demais).
+- ✅ Cards da Draiven e Entende.ai sem inclinação torta: agora sobem e brilham.
+- ✅ Seção "Produtos próprios" removida da home (Menino do Vaso e ONG Fênix foram para Projetos).
+- ✅ Formação e credenciais refeita (caminho "do avião ao algoritmo", selo AWS em destaque, números por instituição, faixa de badges).
+- ✅ Trajetória (7 peças): cada peça clicável abre painel (o que fiz, o que aprendi, soft skills, prova); soft skills no card. Pedido original: caprichar mais, mostrar soft skills em cada fase, **cada peça clicável
+  para ver mais** (o que fiz, o que aprendi, soft skills), ser mais completa.
+  (Obs.: "sumiu" — na visão Dev ela fica escondida de propósito; em Tudo/Recrutador/Empresa aparece.)
+- ✅ **Seção de IA na AWS** (abas por visão: credenciais / qual serviço usar / para empresas, com fluxo animado e dúvidas de dev): para recrutador (credenciais e serviços), para dev (tirar dúvidas)
+  e para empresa (serviços de IA da AWS para empresas).
+
+### Estratégia de cada visão (pedido 2026-11-28)
+- ✅ **Dev**: pula história e resumo; ordem: ferramentas → projetos → por dentro → laboratório → stack → trabalho.
+- ✅ **Empresa**: produtos → como trabalhamos → cases → trajetória → contato.
+- ✅ **Recrutador**: origem → resumo → por que contratar → trajetória → experiência → projetos → formação → stack.
+- ✅ Seções exclusivas com selo "visão Dev/Empresa/Recrutador"; nunca aparecem em Tudo. Numeração segue a ordem da visão.
+
+### Visões (Recrutador, Empresa, Dev)
+- ✅ Menu do topo troca entre Tudo / Recrutador / Empresa / Dev, em todas as páginas; cada visão tem seu menu, com "Início".
+- ✅ Link pronto por visão (`/?para=recrutador|empresa|dev`) e botão "Copiar link desta visão".
+- ✅ Seções exclusivas: Recrutador (Por que me contratar + Reconhecimentos), Empresa (Como trabalhamos + dúvidas), Dev (Como este site foi feito).
+- 🔄 Recrutador mais completo: reconhecimentos ✅; "onde usei cada tecnologia" e dúvidas comuns ⏳.
+- ✅ Empresa mais completa: "um dia de..." em cada produto, ilustração única por produto e kits de negócio com demo ao vivo.
+
+### Empresas e produtos
+- ✅ Catálogo por setor (20 produtos), selos "já construí" / "sob encomenda", filtro com link.
+- ✅ Página de cada produto com "Um dia de...": dia sem e com a solução, celular simulado com a conversa, ganhos ilustrativos.
+- ✅ **Cada produto com visualização própria e diferente** (13 ilustrações novas + "Um dia de..." sem/com em cada produto; kits com demo ao vivo), inovadora, que convença o cliente: desenhar como funciona cada parte, como ajuda, e mostrar a realidade **sem** a solução e **com** a solução.
+- ✅ (27 produtos) Mais produtos no catálogo, usados no dia a dia de uma empresa e que resolvem problemas importantes:
+  **sistemas administrativos, landing pages, APIs para empresas** (explicadas de forma legal), e outros.
+
+### Projetos
+- ✅ Vitrine de projetos melhor (linhas largas com telas) + trilho "Mais projetos" com setas.
+- ✅ Bloco "Negócio e impacto" em /projetos (Menino do Vaso e ONG Fênix).
+- ⏳ Galeria de projetos e de certificados mais bonita (páginas internas).
+- ✅ Registrar que **liderei** o CPF Invisível (Renda Visível) e fui **desenvolvedor** no EcoS (selo de papel nas páginas dos projetos e no blog).
+
+### Empresas onde trabalho
+- ✅ Draiven: Instagram (resposta automática), chatbots, workflows; mais animações.
+- ✅ Entende.ai: "Nuvem e deploy"; mais animações.
+- ✅ Uma frase sobre cada empresa (do site oficial) e link do site.
+- ⛔ Logos da Draiven e Entende.ai: salvar os arquivos em `apps/web/src/assets/logos/` (o encaixe já está pronto).
+
+### Dev
+- ✅ Ferramentas na home em abas (uma por vez): JSON, JWT, UUID v7, Base64, SHA-256, CNPJ, PIX.
+- ✅ Ícones/logos das tecnologias (Simple Icons).
+
+### Blog e reconhecimentos
+- ✅ Blog em `/blog`: diário (posts do LinkedIn adaptados, sem nomes de terceiros) e artigos de IA (rascunhos para revisão).
+- ✅ Reconhecimentos: prêmios Nota 1000 e Colega para Toda Hora (Transforme-se), convite para falar à 5ª turma, mentoria Serasa Experian, reconhecimento da Alura.
+- ⏳ Revisar os textos do blog (todos estão como rascunho).
+
+### Nexus
+- ⏳ Nexus explicando mais cada passo, conduzindo a imersão (incluir as seções novas).
+
+### Pendências do proprietário
+- ⛔ Retrato: salvar em `apps/web/src/assets/retrato.jpg`.
+- ⛔ Logos das empresas (acima).
+- ✅ Fotos dos prêmios/turma no blog e reconhecimentos (pedido do proprietário). Falta só a capa do livro da Alura.
+- ⛔ Canal de contato (formulário ou e-mail público).
+
+### Qualidade de tudo (pedido 2026-11-28)
+- ⏳ Todas as partes completas, com simulações, animações e desenhos **diferentes para cada uma**,
+  exemplos e comprovação de onde usei.
+
+### Engenharia e boas práticas (pedido 2026-11-29)
+- ✅ Parte para recrutador (e dev) sobre **clean code, arquitetura limpa, camadas, escalar** e boas
+  práticas, com exemplos de arquitetura e de código (antes/depois), desenhos e animações.
+- ⏳ "E do que você mais achar que deve": seguir melhorando o que fizer sentido.
+
+### Ajustes (2026-11-29)
+- ✅ Trajetória passava para a próxima seção antes de mostrar todas as peças: percurso maior + barra de progresso.
+- ✅ Nome "Sistemas que pessoas usam todo dia" trocado por "Onde eu trabalho e o que entrego" (rótulo "Experiência").
+- 🔄 Entende.ai também usa **Resend** (adicionado) e "mais coisas": ⛔ aguardando a lista do proprietário.
+- ✅ Seção "Como eu construo" refeita como história única (um pedido do WhatsApp atravessa as camadas; desenho fixo + código de cada etapa + escala). Antes estava fragmentada.
+- ✅ IA na AWS: em cada visão aparece só a parte dela (Recrutador: credenciais; Dev: qual serviço usar; Empresa: para empresas). Abas só em Tudo.
+- ✅ **Catálogo de soft skills** (não existia), junto das competências, com prova de onde cada uma aparece.
+- ✅ **Menu do topo mais enxuto**: 5 itens por visão, submenus com descrição curta (abrem com mouse, teclado ou clique); no celular, grupos com títulos. "Área dev" foi para dentro dos submenus.
+- ✅ Menino do Vaso entra nas experiências (junto de Entende.ai, Draiven e Nanomed), com página de case.
+- ✅ Faixa de credenciais (estava 7× mais rápida, herdando o acelerador do letreiro) e botão "ver todos" (solto) corrigidos.
+- ✅ Menino do Vaso: antes eu fabricava; hoje meu pai fabrica e eu cuido, em paralelo, de comercial, marketing e entregas.
+- ✅ Instagram do Menino do Vaso (@meninodovaso) no case.
+- ✅ Fotos enviadas aparecem no blog (capa + galeria) e nos reconhecimentos (card com foto leva ao texto). Copiadas de Downloads (fotos do LinkedIn) para apps/web/src/assets/blog/. Falta a capa do livro da Alura (06-presente-alura.jpg).
+- ✅ Selo do catálogo: "já fiz algo assim" (fiz um desse em algum lugar) e "feito sob medida"; nada é "pronto".
+- ✅ 13 ilustrações novas: cada produto tem a sua (sem repetir animação).
+- ✅ **Empresa: sistemas para abrir negócios** (8 kits em /negocios, cada um com demonstração ao vivo: painel, pedidos chegando, estoque, entregas e mensagens) (ex.: depósito de bebidas, logística) — criar vários, com demonstrações de telas, animações e mensagens.
+
+### Ajustes (2026-11-29, madrugada)
+- ✅ Nexus refeito: 17 passos (todas as seções), apresentação por visão, ordem da página, dica de cada seção, botão "Experimente" (abre peça da Trajetória, PIX, AWS, jitter...), destaque da seção, pontos clicáveis e setas.
+- ✅ Origem do vaso com contexto: a empresa que criei em 2018, que comecei fabricando, vendia em feiras e hoje cuido do comercial (meu pai fabrica), com link para o case.
+- ✅ Trajetória ainda soltava antes de mostrar as peças: causa real era a home em coluna flex (GSAP desliga o espaço do pin). Corrigido com pinSpacing.
+
+### Sistemas por ramo — completos e diferentes (pedido 2026-11-29)
+- ✅ Os 8 sistemas estavam com a mesma cara. Cada um deve ser **completo, do início ao fim**, pensado
+  individualmente, com o seu tipo e as suas funcionalidades.
+- ✅ Para cada um: **todas as ações e automações** (ex.: cliente entra pelo WhatsApp 24h, orçamento,
+  financeiro, pós-venda...), cada uma explicada.
+- ✅ Cada um **desenhado de um jeito diferente**, com informações de funcionalidades reais (não cru).
+- Fila depois disso: "onde usei cada tecnologia" (recrutador), galerias de projetos/certificados.
+- ⏳ **Menino do Vaso explicado em detalhe**: fabricação, atendimento, feiras, loja na garagem, entregas e loja virtual — a história de cada etapa (página do case/produto). Preciso de detalhes do proprietário para não inventar (anos, como era cada etapa).
+
+### Auditoria e mais ferramentas (pedido 2026-11-29)
+- ✅ **Auditoria parte por parte** (ver `docs/AUDITORIA.md`): o que falta, ligações entre as partes, partes bugadas, se está bem dividido entre Tudo / Recrutador / Empresa / Dev. Corrigir o que achar.
+- ✅ **Mais ferramentas para dev** (10 novas em /ferramentas, total 17) (importantes, no navegador): regex, timestamp ↔ data, URL encode, cores + contraste (WCAG), JSON → TypeScript, diff de texto, cron em português, CSV ↔ JSON, gerador de senha, CPF de teste.
+- ✅ Feito: cada sistema tem cor própria, tela principal própria (lista / quadro de OS e coletas / agenda por sala, aula ou serviço / comandas com cronômetro), jornada de 7–8 etapas com "o sistema faz sozinho", 6–7 automações e 16 funcionalidades por área (`content/kitflows.yaml`, `KitStory.astro`).

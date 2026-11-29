@@ -1,0 +1,196 @@
+---
+import NexusGuide from "../features/nexus/NexusGuide.astro";
+import AwsAi from "../features/portfolio/home/AwsAi.astro";
+import Business from "../features/portfolio/home/Business.astro";
+import Contact from "../features/portfolio/home/Contact.astro";
+import Education from "../features/portfolio/home/Education.astro";
+import Engineering from "../features/portfolio/home/Engineering.astro";
+import ForBusiness from "../features/portfolio/home/ForBusiness.astro";
+import ForDevs from "../features/portfolio/home/ForDevs.astro";
+import ForRecruiters from "../features/portfolio/home/ForRecruiters.astro";
+import Hero from "../features/portfolio/home/Hero.astro";
+import Journey from "../features/portfolio/home/Journey.astro";
+import Marquee from "../features/portfolio/home/Marquee.astro";
+import OpenSource from "../features/portfolio/home/OpenSource.astro";
+import Origin from "../features/portfolio/home/Origin.astro";
+import Practices from "../features/portfolio/home/Practices.astro";
+import Reliability from "../features/portfolio/home/Reliability.astro";
+import Skills from "../features/portfolio/home/Skills.astro";
+import Snapshot from "../features/portfolio/home/Snapshot.astro";
+import Workbench from "../features/portfolio/home/Workbench.astro";
+import TechIcon from "../features/portfolio/TechIcon.astro";
+import { readableHex, techIcon } from "../features/portfolio/tech-icons";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { visibleCollection } from "../lib/content";
+
+const [steps, experiences, education, repos, solutions, skills, career, recognitions, softskills] =
+  await Promise.all([
+    visibleCollection("timeline"),
+    visibleCollection("experiences"),
+    visibleCollection("education"),
+    visibleCollection("repos"),
+    visibleCollection("solutions"),
+    visibleCollection("skills"),
+    visibleCollection("career"),
+    visibleCollection("recognitions"),
+    visibleCollection("softskills"),
+  ]);
+
+// Tecnologias que surgem em balões no globo da capa.
+const stageTech = [
+  "TypeScript",
+  "React",
+  "Node.js",
+  "Python",
+  "Supabase",
+  "PostgreSQL",
+  "Docker",
+  "AWS",
+  "n8n",
+  "LangChain",
+  "Gemini",
+  "RAG",
+  "Tailwind CSS",
+  "Astro",
+  "WhatsApp",
+  "Cloudflare",
+  "Shopify",
+  "Typebot",
+  "Git",
+  "Vite",
+];
+
+const stageAll = [
+  ...new Set([
+    ...stageTech,
+    ...skills
+      .filter((s) => !["idiomas", "colaboracao"].includes(s.id))
+      .flatMap((s) => s.data.items)
+      .map((t) => t.replace(/\s*\(.*\)/, "")),
+  ]),
+];
+
+// Números reais, derivados do conteúdo (nada digitado à mão).
+const firstYear = steps.find((s) => s.data.year)?.data.year ?? 2018;
+const earned = education.filter(
+  (e) =>
+    (e.data.kind === "certificacao" || e.data.kind === "badge") && e.data.state === "conquistada",
+).length;
+const courses = education.filter((e) => e.data.kind === "curso").length;
+const stats = [
+  { value: new Date().getFullYear() - firstYear, label: `anos empreendendo, desde ${firstYear}` },
+  { value: experiences.filter((e) => e.data.current).length, label: "empresas onde atuo hoje" },
+  { value: earned, label: "certificações e badges" },
+  { value: repos.length, label: "projetos públicos" },
+];
+
+// "Em 30 segundos": o que um recrutador precisa saber primeiro.
+const current = experiences.filter((e) => e.data.current);
+const facts = [
+  {
+    label: "Hoje",
+    value: current.map((e) => `${e.data.role.split("·")[0]?.trim()} na ${e.data.org}`).join(" · "),
+  },
+  { label: "Stack principal", value: "Node.js, TypeScript, Python, React, AWS e Docker" },
+  { label: "Formação", value: "ADS (UNINTER) + técnicos em Aviônicos (IFSP) e Mecatrônica (ETEC)" },
+  {
+    label: "Credenciais",
+    value: `AWS Cloud Practitioner, ${earned - 1} badges e ${courses} cursos`,
+  },
+];
+---
+
+<BaseLayout
+  title="João Victor Sitta · Desenvolvedor de software"
+  description="Desenvolvedor de software e empreendedor. Produtos digitais, integrações, automações e agentes de IA."
+>
+  <!-- Palco 3D (partículas). Fica atrás da capa e da Origem; some depois. -->
+  <canvas
+    data-stage
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-0 h-svh w-full opacity-0 transition-opacity duration-700"
+  ></canvas>
+  <!-- Balões de tecnologia que surgem presos ao globo (o palco posiciona; só desktop). -->
+  <div data-stage-labels aria-hidden="true" class="pointer-events-none fixed inset-0 z-[1] opacity-0">
+    {
+      stageAll.map((t) => {
+        const icon = techIcon(t);
+        const brand = (icon && readableHex(icon.hex)) ?? "var(--color-accent-soft)";
+        return (
+          <span data-stage-label data-on="0" class="stage-label" style={`--brand:${brand}`}>
+            <span class="stage-bubble">
+              <span class="stage-ico">
+                <TechIcon name={t} size={14} fallback />
+              </span>
+              {t}
+            </span>
+          </span>
+        );
+      })
+    }
+  </div>
+
+  <Hero stats={stats} />
+  <Origin />
+  <Marquee />
+  {career.length > 0 && <Snapshot career={career} facts={facts} />}
+  <ForRecruiters certifications={earned} courses={courses} recognitions={recognitions} />
+  {steps.length > 0 && <Journey steps={steps} />}
+  {experiences.length > 0 && <Engineering experiences={experiences} />}
+  {repos.length > 0 && <OpenSource repos={repos} />}
+  <Business solutions={solutions} />
+  <ForBusiness />
+  {education.length > 0 && <Education education={education} />}
+  <Practices />
+  <AwsAi />
+  {skills.length > 0 && <Skills skills={skills} softskills={softskills} />}
+  <ForDevs />
+  <Workbench />
+  <Reliability />
+  <Contact />
+  <NexusGuide />
+</BaseLayout>
+
+<style is:global>
+  /* Cada visão tem a sua estratégia: a home vira uma coluna flexível e cada visão
+     traz para o topo o que importa para quem está vendo. */
+  main#conteudo {
+    display: flex;
+    flex-direction: column;
+  }
+  #topo {
+    order: -100;
+  }
+  /* Dev: ferramentas primeiro, depois projetos, bastidores, laboratório e stack. */
+  html[data-lens="d"] #bancada { order: -90; }
+  html[data-lens="d"] #codigo { order: -80; }
+  html[data-lens="d"] #como-foi-feito { order: -70; }
+  html[data-lens="d"] #como-construo { order: -65; }
+  html[data-lens="d"] #laboratorio { order: -60; }
+  html[data-lens="d"] #competencias { order: -50; }
+  html[data-lens="d"] #ia-aws { order: -55; }
+  html[data-lens="d"] #engenharia { order: -40; }
+  /* Empresa: produtos primeiro, como trabalhamos e cases. */
+  html[data-lens="e"] #empresas { order: -90; }
+  html[data-lens="e"] #como-trabalhamos { order: -80; }
+  html[data-lens="e"] #engenharia { order: -70; }
+  html[data-lens="e"] #ia-aws { order: -75; }
+</style>
+
+<script>
+  import { onLensChange } from "../features/audience/lens";
+  import { startMotion } from "../features/immersive/home-motion";
+  startMotion("home");
+
+  // Numeração das seções na ordem em que aparecem na tela (muda com a visão).
+  const renumber = () => {
+    const visible = [...document.querySelectorAll<HTMLElement>("[data-numbered]")]
+      .filter((s) => s.offsetParent !== null)
+      .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+    visible.forEach((s, i) => {
+      for (const n of s.querySelectorAll("[data-num]")) n.textContent = String(i + 1).padStart(2, "0");
+    });
+  };
+  renumber();
+  onLensChange(() => requestAnimationFrame(renumber));
+</script>

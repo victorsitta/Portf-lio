@@ -1,0 +1,128 @@
+# Rascunho: textos aguardam revisão do proprietário.
+# Datas e cargos conferidos no PDF do LinkedIn (2026-11-28).
+# Regra: nada de prints, código, nomes de clientes ou dados internos.
+- id: entende-ai
+  order: 1
+  org: Entende.ai
+  role: Desenvolvedor Full Stack Jr
+  since: 21 de agosto de 2026
+  current: true
+  # Descrição tirada do site oficial (lido em 2026-11-28), aprovada pelo proprietário.
+  about: Plataforma de inteligência comercial que une reuniões, e-mails, documentos e sistemas numa leitura única, com módulos de vendas, eventos, tarefas e consultoria em IA.
+  site: https://www.entende.ai/pt-BR
+  summary: Peguei o CRM da empresa com cerca de 20% construído e levei até 100%, em time.
+  capabilities:
+    - title: CRM completo
+      body: Pipelines de venda, automações e regras de negócio.
+      art: pipeline
+    - title: Importação inteligente
+      body: Contatos e empresas a partir de planilha ou de uma foto de cartão de visita ou cartaz.
+      art: card-scan
+    - title: Módulo aéreo
+      body: Cotar, emitir bilhetes e organizar eventos, integrado à API da consolidadora Rextur.
+      art: flight
+    - title: E-mail que se entrega sozinho
+      body: Uma automação lê os e-mails e entrega cada um ao sistema da empresa certa.
+      art: mail-router
+    - title: Agente de IA autônomo
+      body: Assistente em produção com RAG, Gemini e LangChain orquestrando um grafo; aprende com os próprios erros.
+      art: agent
+    - title: Nuvem e deploy
+      body: Back-end em Supabase Edge Functions, deploy com Coolify e borda na Cloudflare.
+      art: cloud
+  stack:
+    - TypeScript
+    - Node.js
+    - Supabase Edge Functions
+    - Resend
+    - Gemini
+    - LangChain
+    - RAG
+    - Coolify
+    - Cloudflare
+  status: draft
+- id: draiven
+  order: 2
+  org: Draiven
+  role: Freelance · automação (RPA), workflows e campanhas
+  since: junho de 2026
+  current: true
+  # Descrição tirada do site oficial (lido em 2026-11-28), aprovada pelo proprietário.
+  about: Plataforma de IA que funciona como o cérebro operacional da empresa, com agentes especializados que analisam dados e executam ações nos sistemas.
+  site: https://draiven.io/
+  summary: Automações de WhatsApp e Instagram, chatbots e workflows que trabalham enquanto o time dorme.
+  capabilities:
+    - title: Disparos e fluxos de WhatsApp
+      body: Bases de contatos, segmentação de públicos e campanhas automatizadas, conectadas por webhooks.
+      art: broadcast
+    - title: Respostas automáticas no Instagram
+      body: Comentou uma palavra-chave, recebeu a resposta no direct em segundos, com ManyChat.
+      art: instagram
+    - title: Chatbots que qualificam
+      body: Fluxos no Typebot que perguntam, entendem o interesse e entregam o lead quente ao vendedor.
+      art: chatbot
+    - title: Workflows que rodam sozinhos
+      body: n8n e webhooks ligando CRM (Clint), WhatsApp e planilhas, sem ninguém copiar e colar.
+      art: workflow
+  stack:
+    - WhatsApp
+    - Instagram
+    - n8n
+    - Typebot
+    - ManyChat
+    - Unichat
+    - Clint
+    - Webhooks
+  status: draft
+- id: nanomed
+  order: 3
+  org: Nanomed
+  role: Assistente de Marketing e TI Jr
+  since: março de 2026
+  until: junho de 2026
+  current: false
+  summary: E-commerce integrado de ponta a ponta, do ERP aos marketplaces.
+  capabilities:
+    - title: ERP conectado aos marketplaces
+      body: Sincronização de produtos, estoque e pedidos entre ERP, Shopify, Mercado Livre, Shopee, TikTok Shop e Magazine Luiza.
+      art: api
+    - title: Loja Shopify sob medida
+      body: Customizações com HTML, CSS e JavaScript e melhorias na operação dos canais de venda.
+      art: store
+    - title: Métricas e suporte
+      body: Análise de desempenho das vendas e ponte entre marketing e tecnologia.
+      art: dashboard
+  stack:
+    - Shopify
+    - HTML
+    - CSS
+    - JavaScript
+    - APIs
+    - ERP
+    - Marketplaces
+  status: draft
+- id: menino-do-vaso
+  order: 4
+  org: Menino do Vaso
+  role: Fundador · comercial, marketing e entregas (em paralelo)
+  since: "2018"
+  current: true
+  about: Vasos de cimento feitos à mão em São Carlos, vendidos em feiras, por encomenda e na loja online.
+  site: https://meninodovaso.com.br
+  instagram: https://www.instagram.com/meninodovaso/
+  summary: Meu primeiro negócio, desde o ensino médio. No começo eu fabricava; hoje meu pai cuida da fabricação e eu toco, em paralelo, o comercial, o marketing e as entregas.
+  capabilities:
+    - title: Loja online própria
+      body: Construí o e-commerce e o catálogo, com fotos, preços e pedidos.
+      art: store
+    - title: Comercial e marketing
+      body: Atendimento, vendas e divulgação no Instagram e no WhatsApp, além de feiras e encomendas.
+      art: broadcast
+    - title: Pedidos e entregas
+      body: Do pedido à porta do cliente, com custo, preço e margem de cada peça na ponta do lápis.
+      art: pipeline
+  stack:
+    - E-commerce
+    - WhatsApp
+    - Instagram
+  status: draft

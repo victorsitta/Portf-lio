@@ -1,0 +1,136 @@
+---
+/**
+ * Só na visão "Empresa": como trabalhamos juntos e dúvidas comuns.
+ * Rascunho: as respostas precisam da revisão do proprietário (prazos e preços não são prometidos).
+ */
+const steps = [
+  {
+    t: "Conversa",
+    d: "Você conta o problema do jeito que ele acontece no dia a dia. Sem formulário longo.",
+    k: "30 min",
+  },
+  {
+    t: "Diagnóstico",
+    d: "Vejo onde está o gargalo e o que dá para resolver primeiro com menos custo.",
+    k: "mapa",
+  },
+  {
+    t: "Proposta",
+    d: "Escopo, prazo e valor por escrito, em linguagem simples, antes de qualquer código.",
+    k: "por escrito",
+  },
+  {
+    t: "Construção",
+    d: "Entregas pequenas que você testa. Ajustamos no caminho, sem surpresa no final.",
+    k: "em partes",
+  },
+  {
+    t: "Entrega e suporte",
+    d: "Tudo documentado, equipe treinada e suporte combinado para o depois.",
+    k: "no ar",
+  },
+];
+
+const faq = [
+  {
+    q: "Preciso trocar os sistemas que já uso?",
+    a: "Na maioria das vezes, não. Eu integro ao que você já tem: planilha, ERP, loja, WhatsApp ou CRM.",
+  },
+  {
+    q: "Quanto custa?",
+    a: "Depende do tamanho. Depois da conversa e do diagnóstico, você recebe uma proposta com valor fechado, sem compromisso.",
+  },
+  {
+    q: "Quanto tempo demora?",
+    a: "Automações simples costumam sair rápido; sistemas maiores vão por etapas. O prazo de cada etapa fica escrito na proposta.",
+  },
+  {
+    q: "E se eu não souber explicar o que preciso?",
+    a: "Normal. Começamos pelo problema, não pela tecnologia. Eu faço as perguntas e desenho a solução com você.",
+  },
+  {
+    q: "Os dados da minha empresa ficam seguros?",
+    a: "Uso acesso por permissão, senhas fora do código e só guardo o que o sistema precisa. Você continua dono dos dados.",
+  },
+  {
+    q: "O que quer dizer “já fiz algo assim”?",
+    a: "Que eu já construí uma solução desse tipo em algum projeto, com prova no site. Os marcados “feito sob medida” eu construo do zero para você, depois que fecharmos.",
+  },
+];
+---
+
+<section
+  data-numbered
+  data-lens-only="e"
+  id="como-trabalhamos"
+  class="relative z-10 overflow-hidden bg-ink-950"
+  aria-labelledby="como-trabalhamos-title"
+>
+  <span class="bg-word" aria-hidden="true">PROCESSO</span>
+  <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-36">
+    <p class="eyebrow flex flex-wrap items-center gap-3"><span data-num></span> — <span data-scramble>Como trabalhamos</span><span class="rounded-full border border-accent-soft/50 bg-accent-soft/10 px-2.5 py-0.5 font-mono text-[10px] normal-case tracking-normal text-accent-soft">visão Empresa</span></p>
+    <h2 id="como-trabalhamos-title" data-split class="display mt-5 max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)]">
+      Da conversa ao sistema <span class="accent-serif">no ar.</span>
+    </h2>
+
+    <ol class="relative mt-16 grid gap-4 md:grid-cols-5" data-process>
+      <span aria-hidden="true" class="absolute left-0 right-0 top-[1.4rem] hidden h-px bg-line-strong md:block"></span>
+      <span aria-hidden="true" class="absolute left-0 right-0 top-[1.4rem] hidden h-px origin-left bg-accent-soft md:block" data-process-line></span>
+      {
+        steps.map((s, i) => (
+          <li class="relative" data-reveal>
+            <span class="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-ink-950 font-mono text-xs text-accent-soft">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3 class="mt-5 text-xl font-medium tracking-[-0.02em]">{s.t}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-fg-muted">{s.d}</p>
+            <span class="mt-3 inline-block rounded-full border border-line px-2.5 py-0.5 font-mono text-[10px] text-fg-subtle">{s.k}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-24 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <h3 class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+          Dúvidas <span class="accent-serif">comuns.</span>
+        </h3>
+        <p class="mt-4 max-w-sm text-fg-muted" data-reveal>Não achou a sua? Pergunte direto, sem compromisso.</p>
+        <a
+          href="#contato"
+          data-magnetic
+          class="mt-8 inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft"
+          >Pedir um diagnóstico <span aria-hidden="true">→</span></a
+        >
+      </div>
+      <div class="divide-y divide-line rounded-[1.75rem] border border-line bg-ink-900">
+        {
+          faq.map((f) => (
+            <details class="group px-6 py-5 md:px-8" data-reveal>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium tracking-[-0.01em] marker:hidden">
+                {f.q}
+                <span aria-hidden="true" class="shrink-0 font-mono text-accent-soft transition-transform duration-300 group-open:rotate-45">+</span>
+              </summary>
+              <p class="faq-a mt-3 max-w-2xl text-fg-muted">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] .faq-a {
+    animation: faq-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes faq-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+</style>

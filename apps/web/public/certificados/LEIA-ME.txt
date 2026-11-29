@@ -1,0 +1,1 @@
+﻿Coloque aqui os PDFs ou imagens dos certificados (ex.: ads.pdf). Veja src/content/education.yaml.

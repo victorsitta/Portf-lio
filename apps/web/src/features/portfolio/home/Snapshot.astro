@@ -1,0 +1,137 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { profiles } from "../../../lib/site";
+import { barGeometry, currentYm, formatSpan, yearsBetween } from "../career";
+
+interface Props {
+  career: CollectionEntry<"career">[];
+  facts: { label: string; value: string }[];
+}
+
+const { career, facts } = Astro.props;
+const from = "2018-01";
+const to = currentYm();
+const years = yearsBetween(from, to);
+const kindStyle = {
+  trabalho: { bar: "bg-accent-soft", dot: "bg-accent-soft", label: "Trabalho" },
+  estudo: { bar: "bg-ok/80", dot: "bg-ok", label: "Estudo" },
+  negocio: { bar: "bg-concrete/80", dot: "bg-concrete", label: "Negócio próprio" },
+} as const;
+const yearLeft = (y: number) => barGeometry({ start: `${y}-01`, end: `${y}-01` }, from, to).left;
+---
+
+<section
+  data-numbered
+  id="resumo"
+  data-audience="r"
+  class="relative z-10 border-y border-line bg-ink-900"
+  aria-labelledby="resumo-title"
+>
+  <span class="bg-word" aria-hidden="true">RESUMO</span>
+  <div class="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow"><span data-num></span> — <span data-scramble>Em 30 segundos</span></p>
+        <h2 id="resumo-title" data-split class="display mt-5 max-w-3xl text-[clamp(2.25rem,6vw,4.5rem)]">
+          O essencial, <span class="accent-serif">de relance.</span>
+        </h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href="/resumo"
+          data-magnetic
+          class="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft"
+          >Resumo para imprimir <span aria-hidden="true">↓</span></a
+        >
+        {
+          profiles.slice(0, 2).map((p) => (
+            <a
+              href={p.href}
+              class="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-3 text-sm transition-colors hover:border-accent-soft"
+            >
+              {p.label} <span aria-hidden="true">↗</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <dl class="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+      {
+        facts.map((f) => (
+          <div class="bg-ink-950 p-6 md:p-7" data-reveal>
+            <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-subtle">{f.label}</dt>
+            <dd class="mt-3 text-lg leading-snug">{f.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <!-- Linha do tempo: cada barra é um período real (trabalho, estudo, negócio). -->
+    <div class="mt-10 rounded-[1.75rem] border border-line bg-ink-950 p-5 md:p-8" data-timeline>
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <h3 class="text-lg font-medium">Linha do tempo</h3>
+        <ul class="flex flex-wrap gap-4 font-mono text-[11px] text-fg-muted">
+          {
+            Object.values(kindStyle).map((k) => (
+              <li class="flex items-center gap-1.5">
+                <span class:list={["h-2 w-2 rounded-full", k.dot]} />
+                {k.label}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="relative mt-8">
+        <div class="relative ml-0 h-6 md:ml-[13rem]" aria-hidden="true">
+          {
+            years.map((y) => (
+              <span class="absolute top-0 -translate-x-1/2 font-mono text-[10px] text-fg-subtle" style={`left:${yearLeft(y)}%`}>
+                {y}
+              </span>
+            ))
+          }
+        </div>
+        <ol class="space-y-2.5">
+          {
+            career.map((c) => {
+              const g = barGeometry({ start: c.data.start, end: c.data.end }, from, to);
+              const k = kindStyle[c.data.kind];
+              return (
+                <li class="group grid items-center gap-1.5 md:grid-cols-[13rem_1fr] md:gap-0">
+                  <div class="pr-4">
+                    <p class="truncate text-sm">{c.data.label}</p>
+                    <p class="truncate font-mono text-[10px] text-fg-subtle md:hidden">{formatSpan(c.data)}</p>
+                  </div>
+                  <div class="relative h-7 rounded-full bg-ink-900">
+                    {years.map((y) => (
+                      <span class="absolute inset-y-0 w-px bg-line" style={`left:${yearLeft(y)}%`} aria-hidden="true" />
+                    ))}
+                    <div
+                      class:list={["bar absolute inset-y-1 rounded-full transition-[filter] duration-300 group-hover:brightness-125", k.bar]}
+                      style={`left:${g.left}%; width:${g.width}%`}
+                      data-bar
+                      title={`${c.data.label} · ${formatSpan(c.data)} · ${c.data.detail}`}
+                    >
+                      {!c.data.end && <span class="absolute -right-1 top-1/2 h-2.5 w-2.5 -translate-y-1/2 animate-ping rounded-full bg-fg/60" />}
+                    </div>
+                    <span class="pointer-events-none absolute inset-y-0 hidden items-center whitespace-nowrap pl-3 font-mono text-[10px] text-fg-muted opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:flex" style={`left:${Math.min(70, g.left + g.width)}%`}>
+                      {formatSpan(c.data)}
+                    </span>
+                  </div>
+                </li>
+              );
+            })
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  :global(html[data-motion="full"]) [data-timeline] .bar {
+    transform-origin: left center;
+  }
+</style>

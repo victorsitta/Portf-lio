@@ -1,0 +1,143 @@
+---
+/**
+ * O sistema de um ramo contado do início ao fim: a jornada do cliente (com o que roda sozinho),
+ * as automações "quando… o sistema…" e as funcionalidades por área. Usa a cor do ramo (--kit).
+ */
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  flow: CollectionEntry<"kitflows">;
+  name: string;
+}
+
+const { flow, name } = Astro.props;
+void name;
+const f = flow.data;
+---
+
+<!-- 1. Jornada -->
+<section class="kit-story" aria-labelledby="jornada-title" data-kit-journey>
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <h2 id="jornada-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+      Do primeiro contato <span class="accent-serif" style="color: var(--kit)">ao pós-venda.</span>
+    </h2>
+    <p class="font-mono text-xs text-fg-subtle">{f.journey.length} etapas · {f.journey.filter((j) => j.auto).length} com automação</p>
+  </div>
+
+  <ol class="relative mt-12 space-y-6 pl-12 md:pl-0">
+    <span aria-hidden="true" class="absolute bottom-0 left-[1.15rem] top-0 w-px bg-line-strong md:left-1/2"></span>
+    <span aria-hidden="true" class="journey-fill absolute left-[1.15rem] top-0 w-px origin-top md:left-1/2" style="background: var(--kit)" data-journey-fill></span>
+    {
+      f.journey.map((j, i) => (
+        <li class:list={["journey-step relative md:grid md:grid-cols-2 md:gap-16", i % 2 === 1 && "md:[&>div]:col-start-2"]} data-reveal>
+          <span
+            class="absolute -left-12 top-5 z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 bg-ink-950 font-mono text-xs md:left-1/2 md:-translate-x-1/2"
+            style="border-color: var(--kit); color: var(--kit)"
+          >
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <div class:list={["rounded-[1.5rem] border border-line bg-ink-900 p-6", i % 2 === 0 ? "md:mr-8" : "md:ml-8"]} data-spotlight>
+            <p class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+              <span class="rounded-full px-2.5 py-0.5" style="background: color-mix(in oklab, var(--kit) 18%, transparent); color: var(--kit)">{j.channel}</span>
+            </p>
+            <h3 class="mt-3 text-xl font-medium leading-snug tracking-[-0.015em]">{j.title}</h3>
+            <p class="mt-2 text-fg-muted">{j.text}</p>
+            {j.auto && (
+              <p class="mt-4 flex gap-2.5 rounded-xl border border-ok/25 bg-ok/5 px-3.5 py-2.5 text-sm">
+                <span aria-hidden="true" class="text-ok">⚡</span>
+                <span>
+                  <span class="block font-mono text-[10px] uppercase tracking-wider text-ok">o sistema faz sozinho</span>
+                  {j.auto}
+                </span>
+              </p>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<!-- 2. Automações -->
+<section class="mt-28" aria-labelledby="auto-title">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <h2 id="auto-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+      Automações <span class="accent-serif" style="color: var(--kit)">ligadas.</span>
+    </h2>
+    <p class="font-mono text-xs text-fg-subtle">{f.automations.length} regras que rodam sem ninguém lembrar</p>
+  </div>
+  <ul class="mt-10 grid gap-3 md:grid-cols-2">
+    {
+      f.automations.map((a, i) => (
+        <li class="auto-card grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-2xl border border-line bg-ink-900 p-4" style={`--i:${i}`} data-reveal>
+          <p class="text-sm">
+            <span class="block font-mono text-[10px] uppercase tracking-wider text-fg-subtle">quando</span>
+            {a.when}
+          </p>
+          <span aria-hidden="true" class="auto-arrow font-mono" style="color: var(--kit)">→</span>
+          <p class="text-sm">
+            <span class="block font-mono text-[10px] uppercase tracking-wider" style="color: var(--kit)">o sistema</span>
+            {a.action}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<!-- 3. Funcionalidades -->
+<section class="mt-28" aria-labelledby="func-title">
+  <h2 id="func-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+    Tudo o que <span class="accent-serif" style="color: var(--kit)">vem junto.</span>
+  </h2>
+  <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      f.features.map((g) => (
+        <div class="rounded-[1.5rem] border border-line bg-ink-900 p-6" data-reveal>
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em]" style="color: var(--kit)">{g.group}</p>
+          <ul class="mt-4 space-y-2.5">
+            {g.items.map((it) => (
+              <li class="flex gap-2.5 text-[15px]">
+                <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style="background: var(--kit)" />
+                {it}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .auto-arrow {
+    animation: auto-pulse 2.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.2s);
+  }
+  @keyframes auto-pulse {
+    0%,
+    100% {
+      transform: translateX(0);
+      opacity: 0.5;
+    }
+    50% {
+      transform: translateX(4px);
+      opacity: 1;
+    }
+  }
+  .journey-fill {
+    height: 100%;
+    animation: journey-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 60%;
+  }
+  @keyframes journey-grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  :global(html[data-motion="reduced"]) .auto-arrow,
+  :global(html[data-motion="reduced"]) .journey-fill {
+    animation: none;
+  }
+</style>

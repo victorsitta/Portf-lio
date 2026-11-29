@@ -1,0 +1,127 @@
+---
+import { edgePath, edges, nodes, viewBox } from "./system-graph";
+
+const labeled = nodes.filter((n) => n.label);
+const small = nodes.filter((n) => !n.label);
+// Atrasos fixos (determinísticos) para que as mensagens não andem em sincronia.
+const delays = [0, 0.7, 1.4, 0.35, 1.05, 1.75, 0.5];
+const packetEdges = edges.filter((e) => e.packet);
+---
+
+<svg
+  viewBox={`0 0 ${viewBox.width} ${viewBox.height}`}
+  class="h-auto w-full"
+  role="img"
+  aria-labelledby="live-system-title live-system-desc"
+  data-live-system
+>
+  <title id="live-system-title">Sistema vivo</title>
+  <desc id="live-system-desc">
+    Grafo de um sistema: formulário e WhatsApp chegam a uma API, passam por validação, fila, worker,
+    banco e IA. Pontos de luz representam mensagens percorrendo o fluxo; uma delas falha e é
+    reprocessada.
+  </desc>
+
+  <g fill="none" stroke-linecap="round">
+    {
+      edges.map((e) => (
+        <path
+          d={edgePath(e)}
+          data-edge
+          data-from={e.from}
+          data-to={e.to}
+          class:list={[
+            "transition-[stroke,stroke-width] duration-300",
+            e.faint ? "stroke-line" : "stroke-line-strong",
+          ]}
+          stroke-width={e.faint ? 0.8 : 1.2}
+        />
+      ))
+    }
+  </g>
+
+  <g aria-hidden="true">
+    {
+      packetEdges.map((e, i) => (
+        <circle r="3.5" class="packet" fill="#b4a2fb">
+          {e.packet === "retry" && (
+            <animate
+              attributeName="fill"
+              dur="2.4s"
+              repeatCount="indefinite"
+              begin={`${delays[i] ?? 0}s`}
+              values="#b4a2fb;#b4a2fb;#f09595;#f09595;#b4a2fb"
+              keyTimes="0;0.45;0.5;0.7;1"
+            />
+          )}
+          <animateMotion
+            dur="2.4s"
+            repeatCount="indefinite"
+            begin={`${delays[i] ?? 0}s`}
+            path={edgePath(e)}
+            keyPoints={e.packet === "retry" ? "0;0.5;0.5;0;1" : "0;1"}
+            keyTimes={e.packet === "retry" ? "0;0.45;0.55;0.7;1" : "0;1"}
+            calcMode="linear"
+          />
+        </circle>
+      ))
+    }
+  </g>
+
+  <g>
+    {
+      small.map((n) => (
+        <circle cx={n.x} cy={n.y} r="2.5" class="fill-fg-subtle" data-node={n.id} />
+      ))
+    }
+  </g>
+
+  <g>
+    {
+      labeled.map((n) => (
+        <g data-node-group={n.id} class="cursor-default">
+          <circle cx={n.x} cy={n.y} r="16" class="fill-transparent" />
+          <circle
+            cx={n.x}
+            cy={n.y}
+            r="6"
+            class="fill-ink-950 stroke-accent-soft transition-[r] duration-300"
+            stroke-width="1.5"
+            data-node={n.id}
+          />
+          <text
+            x={n.x}
+            y={n.y - 14}
+            text-anchor="middle"
+            class="fill-fg-muted font-mono text-[11px]"
+          >
+            {n.label}
+          </text>
+        </g>
+      ))
+    }
+  </g>
+</svg>
+
+<script>
+  // Passar o mouse sobre um nó destaca o caminho que passa por ele.
+  for (const svg of document.querySelectorAll<SVGSVGElement>("[data-live-system]")) {
+    const edgesEls = [...svg.querySelectorAll<SVGPathElement>("[data-edge]")];
+    for (const group of svg.querySelectorAll<SVGGElement>("[data-node-group]")) {
+      const id = group.dataset.nodeGroup;
+      const connected = edgesEls.filter((e) => e.dataset.from === id || e.dataset.to === id);
+      group.addEventListener("pointerenter", () => {
+        for (const e of connected) {
+          e.style.stroke = "#b4a2fb";
+          e.style.strokeWidth = "2";
+        }
+      });
+      group.addEventListener("pointerleave", () => {
+        for (const e of connected) {
+          e.style.stroke = "";
+          e.style.strokeWidth = "";
+        }
+      });
+    }
+  }
+</script>

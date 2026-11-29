@@ -1,0 +1,124 @@
+# Rascunho: aguarda revisão do proprietário.
+# Datas conferidas: vasos desde 2018; IFSP fev 2018 – dez 2021; ETEC jan 2022 – nov 2023;
+# ADS ago 2022 – fev 2025; Transforme-se ago 2025 – abr 2026; Nanomed mar – jun 2026;
+# Draiven desde jun 2026; Entende.ai desde ago 2026; AWS CCP ago 2026.
+- id: forma
+  order: 1
+  marker: Forma
+  year: 2018
+  period: desde 2018
+  title: Uma forma de cimento
+  body: No ensino médio, um vaso vira o meu primeiro negócio.
+  did:
+    - Comecei com uma única forma e fiz os primeiros vasos de cimento em casa.
+    - Testei traço, acabamento e cura até a peça sair bonita e resistente.
+    - Transformei um hobby no Menino do Vaso, que existe até hoje.
+  learned:
+    - Processo produtivo, do material à peça pronta
+    - Custo, preço e margem
+  soft: [Iniciativa, Criatividade, Persistência]
+  proofLabel: A história do Menino do Vaso
+  proofHref: /products/menino-do-vaso
+  status: draft
+- id: balcao
+  order: 2
+  marker: Balcão
+  period: 2018 em diante
+  title: Vender, entregar, ouvir
+  body: Loja na garagem de casa, feiras e entregas. Aprendi a falar com cliente.
+  did:
+    - Vendi na garagem de casa, em feiras e entregando na porta.
+    - Atendi clientes, negociei preço e resolvi reclamação.
+    - Organizei pedidos, estoque e entregas.
+  learned:
+    - Atendimento e pós-venda
+    - Organização de pedidos e estoque
+  soft: [Comunicação, Negociação, Empatia com o cliente, Responsabilidade]
+  proofLabel: Ver a loja do Menino do Vaso
+  proofHref: /projetos/menino-do-vaso-loja
+  status: draft
+- id: avionica
+  order: 3
+  marker: Aviônica
+  period: fev 2018 – dez 2021 · IFSP
+  title: A eletrônica do avião
+  body: Técnico em Manutenção de Aeronaves, com ênfase em aviônica.
+  did:
+    - Ensino médio integrado ao técnico em Manutenção de Aeronaves (Aviônicos) no IFSP.
+    - "Estudei a parte eletroeletrônica do avião: sistemas, instrumentos e circuitos."
+    - Trabalhei com manuais técnicos e procedimentos rígidos de segurança.
+  learned:
+    - Eletrônica e sistemas elétricos
+    - Leitura de documentação técnica
+  soft: [Atenção a detalhes, Disciplina, Seguir processos]
+  proofLabel: Ver a formação
+  proofHref: /certificacoes
+  status: draft
+- id: circuitos
+  order: 4
+  marker: Circuitos
+  period: 2022 – 2025 · ETEC e UNINTER
+  title: De dia ADS, à noite Mecatrônica
+  body: Microcontroladores e Arduino. Código que mexe no mundo físico.
+  did:
+    - Cursei Análise e Desenvolvimento de Sistemas e, à noite, o técnico em Mecatrônica.
+    - Programei microcontroladores, Arduino e ESP32; estudei CLPs e automação industrial.
+    - Aprendi programação, banco de dados e APIs REST na graduação.
+  learned:
+    - Lógica de programação, C++ e automação
+    - Banco de dados e APIs
+  soft: [Gestão do tempo, Resiliência, Raciocínio lógico]
+  proofLabel: Ver competências de hardware
+  proofHref: /#competencias
+  status: draft
+- id: codigo
+  order: 5
+  marker: Código
+  period: 2025 – 2026 · Transforme-se
+  title: Do meu negócio aos primeiros projetos
+  body: O e-commerce do Menino do Vaso e os projetos do Transforme-se, onde liderei o CPF Invisível.
+  did:
+    - Criei o e-commerce e o catálogo do Menino do Vaso.
+    - No Transforme-se (Serasa Experian), liderei o projeto CPF Invisível, que virou o Renda Visível.
+    - "Fui desenvolvedor no EcoS: jogos educativos, chatbot e feed para alunos."
+  learned:
+    - React, TypeScript, Tailwind e Supabase
+    - "Produto: do problema ao protótipo no ar"
+  soft: [Liderança, Trabalho em equipe, Colaboração, Comunicação em público]
+  proofLabel: "Ler: dois prêmios e uma lição"
+  proofHref: /blog/01-transforme-se-premios
+  status: draft
+- id: sistemas
+  order: 6
+  marker: Sistemas
+  period: 2026 – hoje
+  title: Produtos em produção
+  body: E-commerce na Nanomed; CRM, automações e agentes de IA na Entende.ai e na Draiven.
+  did:
+    - Na Nanomed, integrei ERP, Shopify e marketplaces.
+    - Na Draiven, construo automações de WhatsApp e Instagram, chatbots e workflows.
+    - Na Entende.ai, levei o CRM de cerca de 20% a 100%, com módulo aéreo e agente de IA.
+  learned:
+    - Integrações, filas e automações
+    - Agentes de IA com RAG em produção
+  soft: [Autonomia, Comunicação com o negócio, Trabalho em time, Senso de dono]
+  proofLabel: Ver os cases
+  proofHref: /#engenharia
+  status: draft
+- id: nuvem
+  order: 7
+  marker: Nuvem
+  period: 2026 · AWS e Google Cloud
+  title: Cloud e agentes
+  body: AWS Cloud Practitioner, AWS re/Start e badges de agentes de IA do Google Cloud.
+  did:
+    - Conquistei a AWS Certified Cloud Practitioner e me formei no AWS re/Start.
+    - Ganhei badges do Google Cloud em IA generativa e agentes (Gemini Enterprise, ADK).
+    - Estou me preparando para a AWS Certified AI Practitioner.
+  learned:
+    - Serviços AWS, segurança e custos
+    - IA generativa, agentes e IA responsável
+  soft: [Aprendizado contínuo, Curiosidade, Foco]
+  proofLabel: Ver certificações
+  proofHref: /certificacoes
+  status: draft

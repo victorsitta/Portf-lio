@@ -1,0 +1,659 @@
+# Cenários "um dia de..." de cada solução (id = id em solutions.yaml).
+# Pessoas, conversas e números são FICTÍCIOS e aparecem marcados como ilustração.
+# Rascunho: aguarda revisão do proprietário.
+
+- id: crm-sob-medida
+  persona: Carla, gerente comercial de uma distribuidora
+  channel: Painel
+  before:
+    - { time: "08:00", text: "Abre três planilhas para descobrir quem precisa de retorno hoje." }
+    - { time: "10:30", text: "Um vendedor fecha negócio, mas esquece de atualizar a planilha." }
+    - { time: "14:00", text: "Cliente liga reclamando: ninguém deu retorno há uma semana." }
+    - { time: "18:00", text: "Monta o relatório de vendas na mão, copiando e colando." }
+  after:
+    - { time: "08:00", text: "O painel mostra os retornos do dia, já em ordem de prioridade." }
+    - {
+        time: "10:30",
+        text: "O vendedor arrasta o card para Fechado e o sistema avisa o financeiro.",
+      }
+    - { time: "14:00", text: "Lead parado há 3 dias recebe lembrete automático." }
+    - { time: "18:00", text: "O relatório está pronto, em tempo real, sem copiar nada." }
+  chat:
+    - { from: sistema, text: "Novo lead: Mercado Bom Preço" }
+    - { from: bot, text: "Lead atribuído ao vendedor Paulo · etapa Proposta" }
+    - { from: equipe, text: "Proposta enviada, retorno na quinta." }
+    - { from: sistema, text: "Lembrete agendado para quinta, 9h" }
+    - { from: sistema, text: "Negócio fechado · R$ 12.400" }
+  gains:
+    - { value: 5, suffix: "h", label: "por semana sem planilhas" }
+    - { value: 0, label: "leads esquecidos" }
+    - { value: 1, label: "lugar com toda a operação" }
+
+- id: atendimento-whatsapp
+  persona: Rafael, dono de uma loja de materiais de construção
+  channel: WhatsApp
+  before:
+    - { time: "07:30", text: "Já são 30 mensagens não lidas perguntando preço e horário." }
+    - { time: "11:00", text: "Dois atendentes respondem o mesmo cliente, cada um com um preço." }
+    - { time: "15:00", text: "Pedidos se perdem no meio de áudios e fotos." }
+    - { time: "21:00", text: "Mensagens chegam e ficam sem resposta até o outro dia." }
+  after:
+    - { time: "07:30", text: "Perguntas comuns são respondidas na hora, com horário e endereço." }
+    - { time: "11:00", text: "Cada conversa tem um responsável e um histórico só." }
+    - { time: "15:00", text: "O pedido vira um card organizado, com itens e entrega." }
+    - { time: "21:00", text: "Fora do horário, o cliente recebe resposta e o pedido fica salvo." }
+  chat:
+    - { from: cliente, text: "Oi, tem cimento CP-II? Quanto tá o saco?" }
+    - { from: bot, text: "Tem sim! O saco de 50 kg está R$ 38,90. Quer que eu monte o pedido?" }
+    - { from: cliente, text: "Quero 10 sacos, entrega amanhã" }
+    - { from: sistema, text: "Pedido #318 criado · atendente: Júlia" }
+    - { from: equipe, text: "Oi! Confirmei a entrega para amanhã de manhã 🙂" }
+  gains:
+    - { value: 3, suffix: " min", label: "tempo médio de resposta" }
+    - { value: 24, suffix: "h", label: "atendendo, todo dia" }
+    - { value: 0, label: "pedidos perdidos no WhatsApp" }
+
+- id: agente-ia
+  persona: Fernanda, coordenadora de suporte de uma empresa de software
+  channel: Site
+  before:
+    - { time: "09:00", text: "A equipe responde pela vigésima vez como emitir a segunda via." }
+    - { time: "12:00", text: "Um atendente novo não sabe onde está a regra de reembolso." }
+    - { time: "16:00", text: "Fila de chamados cresce; clientes esperam horas." }
+    - { time: "19:00", text: "Fora do horário, ninguém responde." }
+  after:
+    - {
+        time: "09:00",
+        text: "O agente responde com base nos documentos da empresa, citando a fonte.",
+      }
+    - { time: "12:00", text: "O atendente novo pergunta ao agente e acha a regra em segundos." }
+    - { time: "16:00", text: "Só chegam à equipe os casos que realmente precisam de gente." }
+    - { time: "19:00", text: "O agente atende e registra o que não soube responder." }
+  chat:
+    - { from: cliente, text: "Como faço para trocar o plano?" }
+    - {
+        from: bot,
+        text: "Em Configurações > Plano você escolhe o novo. A troca vale no próximo ciclo. (fonte: Manual de planos, p. 4)",
+      }
+    - { from: cliente, text: "E se eu quiser reembolso?" }
+    - { from: bot, text: "Reembolso é analisado pela equipe. Vou abrir um chamado para você." }
+    - { from: sistema, text: "Chamado #2291 aberto · prioridade normal" }
+  gains:
+    - { value: 60, suffix: "%", label: "das dúvidas resolvidas sem fila" }
+    - { value: 24, suffix: "h", label: "de atendimento" }
+    - { value: 100, suffix: "%", label: "das respostas com fonte" }
+
+- id: loja-online
+  persona: Seu Antônio, artesão que vende peças de cerâmica
+  channel: Site
+  before:
+    - { time: "09:00", text: "Manda fotos por WhatsApp, uma por uma, para cada interessado." }
+    - { time: "13:00", text: "Combina pagamento por mensagem e confere o Pix no app do banco." }
+    - { time: "17:00", text: "Calcula o frete no site dos Correios para cada cliente." }
+    - { time: "20:00", text: "Esquece quem já pagou e quem só perguntou." }
+  after:
+    - { time: "09:00", text: "Manda o link da loja: catálogo com fotos, preços e estoque." }
+    - { time: "13:00", text: "O cliente paga com Pix ou cartão, e o pedido chega aprovado." }
+    - { time: "17:00", text: "O frete é calculado sozinho pelo CEP." }
+    - { time: "20:00", text: "O painel mostra o que separar e enviar amanhã." }
+  chat:
+    - { from: cliente, text: "Adicionou: Vaso Bojudo M ao carrinho" }
+    - { from: sistema, text: "Frete para 13560-000: R$ 18,40 · 3 dias" }
+    - { from: cliente, text: "Pagar com Pix" }
+    - { from: sistema, text: "Pagamento aprovado · Pedido #1042" }
+    - { from: bot, text: "Obrigado! Avisamos quando o pedido sair para entrega." }
+  gains:
+    - { value: 24, suffix: "h", label: "vendendo, mesmo dormindo" }
+    - { value: 0, label: "Pix para conferir na mão" }
+    - { value: 1, label: "link para mandar a todos" }
+
+- id: automacao-email
+  persona: Lúcia, analista administrativa de um grupo com três empresas
+  channel: E-mail
+  before:
+    - { time: "08:00", text: "A caixa de entrada tem 200 e-mails misturados das três empresas." }
+    - { time: "10:00", text: "Encaminha nota fiscal por nota fiscal para o setor certo." }
+    - { time: "14:00", text: "Um boleto importante ficou perdido no meio." }
+    - { time: "17:30", text: "Ainda separando anexos para o financeiro." }
+  after:
+    - { time: "08:00", text: "Cada e-mail já foi lido e entregue ao sistema da empresa certa." }
+    - { time: "10:00", text: "Notas fiscais caem direto no financeiro, com o anexo salvo." }
+    - { time: "14:00", text: "Boletos viram alerta com data de vencimento." }
+    - { time: "17:30", text: "Lúcia cuida do que precisa de decisão, não de triagem." }
+  chat:
+    - { from: sistema, text: "Novo e-mail: NF-e 4410 · Fornecedor ABC" }
+    - { from: bot, text: "Identificado: nota fiscal da Empresa B" }
+    - { from: sistema, text: "Entregue ao financeiro da Empresa B · anexo salvo" }
+    - { from: sistema, text: "Boleto detectado · vence em 3 dias" }
+    - { from: bot, text: "Lembrete criado para o financeiro." }
+  gains:
+    - { value: 2, suffix: "h", label: "por dia de triagem a menos" }
+    - { value: 3, label: "empresas na mesma automação" }
+    - { value: 0, label: "boletos esquecidos" }
+
+- id: integracoes
+  persona: Diego, sócio de uma loja que vende no site e em marketplaces
+  channel: Painel
+  before:
+    - { time: "08:00", text: "Atualiza o preço do mesmo produto em quatro lugares." }
+    - { time: "11:00", text: "Vende no marketplace o último item, que já tinha saído na loja." }
+    - { time: "15:00", text: "Digita os pedidos do site no ERP, um por um." }
+    - { time: "19:00", text: "Responde reclamação de produto sem estoque." }
+  after:
+    - { time: "08:00", text: "Muda o preço no ERP e todos os canais atualizam sozinhos." }
+    - { time: "11:00", text: "O estoque é único: vendeu num canal, baixou em todos." }
+    - { time: "15:00", text: "Pedidos de todos os canais entram no ERP automaticamente." }
+    - { time: "19:00", text: "Nenhuma venda de produto que não existe." }
+  chat:
+    - { from: sistema, text: "Pedido no marketplace · Fone X1 · 1 un." }
+    - { from: bot, text: "Estoque atualizado: 4 → 3 (loja, marketplace e ERP)" }
+    - { from: sistema, text: "Preço alterado no ERP: R$ 199 → R$ 179" }
+    - { from: bot, text: "Preço sincronizado em 4 canais" }
+    - { from: sistema, text: "Pedido importado no ERP · NF pronta para emitir" }
+  gains:
+    - { value: 4, label: "canais com um estoque só" }
+    - { value: 0, label: "pedidos digitados à mão" }
+    - { value: 6, suffix: "h", label: "por semana devolvidas ao time" }
+
+- id: paineis
+  persona: Marta, diretora de uma rede com cinco lojas
+  channel: Painel
+  before:
+    - { time: "Seg", text: "Pede a cada loja uma planilha de vendas da semana." }
+    - { time: "Ter", text: "As planilhas chegam em formatos diferentes." }
+    - { time: "Qua", text: "Passa a tarde juntando números." }
+    - { time: "Qui", text: "Decide com dados que já estão velhos." }
+  after:
+    - { time: "Seg", text: "Abre o painel: vendas de todas as lojas, atualizadas." }
+    - { time: "Ter", text: "Vê qual loja caiu e qual produto parou de vender." }
+    - { time: "Qua", text: "Recebe alerta quando uma meta fica para trás." }
+    - { time: "Qui", text: "Decide com o número de hoje, não o da semana passada." }
+  chat:
+    - { from: sistema, text: "Vendas hoje: R$ 48.200 · +12% vs. ontem" }
+    - { from: sistema, text: "Alerta: Loja Centro 18% abaixo da meta" }
+    - { from: bot, text: "Produto que mais caiu: Linha Verão (−32%)" }
+    - { from: equipe, text: "Vou rever a vitrine da Loja Centro hoje." }
+  gains:
+    - { value: 1, label: "painel em vez de 5 planilhas" }
+    - { value: 0, suffix: " dias", label: "de atraso nos números" }
+    - { value: 4, suffix: "h", label: "por semana juntando dados" }
+
+- id: sistema-escolas-ongs
+  persona: Paula, coordenadora voluntária de um cursinho comunitário
+  channel: Site
+  before:
+    - { time: "Jan", text: "Inscrições por formulário solto e planilha compartilhada." }
+    - { time: "Fev", text: "Lista de turmas montada à mão, com nomes repetidos." }
+    - { time: "Mar", text: "Avisos se perdem em grupos de WhatsApp." }
+    - { time: "Dez", text: "Prestação de contas feita às pressas." }
+  after:
+    - { time: "Jan", text: "Inscrição online com confirmação automática." }
+    - { time: "Fev", text: "Turmas montadas pelo sistema, sem duplicados." }
+    - { time: "Mar", text: "Mural de avisos no site e lembretes para os alunos." }
+    - { time: "Dez", text: "Página de transparência sempre atualizada." }
+  chat:
+    - { from: cliente, text: "Inscrição: Ana Souza · Turma Noite" }
+    - { from: sistema, text: "Inscrição confirmada · número 0147" }
+    - { from: bot, text: "Bem-vinda! As aulas começam em 3 de março, às 19h." }
+    - { from: sistema, text: "Novo aviso no mural: simulado no sábado" }
+  gains:
+    - { value: 1, label: "lugar para inscrições, turmas e avisos" }
+    - { value: 0, label: "planilhas duplicadas" }
+    - { value: 100, suffix: "%", label: "das contas à vista" }
+
+- id: cardapio-digital
+  persona: Marcos, dono de uma pizzaria de bairro
+  channel: WhatsApp
+  before:
+    - { time: "18:30", text: "O WhatsApp explode com 40 conversas pedindo o cardápio em foto." }
+    - { time: "19:15", text: "Anota pedido no papel; metade sem endereço completo." }
+    - { time: "20:00", text: "Uma pizza sai errada: o cliente tinha pedido sem cebola." }
+    - { time: "22:30", text: "Soma o caixa da noite e não fecha." }
+  after:
+    - { time: "18:30", text: "O cliente abre o link e monta o pedido sozinho." }
+    - { time: "19:15", text: "O pedido chega completo: itens, adicionais, endereço e pagamento." }
+    - { time: "20:00", text: "A cozinha vê o pedido na tela, com as observações em destaque." }
+    - { time: "22:30", text: "O relatório da noite está pronto: pedidos, total e mais vendidos." }
+  chat:
+    - { from: cliente, text: "Oi! Quero pedir" }
+    - { from: bot, text: "Oi! Monte seu pedido por aqui: pizzaria.exemplo/cardapio 🍕" }
+    - { from: sistema, text: "Pedido #42 · 1 Calabresa G (sem cebola) + 1 Guaraná" }
+    - { from: sistema, text: "Enviado para a cozinha · entrega em 40 min" }
+    - { from: equipe, text: "Seu pedido saiu para entrega! 🛵" }
+  gains:
+    - { value: 2, suffix: "h", label: "por noite respondendo mensagens" }
+    - { value: 0, label: "pedidos anotados no papel" }
+    - { value: 30, suffix: "%", label: "mais pedidos no mesmo tempo" }
+
+- id: agenda-online
+  persona: Bia, dona de um salão de beleza com quatro profissionais
+  channel: WhatsApp
+  before:
+    - { time: "09:00", text: 'Responde 25 mensagens: "tem horário amanhã?"' }
+    - { time: "11:00", text: "Duas clientes marcadas no mesmo horário com a mesma profissional." }
+    - { time: "14:00", text: "Uma cliente esquece e não aparece: horário perdido." }
+    - { time: "19:00", text: "Confere a agenda de papel para o dia seguinte." }
+  after:
+    - { time: "09:00", text: "A cliente escolhe serviço, profissional e horário pelo link." }
+    - { time: "11:00", text: "O sistema não deixa marcar dois no mesmo horário." }
+    - { time: "14:00", text: "Lembrete automático um dia antes: quase ninguém falta." }
+    - { time: "19:00", text: "A agenda de amanhã já está no celular de cada profissional." }
+  chat:
+    - { from: cliente, text: "Quero marcar escova com a Lu" }
+    - { from: bot, text: "A Lu tem horário amanhã às 10h, 14h ou 16h30. Qual prefere?" }
+    - { from: cliente, text: "14h" }
+    - { from: sistema, text: "Agendado · Escova com Lu · amanhã 14h" }
+    - { from: bot, text: "Lembrete: sua escova é amanhã às 14h. Responda 1 para confirmar." }
+  gains:
+    - { value: 70, suffix: "%", label: "menos faltas" }
+    - { value: 0, label: "horários duplicados" }
+    - { value: 1, suffix: "h", label: "por dia longe do WhatsApp" }
+
+- id: fidelidade
+  persona: Joana, dona de uma cafeteria
+  channel: WhatsApp
+  before:
+    - { time: "08:00", text: "Cartão de papel com carimbo: o cliente perde ou esquece." }
+    - { time: "12:00", text: "Não sabe quem são os clientes que vêm todo dia." }
+    - { time: "16:00", text: "Movimento cai à tarde e não há como chamar ninguém." }
+    - { time: "20:00", text: "Cliente fiel some e ela nem percebe." }
+  after:
+    - { time: "08:00", text: "O cliente informa o celular no caixa e ganha pontos na hora." }
+    - { time: "12:00", text: "O painel mostra os clientes mais fiéis do mês." }
+    - { time: "16:00", text: "Manda uma promoção da tarde para quem costuma vir nesse horário." }
+    - { time: "20:00", text: "Quem sumiu há 30 dias recebe um convite com café grátis." }
+  chat:
+    - { from: sistema, text: "+10 pontos · compra de R$ 22,00" }
+    - { from: bot, text: "Você tem 90 pontos! Faltam 10 para um café grátis ☕" }
+    - { from: sistema, text: "Recompensa liberada: café grátis" }
+    - { from: bot, text: "Saudade de você! Seu próximo café é por nossa conta." }
+  gains:
+    - { value: 25, suffix: "%", label: "mais clientes que voltam" }
+    - { value: 0, label: "cartões de papel perdidos" }
+    - { value: 1, label: "lista dos melhores clientes" }
+
+- id: cobranca-automatica
+  persona: Roberto, dono de uma escola de idiomas
+  channel: WhatsApp
+  before:
+    - { time: "Dia 1", text: "Gera os boletos da mensalidade um a um." }
+    - { time: "Dia 10", text: "Liga para cada aluno atrasado, constrangido." }
+    - { time: "Dia 15", text: "Confere no banco quem pagou e marca na planilha." }
+    - { time: "Dia 30", text: "Descobre que perdeu a conta de quem deve." }
+  after:
+    - { time: "Dia 1", text: "As cobranças saem sozinhas, com link de Pix." }
+    - { time: "Dia 10", text: "Lembrete gentil automático para quem não pagou." }
+    - { time: "Dia 15", text: "O pagamento entra e a baixa é automática." }
+    - { time: "Dia 30", text: "O relatório mostra quem está em dia e quem não está." }
+  chat:
+    - {
+        from: bot,
+        text: "Oi, Pedro! Sua mensalidade de março (R$ 320) vence dia 10. Pix: copie o código abaixo.",
+      }
+    - { from: sistema, text: "Pix copia e cola enviado" }
+    - { from: sistema, text: "Pagamento recebido · R$ 320,00" }
+    - { from: bot, text: "Pagamento confirmado. Obrigado! 🙌" }
+  gains:
+    - { value: 40, suffix: "%", label: "menos inadimplência" }
+    - { value: 0, label: "ligações de cobrança" }
+    - { value: 3, suffix: "h", label: "por mês conferindo pagamentos" }
+
+- id: orcamento-automatico
+  persona: Henrique, vendedor de uma serralheria
+  channel: Site
+  before:
+    - { time: "09:00", text: "Recebe pedido de orçamento por telefone, sem medidas." }
+    - { time: "11:00", text: "Calcula material e mão de obra numa planilha velha." }
+    - { time: "15:00", text: "Monta o PDF no Word e envia dois dias depois." }
+    - { time: "17:00", text: "O cliente já fechou com outro." }
+  after:
+    - { time: "09:00", text: "O cliente preenche medidas e acabamento no site." }
+    - { time: "09:01", text: "O preço sai calculado com as regras da empresa." }
+    - { time: "09:02", text: "A proposta em PDF chega no e-mail do cliente." }
+    - { time: "10:00", text: "Henrique liga só para fechar, com a proposta na mão." }
+  chat:
+    - { from: cliente, text: "Portão basculante · 3,0 × 2,2 m · pintura preta" }
+    - { from: sistema, text: "Orçamento calculado: R$ 4.870,00" }
+    - { from: sistema, text: "Proposta PDF enviada por e-mail" }
+    - { from: bot, text: "Henrique foi avisado e entra em contato hoje." }
+    - { from: equipe, text: "Oi! Vi sua proposta. Posso agendar a medição?" }
+  gains:
+    - { value: 2, suffix: " min", label: "da pergunta à proposta" }
+    - { value: 0, label: "orçamentos montados no Word" }
+    - { value: 2, suffix: "×", label: "mais propostas por dia" }
+
+- id: estoque-pedidos
+  persona: Sônia, gerente de uma loja de cosméticos
+  channel: Painel
+  before:
+    - { time: "08:00", text: "Conta prateleira por prateleira para saber o que acabou." }
+    - { time: "12:00", text: "Vende online um produto que já não existe na loja." }
+    - { time: "16:00", text: "Pedido ao fornecedor sai atrasado." }
+    - { time: "19:00", text: "Pedidos de três canais em três telas diferentes." }
+  after:
+    - { time: "08:00", text: "O painel mostra o estoque de tudo, em tempo real." }
+    - { time: "12:00", text: "Vendeu em qualquer canal, o estoque baixa em todos." }
+    - { time: "16:00", text: "Alerta de estoque baixo antes de acabar." }
+    - { time: "19:00", text: "Todos os pedidos numa tela só." }
+  chat:
+    - { from: sistema, text: "Venda na loja física · Sérum Vitamina C" }
+    - { from: sistema, text: "Estoque: 3 unidades (abaixo do mínimo)" }
+    - { from: bot, text: "Sugestão: pedir 24 unidades ao fornecedor" }
+    - { from: equipe, text: "Pedido ao fornecedor enviado." }
+  gains:
+    - { value: 0, label: "vendas de produto em falta" }
+    - { value: 1, label: "tela para todos os pedidos" }
+    - { value: 5, suffix: "h", label: "por semana contando estoque" }
+
+- id: assistente-whatsapp-ia
+  persona: Tiago, dono de uma loja de suplementos
+  channel: WhatsApp
+  before:
+    - { time: "07:00", text: "Acorda com 15 perguntas sobre sabor, dose e frete." }
+    - { time: "13:00", text: "Responde a mesma dúvida pela décima vez no dia." }
+    - { time: "22:00", text: "Cliente pergunta à noite e compra no concorrente." }
+    - { time: "Dom", text: "Passa o domingo no celular." }
+  after:
+    - { time: "07:00", text: "O assistente já respondeu tudo durante a noite." }
+    - { time: "13:00", text: "Dúvidas comuns são resolvidas com as informações da loja." }
+    - { time: "22:00", text: "O cliente recebe a resposta e o link para comprar." }
+    - { time: "Dom", text: "Só chegam ao Tiago os casos que precisam dele." }
+  chat:
+    - { from: cliente, text: "O whey de chocolate tem lactose?" }
+    - {
+        from: bot,
+        text: "O Whey Iso Chocolate é zero lactose. Quer o link? Frete grátis acima de R$ 199.",
+      }
+    - { from: cliente, text: "Quero. E posso tomar à noite?" }
+    - {
+        from: bot,
+        text: "Essa é uma dúvida de orientação. Vou passar para o Tiago responder, tudo bem?",
+      }
+    - { from: sistema, text: "Conversa encaminhada para a equipe" }
+  gains:
+    - { value: 24, suffix: "h", label: "respondendo clientes" }
+    - { value: 70, suffix: "%", label: "das dúvidas sem precisar de gente" }
+    - { value: 0, label: "domingos no celular" }
+
+- id: instagram-automatico
+  persona: Lia, dona de uma marca de roupas que vende pelo Instagram
+  channel: Instagram
+  before:
+    - { time: "10:00", text: 'Posta um reels; em uma hora, 300 comentários: "preço?"' }
+    - { time: "11:00", text: "Responde um por um no direct, e não dá conta." }
+    - { time: "15:00", text: "Metade dos interessados desiste esperando." }
+    - { time: "23:00", text: "Ainda respondendo mensagens." }
+  after:
+    - { time: "10:00", text: 'Quem comenta "QUERO" recebe o link no direct, na hora.' }
+    - { time: "11:00", text: "O contato fica salvo para a próxima coleção." }
+    - { time: "15:00", text: "Lia vê quantos cliques e vendas o post gerou." }
+    - { time: "23:00", text: "A automação continua respondendo sozinha." }
+  chat:
+    - { from: cliente, text: "Comentou: QUERO" }
+    - { from: bot, text: "Oi! Aqui está o link da coleção nova, com 10% no primeiro pedido 👇" }
+    - { from: sistema, text: "Link enviado · contato salvo" }
+    - { from: cliente, text: "Tem no tamanho M?" }
+    - { from: equipe, text: "Tem sim! Separei um M para você." }
+  gains:
+    - { value: 2, suffix: " s", label: "para responder cada comentário" }
+    - { value: 300, label: "respostas sem digitar nada" }
+    - { value: 0, label: "interessados esquecidos" }
+
+- id: chatbot-qualificacao
+  persona: André, gerente de vendas de uma empresa de energia solar
+  channel: WhatsApp
+  before:
+    - { time: "09:00", text: "O time liga para 40 contatos; 30 só queriam saber o preço." }
+    - { time: "12:00", text: "Lead bom espera porque o vendedor está ocupado com curiosos." }
+    - { time: "15:00", text: "Ninguém sabe de onde vêm os melhores clientes." }
+    - { time: "18:00", text: "Metade dos leads nunca recebeu retorno." }
+  after:
+    - { time: "09:00", text: "O robô pergunta conta de luz, cidade e tipo de imóvel." }
+    - { time: "12:00", text: "Lead quente vai direto para o vendedor certo." }
+    - { time: "15:00", text: "O relatório mostra qual anúncio traz os melhores clientes." }
+    - { time: "18:00", text: "Lead frio recebe conteúdo até estar pronto." }
+  chat:
+    - { from: bot, text: "Oi! Quanto vem sua conta de luz por mês?" }
+    - { from: cliente, text: "Uns R$ 600" }
+    - { from: bot, text: "E o imóvel é casa, comércio ou indústria?" }
+    - { from: cliente, text: "Comércio" }
+    - { from: sistema, text: "Lead quente · enviado ao vendedor Marcos" }
+  gains:
+    - { value: 3, suffix: "×", label: "mais tempo com quem vai comprar" }
+    - { value: 100, suffix: "%", label: "dos leads com resposta" }
+    - { value: 1, label: "relatório de origem dos clientes" }
+
+- id: automacao-tarefas
+  persona: Cris, assistente de operações de uma agência
+  channel: Painel
+  before:
+    - { time: "08:00", text: "Copia os leads do formulário para a planilha." }
+    - { time: "10:00", text: "Cola os mesmos dados no CRM e manda e-mail de boas-vindas." }
+    - { time: "14:00", text: "Monta o relatório semanal juntando três fontes." }
+    - { time: "17:00", text: "Erra uma linha e descobre só no outro dia." }
+  after:
+    - { time: "08:00", text: "Cada lead entra sozinho na planilha e no CRM." }
+    - { time: "10:00", text: "O e-mail de boas-vindas sai no mesmo minuto." }
+    - { time: "14:00", text: "O relatório chega pronto toda segunda às 8h." }
+    - { time: "17:00", text: "Se algo falhar, chega um aviso com o motivo." }
+  chat:
+    - { from: sistema, text: "Gatilho: novo formulário recebido" }
+    - { from: bot, text: "Lead salvo na planilha e no CRM" }
+    - { from: sistema, text: "E-mail de boas-vindas enviado" }
+    - { from: sistema, text: "Aviso no WhatsApp do time comercial" }
+    - { from: bot, text: "Fluxo concluído em 4 segundos" }
+  gains:
+    - { value: 8, suffix: "h", label: "por semana devolvidas" }
+    - { value: 0, label: "erros de copiar e colar" }
+    - { value: 24, suffix: "h", label: "rodando sem ninguém" }
+
+- id: carrinho-abandonado
+  persona: Felipe, dono de uma loja online de tênis
+  channel: WhatsApp
+  before:
+    - { time: "10:00", text: "70 pessoas colocaram produtos no carrinho ontem." }
+    - { time: "10:01", text: "Só 20 compraram. As outras 50 sumiram." }
+    - { time: "15:00", text: "Não sabe quem eram nem por que desistiram." }
+    - { time: "20:00", text: "Gasta mais com anúncio para trazer gente nova." }
+  after:
+    - { time: "10:00", text: "Quem desistiu recebe um lembrete uma hora depois." }
+    - { time: "13:00", text: "No dia seguinte, um cupom para fechar a compra." }
+    - { time: "15:00", text: "O relatório mostra quantas vendas voltaram." }
+    - { time: "20:00", text: "Vende mais sem gastar mais com anúncio." }
+  chat:
+    - { from: bot, text: "Oi, Camila! Seu Tênis Runner 38 ainda está no carrinho 👟" }
+    - { from: cliente, text: "Achei o frete caro" }
+    - { from: bot, text: "Hoje tem frete grátis com o cupom VOLTA. Vale até meia-noite." }
+    - { from: sistema, text: "Compra concluída · cupom VOLTA" }
+  gains:
+    - { value: 15, suffix: "%", label: "dos carrinhos recuperados" }
+    - { value: 0, prefix: "R$ ", label: "a mais em anúncios" }
+    - { value: 1, label: "relatório de vendas recuperadas" }
+
+- id: pesquisa-satisfacao
+  persona: Gustavo, dono de uma clínica de fisioterapia
+  channel: WhatsApp
+  before:
+    - { time: "Seg", text: "Não sabe se os pacientes estão satisfeitos." }
+    - { time: "Qua", text: "Descobre uma avaliação ruim no Google, sem chance de resolver." }
+    - { time: "Sex", text: "Paciente para de vir e ninguém pergunta por quê." }
+    - { time: "Mês", text: "Poucas avaliações boas, apesar de muitos pacientes felizes." }
+  after:
+    - { time: "Seg", text: "Após cada sessão, o paciente dá uma nota com um toque." }
+    - { time: "Qua", text: "Nota baixa gera alerta e Gustavo liga no mesmo dia." }
+    - { time: "Sex", text: "O painel mostra a nota de cada profissional." }
+    - { time: "Mês", text: "Quem deu nota alta recebe o link para avaliar no Google." }
+  chat:
+    - { from: bot, text: "Oi, Renata! De 1 a 5, como foi sua sessão hoje?" }
+    - { from: cliente, text: "5" }
+    - { from: bot, text: "Que bom! Pode deixar uma avaliação no Google? Leva 1 minuto 🙏" }
+    - { from: sistema, text: "Nota 5 registrada · link do Google enviado" }
+  gains:
+    - { value: 4, suffix: "×", label: "mais avaliações no Google" }
+    - { value: 1, suffix: " dia", label: "para resolver uma nota baixa" }
+    - { value: 100, suffix: "%", label: "dos atendimentos avaliados" }
+
+- id: sistema-administrativo
+  persona: Eduardo, diretor de uma empresa de manutenção predial
+  channel: Painel
+  before:
+    - { time: "08:00", text: "Procura o contrato de um cliente em três pastas e dois e-mails." }
+    - { time: "10:00", text: "Uma compra espera aprovação porque o gerente está na rua." }
+    - { time: "14:00", text: "Duas planilhas de clientes com dados diferentes." }
+    - { time: "18:00", text: "Monta o relatório do mês copiando de tudo quanto é lugar." }
+  after:
+    - { time: "08:00", text: "Busca o cliente e vê contrato, histórico e pendências numa tela." }
+    - { time: "10:00", text: "O gerente aprova a compra pelo celular, com um toque." }
+    - { time: "14:00", text: "Um cadastro só, com cada alteração registrada." }
+    - { time: "18:00", text: "O relatório do mês sai pronto, com um clique." }
+  chat:
+    - { from: sistema, text: "Solicitação de compra #88 · R$ 2.340" }
+    - { from: bot, text: "Aguardando aprovação do gerente Paulo" }
+    - { from: equipe, text: "Aprovado." }
+    - { from: sistema, text: "Compra aprovada · financeiro avisado" }
+    - { from: sistema, text: "Histórico: aprovado por Paulo às 10:12" }
+  gains:
+    - { value: 1, label: "lugar com toda a empresa" }
+    - { value: 0, label: "planilhas paralelas" }
+    - { value: 6, suffix: "h", label: "por semana procurando informação" }
+
+- id: landing-page
+  persona: Camila, dona de um estúdio de pilates
+  channel: Site
+  before:
+    - { time: "Seg", text: "Paga anúncio que leva para o perfil do Instagram." }
+    - { time: "Ter", text: "As pessoas olham, não acham o preço e vão embora." }
+    - { time: "Qua", text: "Não sabe quantos contatos o anúncio trouxe." }
+    - { time: "Sex", text: "Desliga o anúncio achando que não funciona." }
+  after:
+    - { time: "Seg", text: "O anúncio leva para uma página com oferta, fotos e aula experimental." }
+    - { time: "Ter", text: "O visitante agenda a aula pelo WhatsApp em um toque." }
+    - { time: "Qua", text: "O painel mostra visitas, cliques e contatos do anúncio." }
+    - { time: "Sex", text: "Camila aumenta o anúncio que dá mais retorno." }
+  chat:
+    - { from: cliente, text: "Clicou em: Quero minha aula experimental" }
+    - { from: bot, text: "Oi! Que bom. Prefere manhã ou noite?" }
+    - { from: cliente, text: "Noite" }
+    - { from: sistema, text: "Contato salvo · origem: anúncio Instagram" }
+    - { from: equipe, text: "Reservei quinta às 19h para você 😊" }
+  gains:
+    - { value: 2, suffix: " s", label: "para a página abrir no celular" }
+    - { value: 3, suffix: "×", label: "mais contatos com o mesmo anúncio" }
+    - { value: 100, suffix: "%", label: "dos contatos com origem medida" }
+
+- id: api-sob-medida
+  persona: Renato, gerente de TI de uma distribuidora de autopeças
+  channel: Painel
+  before:
+    - { time: "08:00", text: "Três parceiros pedem a tabela de preços por e-mail." }
+    - { time: "11:00", text: "Exporta planilha, manda, e ela já está desatualizada à tarde." }
+    - { time: "14:00", text: "Um parceiro novo quer integrar e começa tudo do zero." }
+    - { time: "17:00", text: "Ninguém sabe quem consultou o quê." }
+  after:
+    - { time: "08:00", text: "Os parceiros consultam preço e estoque pela API, sozinhos." }
+    - { time: "11:00", text: "Os dados estão sempre atualizados, direto do sistema." }
+    - { time: "14:00", text: "O parceiro novo lê a documentação e integra em dias." }
+    - { time: "17:00", text: "Cada chamada fica registrada, com limite por chave." }
+  chat:
+    - { from: cliente, text: "GET /estoque?sku=FR-2231" }
+    - { from: bot, text: "200 OK · { disponivel: 48, preco: 129.90 }" }
+    - { from: sistema, text: "Chamada registrada · parceiro: AutoSul" }
+    - { from: cliente, text: "POST /pedidos" }
+    - { from: sistema, text: "Pedido criado no ERP · #55120" }
+  gains:
+    - { value: 0, label: "planilhas por e-mail" }
+    - { value: 24, suffix: "h", label: "dados disponíveis aos parceiros" }
+    - { value: 1, label: "porta segura para todos os sistemas" }
+
+- id: fluxo-de-caixa
+  persona: Patrícia, dona de uma loja de móveis
+  channel: Painel
+  before:
+    - { time: "Seg", text: "Anota contas num caderno e boletos na gaveta." }
+    - { time: "Qua", text: "Esquece um boleto e paga multa." }
+    - { time: "Sex", text: "Não sabe se pode fazer a compra grande do mês." }
+    - { time: "Dia 28", text: "Descobre que o caixa não fecha." }
+  after:
+    - { time: "Seg", text: "Todas as contas num painel, com vencimento." }
+    - { time: "Qua", text: "Lembrete chega três dias antes de cada boleto." }
+    - { time: "Sex", text: "A previsão mostra o saldo do mês que vem antes da compra." }
+    - { time: "Dia 28", text: "Alerta avisou com duas semanas de antecedência." }
+  chat:
+    - { from: sistema, text: "Saldo hoje: R$ 18.400" }
+    - { from: bot, text: "Previsão para dia 30: R$ 3.100 (atenção)" }
+    - { from: sistema, text: "Boleto do fornecedor vence em 3 dias · R$ 6.800" }
+    - { from: equipe, text: "Vou adiar a compra para o mês que vem." }
+  gains:
+    - { value: 30, suffix: " dias", label: "de saldo previsto à frente" }
+    - { value: 0, prefix: "R$ ", label: "em multas por esquecimento" }
+    - { value: 1, label: "painel em vez do caderno" }
+
+- id: ordem-de-servico
+  persona: Leandro, dono de uma empresa de ar-condicionado
+  channel: WhatsApp
+  before:
+    - { time: "07:30", text: "Distribui as ordens em papel na saída dos técnicos." }
+    - { time: "11:00", text: "Cliente liga perguntando se o técnico já está chegando." }
+    - { time: "16:00", text: "Uma ordem volta sem assinatura e sem foto do serviço." }
+    - { time: "18:30", text: "Digita as ordens do dia no computador." }
+  after:
+    - { time: "07:30", text: "Cada técnico abre as ordens do dia no celular, com endereço e rota." }
+    - { time: "11:00", text: "O cliente recebe: o técnico está a caminho." }
+    - { time: "16:00", text: "Fotos, checklist e assinatura ficam salvos na ordem." }
+    - { time: "18:30", text: "O relatório do dia já está pronto." }
+  chat:
+    - { from: sistema, text: "OS #712 · Limpeza split 12.000 BTU" }
+    - { from: bot, text: "Olá! O técnico Bruno está a caminho. Chegada prevista: 14h20." }
+    - { from: sistema, text: "Checklist concluído · 3 fotos anexadas" }
+    - { from: cliente, text: "Assinou a ordem de serviço" }
+    - { from: bot, text: "Serviço concluído! Avalie o atendimento de 1 a 5." }
+  gains:
+    - { value: 0, label: "ordens perdidas em papel" }
+    - { value: 2, suffix: "h", label: "por dia sem digitar ordens" }
+    - { value: 100, suffix: "%", label: "dos serviços com foto e assinatura" }
+
+- id: escala-equipe
+  persona: Vânia, gerente de um restaurante com 18 funcionários
+  channel: WhatsApp
+  before:
+    - { time: "Dom", text: "Passa a noite montando a escala da semana numa planilha." }
+    - { time: "Seg", text: "Manda print da escala no grupo; metade não vê." }
+    - { time: "Qua", text: "Três pedidos de troca chegam no privado." }
+    - { time: "Fim do mês", text: "Soma horas extras na calculadora." }
+  after:
+    - { time: "Dom", text: "A escala sai em minutos, a partir de um modelo." }
+    - { time: "Seg", text: "Cada um vê seus turnos no celular." }
+    - { time: "Qua", text: "Trocas são pedidas e aprovadas pelo app." }
+    - { time: "Fim do mês", text: "As horas já estão somadas para a folha." }
+  chat:
+    - { from: cliente, text: "Pedido de troca: sábado noite → domingo almoço" }
+    - { from: bot, text: "Ana aceitou cobrir o sábado. Aguardando a gerente." }
+    - { from: equipe, text: "Aprovado." }
+    - { from: sistema, text: "Escala atualizada e avisada à equipe" }
+  gains:
+    - { value: 3, suffix: "h", label: "por semana montando escala" }
+    - { value: 0, label: "trocas perdidas no grupo" }
+    - { value: 1, label: "lugar com turnos e horas" }
+
+- id: rastreio-entregas
+  persona: Otávio, dono de uma distribuidora de bebidas
+  channel: WhatsApp
+  before:
+    - { time: "09:00", text: "O entregador sai com 20 notas e monta a rota de cabeça." }
+    - { time: "11:00", text: 'O telefone não para: "cadê meu pedido?"' }
+    - { time: "15:00", text: "Cliente diz que não recebeu; não há comprovante." }
+    - { time: "18:00", text: "Ninguém sabe quantas entregas foram feitas." }
+  after:
+    - { time: "09:00", text: "O app organiza a rota na melhor ordem." }
+    - { time: "11:00", text: "Cada cliente recebe o link de acompanhamento." }
+    - { time: "15:00", text: "A entrega tem foto, horário e quem recebeu." }
+    - { time: "18:00", text: "O painel mostra entregas feitas e pendentes." }
+  chat:
+    - { from: bot, text: "Seu pedido saiu para entrega 🚚 Acompanhe: entrega.exemplo/7731" }
+    - { from: sistema, text: "Entregador a 2 paradas de você" }
+    - { from: sistema, text: "Entregue às 14:32 · recebido por Carlos · foto anexada" }
+    - { from: cliente, text: "Recebi, obrigado!" }
+  gains:
+    - { value: 80, suffix: "%", label: "menos ligações de cliente" }
+    - { value: 100, suffix: "%", label: "das entregas com comprovante" }
+    - { value: 1, suffix: "h", label: "a menos de rota por dia" }

@@ -1,0 +1,99 @@
+---
+/** Ícones de traço para cada peça da trajetória (desenhados aqui, sem biblioteca). */
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<svg viewBox="0 0 96 96" class="glyph h-20 w-20 md:h-24 md:w-24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {
+    id === "forma" && (
+      <g class="stroke-concrete">
+        <path d="M30 14h36c-4 10-6 14-1 24 9 16 9 30 1 44H30c-8-14-8-28 1-44 5-10 3-14-1-24Z" />
+        <path d="M30 14h36" class="stroke-accent-soft" />
+        <path d="M36 82h24" />
+      </g>
+    )
+  }
+  {
+    id === "balcao" && (
+      <g class="stroke-concrete">
+        <path d="M14 36h68v46H14z" />
+        <path d="M10 36l8-18h60l8 18" />
+        <path d="M14 36c0 6 6 8 9 8s9-2 9-8c0 6 6 8 8 8s9-2 9-8c0 6 6 8 9 8s8-2 8-8c0 6 6 8 9 8s8-2 8-8" class="stroke-accent-soft" />
+        <path d="M40 82V60h16v22" />
+      </g>
+    )
+  }
+  {
+    id === "avionica" && (
+      <g class="stroke-concrete">
+        <path d="M48 12c4 0 6 6 6 14v12l28 16v8l-28-8v16l8 6v6l-14-4-14 4v-6l8-6V54l-28 8v-8l28-16V26c0-8 2-14 6-14Z" />
+        <circle cx="48" cy="44" r="3" class="stroke-accent-soft" />
+      </g>
+    )
+  }
+  {
+    id === "circuitos" && (
+      <g class="stroke-concrete">
+        <rect x="28" y="28" width="40" height="40" rx="4" />
+        <rect x="38" y="38" width="20" height="20" rx="2" class="stroke-accent-soft" />
+        <path d="M36 28V16M48 28V16M60 28V16M36 80V68M48 80V68M60 80V68M28 36H16M28 48H16M28 60H16M80 36H68M80 48H68M80 60H68" />
+      </g>
+    )
+  }
+  {
+    id === "codigo" && (
+      <g class="stroke-concrete">
+        <rect x="12" y="18" width="72" height="60" rx="6" />
+        <path d="M12 30h72" />
+        <path d="M38 46l-8 8 8 8M58 46l8 8-8 8" class="stroke-accent-soft" />
+        <path d="M51 42l-6 24" />
+      </g>
+    )
+  }
+  {
+    id === "sistemas" && (
+      <g class="stroke-concrete">
+        <circle cx="48" cy="20" r="6" />
+        <circle cx="20" cy="70" r="6" />
+        <circle cx="76" cy="70" r="6" />
+        <circle cx="48" cy="52" r="8" class="stroke-accent-soft" />
+        <path d="M48 26v18M42 57 25 66M54 57l17 9M26 70h44" />
+      </g>
+    )
+  }
+  {
+    id === "nuvem" && (
+      <g class="stroke-concrete">
+        <path d="M28 70h44a14 14 0 0 0 0-28 20 20 0 0 0-38-6 16 16 0 0 0-6 34Z" />
+        <path d="M40 56l6 6 12-14" class="stroke-accent-soft" />
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .glyph path,
+  .glyph rect,
+  .glyph circle {
+    stroke-dasharray: 400;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  :global(html[data-motion="full"]) :global(.group:hover) .glyph path,
+  :global(html[data-motion="full"]) :global(.group:hover) .glyph rect,
+  :global(html[data-motion="full"]) :global(.group:hover) .glyph circle {
+    animation: redraw 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes redraw {
+    from {
+      stroke-dashoffset: 400;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

@@ -1,0 +1,26 @@
+# Rascunho: aguarda revisão do proprietário (e permissão da ONG para divulgar).
+- id: menino-do-vaso
+  order: 1
+  name: Menino do Vaso
+  kind: Negócio próprio
+  since: "2018"
+  stage: no_ar
+  summary: Vasos de cimento feitos à mão, da forma à loja online.
+  story:
+    - Comecei com uma forma, no ensino médio.
+    - Vendi na garagem de casa, em feiras e entregando na porta.
+    - Criei o e-commerce e o catálogo para vender mais.
+    - No começo eu fabricava; hoje meu pai cuida da fabricação e eu toco, em paralelo, comercial, marketing e entregas.
+  url: https://meninodovaso.com.br
+  urlLabel: meninodovaso.com.br
+  status: draft
+- id: ong-fenix
+  order: 2
+  name: ONG Fênix
+  kind: Impacto social
+  stage: em_construcao
+  summary: Cursinho pré-vestibular e de concursos gratuito em São Carlos, desde 2001.
+  story:
+    - Estou construindo uma proposta de site e sistema para a ONG.
+    - Inscrições, turmas, mural e transparência num lugar só.
+  status: draft

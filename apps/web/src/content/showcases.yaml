@@ -1,0 +1,150 @@
+# Páginas de projeto: explicação geral + uma legenda por tela.
+# `id` = id do projeto em repos.yaml. `file` = nome do arquivo em src/assets/projetos/<id>/.
+# Prints tirados nesta máquina em 2026-11-28, só de páginas públicas, sem login.
+# Rascunho: o proprietário revisa os textos.
+
+- id: vida-acolhimento
+  intro: Uma plataforma de acolhimento emocional gratuita, que conecta quem precisa ser ouvido a voluntários treinados, com anonimato por padrão.
+  highlights:
+    - Conversa anônima com voluntários, em fila com posição e tempo estimado
+    - Classificação de risco e comunidades temáticas
+    - Backend em Supabase Edge Functions
+    - Emergência sempre à vista (CVV 188, SAMU 192)
+  shots:
+    - file: 01-inicio.jpg
+      title: Início
+      caption: Uma mensagem direta de acolhimento e dois caminhos claros, conversar agora ou ser voluntário. Tudo gratuito, privado e no ritmo de cada pessoa.
+    - file: 02-conversa.jpg
+      title: A conversa
+      caption: Prévia de como é falar com um voluntário. O foco é escutar, sem julgamento e sem pressa.
+    - file: 03-como-funciona.jpg
+      title: Como funciona
+      caption: Cinco passos, da criação da conta ao pós-conversa, explicados sem jargão para quem chega fragilizado.
+    - file: 04-sobre.jpg
+      title: Sobre
+      caption: Propósito e valores (empatia, anonimato e cuidado) e um limite honesto, a plataforma não substitui serviço de saúde.
+    - file: 05-seguranca.jpg
+      title: Segurança e privacidade
+      caption: Ninguém precisa informar nome real, os voluntários são orientados, há denúncia em poucos cliques e contatos de emergência.
+    - file: 06-cadastro.jpg
+      title: Criar conta
+      caption: O nome completo fica privado; nos grupos aparece só o apelido público. Privacidade pensada desde o formulário.
+    - file: 07-entrar.jpg
+      title: Entrar
+      caption: Acesso simples, com o lembrete de emergência presente em todas as telas.
+
+- id: cloudscale-saas
+  intro: Um assistente corporativo que responde perguntas sobre manuais, planos, FAQs, LGPD e APIs, sempre com base nos documentos da empresa e citando as fontes.
+  highlights:
+    - RAG com busca por similaridade (FAISS)
+    - Modelo de linguagem da Cohere
+    - Mais de 8 formatos de documento
+    - Área administrativa para reindexar a base
+  shots:
+    - file: 01-assistente.jpg
+      title: O assistente
+      caption: À esquerda, o status da conexão com o modelo e da base vetorial; ao centro, o chat que responde só com o que está nos documentos carregados.
+
+- id: menino-do-vaso-loja
+  intro: A loja online do meu próprio negócio. Ela leva os vasos que antes eram vendidos na garagem e em feiras para qualquer pessoa da cidade, com catálogo, carrinho e entrega.
+  highlights:
+    - Catálogo com coleções, filtros e busca
+    - Página de produto com parcelamento, carrinho e pedido pelo WhatsApp
+    - Consulta de entrega por CEP, com taxa por região
+    - Versão pensada primeiro para o celular
+  shots:
+    - file: 01-inicio.jpg
+      title: Início
+      caption: Vitrine com os vasos em destaque, benefícios da compra (Pix, cartão, troca fácil, entrega) e cupom de boas-vindas.
+    - file: 02-colecoes.jpg
+      title: Coleções
+      caption: Os vasos organizados por tamanho e tipo, de bacias a vasos extragrandes, com acesso direto a cada coleção.
+    - file: 03-catalogo.jpg
+      title: Catálogo
+      caption: Todos os produtos com filtros por categoria e preço, ordenação e compra direto do card.
+    - file: 04-produto.jpg
+      title: Página do produto
+      caption: Fotos, preço, parcelamento, disponibilidade, comprar agora, carrinho, pedir pelo WhatsApp e consulta de entrega no mesmo lugar.
+    - file: 05-entregas.jpg
+      title: Entregas
+      caption: Retirada no local ou entrega, com consulta por CEP e tabela de taxas por região da cidade.
+    - file: 06-sobre.jpg
+      title: Sobre
+      caption: A história do negócio, de uma forma de cimento em 2018 a mais de 50 modelos, contada na própria loja.
+    - file: 07-celular.jpg
+      title: No celular
+      caption: Navegação inferior, busca e vitrine adaptadas para quem compra pelo telefone.
+
+- id: cpf-invisivel
+  role: Liderei o projeto (Transforme-se · Serasa Experian)
+  intro: Renda Visível propõe tornar visível a renda de quem trabalha na informalidade, para abrir caminho ao crédito com um score alternativo.
+  highlights:
+    - Score alternativo a partir da regularidade financeira
+    - Quiz "Seu CPF é invisível?"
+    - Cursos e gamificação com pontos
+    - Vídeo de apresentação gravado por mim
+  shots:
+    - file: 01-inicio.jpg
+      title: Início
+      caption: A promessa em uma frase, sua renda é real e seu crédito também deveria ser, com dois caminhos, participar ou entender o programa.
+    - file: 02-problema.jpg
+      title: O problema
+      caption: Dados e gráficos que o projeto usa para mostrar quantas pessoas ficam de fora do crédito tradicional.
+    - file: 03-solucao.jpg
+      title: A solução
+      caption: Oito pilares clicáveis, entre eles score alternativo, validação com IA, crédito gradual e dados protegidos.
+    - file: 04-quiz.jpg
+      title: Quiz
+      caption: Cinco perguntas rápidas para a pessoa descobrir se está invisível para o sistema financeiro.
+    - file: 05-aprenda.jpg
+      title: Aprenda, jogue e cresça
+      caption: Cursos de organização financeira e crédito consciente, e uma gamificação em que cada ação aumenta o score interno.
+    - file: 06-video.jpg
+      title: Vídeo
+      caption: Apresentação do programa em vídeo, gravada por mim.
+
+- id: ecos
+  role: Desenvolvedor no time (Transforme-se · Serasa Experian)
+  intro: Projeto integrador em grupo sobre sustentabilidade, com conteúdo interativo, desafios de conhecimento e denúncias ambientais.
+  highlights:
+    - Navegação por temas com visual imersivo
+    - Desafios e progresso gamificado
+    - Gráfico interativo e linha do tempo
+    - Menu de acessibilidade
+  shots:
+    - file: 01-inicio.jpg
+      title: Impactos ambientais
+      caption: Fontes de energia renovável apresentadas em cards, com um botão para desafiar o próprio conhecimento.
+    - file: 02-escassez.jpg
+      title: Escassez e desmatamento
+      caption: Números de impacto em destaque e um desafio interativo para transformar consciência em ação.
+    - file: 03-boas-praticas.jpg
+      title: Boas práticas
+      caption: Pequenas ações do dia a dia, como consumo eficiente, reciclagem e consumo consciente.
+    - file: 04-mudancas-climaticas.jpg
+      title: Mudanças climáticas
+      caption: Os pilares que sustentam a vida, do ar aos oceanos e à biodiversidade.
+    - file: 05-linha-do-tempo.jpg
+      title: Linha do tempo
+      caption: Os marcos da história ambiental, de 1970 até hoje, numa linha vertical animada.
+    - file: 06-contradicoes.jpg
+      title: Contradições
+      caption: Impactos pouco falados, explorados num gráfico interativo de ocupação do solo.
+
+- id: agente-rag-n8n
+  intro: Agentes construídos no n8n durante a Imersão Agentes de IA (Alura + Oracle ONE). Eles leem documentos, guardam o conhecimento numa base vetorial e respondem por chat e pelo Telegram.
+  highlights:
+    - Embeddings e modelo de chat da Cohere
+    - Base vetorial com busca semântica
+    - Consulta a banco MySQL como ferramenta do agente
+    - Memória da conversa
+  shots:
+    - file: 01-ingestao.png
+      title: Ingestão
+      caption: O fluxo busca o documento por HTTP, quebra em partes, gera embeddings e guarda tudo na base vetorial.
+    - file: 02-agente-chat.png
+      title: Agente no chat
+      caption: O agente usa o modelo da Cohere, lembra da conversa e escolhe entre buscar na base vetorial ou consultar o MySQL.
+    - file: 03-agente-telegram.png
+      title: Agente no Telegram
+      caption: O mesmo agente atendendo pelo Telegram, recebendo e respondendo mensagens.

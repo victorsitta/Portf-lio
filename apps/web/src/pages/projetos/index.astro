@@ -1,0 +1,105 @@
+---
+import { getCollection } from "astro:content";
+import PageHero from "../../components/PageHero.astro";
+import RepoCard from "../../features/portfolio/RepoCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { visibleCollection } from "../../lib/content";
+import { githubUser } from "../../lib/site";
+
+const repos = await visibleCollection("repos");
+const products = await visibleCollection("products");
+const stageLabel = {
+  no_ar: "No ar",
+  em_construcao: "Em construção",
+  planejado: "Planejado",
+} as const;
+const withPage = new Set((await getCollection("showcases")).map((s) => s.id));
+const themes = [
+  { key: "ia", label: "IA e dados" },
+  { key: "cloud", label: "Cloud" },
+  { key: "produto", label: "Produtos" },
+  { key: "estudos", label: "Estudos" },
+] as const;
+const withDemo = repos.filter((r) => r.data.demo).length;
+---
+
+<BaseLayout
+  title="Projetos · João Victor Sitta"
+  description="Agentes de IA, infraestrutura na AWS, produtos e estudos, com código aberto no GitHub."
+>
+  <div class="relative z-10">
+    <PageHero eyebrow="Projetos no GitHub">
+      <Fragment slot="title">Código <span class="accent-serif">aberto.</span></Fragment>
+      {repos.length} projetos, {withDemo} com demonstração no ar. De agentes de IA a lojas online.
+    </PageHero>
+
+    <div class="mx-auto max-w-7xl px-6 pb-28 md:px-10">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por tema">
+          <button type="button" data-filter="*" aria-pressed="true" class="rounded-full border border-line-strong px-4 py-2 text-sm transition-colors aria-pressed:border-accent-soft aria-pressed:bg-accent-soft aria-pressed:text-ink-950">Todos</button>
+          {
+            themes.map((t) => (
+              <button type="button" data-filter={t.key} aria-pressed="false" class="rounded-full border border-line-strong px-4 py-2 text-sm transition-colors aria-pressed:border-accent-soft aria-pressed:bg-accent-soft aria-pressed:text-ink-950">
+                {t.label}
+              </button>
+            ))
+          }
+        </div>
+        <a href={`https://github.com/${githubUser}`} class="font-mono text-sm text-fg-muted hover:text-fg">
+          github.com/{githubUser} ↗
+        </a>
+      </div>
+
+      <ul class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {
+          repos.map((r) => (
+            <li data-filter-item={r.data.theme} data-reveal>
+              <RepoCard repo={r} hasPage={withPage.has(r.id)} />
+            </li>
+          ))
+        }
+      </ul>
+
+      {
+        products.length > 0 && (
+          <section class="mt-24" aria-labelledby="negocio-title">
+            <h2 id="negocio-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+              Negócio e <span class="accent-serif">impacto.</span>
+            </h2>
+            <p class="mt-3 max-w-xl text-fg-muted">Além do código: o negócio que eu toco desde 2018 e um projeto social em andamento.</p>
+            <ul class="mt-10 grid gap-4 md:grid-cols-2">
+              {products.map((p) => (
+                <li data-reveal>
+                  <a
+                    href={`/products/${p.id}`}
+                    class="group flex h-full flex-col rounded-[1.75rem] border border-line bg-ink-900 p-7 transition-colors duration-300 hover:border-line-strong md:p-9"
+                    data-spotlight
+                  >
+                    <div class="flex items-center justify-between font-mono text-[11px]">
+                      <span class="text-fg-subtle">{p.data.kind}{p.data.since && ` · desde ${p.data.since}`}</span>
+                      <span class:list={["rounded-full border px-2.5 py-0.5", p.data.stage === "no_ar" ? "border-ok/40 text-ok" : "border-line-strong text-fg-muted"]}>
+                        {stageLabel[p.data.stage]}
+                      </span>
+                    </div>
+                    <h3 class="display mt-8 text-[clamp(2rem,4vw,3rem)]">{p.data.name}</h3>
+                    <p class="mt-3 flex-1 text-fg-muted">{p.data.summary}</p>
+                    <span class="mt-6 inline-flex items-center gap-2 text-sm transition-colors group-hover:text-accent-soft">
+                      Ver a história <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { startMotion } from "../../features/immersive/home-motion";
+  import { bindFilter } from "../../features/portfolio/filter";
+  bindFilter();
+  startMotion("page");
+</script>

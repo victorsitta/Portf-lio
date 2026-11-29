@@ -1,0 +1,250 @@
+---
+/**
+ * "Um dia de...": o mesmo dia sem e com a solução, uma conversa simulada num celular
+ * e ganhos ilustrativos. Tudo fictício e marcado como ilustração.
+ */
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  scenario: CollectionEntry<"scenarios">;
+  solutionName: string;
+}
+
+const { scenario, solutionName } = Astro.props;
+const s = scenario.data;
+const first = s.persona.split(",")[0] ?? s.persona;
+---
+
+<section class="rounded-[2rem] border border-line bg-ink-900 p-6 md:p-10" data-scenario aria-labelledby="cenario-title">
+  <div class="flex flex-wrap items-end justify-between gap-6">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-[0.14em] text-accent-soft">Na prática</p>
+      <h2 id="cenario-title" class="display mt-3 text-[clamp(2rem,4.5vw,3.25rem)]">
+        Um dia de <span class="accent-serif">{first}.</span>
+      </h2>
+      <p class="mt-2 text-fg-muted">{s.persona}</p>
+    </div>
+    <div class="inline-flex rounded-full border border-line-strong bg-ink-950/60 p-1" role="group" aria-label="Comparar o dia">
+      <button type="button" data-mode="before" aria-pressed="false" class="mode-btn rounded-full px-4 py-2 text-sm text-fg-muted transition-colors duration-300 aria-pressed:bg-fail/90 aria-pressed:text-ink-950">
+        Sem a solução
+      </button>
+      <button type="button" data-mode="after" aria-pressed="true" class="mode-btn rounded-full px-4 py-2 text-sm text-fg-muted transition-colors duration-300 aria-pressed:bg-ok aria-pressed:text-ink-950">
+        Com {solutionName.length > 22 ? "a solução" : solutionName}
+      </button>
+    </div>
+  </div>
+
+  <div class="mt-10 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+    <!-- O dia, hora a hora -->
+    <div>
+      {
+        (["before", "after"] as const).map((mode) => (
+          <ol class="day relative space-y-3" data-day={mode} hidden={mode === "before"}>
+            <span aria-hidden="true" class="absolute bottom-3 left-[4.35rem] top-3 w-px bg-line-strong" />
+            {s[mode].map((m, i) => (
+              <li class="day-item relative grid grid-cols-[3.5rem_1.75rem_1fr] items-start gap-2" style={`--i:${i}`}>
+                <span class="pt-1 text-right font-mono text-xs text-fg-subtle">{m.time}</span>
+                <span class="relative z-10 mt-1.5 flex justify-center">
+                  <span class:list={["h-2.5 w-2.5 rounded-full ring-4 ring-ink-900", mode === "before" ? "bg-fail" : "bg-ok"]} />
+                </span>
+                <p class:list={["rounded-2xl border px-4 py-3 text-[15px] leading-snug", mode === "before" ? "border-fail/25 bg-fail/5" : "border-ok/25 bg-ok/5"]}>
+                  {m.text}
+                </p>
+              </li>
+            ))}
+          </ol>
+        ))
+      }
+    </div>
+
+    <!-- Celular simulado -->
+    <div class="mx-auto w-full max-w-[20rem]">
+      <div class="overflow-hidden rounded-[2.25rem] border border-line-strong bg-ink-950 shadow-[0_40px_100px_-40px_rgba(139,92,246,0.5)]">
+        <div class="flex items-center gap-3 border-b border-line bg-ink-850 px-4 py-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-accent-soft/20 font-mono text-[10px] text-accent-soft">
+            {s.channel.slice(0, 2).toUpperCase()}
+          </span>
+          <div class="leading-tight">
+            <p class="text-sm font-medium">{s.channel}</p>
+            <p class="font-mono text-[10px] text-ok" data-chat-status>online</p>
+          </div>
+          <button type="button" data-chat-replay class="ml-auto rounded-full border border-line px-2.5 py-1 font-mono text-[10px] text-fg-muted transition-colors hover:text-fg">
+            ↻ repetir
+          </button>
+        </div>
+        <div class="flex h-[26rem] flex-col gap-2 overflow-y-auto px-3 py-4" data-chat aria-live="polite">
+          {
+            s.chat.map((m) => (
+              <p
+                class:list={[
+                  "chat-msg max-w-[85%] rounded-2xl px-3.5 py-2 text-[13px] leading-snug",
+                  m.from === "cliente" && "self-end rounded-br-md bg-accent-soft/90 text-ink-950",
+                  (m.from === "bot" || m.from === "equipe") && "self-start rounded-bl-md bg-ink-800 text-fg",
+                  m.from === "sistema" && "self-center rounded-full border border-ok/30 bg-ok/10 font-mono text-[10px] text-ok",
+                ]}
+                data-from={m.from}
+              >
+                {m.from === "equipe" && <span class="block font-mono text-[9px] text-accent-soft">equipe</span>}
+                {m.text}
+              </p>
+            ))
+          }
+          <p class="typing self-start rounded-2xl rounded-bl-md bg-ink-800 px-3.5 py-2.5" data-typing hidden aria-hidden="true">
+            <span></span><span></span><span></span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ganhos ilustrativos -->
+  <dl class="mt-10 grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line sm:grid-cols-3">
+    {
+      s.gains.map((g) => (
+        <div class="bg-ink-950/60 p-6">
+          <dd class="display text-[clamp(2rem,4vw,3rem)] text-ok">
+            {g.prefix}<span data-gain={g.value}>{g.value}</span>{g.suffix}
+          </dd>
+          <dt class="mt-1 text-sm text-fg-muted">{g.label}</dt>
+        </div>
+      ))
+    }
+  </dl>
+  <p class="mt-4 font-mono text-[10px] text-fg-subtle">Cenário ilustrativo: pessoa, conversa e números são fictícios.</p>
+</section>
+
+<style>
+  .day-item {
+    animation: day-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i) * 90ms);
+  }
+  @keyframes day-in {
+    from {
+      opacity: 0;
+      transform: translateX(-12px);
+    }
+  }
+  .chat-msg.is-hidden {
+    display: none;
+  }
+  .chat-msg:not(.is-hidden) {
+    animation: msg-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes msg-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.96);
+    }
+  }
+  .typing span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 0 1.5px;
+    border-radius: 9999px;
+    background: var(--color-fg-muted);
+    animation: dot 1s ease-in-out infinite;
+  }
+  .typing span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .typing span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  @keyframes dot {
+    0%,
+    60%,
+    100% {
+      opacity: 0.3;
+      transform: translateY(0);
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(-3px);
+    }
+  }
+  :global(html[data-motion="reduced"]) .day-item,
+  :global(html[data-motion="reduced"]) .chat-msg {
+    animation: none;
+  }
+</style>
+
+<script>
+  import { currentMotion } from "../immersive/motion-preference";
+
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-scenario]")) {
+    // Sem / Com: troca o dia inteiro.
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-mode]")];
+    for (const b of buttons) {
+      b.addEventListener("click", () => {
+        for (const o of buttons) o.setAttribute("aria-pressed", String(o === b));
+        for (const day of root.querySelectorAll<HTMLElement>("[data-day]")) {
+          day.hidden = day.dataset.day !== b.dataset.mode;
+        }
+      });
+    }
+
+    // Conversa: mensagens chegam uma a uma, com "digitando..." antes das respostas.
+    const box = root.querySelector<HTMLElement>("[data-chat]");
+    const msgs = [...root.querySelectorAll<HTMLElement>(".chat-msg")];
+    const typing = root.querySelector<HTMLElement>("[data-typing]");
+    const status = root.querySelector<HTMLElement>("[data-chat-status]");
+    let run = 0;
+    const play = async () => {
+      const mine = ++run;
+      if (currentMotion() !== "full") {
+        for (const m of msgs) m.classList.remove("is-hidden");
+        return;
+      }
+      for (const m of msgs) m.classList.add("is-hidden");
+      for (const m of msgs) {
+        if (mine !== run) return;
+        const replying = m.dataset.from === "bot" || m.dataset.from === "equipe";
+        if (replying && typing && box) {
+          typing.hidden = false;
+          box.append(typing);
+          if (status) status.textContent = "digitando…";
+          await wait(700 + Math.min(900, (m.textContent?.length ?? 0) * 12));
+          typing.hidden = true;
+          if (status) status.textContent = "online";
+        } else {
+          await wait(m.dataset.from === "sistema" ? 500 : 900);
+        }
+        if (mine !== run) return;
+        m.classList.remove("is-hidden");
+        box?.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+      }
+    };
+    root.querySelector("[data-chat-replay]")?.addEventListener("click", () => void play());
+
+    // Ganhos: contam de 0 até o valor quando aparecem.
+    const gains = [...root.querySelectorAll<HTMLElement>("[data-gain]")];
+    const count = () => {
+      for (const g of gains) {
+        const target = Number(g.dataset.gain);
+        if (currentMotion() !== "full") continue;
+        const start = performance.now();
+        const step = (now: number) => {
+          const p = Math.min(1, (now - start) / 1200);
+          g.textContent = String(Math.round(target * (1 - (1 - p) ** 3)));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    };
+
+    let started = false;
+    new IntersectionObserver(
+      (entries, obs) => {
+        if (started || !entries.some((e) => e.isIntersecting)) return;
+        started = true;
+        obs.disconnect();
+        void play();
+        count();
+      },
+      { threshold: 0.3 },
+    ).observe(root);
+  }
+</script>

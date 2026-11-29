@@ -1,0 +1,152 @@
+---
+import { formatSpan } from "../features/portfolio/career";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { visibleCollection } from "../lib/content";
+import { profiles } from "../lib/site";
+
+/** Currículo de uma página, pronto para imprimir ou salvar em PDF (Ctrl+P). */
+const [experiences, career, education, skills] = await Promise.all([
+  visibleCollection("experiences"),
+  visibleCollection("career"),
+  visibleCollection("education"),
+  visibleCollection("skills"),
+]);
+const periodOf = (id: string) => {
+  const c = career.find((x) => x.id === id);
+  return c ? formatSpan(c.data) : "";
+};
+const formation = education.filter((e) => e.data.kind === "graduacao" || e.data.kind === "tecnico");
+const certs = education.filter(
+  (e) =>
+    (e.data.kind === "certificacao" || e.data.kind === "badge") && e.data.state === "conquistada",
+);
+const mainSkills = skills.filter((s) =>
+  ["linguagens", "front", "back", "dados", "cloud", "ia"].includes(s.id),
+);
+---
+
+<BaseLayout title="Resumo · João Victor Sitta" description="Resumo profissional de João Victor Sitta, desenvolvedor full stack.">
+  <div class="relative z-10 mx-auto max-w-4xl px-6 pb-24 pt-28 print:max-w-none print:px-0 print:pt-0 md:px-10">
+    <div class="mb-10 flex flex-wrap items-center justify-between gap-4 print:hidden">
+      <a href="/" class="font-mono text-xs text-fg-subtle hover:text-fg">← Início</a>
+      <button
+        type="button"
+        onclick="window.print()"
+        class="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft"
+      >
+        Imprimir ou salvar em PDF
+      </button>
+    </div>
+
+    <article class="resume rounded-[1.75rem] border border-line bg-ink-900 p-8 md:p-12 print:rounded-none print:border-0 print:p-0">
+      <header class="border-b border-line pb-6">
+        <h1 class="text-4xl font-medium tracking-[-0.03em] md:text-5xl">João Victor Sitta</h1>
+        <p class="mt-2 text-lg text-accent-soft">Desenvolvedor Full Stack · Node.js · Python · Docker · AWS</p>
+        <p class="mt-1 text-sm text-fg-muted">São Carlos, SP</p>
+        <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+          {profiles.map((p) => <li><a href={p.href} class="text-fg-muted underline-offset-4 hover:underline">{p.href.replace("https://", "")}</a></li>)}
+        </ul>
+      </header>
+
+      <section class="mt-6">
+        <h2 class="resume-h">Resumo</h2>
+        <p class="text-fg-muted">
+          Desenvolvedor com formação em Análise e Desenvolvimento de Sistemas e experiência prática com Node.js,
+          serviços AWS, containers (Docker) e pipelines CI/CD. Construo CRMs, integrações, automações e agentes
+          de IA em produção. Empreendedor desde 2018, com o negócio próprio Menino do Vaso.
+        </p>
+      </section>
+
+      <section class="mt-6">
+        <h2 class="resume-h">Experiência</h2>
+        <ul class="space-y-4">
+          {
+            experiences.map((e) => (
+              <li class="break-inside-avoid">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <p class="font-medium">
+                    {e.data.role} · <span class="text-accent-soft">{e.data.org}</span>
+                  </p>
+                  <p class="font-mono text-xs text-fg-subtle">{periodOf(e.id)}</p>
+                </div>
+                <p class="mt-1 text-sm text-fg-muted">{e.data.summary}</p>
+                <p class="mt-1 text-sm text-fg-muted">{e.data.capabilities.map((c) => c.title).join(" · ")}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="mt-6">
+        <h2 class="resume-h">Formação</h2>
+        <ul class="space-y-1.5 text-sm">
+          {
+            formation.map((f) => (
+              <li class="flex flex-wrap justify-between gap-2">
+                <span>{f.data.title} · <span class="text-fg-muted">{f.data.institution}</span></span>
+                <span class="font-mono text-xs text-fg-subtle">{f.data.date}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="mt-6">
+        <h2 class="resume-h">Certificações</h2>
+        <p class="text-sm text-fg-muted">{certs.map((c) => c.data.title).join(" · ")}</p>
+      </section>
+
+      <section class="mt-6">
+        <h2 class="resume-h">Competências</h2>
+        <ul class="space-y-1 text-sm">
+          {
+            mainSkills.map((s) => (
+              <li>
+                <span class="font-medium">{s.data.group}:</span> <span class="text-fg-muted">{s.data.items.join(", ")}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="mt-6">
+        <h2 class="resume-h">Idiomas</h2>
+        <p class="text-sm text-fg-muted">Português (nativo) · Inglês (profissional limitado)</p>
+      </section>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .resume-h {
+    margin-bottom: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-soft);
+  }
+  @media print {
+    :global(html),
+    :global(body) {
+      background: #fff !important;
+      color: #111 !important;
+    }
+    :global(header[data-header]),
+    :global(footer),
+    :global(.grain),
+    :global(.cursor-dot) {
+      display: none !important;
+    }
+    .resume :global(*) {
+      color: #111 !important;
+      border-color: #ddd !important;
+    }
+    .resume-h {
+      color: #4b2bbf !important;
+    }
+    @page {
+      margin: 14mm;
+    }
+  }
+</style>

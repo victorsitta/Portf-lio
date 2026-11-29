@@ -1,0 +1,101 @@
+---
+/** Só na visão "Dev": como este site foi feito (camadas, decisões e números reais). */
+import TechIcon from "../TechIcon.astro";
+
+const layers = [
+  { t: "Conteúdo", d: "YAML com status draft, review ou published", tech: ["YAML"] },
+  { t: "Contrato", d: "Esquemas Zod validam tudo no build", tech: ["Zod", "TypeScript"] },
+  { t: "Páginas", d: "Astro gera HTML estático, sem servidor", tech: ["Astro", "Tailwind CSS"] },
+  { t: "Imersão", d: "GSAP e three.js só carregam quando precisam", tech: ["GSAP", "three.js"] },
+  { t: "Qualidade", d: "Biome, astro check e Vitest a cada mudança", tech: ["Biome", "Vitest"] },
+];
+
+const decisions = [
+  {
+    q: "Por que Astro e não um SPA?",
+    a: "O conteúdo é quase todo estático. HTML pronto carrega rápido e só as partes interativas recebem JavaScript.",
+  },
+  {
+    q: "Por que o 3D é carregado depois?",
+    a: "three.js é pesado. Ele só baixa quando a capa aparece e o movimento está ligado; sem isso, fica uma versão leve.",
+  },
+  {
+    q: "Por que conteúdo em YAML?",
+    a: "Texto separado do código, revisável e validado por esquema. Rascunho nunca vai para produção por engano.",
+  },
+  {
+    q: "E quem prefere menos movimento?",
+    a: "O site respeita prefers-reduced-motion e tem um botão para reduzir. Nada importante depende de animação.",
+  },
+];
+
+const numbers = [
+  { v: "0", l: "servidores" },
+  { v: "100%", l: "TypeScript strict" },
+  { v: "70+", l: "testes automatizados" },
+  { v: "7", l: "ferramentas no navegador" },
+];
+---
+
+<section
+  data-numbered
+  data-lens-only="d"
+  id="como-foi-feito"
+  class="relative z-10 overflow-hidden bg-ink-900"
+  aria-labelledby="como-foi-feito-title"
+>
+  <span class="bg-word" aria-hidden="true">ARQUITETURA</span>
+  <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-36">
+    <p class="eyebrow flex flex-wrap items-center gap-3"><span data-num></span> — <span data-scramble>Por dentro do site</span><span class="rounded-full border border-accent-soft/50 bg-accent-soft/10 px-2.5 py-0.5 font-mono text-[10px] normal-case tracking-normal text-accent-soft">visão Dev</span></p>
+    <h2 id="como-foi-feito-title" data-split class="display mt-5 max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)]">
+      Como este site <span class="accent-serif">foi feito.</span>
+    </h2>
+
+    <dl class="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line md:grid-cols-4" data-reveal>
+      {
+        numbers.map((n) => (
+          <div class="bg-ink-900 p-6 md:p-8">
+            <dd class="display text-[clamp(2.25rem,5vw,3.5rem)] text-accent-soft">{n.v}</dd>
+            <dt class="mt-1 text-sm text-fg-muted">{n.l}</dt>
+          </div>
+        ))
+      }
+    </dl>
+
+    <!-- Camadas, de baixo (conteúdo) para cima (qualidade). -->
+    <ol class="mt-16 space-y-3" aria-label="Camadas do site">
+      {
+        layers.map((l, i) => (
+          <li
+            class="group grid items-center gap-4 rounded-2xl border border-line bg-ink-950/60 px-5 py-4 transition-colors duration-300 hover:border-accent-soft/50 md:grid-cols-[3rem_12rem_1fr_auto] md:px-7"
+            style={`margin-left: ${i * 1.25}%; margin-right: ${(layers.length - 1 - i) * 1.25}%`}
+            data-reveal
+          >
+            <span class="font-mono text-xs text-accent-soft">{String(i + 1).padStart(2, "0")}</span>
+            <span class="text-lg font-medium tracking-[-0.01em]">{l.t}</span>
+            <span class="text-sm text-fg-muted">{l.d}</span>
+            <span class="flex items-center gap-3">
+              {l.tech.map((t) => (
+                <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-fg-subtle">
+                  <TechIcon name={t} size={14} muted />
+                  {t}
+                </span>
+              ))}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-20 grid gap-4 md:grid-cols-2">
+      {
+        decisions.map((d) => (
+          <article class="rounded-[1.75rem] border border-line bg-ink-950/60 p-7" data-spotlight data-reveal>
+            <h3 class="text-lg font-medium tracking-[-0.01em]">{d.q}</h3>
+            <p class="mt-2 text-fg-muted">{d.a}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

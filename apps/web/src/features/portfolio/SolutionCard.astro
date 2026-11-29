@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from "astro:content";
+import CapabilityArt from "./art/CapabilityArt.astro";
+
+interface Props {
+  solution: CollectionEntry<"solutions">;
+}
+
+const { solution } = Astro.props;
+const d = solution.data;
+/** "Já construí" só quando há prova real (case, produto ou projeto). */
+const built = Boolean(d.proofHref);
+---
+
+<a
+  href={`/solucoes/${solution.id}`}
+  class="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-ink-900 p-5 transition-colors duration-300 hover:border-line-strong md:p-6"
+  data-spotlight
+>
+  <div class="relative rounded-2xl bg-ink-950/60 p-3">
+    <CapabilityArt art={d.art} label={d.name} />
+    <span
+      class:list={[
+        "absolute left-3 top-3 rounded-full px-2.5 py-1 font-mono text-[10px] backdrop-blur-md",
+        built ? "bg-ok/15 text-ok" : "border border-line-strong bg-ink-950/70 text-fg-muted",
+      ]}
+    >
+      {built ? "● já fiz algo assim" : "○ feito sob medida"}
+    </span>
+  </div>
+  <p class="mt-5 font-mono text-[11px] text-accent-soft">{d.category} · {d.sectors[0]}{d.sectors.length > 1 && ` +${d.sectors.length - 1}`}</p>
+  <h3 class="mt-2 text-xl font-medium tracking-[-0.015em]" style={`view-transition-name: sol-${solution.id}`}>
+    {d.name}
+  </h3>
+  <p class="mt-2 flex-1 text-fg-muted">{d.tagline}</p>
+  <span class="mt-5 inline-flex items-center gap-2 text-sm text-fg transition-colors group-hover:text-accent-soft">
+    Como funciona <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+  </span>
+</a>

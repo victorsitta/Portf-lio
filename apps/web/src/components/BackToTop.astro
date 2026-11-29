@@ -1,0 +1,56 @@
+---
+/** Botão "voltar ao topo": aparece depois de rolar, com um anel que mostra o quanto já foi lido. */
+---
+
+<button
+  type="button"
+  class="back-to-top fixed bottom-20 right-4 z-[57] flex h-12 w-12 items-center justify-center rounded-full border border-line-strong bg-ink-900/90 text-fg shadow-xl backdrop-blur-md transition-[opacity,transform] duration-500 hover:border-accent-soft md:bottom-24 md:right-6"
+  aria-label="Voltar ao topo"
+  data-back-to-top
+  data-visible="false"
+>
+  <svg viewBox="0 0 48 48" class="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
+    <circle cx="24" cy="24" r="22" fill="none" class="stroke-line" stroke-width="2" />
+    <circle
+      cx="24"
+      cy="24"
+      r="22"
+      fill="none"
+      class="stroke-accent-soft"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-dasharray="138.2"
+      stroke-dashoffset="138.2"
+      data-back-ring
+    />
+  </svg>
+  <span aria-hidden="true" class="relative text-lg leading-none">↑</span>
+</button>
+
+<style>
+  .back-to-top[data-visible="false"] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  import { scrollToElement } from "../features/immersive/home-motion";
+
+  const btn = document.querySelector<HTMLButtonElement>("[data-back-to-top]");
+  const ring = btn?.querySelector<SVGCircleElement>("[data-back-ring]");
+  const update = () => {
+    if (!btn) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? window.scrollY / max : 0;
+    btn.dataset.visible = String(window.scrollY > window.innerHeight * 0.8);
+    if (ring) ring.style.strokeDashoffset = String(138.2 * (1 - p));
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+  btn?.addEventListener("click", () => {
+    scrollToElement(document.body);
+    document.querySelector<HTMLElement>("#conteudo")?.focus({ preventScroll: true });
+  });
+</script>

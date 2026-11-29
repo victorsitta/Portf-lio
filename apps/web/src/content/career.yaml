@@ -1,0 +1,63 @@
+# Linha do tempo (para a visualização de recrutador). Datas do LinkedIn (PDF, 2026-11-28).
+# end vazio = atual. kind: trabalho | estudo | negocio
+- id: menino-do-vaso
+  order: 1
+  label: Menino do Vaso
+  detail: Negócio próprio · vendas e e-commerce
+  kind: negocio
+  start: 2018-01
+  status: draft
+- id: ifsp
+  order: 2
+  label: IFSP · Técnico em Aviônicos
+  detail: Ensino médio integrado
+  kind: estudo
+  start: 2018-02
+  end: 2021-12
+  status: draft
+- id: etec
+  order: 3
+  label: ETEC · Mecatrônica
+  detail: Eletrônica, automação, CLPs
+  kind: estudo
+  start: 2022-01
+  end: 2023-11
+  status: draft
+- id: uninter
+  order: 4
+  label: UNINTER · ADS
+  detail: Tecnólogo em Análise e Desenvolvimento de Sistemas
+  kind: estudo
+  start: 2022-08
+  end: 2025-02
+  status: draft
+- id: escola-da-nuvem
+  order: 5
+  label: Escola da Nuvem · AWS re/Start
+  detail: 306 horas · AWS, IA e No Code
+  kind: estudo
+  start: 2026-04
+  end: 2026-08
+  status: draft
+- id: nanomed
+  order: 6
+  label: Nanomed
+  detail: Assistente de Marketing e TI Jr
+  kind: trabalho
+  start: 2026-03
+  end: 2026-06
+  status: draft
+- id: draiven
+  order: 7
+  label: Draiven
+  detail: Freelance · automação e campanhas
+  kind: trabalho
+  start: 2026-06
+  status: draft
+- id: entende-ai
+  order: 8
+  label: Entende.ai
+  detail: Desenvolvedor Full Stack Jr
+  kind: trabalho
+  start: 2026-08
+  status: draft

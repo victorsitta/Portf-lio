@@ -1,0 +1,185 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import CapabilityArt from "../../features/portfolio/art/CapabilityArt.astro";
+import { companyLogo } from "../../features/portfolio/companyLogo";
+import TechIcon from "../../features/portfolio/TechIcon.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { visibleCollection } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const all = await visibleCollection("experiences");
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: all[(i + 1) % all.length] },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"experiences">;
+  next: CollectionEntry<"experiences"> | undefined;
+}
+
+const { entry, next } = Astro.props;
+const d = entry.data;
+const logo = companyLogo(entry.id);
+---
+
+<BaseLayout title={`${d.org} · João Victor Sitta`} description={d.summary}>
+  <article class="relative z-10">
+    <header class="mx-auto max-w-7xl px-6 pb-16 pt-32 md:px-10 md:pt-40">
+      <a href="/#engenharia" class="font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← Voltar</a>
+      <p class="mt-10 flex flex-wrap items-center gap-3 font-mono text-xs" data-reveal>
+        <span class="text-accent-soft">{d.role}</span>
+        <span class="text-fg-subtle">{d.until ? `${d.since} – ${d.until}` : `desde ${d.since}`}</span>
+        {
+          d.current && (
+            <span class="flex items-center gap-1.5 rounded-full border border-ok/40 px-2.5 py-0.5 text-ok">
+              <span class="h-1.5 w-1.5 rounded-full bg-ok" />
+              atual
+            </span>
+          )
+        }
+      </p>
+      {logo && <Image src={logo} alt={`Logo da ${d.org}`} height={56} class="mt-8 h-14 w-auto" />}
+      <h1
+        class="display mt-5 text-[clamp(3.5rem,14vw,11rem)]"
+        style={`view-transition-name: exp-${entry.id}`}
+      >
+        {d.org}
+      </h1>
+      <p class="mt-8 max-w-2xl text-xl leading-relaxed text-fg-muted md:text-2xl" data-reveal>
+        {d.summary}
+      </p>
+      {
+        d.about && (
+          <div class="mt-8 max-w-2xl rounded-2xl border border-line bg-ink-900 p-5 md:p-6" data-reveal>
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-soft">Sobre · {d.org}</p>
+            <p class="mt-2 leading-relaxed text-fg-muted">{d.about}</p>
+            <div class="mt-3 flex flex-wrap gap-4">
+              {d.site && (
+                <a href={d.site} class="inline-flex items-center gap-1.5 font-mono text-xs text-fg-subtle transition-colors hover:text-fg">
+                  {new URL(d.site).host.replace("www.", "")} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {d.instagram && (
+                <a href={d.instagram} class="inline-flex items-center gap-1.5 font-mono text-xs text-fg-subtle transition-colors hover:text-fg">
+                  <TechIcon name="Instagram" size={12} /> @{new URL(d.instagram).pathname.replaceAll("/", "")} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          </div>
+        )
+      }
+      <ul class="mt-10 flex flex-wrap gap-2" data-chips>
+        {
+          d.stack.map((s) => (
+            <li class="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 font-mono text-xs text-fg-muted"><TechIcon name={s} />{s}</li>
+          ))
+        }
+      </ul>
+    </header>
+
+    <div class="mx-auto grid max-w-7xl gap-10 px-6 pb-28 md:px-10 lg:grid-cols-[13rem_1fr]">
+      <!-- Índice que acompanha a rolagem (desktop). -->
+      <nav aria-label="Capacidades deste case" class="hidden lg:block">
+        <ol class="sticky top-28 space-y-1 border-l border-line" data-cap-index>
+          {
+            d.capabilities.map((c, i) => (
+              <li>
+                <a
+                  href={`#cap-${i}`}
+                  data-cap-link={i}
+                  class="-ml-px block border-l-2 border-transparent py-2 pl-4 text-sm text-fg-subtle transition-colors duration-300 hover:text-fg data-[active]:border-accent-soft data-[active]:text-fg"
+                >
+                  <span class="mr-2 font-mono text-[10px] text-accent-soft">{String(i + 1).padStart(2, "0")}</span>
+                  {c.title}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <div class="space-y-6">
+        {
+          d.capabilities.map((c, i) => (
+            <section
+              id={`cap-${i}`}
+              class="relative grid scroll-mt-28 items-center gap-8 overflow-hidden rounded-[2rem] border border-line bg-ink-900 p-6 md:p-10 xl:grid-cols-2 xl:gap-14"
+              aria-labelledby={`cap-title-${i}`}
+              data-cap-section={i}
+              data-spotlight
+              data-reveal
+            >
+              <span
+                aria-hidden="true"
+                class:list={["cap-num text-outline pointer-events-none absolute -bottom-10 select-none font-medium leading-none", i % 2 === 1 ? "left-4" : "right-4"]}
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div class:list={["relative rounded-3xl bg-ink-950/70 p-4 md:p-6", i % 2 === 1 && "xl:order-2"]} data-tilt>
+                <CapabilityArt art={c.art} label={c.title} />
+              </div>
+              <div class="relative">
+                <span class="font-mono text-xs text-accent-soft">{String(i + 1).padStart(2, "0")} / {String(d.capabilities.length).padStart(2, "0")}</span>
+                <h2 id={`cap-title-${i}`} class="display mt-3 text-[clamp(2rem,4.5vw,3.5rem)]" data-split>
+                  {c.title}
+                </h2>
+                <p class="mt-4 text-lg leading-relaxed text-fg-muted">{c.body}</p>
+              </div>
+            </section>
+          ))
+        }
+        <p class="pt-4 font-mono text-[11px] text-fg-subtle">
+          Ilustrações conceituais com dados fictícios. Nenhuma tela, código ou dado da empresa é exibido.
+        </p>
+      </div>
+    </div>
+
+    {
+      next && next.id !== entry.id && (
+        <a
+          href={`/experience/${next.id}`}
+          class="group block border-t border-line"
+        >
+          <div class="mx-auto flex max-w-7xl items-end justify-between gap-6 px-6 py-20 md:px-10">
+            <div>
+              <span class="font-mono text-xs text-fg-subtle">Próximo case</span>
+              <p class="display mt-3 text-[clamp(2.5rem,8vw,6rem)] transition-colors group-hover:text-accent-soft">
+                {next.data.org}
+              </p>
+            </div>
+            <span aria-hidden="true" class="text-4xl transition-transform group-hover:translate-x-2">→</span>
+          </div>
+        </a>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .cap-num {
+    font-size: clamp(8rem, 18vw, 14rem);
+    opacity: 0.35;
+  }
+</style>
+
+<script>
+  import { startMotion } from "../../features/immersive/home-motion";
+  startMotion("page");
+
+  // Destaca no índice a capacidade que está na tela.
+  const links = [...document.querySelectorAll<HTMLElement>("[data-cap-link]")];
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const i = (e.target as HTMLElement).dataset.capSection;
+        for (const l of links) l.toggleAttribute("data-active", l.dataset.capLink === i);
+      }
+    },
+    { rootMargin: "-45% 0px -45% 0px" },
+  );
+  for (const s of document.querySelectorAll("[data-cap-section]")) io.observe(s);
+</script>

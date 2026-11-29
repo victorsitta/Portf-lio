@@ -1,0 +1,1094 @@
+---
+/**
+ * Ilustrações animadas e GENÉRICAS das capacidades (dados fictícios).
+ * Não reproduzem telas, dados ou fluxos de nenhuma empresa.
+ * Animações só rodam com movimento ativo e com a ilustração visível.
+ */
+import type { capabilityArts } from "../../../content.config";
+
+interface Props {
+  art: (typeof capabilityArts)[number];
+  label: string;
+}
+
+const { art, label } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 320 190"
+  class="art h-auto w-full"
+  data-art={art}
+  role="img"
+  aria-label={`Ilustração: ${label}`}
+>
+  {
+    art === "pipeline" && (
+      <g>
+        {["Lead", "Proposta", "Fechado"].map((t, i) => (
+          <g>
+            <rect x={14 + i * 100} y="22" width="92" height="150" rx="10" class="fill-ink-850 stroke-line" />
+            <text x={26 + i * 100} y="42" class="fill-fg-subtle font-mono text-[10px]">{t}</text>
+            <rect x={24 + i * 100} y={56} width="72" height="22" rx="5" class="fill-ink-800" />
+            {i < 2 && <rect x={24 + i * 100} y={84} width="72" height="22" rx="5" class="fill-ink-800" />}
+          </g>
+        ))}
+        <g class="pipe-card">
+          <rect x="24" y="118" width="72" height="26" rx="5" class="fill-accent-soft/90" />
+          <rect x="31" y="126" width="38" height="4" rx="2" class="fill-ink-950/70" />
+          <rect x="31" y="134" width="24" height="3" rx="1.5" class="fill-ink-950/50" />
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "card-scan" && (
+      <g>
+        <g transform="rotate(-6 85 95)">
+          <rect x="22" y="48" width="130" height="84" rx="8" class="fill-concrete/90" />
+          <rect x="34" y="62" width="62" height="8" rx="3" class="fill-ink-950/80" />
+          <rect x="34" y="76" width="82" height="5" rx="2" class="fill-ink-950/45" />
+          <rect x="34" y="104" width="54" height="5" rx="2" class="fill-ink-950/45" />
+          <rect x="34" y="114" width="70" height="5" rx="2" class="fill-ink-950/45" />
+          <rect x="22" y="48" width="130" height="3" class="scan-line fill-accent" />
+        </g>
+        {["Ana Lima", "Empresa Exemplo", "(16) 9····-····"].map((v, i) => (
+          <g class="scan-field" style={`--i:${i}`}>
+            <rect x="176" y={46 + i * 34} width="128" height="26" rx="6" class="fill-ink-850 stroke-line" />
+            <text x="186" y={63 + i * 34} class="fill-fg font-mono text-[10px]">{v}</text>
+            <circle cx="292" cy={59 + i * 34} r="4" class="fill-ok" />
+          </g>
+        ))}
+      </g>
+    )
+  }
+  {
+    art === "flight" && (
+      <g>
+        <path id="flight-arc" d="M 40 140 Q 160 10 280 140" fill="none" class="stroke-line-strong" stroke-dasharray="3 5" />
+        <circle cx="40" cy="140" r="5" class="fill-fg-muted" />
+        <circle cx="280" cy="140" r="5" class="fill-fg-muted" />
+        <text x="28" y="164" class="fill-fg-subtle font-mono text-[10px]">VCP</text>
+        <text x="266" y="164" class="fill-fg-subtle font-mono text-[10px]">REC</text>
+        <g class="plane">
+          <path d="M -9 0 L 9 0 M 0 -7 L 3 0 L 0 7 M -7 -3 L -5 0 L -7 3" class="stroke-accent-soft" stroke-width="2" fill="none" stroke-linecap="round" />
+          <animateMotion dur="3.4s" repeatCount="indefinite" rotate="auto" begin="indefinite" class="smil">
+            <mpath href="#flight-arc" />
+          </animateMotion>
+        </g>
+        <g class="ticket">
+          <rect x="112" y="118" width="96" height="40" rx="6" class="fill-ink-850 stroke-line-strong" />
+          <text x="122" y="135" class="fill-fg-subtle font-mono text-[9px]">BILHETE</text>
+          <text x="122" y="150" class="fill-ok font-mono text-[11px]">emitido ✓</text>
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "mail-router" && (
+      <g>
+        <path d="M 60 95 L 150 95" class="stroke-line-strong" />
+        {[45, 95, 145].map((y) => (
+          <path d={`M 170 95 C 210 95, 210 ${y}, 240 ${y}`} fill="none" class="stroke-line-strong" />
+        ))}
+        <circle cx="160" cy="95" r="12" class="fill-ink-850 stroke-accent-soft" />
+        <text x="155" y="99" class="fill-accent-soft font-mono text-[10px]">⇄</text>
+        {["Empresa A", "Empresa B", "Empresa C"].map((t, i) => (
+          <g class="mail-box" style={`--i:${i}`}>
+            <rect x="240" y={30 + i * 50} width="70" height="30" rx="6" class="fill-ink-850 stroke-line" />
+            <text x="249" y={49 + i * 50} class="fill-fg-muted font-mono text-[9px]">{t}</text>
+          </g>
+        ))}
+        <g class="mail">
+          <rect x="14" y="80" width="42" height="30" rx="4" class="fill-concrete/90" />
+          <path d="M 14 82 L 35 98 L 56 82" fill="none" class="stroke-ink-950/60" stroke-width="1.5" />
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "agent" && (
+      <g>
+        <path id="agent-loop" d="M 160 22 C 260 22, 290 95, 270 130 C 245 172, 75 172, 50 130 C 30 95, 60 22, 160 22 Z" fill="none" class="stroke-line-strong" />
+        {[
+          { x: 160, y: 22, t: "Pergunta" },
+          { x: 270, y: 130, t: "Busca (RAG)" },
+          { x: 160, y: 162, t: "Gemini" },
+          { x: 50, y: 130, t: "Resposta" },
+        ].map((n) => (
+          <g>
+            <circle cx={n.x} cy={n.y} r="8" class="fill-ink-950 stroke-accent-soft" stroke-width="1.5" />
+            <text x={n.x} y={n.y + (n.y < 50 ? -14 : 24)} text-anchor="middle" class="fill-fg-muted font-mono text-[10px]">{n.t}</text>
+          </g>
+        ))}
+        <text x="160" y="92" text-anchor="middle" class="fill-fg-subtle font-mono text-[10px]">aprende com</text>
+        <text x="160" y="106" text-anchor="middle" class="learn fill-accent-soft font-mono text-[10px]">cada erro</text>
+        <circle r="5" class="fill-accent-soft">
+          <animateMotion dur="4.5s" repeatCount="indefinite" begin="indefinite" class="smil">
+            <mpath href="#agent-loop" />
+          </animateMotion>
+        </circle>
+      </g>
+    )
+  }
+  {
+    art === "store" && (
+      <g>
+        {[0, 1, 2].map((i) => (
+          <g class="product" style={`--i:${i}`}>
+            <rect x={28 + i * 92} y="30" width="80" height="112" rx="10" class="fill-ink-850 stroke-line" />
+            <path
+              d={`M ${52 + i * 92} 48 L ${84 + i * 92} 48 C ${80 + i * 92} 60, ${78 + i * 92} 64, ${86 + i * 92} 76 C ${94 + i * 92} 92, ${92 + i * 92} 104, ${82 + i * 92} 112 L ${54 + i * 92} 112 C ${44 + i * 92} 104, ${42 + i * 92} 92, ${50 + i * 92} 76 C ${58 + i * 92} 64, ${56 + i * 92} 60, ${52 + i * 92} 48 Z`}
+              class="fill-concrete/70"
+            />
+            <rect x={38 + i * 92} y="122" width="40" height="5" rx="2" class="fill-fg-subtle" />
+            <rect x={38 + i * 92} y="131" width="26" height="5" rx="2" class="fill-ok" />
+          </g>
+        ))}
+        <g class="cart">
+          <rect x="232" y="150" width="72" height="26" rx="13" class="fill-accent-soft" />
+          <text x="246" y="167" class="fill-ink-950 font-mono text-[10px]">+1 pedido</text>
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "dashboard" && (
+      <g>
+        <rect x="16" y="18" width="288" height="154" rx="12" class="fill-ink-850 stroke-line" />
+        {[42, 70, 55, 95, 80, 120, 105].map((h, i) => (
+          <rect
+            x={36 + i * 30}
+            y={150 - h}
+            width="18"
+            height={h}
+            rx="3"
+            class="bar fill-accent-soft/80"
+            style={`--i:${i}`}
+          />
+        ))}
+        <path d="M 36 120 L 66 104 L 96 110 L 126 84 L 156 90 L 186 62 L 216 70 L 246 48" fill="none" class="spark stroke-ok" stroke-width="2" />
+        <text x="232" y="40" class="fill-fg-subtle font-mono text-[10px]">ao vivo</text>
+        <circle cx="282" cy="37" r="4" class="live fill-ok" />
+      </g>
+    )
+  }
+  {
+    art === "api" && (
+      <g>
+        <rect x="18" y="58" width="96" height="74" rx="12" class="fill-ink-850 stroke-line-strong" />
+        <text x="66" y="100" text-anchor="middle" class="fill-fg-muted font-mono text-[11px]">Seu sistema</text>
+        <rect x="206" y="58" width="96" height="74" rx="12" class="fill-ink-850 stroke-line-strong" />
+        <text x="254" y="100" text-anchor="middle" class="fill-fg-muted font-mono text-[11px]">API parceira</text>
+        <path d="M 114 82 L 206 82" class="stroke-line-strong" stroke-dasharray="3 4" />
+        <path d="M 206 110 L 114 110" class="stroke-line-strong" stroke-dasharray="3 4" />
+        <g class="req">
+          <rect x="120" y="74" width="34" height="16" rx="8" class="fill-accent-soft" />
+          <text x="137" y="86" text-anchor="middle" class="fill-ink-950 font-mono text-[8px]">POST</text>
+        </g>
+        <g class="res">
+          <rect x="166" y="102" width="34" height="16" rx="8" class="fill-ok" />
+          <text x="183" y="114" text-anchor="middle" class="fill-ink-950 font-mono text-[8px]">200</text>
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "broadcast" && (
+      <g>
+        <rect x="132" y="58" width="56" height="84" rx="10" class="fill-ink-850 stroke-line-strong" />
+        <circle cx="160" cy="132" r="3" class="fill-fg-subtle" />
+        {[0, 1, 2].map((i) => (
+          <circle cx="160" cy="100" r={26 + i * 26} fill="none" class="wave stroke-ok/50" style={`--i:${i}`} />
+        ))}
+        {[
+          [40, 40],
+          [280, 40],
+          [26, 120],
+          [294, 120],
+          [90, 170],
+          [230, 170],
+        ].map(([x, y], i) => (
+          <g class="bubble" style={`--i:${i}`}>
+            <rect x={(x ?? 0) - 22} y={(y ?? 0) - 11} width="44" height="22" rx="11" class="fill-ok/85" />
+            <rect x={(x ?? 0) - 12} y={(y ?? 0) - 2} width="24" height="4" rx="2" class="fill-ink-950/60" />
+          </g>
+        ))}
+      </g>
+    )
+  }
+  {
+    art === "calendar" && (
+      <g>
+        <rect x="16" y="16" width="200" height="158" rx="12" class="fill-ink-850 stroke-line" />
+        {["S", "T", "Q", "Q", "S"].map((d, i) => (
+          <text x={44 + i * 36} y="38" text-anchor="middle" class="fill-fg-subtle font-mono text-[9px]">{d}</text>
+        ))}
+        {[0, 1, 2, 3].map((r) =>
+          [0, 1, 2, 3, 4].map((c) => (
+            <rect
+              x={30 + c * 36}
+              y={50 + r * 30}
+              width="28"
+              height="22"
+              rx="5"
+              class:list={[(r * 5 + c) % 3 === 0 ? "fill-line" : "fill-ink-800", r === 1 && c === 2 && "slot"]}
+            />
+          )),
+        )}
+        <g class="remind">
+          <rect x="226" y="62" width="82" height="58" rx="10" class="fill-ink-850 stroke-line-strong" />
+          <text x="238" y="82" class="fill-fg-subtle font-mono text-[9px]">LEMBRETE</text>
+          <text x="238" y="98" class="fill-fg font-mono text-[10px]">amanhã 14h</text>
+          <text x="238" y="112" class="fill-ok font-mono text-[9px]">enviado ✓</text>
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "menu" && (
+      <g>
+        <rect x="24" y="12" width="104" height="168" rx="16" class="fill-ink-850 stroke-line-strong" />
+        <rect x="60" y="20" width="32" height="5" rx="2.5" class="fill-line" />
+        {["Pizza", "Burger", "Suco"].map((t, i) => (
+          <g>
+            <rect x="34" y={36 + i * 44} width="84" height="36" rx="8" class="fill-ink-800" />
+            <circle cx="50" cy={54 + i * 44} r="9" class="fill-concrete/70" />
+            <text x="64" y={52 + i * 44} class="fill-fg font-mono text-[9px]">{t}</text>
+            <rect x="64" y={57 + i * 44} width="26" height="4" rx="2" class="fill-ok" />
+            <circle cx="106" cy={54 + i * 44} r="6" class="add fill-accent-soft" style={`--i:${i}`} />
+          </g>
+        ))}
+        <path d="M 136 96 L 196 96" class="stroke-line-strong" stroke-dasharray="3 4" />
+        <g class="order">
+          <rect x="132" y="84" width="48" height="24" rx="12" class="fill-ok/90" />
+          <text x="156" y="100" text-anchor="middle" class="fill-ink-950 font-mono text-[8px]">pedido</text>
+        </g>
+        <rect x="204" y="44" width="102" height="104" rx="12" class="fill-ink-850 stroke-line" />
+        <text x="216" y="64" class="fill-fg-subtle font-mono text-[9px]">COZINHA</text>
+        <text x="216" y="86" class="fill-fg font-mono text-[10px]">#42 · 2 itens</text>
+        <text x="216" y="104" class="fill-fg-muted font-mono text-[9px]">entrega 30 min</text>
+        <g class="ticket-ok">
+          <rect x="216" y="118" width="78" height="18" rx="9" class="fill-accent-soft" />
+          <text x="255" y="130" text-anchor="middle" class="fill-ink-950 font-mono text-[8px]">em preparo</text>
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "loyalty" && (
+      <g>
+        <rect x="22" y="34" width="190" height="122" rx="14" class="fill-ink-850 stroke-line-strong" />
+        <text x="38" y="58" class="fill-fg-subtle font-mono text-[9px]">CARTÃO FIDELIDADE</text>
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+          <g>
+            <circle cx={50 + (i % 4) * 44} cy={i < 4 ? 88 : 126} r="14" fill="none" class="stroke-line-strong" stroke-dasharray="3 3" />
+            <circle cx={50 + (i % 4) * 44} cy={i < 4 ? 88 : 126} r="11" class="stamp fill-accent-soft" style={`--i:${i}`} />
+          </g>
+        ))}
+        <g class="reward">
+          <rect x="226" y="72" width="82" height="46" rx="10" class="fill-ok/90" />
+          <text x="267" y="92" text-anchor="middle" class="fill-ink-950 font-mono text-[9px]">cashback</text>
+          <text x="267" y="108" text-anchor="middle" class="fill-ink-950 font-mono text-[11px]">liberado</text>
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "invoice" && (
+      <g>
+        <rect x="30" y="14" width="138" height="164" rx="10" class="fill-concrete/90" />
+        <rect x="44" y="30" width="60" height="8" rx="3" class="fill-ink-950/80" />
+        {[0, 1, 2, 3].map((i) => (
+          <g>
+            <rect x="44" y={56 + i * 18} width={70 - i * 8} height="5" rx="2" class="fill-ink-950/45" />
+            <rect x="128" y={56 + i * 18} width="26" height="5" rx="2" class="fill-ink-950/45" />
+          </g>
+        ))}
+        <rect x="44" y="134" width="110" height="1.5" class="fill-ink-950/30" />
+        <rect x="44" y="146" width="40" height="7" rx="3" class="fill-ink-950/70" />
+        <rect x="118" y="142" width="36" height="14" rx="3" class="fill-ink-950/70" />
+        <g transform="rotate(-12 102 102)">
+          <g class="paid">
+            <rect x="66" y="88" width="72" height="28" rx="6" fill="none" class="stroke-ok" stroke-width="2.5" />
+            <text x="102" y="107" text-anchor="middle" class="fill-ok font-mono text-[12px] font-bold">PAGO</text>
+          </g>
+        </g>
+        <g class="pix">
+          <rect x="196" y="40" width="108" height="110" rx="12" class="fill-ink-850 stroke-line-strong" />
+          <text x="210" y="60" class="fill-fg-subtle font-mono text-[9px]">PIX</text>
+          {[0, 1, 2, 3, 4, 5].map((r) =>
+            [0, 1, 2, 3, 4, 5].map((c) =>
+              (r * 7 + c * 3) % 4 !== 0 ? (
+                <rect x={214 + c * 12} y={70 + r * 12} width="9" height="9" rx="1.5" class="fill-fg-muted" />
+              ) : null,
+            ),
+          )}
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "instagram" && (
+      <g>
+        <rect x="20" y="14" width="124" height="162" rx="16" class="fill-ink-850 stroke-line-strong" />
+        <rect x="32" y="28" width="100" height="78" rx="8" class="fill-concrete/60" />
+        <circle cx="82" cy="67" r="16" fill="none" class="stroke-ink-950/50" stroke-width="3" />
+        <path d="M 38 120 c 0 -6 8 -10 10 -3 c 2 -7 10 -3 10 3 c 0 6 -10 11 -10 11 c 0 0 -10 -5 -10 -11 Z" class="heart fill-accent-soft" />
+        <g class="comment">
+          <rect x="34" y="138" width="96" height="26" rx="13" class="fill-ink-800" />
+          <text x="46" y="155" class="fill-fg font-mono text-[9px]">"quero o link!"</text>
+        </g>
+        <path d="M 150 150 C 190 150, 180 70, 214 70" fill="none" class="stroke-line-strong" stroke-dasharray="3 4" />
+        <g class="dm">
+          <rect x="196" y="40" width="112" height="110" rx="14" class="fill-ink-850 stroke-line" />
+          <text x="208" y="60" class="fill-fg-subtle font-mono text-[9px]">DIRECT</text>
+          <rect x="208" y="70" width="88" height="22" rx="11" class="fill-accent-soft/90" />
+          <text x="216" y="85" class="fill-ink-950 font-mono text-[8px]">Oi! Aqui está 👇</text>
+          <rect x="208" y="98" width="70" height="22" rx="11" class="fill-ok/85" />
+          <text x="216" y="113" class="fill-ink-950 font-mono text-[8px]">link enviado</text>
+          <text x="208" y="138" class="fill-fg-subtle font-mono text-[8px]">resposta em 2 s</text>
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "workflow" && (
+      <g>
+        <path id="wf-path" d="M 40 95 L 110 95 C 130 95, 130 50, 160 50 L 200 50 C 230 50, 230 95, 250 95 L 290 95" fill="none" class="stroke-line-strong" />
+        <path d="M 110 95 C 130 95, 130 140, 160 140 L 200 140 C 230 140, 230 95, 250 95" fill="none" class="stroke-line-strong" />
+        {[
+          { x: 40, y: 95, t: "Gatilho" },
+          { x: 180, y: 50, t: "Planilha" },
+          { x: 180, y: 140, t: "CRM" },
+          { x: 290, y: 95, t: "WhatsApp" },
+        ].map((n, i) => (
+          <g class="wf-node" style={`--i:${i}`}>
+            <rect x={n.x - 26} y={n.y - 16} width="52" height="32" rx="9" class="fill-ink-850 stroke-line-strong" />
+            <text x={n.x} y={n.y + 4} text-anchor="middle" class="fill-fg-muted font-mono text-[8px]">{n.t}</text>
+          </g>
+        ))}
+        <circle cx="110" cy="95" r="6" class="fill-ink-950 stroke-accent-soft" stroke-width="1.5" />
+        <circle r="5" class="fill-accent-soft">
+          <animateMotion dur="3s" repeatCount="indefinite" begin="indefinite" class="smil">
+            <mpath href="#wf-path" />
+          </animateMotion>
+        </circle>
+        <text x="160" y="182" text-anchor="middle" class="fill-fg-subtle font-mono text-[9px]">roda sozinho, 24h</text>
+      </g>
+    )
+  }
+  {
+    art === "chatbot" && (
+      <g>
+        <rect x="70" y="10" width="180" height="170" rx="16" class="fill-ink-850 stroke-line-strong" />
+        {[
+          { me: false, y: 28, w: 110, t: "Qual o seu objetivo?" },
+          { me: true, y: 58, w: 70, t: "Vender mais" },
+          { me: false, y: 88, w: 120, t: "Quantos clientes/mês?" },
+          { me: true, y: 118, w: 56, t: "+ de 100" },
+        ].map((m, i) => (
+          <g class="msg" style={`--i:${i}`}>
+            <rect x={m.me ? 238 - m.w : 82} y={m.y} width={m.w} height="22" rx="11" class={m.me ? "fill-accent-soft/90" : "fill-ink-800"} />
+            <text x={m.me ? 246 - m.w : 92} y={m.y + 15} class={`font-mono text-[8px] ${m.me ? "fill-ink-950" : "fill-fg"}`}>{m.t}</text>
+          </g>
+        ))}
+        <g class="qualified">
+          <rect x="96" y="150" width="128" height="22" rx="11" class="fill-ok/90" />
+          <text x="160" y="165" text-anchor="middle" class="fill-ink-950 font-mono text-[8px]">lead quente → vendedor</text>
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "cloud" && (
+      <g>
+        <path d="M 120 52 a 22 22 0 0 1 42 -10 a 18 18 0 0 1 30 14 a 16 16 0 0 1 -4 32 h -68 a 18 18 0 0 1 0 -36 Z" class="fill-ink-850 stroke-accent-soft" stroke-width="1.5" />
+        <text x="152" y="76" text-anchor="middle" class="fill-accent-soft font-mono text-[9px]">borda</text>
+        {[60, 160, 260].map((x, i) => (
+          <g>
+            <path d={`M 152 92 L ${x} 128`} class="stroke-line-strong" stroke-dasharray="3 4" />
+            <rect x={x - 38} y="128" width="76" height="40" rx="9" class="fn fill-ink-850 stroke-line-strong" style={`--i:${i}`} />
+            <text x={x} y="146" text-anchor="middle" class="fill-fg-muted font-mono text-[8px]">{["função", "banco", "deploy"][i]}</text>
+            <text x={x} y="159" text-anchor="middle" class="fill-ok font-mono text-[8px]">ok</text>
+          </g>
+        ))}
+        {[0, 1, 2].map((i) => (
+          <circle cx="152" cy="8" r="4" class="drop fill-fg" style={`--i:${i}`} />
+        ))}
+      </g>
+    )
+  }
+  {
+    art === "school" && (
+      <g>
+        <rect x="16" y="20" width="120" height="150" rx="12" class="fill-ink-850 stroke-line-strong" />
+        <text x="28" y="40" class="fill-fg-subtle font-mono text-[9px]">INSCRIÇÃO</text>
+        {[0, 1, 2].map((i) => (
+          <rect x="28" y={52 + i * 24} width="96" height="16" rx="4" class="fill-ink-800" />
+        ))}
+        <g class="sc-btn">
+          <rect x="28" y="130" width="96" height="24" rx="12" class="fill-accent-soft" />
+          <text x="76" y="146" text-anchor="middle" class="fill-ink-950 font-mono text-[9px]">enviar</text>
+        </g>
+        <rect x="160" y="20" width="144" height="150" rx="12" class="fill-ink-850 stroke-line" />
+        <text x="172" y="40" class="fill-fg-subtle font-mono text-[9px]">TURMA NOITE</text>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <g class="sc-row" style={`--i:${i}`}>
+            <circle cx="180" cy={58 + i * 22} r="7" class="fill-concrete/60" />
+            <rect x="194" y={54 + i * 22} width={70 - (i % 2) * 18} height="7" rx="3" class="fill-fg-subtle" />
+            <circle cx="288" cy={58 + i * 22} r="4" class="fill-ok" />
+          </g>
+        ))}
+      </g>
+    )
+  }
+  {
+    art === "rating" && (
+      <g>
+        <rect x="18" y="24" width="170" height="70" rx="12" class="fill-ink-850 stroke-line" />
+        <text x="30" y="44" class="fill-fg-subtle font-mono text-[9px]">COMO FOI O ATENDIMENTO?</text>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <path
+            d={`M ${44 + i * 30} 58 l 4 9 l 10 1 l -7 7 l 2 10 l -9 -5 l -9 5 l 2 -10 l -7 -7 l 10 -1 z`}
+            class="rt-star fill-[#fbbf24]"
+            style={`--i:${i}`}
+          />
+        ))}
+        <rect x="18" y="108" width="286" height="62" rx="12" class="fill-ink-850 stroke-line" />
+        <text x="30" y="128" class="fill-fg-subtle font-mono text-[9px]">NOTA MÉDIA</text>
+        <text x="30" y="156" class="fill-ok text-[24px] font-medium">4,8</text>
+        {[62, 80, 48, 92, 74, 88, 96].map((h, i) => (
+          <rect x={120 + i * 24} y={160 - h * 0.4} width="14" height={h * 0.4} rx="3" class="rt-bar fill-ok/70" style={`--i:${i}`} />
+        ))}
+        <g class="rt-alert">
+          <rect x="200" y="30" width="104" height="40" rx="10" class="fill-fail/15 stroke-fail/60" />
+          <text x="252" y="54" text-anchor="middle" class="fill-fail font-mono text-[9px]">nota 2 · ligar hoje</text>
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "admin" && (
+      <g>
+        <rect x="14" y="16" width="292" height="158" rx="12" class="fill-ink-850 stroke-line" />
+        <rect x="14" y="16" width="64" height="158" rx="12" class="fill-ink-800" />
+        {["Clientes", "Compras", "Contratos", "Relatórios"].map((t, i) => (
+          <text x="24" y={44 + i * 22} class:list={["font-mono text-[8px]", i === 1 ? "fill-accent-soft" : "fill-fg-subtle"]}>{t}</text>
+        ))}
+        <rect x="92" y="32" width="200" height="56" rx="10" class="fill-ink-950 stroke-line-strong" />
+        <text x="104" y="52" class="fill-fg font-mono text-[10px]">Compra #88 · R$ 2.340</text>
+        <text x="104" y="70" class="fill-fg-subtle font-mono text-[8px]">aguardando aprovação</text>
+        <g class="ad-stamp">
+          <rect x="216" y="48" width="64" height="24" rx="6" fill="none" class="stroke-ok" stroke-width="2" transform="rotate(-8 248 60)" />
+          <text x="248" y="64" text-anchor="middle" class="fill-ok font-mono text-[10px] font-bold" transform="rotate(-8 248 60)">APROVADO</text>
+        </g>
+        {[0, 1, 2].map((i) => (
+          <g class="ad-log" style={`--i:${i}`}>
+            <circle cx="102" cy={110 + i * 20} r="4" class="fill-accent-soft" />
+            <rect x="112" y={106 + i * 20} width={150 - i * 30} height="7" rx="3" class="fill-fg-subtle/60" />
+          </g>
+        ))}
+      </g>
+    )
+  }
+  {
+    art === "cashflow" && (
+      <g>
+        <rect x="14" y="16" width="292" height="158" rx="12" class="fill-ink-850 stroke-line" />
+        <line x1="30" y1="120" x2="290" y2="120" class="stroke-line-strong" stroke-dasharray="2 4" />
+        <text x="32" y="114" class="fill-fg-subtle font-mono text-[8px]">R$ 0</text>
+        <path d="M 30 60 L 80 72 L 130 64 L 170 88" fill="none" class="cf-line stroke-ok" stroke-width="2.5" />
+        <path d="M 170 88 L 220 104 L 260 132 L 290 128" fill="none" class="cf-fore stroke-[#fbbf24]" stroke-width="2.5" stroke-dasharray="5 5" />
+        <circle cx="260" cy="132" r="5" class="cf-dot fill-fail" />
+        <g class="cf-alert">
+          <rect x="150" y="136" width="140" height="28" rx="8" class="fill-fail/15 stroke-fail/60" />
+          <text x="220" y="154" text-anchor="middle" class="fill-fail font-mono text-[9px]">caixa negativo em 18 dias</text>
+        </g>
+        <text x="30" y="40" class="fill-fg-subtle font-mono text-[9px]">HOJE</text>
+        <text x="200" y="40" class="fill-[#fbbf24] font-mono text-[9px]">PREVISÃO</text>
+      </g>
+    )
+  }
+  {
+    art === "stock" && (
+      <g>
+        <rect x="18" y="20" width="180" height="150" rx="10" class="fill-ink-850 stroke-line" />
+        {[0, 1, 2].map((r) => (
+          <line x1="18" y1={68 + r * 48} x2="198" y2={68 + r * 48} class="stroke-line-strong" />
+        ))}
+        {[0, 1, 2].map((r) =>
+          [0, 1, 2, 3].map((c) => (
+            <rect
+              x={30 + c * 40}
+              y={34 + r * 48}
+              width="30"
+              height="30"
+              rx="4"
+              class:list={["fill-concrete/60", r === 1 && c > 0 && "st-box"]}
+              style={`--i:${c}`}
+            />
+          )),
+        )}
+        <rect x="212" y="30" width="94" height="58" rx="10" class="fill-ink-850 stroke-line-strong" />
+        <text x="224" y="50" class="fill-fg-subtle font-mono text-[9px]">SÉRUM C</text>
+        <text x="224" y="74" class="st-count fill-fg text-[18px] font-medium">3 un.</text>
+        <g class="st-alert">
+          <rect x="212" y="100" width="94" height="40" rx="10" class="fill-fail/15 stroke-fail/60" />
+          <text x="259" y="117" text-anchor="middle" class="fill-fail font-mono text-[8px]">estoque baixo</text>
+          <text x="259" y="130" text-anchor="middle" class="fill-fg-muted font-mono text-[8px]">pedir 24 un.</text>
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "endpoint" && (
+      <g>
+        <rect x="14" y="18" width="292" height="154" rx="12" class="fill-ink-950 stroke-line-strong" />
+        <circle cx="30" cy="32" r="3.5" class="fill-fail/70" />
+        <circle cx="42" cy="32" r="3.5" class="fill-[#fbbf24]/70" />
+        <circle cx="54" cy="32" r="3.5" class="fill-ok/70" />
+        <text x="28" y="62" class="fill-accent-soft font-mono text-[10px]">GET</text>
+        <text x="56" y="62" class="fill-fg font-mono text-[10px]">/v1/estoque?sku=FR-2231</text>
+        <text x="28" y="80" class="fill-fg-subtle font-mono text-[9px]">x-api-key: ••••••••</text>
+        <g class="ep-res">
+          <text x="28" y="108" class="fill-ok font-mono text-[10px]">200 OK · 42 ms</text>
+          <text x="28" y="126" class="fill-fg-muted font-mono text-[9.5px]">{"{ \"disponivel\": 48,"}</text>
+          <text x="28" y="142" class="fill-fg-muted font-mono text-[9.5px]">{"  \"preco\": 129.90 }"}</text>
+        </g>
+        <g class="ep-lock">
+          <rect x="248" y="96" width="40" height="34" rx="6" class="fill-ink-850 stroke-accent-soft" />
+          <path d="M 258 96 v -8 a 10 10 0 0 1 20 0 v 8" fill="none" class="stroke-accent-soft" stroke-width="2" />
+          <circle cx="268" cy="113" r="4" class="fill-accent-soft" />
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "cart" && (
+      <g>
+        <g class="ca-cart">
+          <path d="M 30 50 h 20 l 18 70 h 70 l 14 -50 h -92" fill="none" class="stroke-fg-muted" stroke-width="3" stroke-linejoin="round" />
+          <circle cx="76" cy="138" r="7" class="fill-fg-muted" />
+          <circle cx="126" cy="138" r="7" class="fill-fg-muted" />
+          <rect x="84" y="78" width="40" height="30" rx="4" class="fill-concrete/70" />
+        </g>
+        <g class="ca-clock">
+          <circle cx="160" cy="46" r="16" class="fill-ink-850 stroke-line-strong" />
+          <path d="M 160 36 v 10 l 7 5" fill="none" class="stroke-[#fbbf24]" stroke-width="2" stroke-linecap="round" />
+        </g>
+        <g class="ca-msg">
+          <rect x="190" y="70" width="116" height="40" rx="12" class="fill-ok/85" />
+          <text x="200" y="88" class="fill-ink-950 font-mono text-[8.5px]">Seu tênis ainda</text>
+          <text x="200" y="100" class="fill-ink-950 font-mono text-[8.5px]">te espera 👟</text>
+        </g>
+        <g class="ca-back">
+          <rect x="190" y="122" width="116" height="30" rx="15" class="fill-accent-soft" />
+          <text x="248" y="141" text-anchor="middle" class="fill-ink-950 font-mono text-[9px]">compra concluída</text>
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "ai-chat" && (
+      <g>
+        <rect x="96" y="8" width="128" height="176" rx="18" class="fill-ink-850 stroke-line-strong" />
+        <rect x="96" y="8" width="128" height="28" rx="18" class="fill-[#25d366]/25" />
+        <text x="110" y="26" class="fill-fg font-mono text-[9px]">Loja · IA 24h</text>
+        <g class="ai-q">
+          <rect x="140" y="46" width="74" height="22" rx="11" class="fill-[#25d366]/80" />
+          <text x="148" y="61" class="fill-ink-950 font-mono text-[7.5px]">tem sem lactose?</text>
+        </g>
+        <g class="ai-typing">
+          <rect x="106" y="78" width="40" height="18" rx="9" class="fill-ink-800" />
+          {[0, 1, 2].map((i) => (
+            <circle cx={116 + i * 10} cy="87" r="2.5" class="ai-dot fill-fg-muted" style={`--i:${i}`} />
+          ))}
+        </g>
+        <g class="ai-a">
+          <rect x="106" y="104" width="104" height="34" rx="11" class="fill-ink-800" />
+          <text x="114" y="118" class="fill-fg font-mono text-[7.5px]">Sim! O Iso é zero</text>
+          <text x="114" y="130" class="fill-fg font-mono text-[7.5px]">lactose. Quer o link?</text>
+        </g>
+        <path d="M 250 50 l 4 10 l 10 4 l -10 4 l -4 10 l -4 -10 l -10 -4 l 10 -4 z" class="ai-spark fill-accent-soft" />
+        <path d="M 60 120 l 3 7 l 7 3 l -7 3 l -3 7 l -3 -7 l -7 -3 l 7 -3 z" class="ai-spark fill-accent-soft" style="--i:1" />
+        <text x="160" y="166" text-anchor="middle" class="fill-fg-subtle font-mono text-[8px]">02:14 · respondido</text>
+      </g>
+    )
+  }
+  {
+    art === "landing" && (
+      <g>
+        <rect x="14" y="14" width="200" height="162" rx="10" class="fill-ink-850 stroke-line-strong" />
+        <rect x="14" y="14" width="200" height="16" rx="8" class="fill-ink-800" />
+        <rect x="30" y="46" width="120" height="12" rx="4" class="fill-fg" />
+        <rect x="30" y="64" width="90" height="8" rx="3" class="fill-fg-subtle" />
+        <rect x="30" y="80" width="150" height="40" rx="8" class="fill-concrete/40" />
+        <g class="ld-btn">
+          <rect x="30" y="132" width="96" height="26" rx="13" class="fill-accent-soft" />
+          <text x="78" y="149" text-anchor="middle" class="fill-ink-950 font-mono text-[9px]">quero agendar</text>
+        </g>
+        <path d="M 116 150 l 0 14 l 4 -4 l 5 8 l 3 -2 l -5 -8 l 6 0 z" class="ld-cursor fill-fg" />
+        <rect x="226" y="30" width="80" height="128" rx="10" class="fill-ink-850 stroke-line" />
+        <text x="236" y="50" class="fill-fg-subtle font-mono text-[8px]">CONTATOS</text>
+        <text x="236" y="84" class="ld-num fill-ok text-[26px] font-medium">+38</text>
+        {[0, 1, 2, 3].map((i) => (
+          <rect x={236 + i * 16} y={140 - (i + 1) * 9} width="10" height={(i + 1) * 9} rx="2" class="ld-bar fill-ok/70" style={`--i:${i}`} />
+        ))}
+      </g>
+    )
+  }
+  {
+    art === "shifts" && (
+      <g>
+        <rect x="14" y="16" width="292" height="158" rx="12" class="fill-ink-850 stroke-line" />
+        {["S", "T", "Q", "Q", "S", "S", "D"].map((d, i) => (
+          <text x={84 + i * 32} y="36" text-anchor="middle" class="fill-fg-subtle font-mono text-[9px]">{d}</text>
+        ))}
+        {["Ana", "Léo", "Bia", "Rui"].map((n, r) => (
+          <g>
+            <text x="26" y={62 + r * 30} class="fill-fg-muted font-mono text-[9px]">{n}</text>
+            {[0, 1, 2, 3, 4, 5, 6].map((c) =>
+              (r + c) % 3 !== 0 ? (
+                <rect
+                  x={70 + c * 32}
+                  y={50 + r * 30}
+                  width="28"
+                  height="18"
+                  rx="5"
+                  class:list={[r % 2 ? "fill-accent-soft/50" : "fill-ok/45", r === 1 && c === 5 && "sh-swap"]}
+                />
+              ) : null,
+            )}
+          </g>
+        ))}
+        <g class="sh-badge">
+          <rect x="196" y="150" width="104" height="18" rx="9" class="fill-ok/20 stroke-ok/50" />
+          <text x="248" y="162" text-anchor="middle" class="fill-ok font-mono text-[8px]">troca aprovada</text>
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "quote" && (
+      <g>
+        <rect x="14" y="22" width="120" height="146" rx="10" class="fill-ink-850 stroke-line" />
+        {["Largura 3,0 m", "Altura 2,2 m", "Pintura preta"].map((t, i) => (
+          <g class="qt-field" style={`--i:${i}`}>
+            <rect x="24" y={36 + i * 30} width="100" height="22" rx="5" class="fill-ink-950 stroke-line-strong" />
+            <text x="32" y={51 + i * 30} class="fill-fg font-mono text-[8.5px]">{t}</text>
+          </g>
+        ))}
+        <text x="24" y="148" class="fill-fg-subtle font-mono text-[8px]">total</text>
+        <text x="24" y="162" class="qt-price fill-ok font-mono text-[13px]">R$ 4.870</text>
+        <path d="M 140 95 h 30" class="stroke-accent-soft" stroke-width="2" stroke-dasharray="3 3" />
+        <g class="qt-doc">
+          <rect x="180" y="26" width="120" height="142" rx="6" class="fill-concrete/90" />
+          <rect x="192" y="40" width="60" height="8" rx="3" class="fill-ink-950/80" />
+          {[0, 1, 2, 3].map((i) => (
+            <rect x="192" y={60 + i * 14} width={90 - i * 12} height="5" rx="2" class="fill-ink-950/40" />
+          ))}
+          <rect x="192" y="134" width="50" height="18" rx="4" class="fill-ink-950/80" />
+          <text x="217" y="146" text-anchor="middle" class="fill-concrete font-mono text-[8px]">PDF</text>
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "service-order" && (
+      <g>
+        <rect x="100" y="8" width="120" height="176" rx="16" class="fill-ink-850 stroke-line-strong" />
+        <text x="112" y="30" class="fill-fg-subtle font-mono text-[8px]">OS #712</text>
+        {["Limpar filtros", "Testar pressão", "Fotos do serviço"].map((t, i) => (
+          <g class="so-item" style={`--i:${i}`}>
+            <rect x="112" y={40 + i * 26} width="14" height="14" rx="3" class="fill-ink-950 stroke-line-strong" />
+            <path d={`M 115 ${47 + i * 26} l 3 3 l 6 -7`} fill="none" class="so-check stroke-ok" stroke-width="2" stroke-linecap="round" style={`--i:${i}`} />
+            <text x="132" y={51 + i * 26} class="fill-fg font-mono text-[8px]">{t}</text>
+          </g>
+        ))}
+        <text x="112" y="132" class="fill-fg-subtle font-mono text-[8px]">assinatura do cliente</text>
+        <rect x="112" y="138" width="96" height="34" rx="6" class="fill-ink-950" />
+        <path d="M 120 162 c 8 -16 14 8 22 -6 s 12 10 20 -4 s 10 8 22 -2" fill="none" class="so-sign stroke-fg" stroke-width="1.6" />
+        <g class="so-done">
+          <rect x="236" y="70" width="72" height="44" rx="10" class="fill-ok/15 stroke-ok/60" />
+          <text x="272" y="90" text-anchor="middle" class="fill-ok font-mono text-[8px]">concluída</text>
+          <text x="272" y="103" text-anchor="middle" class="fill-fg-muted font-mono text-[7.5px]">cliente avisado</text>
+        </g>
+      </g>
+    )
+  }
+  {
+    art === "delivery" && (
+      <g>
+        <rect x="14" y="14" width="292" height="162" rx="12" class="fill-ink-850 stroke-line" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <line x1={14 + i * 73} y1="14" x2={14 + i * 73} y2="176" class="stroke-line/60" />
+        ))}
+        {[0, 1, 2].map((i) => (
+          <line x1="14" y1={54 + i * 40} x2="306" y2={54 + i * 40} class="stroke-line/60" />
+        ))}
+        <path id="dl-route" d="M 40 150 C 90 150, 80 90, 140 96 S 200 40, 270 44" fill="none" class="stroke-accent-soft" stroke-width="2.5" stroke-dasharray="6 5" />
+        {[[40, 150], [140, 96], [270, 44]].map(([x, y], i) => (
+          <g>
+            <circle cx={x} cy={y} r="7" class:list={[i === 2 ? "fill-ok" : "fill-ink-950 stroke-accent-soft"]} stroke-width="2" />
+          </g>
+        ))}
+        <g>
+          <rect x="-11" y="-7" width="22" height="14" rx="3" class="fill-[#fbbf24]" />
+          <animateMotion dur="5s" repeatCount="indefinite" begin="indefinite" class="smil" rotate="auto">
+            <mpath href="#dl-route" />
+          </animateMotion>
+        </g>
+        <g class="dl-proof">
+          <rect x="196" y="120" width="102" height="44" rx="10" class="fill-ink-950 stroke-ok/60" />
+          <text x="206" y="138" class="fill-ok font-mono text-[8.5px]">entregue 14:32</text>
+          <text x="206" y="153" class="fill-fg-muted font-mono text-[8px]">foto + assinatura</text>
+        </g>
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .art * {
+    animation-play-state: paused;
+  }
+  :global(html[data-motion="full"]) .art.is-in * {
+    animation-play-state: running;
+  }
+  :global(html[data-motion="reduced"]) .art * {
+    animation: none !important;
+  }
+
+  .pipe-card {
+    animation: pipe 4.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  @keyframes pipe {
+    0%, 18% { transform: translate(0, 0); }
+    33%, 51% { transform: translate(100px, -34px); }
+    66%, 92% { transform: translate(200px, -62px); }
+    100% { transform: translate(0, 0); opacity: 0; }
+  }
+
+  .scan-line {
+    animation: scan 2.6s ease-in-out infinite alternate;
+  }
+  @keyframes scan {
+    from { transform: translateY(0); }
+    to { transform: translateY(81px); }
+  }
+  .scan-field {
+    animation: field 3.6s ease-out infinite;
+    animation-delay: calc(var(--i) * 0.35s);
+  }
+  @keyframes field {
+    0%, 8% { opacity: 0; transform: translateX(-10px); }
+    22%, 85% { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0; }
+  }
+
+  .ticket {
+    animation: ticket 3.4s ease-out infinite;
+  }
+  @keyframes ticket {
+    0%, 70% { opacity: 0; transform: translateY(8px); }
+    80%, 95% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; }
+  }
+
+  .mail {
+    animation: mail 3.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  @keyframes mail {
+    0% { transform: translate(0, 0); opacity: 0; }
+    10% { opacity: 1; }
+    45% { transform: translate(118px, 0) scale(0.6); opacity: 1; }
+    55%, 100% { transform: translate(118px, 0) scale(0.6); opacity: 0; }
+  }
+  .mail-box {
+    animation: box 10.8s linear infinite;
+    animation-delay: calc(var(--i) * 3.6s);
+  }
+  @keyframes box {
+    0%, 13% { opacity: 1; }
+    16%, 30% { opacity: 1; filter: drop-shadow(0 0 0 transparent); transform: translateX(-4px); }
+    33%, 100% { opacity: 0.55; transform: translateX(0); }
+  }
+
+  .learn {
+    animation: learn 4.5s ease-in-out infinite;
+  }
+  @keyframes learn {
+    0%, 60% { opacity: 0.4; }
+    75% { opacity: 1; }
+    100% { opacity: 0.4; }
+  }
+
+  .product {
+    animation: product 3.6s ease-out infinite;
+    animation-delay: calc(var(--i) * 0.25s);
+  }
+  @keyframes product {
+    0%, 10% { transform: translateY(10px); opacity: 0.3; }
+    25%, 100% { transform: translateY(0); opacity: 1; }
+  }
+  .cart {
+    animation: cart 3.6s ease-out infinite;
+  }
+  @keyframes cart {
+    0%, 55% { opacity: 0; transform: translateY(8px); }
+    65%, 90% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; }
+  }
+
+  .bar {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: bar 3s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * 0.15s);
+  }
+  @keyframes bar {
+    from { transform: scaleY(0.55); }
+    to { transform: scaleY(1); }
+  }
+  .spark {
+    stroke-dasharray: 260;
+    animation: spark 3s ease-in-out infinite;
+  }
+  @keyframes spark {
+    from { stroke-dashoffset: 260; }
+    60%, to { stroke-dashoffset: 0; }
+  }
+  .live {
+    animation: learn 1.6s ease-in-out infinite;
+  }
+
+  .req {
+    animation: req 2.4s ease-in-out infinite;
+  }
+  @keyframes req {
+    0% { transform: translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    45% { transform: translateX(52px); opacity: 1; }
+    50%, 100% { transform: translateX(52px); opacity: 0; }
+  }
+  .res {
+    animation: res 2.4s ease-in-out infinite;
+  }
+  @keyframes res {
+    0%, 50% { transform: translateX(0); opacity: 0; }
+    60% { opacity: 1; }
+    95% { transform: translateX(-52px); opacity: 1; }
+    100% { transform: translateX(-52px); opacity: 0; }
+  }
+
+  .wave {
+    transform-origin: 160px 100px;
+    animation: wave 2.4s ease-out infinite;
+    animation-delay: calc(var(--i) * 0.5s);
+  }
+  @keyframes wave {
+    from { transform: scale(0.6); opacity: 0.9; }
+    to { transform: scale(1.4); opacity: 0; }
+  }
+  .bubble {
+    animation: bubble 2.4s ease-out infinite;
+    animation-delay: calc(var(--i) * 0.3s);
+  }
+  @keyframes bubble {
+    0%, 20% { opacity: 0; transform: translateY(6px); }
+    40%, 85% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; }
+  }
+  .slot {
+    animation: slot 3.6s ease-in-out infinite;
+  }
+  @keyframes slot {
+    0%, 25% { fill: var(--color-ink-800); }
+    35%, 90% { fill: var(--color-accent-soft); }
+    100% { fill: var(--color-ink-800); }
+  }
+  .remind {
+    animation: cart 3.6s ease-out infinite;
+  }
+
+  .add {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: add 3.6s ease-out infinite;
+    animation-delay: calc(var(--i) * 0.35s);
+  }
+  @keyframes add {
+    0%, 15% { transform: scale(1); }
+    22% { transform: scale(1.5); }
+    30%, 100% { transform: scale(1); }
+  }
+  .order {
+    animation: req 3.6s ease-in-out infinite;
+    animation-delay: 0.8s;
+  }
+  .ticket-ok {
+    animation: cart 3.6s ease-out infinite;
+    animation-delay: 1.4s;
+  }
+
+  .stamp {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: stamp 6.4s ease-out infinite;
+    animation-delay: calc(var(--i) * 0.5s);
+  }
+  @keyframes stamp {
+    0% { transform: scale(0); opacity: 0; }
+    6%, 78% { transform: scale(1); opacity: 1; }
+    90%, 100% { transform: scale(1); opacity: 0; }
+  }
+  .reward {
+    animation: reward 6.4s ease-out infinite;
+  }
+  @keyframes reward {
+    0%, 62% { opacity: 0; transform: translateY(8px); }
+    70%, 90% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; }
+  }
+
+  .paid {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: paid 4s ease-out infinite;
+  }
+  @keyframes paid {
+    0%, 45% { opacity: 0; transform: scale(1.6); }
+    52%, 92% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; }
+  }
+  .pix {
+    animation: learn 4s ease-in-out infinite;
+  }
+  .heart {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: add 3.6s ease-out infinite;
+  }
+  .comment {
+    animation: cart 3.6s ease-out infinite;
+    animation-delay: -1.6s;
+  }
+  .dm {
+    animation: reward 3.6s ease-out infinite;
+  }
+
+  .wf-node {
+    animation: learn 3s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.75s);
+  }
+
+  .msg {
+    animation: msg 6s ease-out infinite;
+    animation-delay: calc(var(--i) * 0.6s);
+  }
+  @keyframes msg {
+    0% { opacity: 0; transform: translateY(6px); }
+    8%, 85% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; }
+  }
+  .qualified {
+    animation: reward 6s ease-out infinite;
+  }
+
+  .drop {
+    animation: drop 2.4s ease-in infinite;
+    animation-delay: calc(var(--i) * 0.8s);
+  }
+  @keyframes drop {
+    0% { transform: translateY(0); opacity: 0; }
+    15% { opacity: 1; }
+    60% { transform: translateY(30px); opacity: 1; }
+    70%, 100% { transform: translateY(30px); opacity: 0; }
+  }
+  .fn {
+    animation: fn 2.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.8s + 1.4s);
+  }
+  @keyframes fn {
+    0%, 100% { stroke: var(--color-line-strong); }
+    20% { stroke: var(--color-ok); }
+  }
+  /* ── Ilustrações exclusivas de cada produto ── */
+  .sc-btn { animation: add 4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .sc-row { animation: msg 4s ease-out infinite; animation-delay: calc(var(--i) * 0.35s + 0.5s); }
+  .rt-star { transform-box: fill-box; transform-origin: center; animation: stamp 5s ease-out infinite; animation-delay: calc(var(--i) * 0.2s); }
+  .rt-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: bar 3s ease-in-out infinite alternate; animation-delay: calc(var(--i) * 0.12s); }
+  .rt-alert { animation: reward 5s ease-out infinite; }
+  .ad-stamp { transform-box: fill-box; transform-origin: center; animation: paid 4.4s ease-out infinite; }
+  .ad-log { animation: msg 4.4s ease-out infinite; animation-delay: calc(var(--i) * 0.3s + 1.4s); }
+  .cf-line { stroke-dasharray: 200; animation: spark 4s ease-in-out infinite; }
+  .cf-fore { animation: cf-dash 1.2s linear infinite; }
+  @keyframes cf-dash { to { stroke-dashoffset: -20; } }
+  .cf-dot { animation: learn 1.2s ease-in-out infinite; }
+  .cf-alert { animation: reward 4s ease-out infinite; }
+  .st-box { animation: st-out 6s ease-in infinite; animation-delay: calc(var(--i) * 0.8s); }
+  @keyframes st-out { 0%, 20% { opacity: 1; transform: none; } 30%, 90% { opacity: 0; transform: translateY(-8px); } 100% { opacity: 1; } }
+  .st-alert { animation: reward 6s ease-out infinite; }
+  .ep-res { animation: reward 3.6s ease-out infinite; }
+  .ep-lock { animation: learn 3.6s ease-in-out infinite; }
+  .ca-cart { animation: ca-roll 6s ease-in-out infinite; }
+  @keyframes ca-roll { 0%, 10% { transform: translateX(0); } 30%, 70% { transform: translateX(-12px); opacity: 0.45; } 90%, 100% { transform: translateX(0); opacity: 1; } }
+  .ca-clock { animation: learn 6s ease-in-out infinite; }
+  .ca-msg { animation: ca-msg 6s ease-out infinite; }
+  @keyframes ca-msg { 0%, 30% { opacity: 0; transform: translateY(8px); } 40%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .ca-back { animation: ca-back 6s ease-out infinite; }
+  @keyframes ca-back { 0%, 62% { opacity: 0; transform: translateY(8px); } 70%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .ai-q { animation: msg 6s ease-out infinite; }
+  .ai-typing { animation: ai-typing 6s ease-out infinite; }
+  @keyframes ai-typing { 0%, 15% { opacity: 0; } 20%, 40% { opacity: 1; } 45%, 100% { opacity: 0; } }
+  .ai-dot { animation: learn 0.9s ease-in-out infinite; animation-delay: calc(var(--i) * 0.15s); }
+  .ai-a { animation: ca-back 6s ease-out infinite; animation-delay: -1.8s; }
+  .ai-spark { transform-box: fill-box; transform-origin: center; animation: add 2.4s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 1.2s); }
+  .ld-btn { transform-box: fill-box; transform-origin: center; animation: add 3s ease-out infinite; animation-delay: 1s; }
+  .ld-cursor { animation: ld-cursor 3s ease-in-out infinite; }
+  @keyframes ld-cursor { 0% { transform: translate(40px, 20px); } 30%, 45% { transform: translate(0, 0); } 100% { transform: translate(40px, 20px); } }
+  .ld-num { animation: learn 3s ease-in-out infinite; }
+  .ld-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: bar 3s ease-in-out infinite alternate; animation-delay: calc(var(--i) * 0.15s); }
+  .sh-swap { animation: sh-swap 4s ease-in-out infinite; }
+  @keyframes sh-swap { 0%, 30% { transform: none; } 45%, 85% { transform: translateY(30px); } 100% { transform: none; } }
+  .sh-badge { animation: reward 4s ease-out infinite; }
+  .qt-field { animation: field 4.8s ease-out infinite; animation-delay: calc(var(--i) * 0.3s); }
+  .qt-price { animation: reward 4.8s ease-out infinite; animation-delay: -0.8s; }
+  .qt-doc { animation: qt-doc 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+  @keyframes qt-doc { 0%, 55% { opacity: 0; transform: translateX(-20px) rotate(-3deg); } 65%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .so-check { stroke-dasharray: 14; stroke-dashoffset: 14; animation: so-check 5s ease-out infinite; animation-delay: calc(var(--i) * 0.6s); }
+  @keyframes so-check { 0%, 10% { stroke-dashoffset: 14; } 20%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 14; } }
+  .so-sign { stroke-dasharray: 120; stroke-dashoffset: 120; animation: so-sign 5s ease-in-out infinite; }
+  @keyframes so-sign { 0%, 45% { stroke-dashoffset: 120; } 70%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 120; } }
+  .so-done { animation: reward 5s ease-out infinite; }
+  .dl-proof { animation: reward 5s ease-out infinite; }
+</style>
+
+<script>
+  // Liga/desliga as animações conforme visibilidade e preferência de movimento.
+  import { currentMotion, onMotionChange } from "../../immersive/motion-preference";
+
+  const arts = [...document.querySelectorAll<SVGSVGElement>(".art")];
+  const syncSmil = (svg: SVGSVGElement) => {
+    const run = svg.classList.contains("is-in") && currentMotion() === "full";
+    for (const a of svg.querySelectorAll<SVGAnimationElement>(".smil")) {
+      if (run && !a.dataset.running) {
+        a.beginElement();
+        a.dataset.running = "1";
+      }
+    }
+    if (run) svg.unpauseAnimations();
+    else svg.pauseAnimations();
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const svg = e.target as SVGSVGElement;
+      svg.classList.toggle("is-in", e.isIntersecting);
+      syncSmil(svg);
+    }
+  });
+  for (const svg of arts) io.observe(svg);
+  onMotionChange(() => {
+    for (const svg of arts) syncSmil(svg);
+  });
+</script>

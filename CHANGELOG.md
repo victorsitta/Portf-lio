@@ -1,0 +1,86 @@
+# Changelog
+
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Nada foi publicado ainda.
+
+## [Não publicado]
+
+### Adicionado — 2026-11-29 (quarta rodada)
+- Sistemas por ramo completos: cor e tela principal próprias, jornada, automações e funcionalidades.
+- 10 ferramentas novas na Área dev: regex, diff, CSV ↔ JSON, JSON → TypeScript, URL, cores e contraste, timestamp, cron, senha e CPF de teste.
+- `docs/AUDITORIA.md`.
+
+### Corrigido
+- Home vazava 386 px para o lado no celular; links de volta das páginas de produto; travessão solto no laboratório.
+
+### Adicionado — 2026-11-29 (terceira rodada)
+- `/negocios`: 8 sistemas para quem vai abrir um negócio, com demonstração de app ao vivo.
+- Menu do topo enxuto com submenus (5 itens por visão).
+- Nexus refeito: todas as seções, apresentação por visão, dicas, "Experimente", destaque e pontos de progresso.
+- Origem com contexto do Menino do Vaso.
+
+### Corrigido
+- "Como eu construo" quebrava no celular (desenho escondido).
+- Trajetória soltava antes das 7 peças: a home em coluna flex desligava o espaço do pin (agora `pinSpacing: true`).
+
+### Adicionado — 2026-11-29 (segunda rodada)
+- Trajetória clicável com soft skills; seção IA na AWS; "Como eu construo" (arquitetura e clean code contados por um pedido); soft skills com prova.
+- Menino do Vaso como experiência; Instagram no case.
+- 13 ilustrações exclusivas no catálogo; fotos no blog e nos reconhecimentos.
+
+### Alterado
+- Frase da capa: "Do vaso ao algoritmo". Selos do catálogo: "já fiz algo assim" / "feito sob medida".
+- Seção de trabalho renomeada: "Onde eu trabalho e o que entrego".
+
+### Corrigido
+- Trajetória soltava antes de mostrar todas as peças; faixa de credenciais rápida demais.
+
+### Adicionado — 2026-11-29
+- Estratégia por visão (ordem das seções muda para Dev, Empresa e Recrutador) e selos de visão.
+- Seções exclusivas: por que me contratar, reconhecimentos, como trabalhamos + dúvidas, como este site foi feito.
+- "Um dia de..." nas 27 páginas de produto: dia sem/com, celular simulado e ganhos ilustrativos.
+- 7 produtos novos (sistema administrativo, landing page, API, fluxo de caixa, ordens de serviço, escala, rastreio).
+- Blog (`/blog`) com diário e artigos de IA (rascunhos).
+- Esfera em malha fechada, balões de tecnologia com logo, girar com o mouse e arrastando.
+- Formação refeita; frase e link de cada empresa; registro de pedidos (`docs/PEDIDOS.md`).
+
+### Alterado
+- Frase da capa: "Do avião ao algoritmo". Cards sem inclinação 3D. "Produtos próprios" saiu da home.
+
+### Adicionado — 2026-11-28 (quarta rodada)
+- Bancada com abas e 7 ferramentas reais (JSON, JWT, UUID v7, Base64, SHA-256, CNPJ alfanumérico, PIX).
+- Menu do topo por visão (Tudo, Recrutador, Empresa, Dev), em todas as páginas.
+- Setas no trilho "Mais projetos".
+
+### Adicionado — 2026-11-28 (terceira rodada)
+- Capa mais limpa com frase nova, subtítulo e "Copiar link desta visão" por público.
+- Letreiro em duas faixas com frases novas; seção Resumo com linha do tempo; `/resumo` imprimível; botão voltar ao topo.
+- Catálogo por setor com 20 produtos ("já construí" x "sob encomenda") e filtro com link.
+- 8 ilustrações animadas novas; Draiven com Instagram, chatbots e workflows; Entende.ai com nuvem e deploy.
+- Índice lateral e números grandes nas páginas de case.
+- Ícones de tecnologias (Simple Icons) e parede de logos.
+- Vitrine de projetos em linhas largas com profundidade e trilho lateral.
+
+### Alterado
+- "Sistemas que não caem" saiu da home (agora "Laboratório de resiliência").
+
+### Adicionado — 2026-11-28 (segunda rodada)
+- Palco 3D (Three.js, sob demanda): globo de conexões com mensagens fluindo, que vira o vaso de concreto girando na Origem.
+- Seletor de público na capa ("O que você procura?") que filtra a home, com link compartilhável (`?para=`) e numeração automática das seções.
+- Nexus em modo guia: tour que rola e explica cada seção, com pausar, voltar e parar; pausa sozinho se a pessoa rolar.
+- Páginas: cases (`/experience`), produtos com galeria de prints reais, catálogo de soluções (`/solucoes`), projetos do GitHub (`/projetos`), certificações (`/certificacoes`), `/sobre`, área dev (`/ferramentas`).
+- Ilustrações animadas (CRM, cartão de visita, voo, e-mail, agente, WhatsApp, loja, painel, API), trajetória com ícones desenhados, letreiro que acelera com a rolagem, brilho nos cards, menu de tela cheia no celular, transições entre páginas.
+- Conteúdo real: trajetória (aviônica, mecatrônica, ADS), Entende.ai, Draiven, Menino do Vaso, ONG Fênix, 7 certificações do Credly, 19 repositórios.
+
+### Corrigido
+- Vaso cortado no celular (a área fixa era mais alta que a tela) e pontos fora do contorno (curva agora passa pelos pontos).
+
+### Adicionado — 2026-11-28
+- Monorepo pnpm com `apps/web` (Astro 7, Tailwind 4, TypeScript strict), Biome e Vitest.
+- Tokens do design system "Oficina" (cores, tipografia Geist, motion) e layout base com link "pular para o conteúdo".
+- Home com 8 seções: capa com sistema vivo, Origem (grafo vira vaso), trajetória, engenharia, bancada, "Sistemas que não caem", para empresas, credenciais e contato.
+- Camada imersiva: texto revelado por linha, transformação grafo → vaso guiada pelo scroll, trajetória horizontal fixa, diagramas que se desenham, fluxo para empresas que anda com o scroll, Lenis.
+- Botão "Reduzir animações", que respeita `prefers-reduced-motion` e salva a escolha.
+- Validador de JSON com linha e coluna do erro (analisador próprio, porque o V8 não informa mais a posição) e selo que conta requisições de rede.
+- Simulação de retries com e sem jitter (determinística, com semente).
+- Conteúdo em YAML com status `draft | review | published`; rascunhos nunca aparecem no build de produção.
+- 32 testes unitários.

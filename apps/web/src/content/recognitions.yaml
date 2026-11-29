@@ -1,0 +1,44 @@
+# Reconhecimentos. Fonte: posts do LinkedIn enviados pelo proprietário (docs/referencia/linkedin-posts.md).
+# Sem nomes de outras pessoas. Rascunho até revisão.
+- id: nota-1000
+  post: 01-transforme-se-premios
+  order: 1
+  title: Prêmio Desempenho Nota 1000
+  by: Transforme-se · Serasa Experian
+  detail: Entregue na formatura do programa de Tecnologia e Dados, pelo desempenho ao longo do curso.
+  kind: premio
+  date: "2026"
+  status: draft
+- id: colega-toda-hora
+  post: 01-transforme-se-premios
+  order: 2
+  title: Prêmio Colega para Toda Hora
+  by: Escolhido pela turma do Transforme-se
+  detail: Votação dos próprios colegas, por estar sempre disponível para ajudar quem precisava.
+  kind: premio
+  date: "2026"
+  status: draft
+- id: boas-vindas-5a-turma
+  post: 05-boas-vindas-5a-turma
+  order: 3
+  title: Convidado para falar à nova turma
+  by: Transforme-se São Carlos
+  detail: Voltei como ex-aluno ao evento de boas-vindas da 5ª turma para contar a minha trajetória.
+  kind: convite
+  status: draft
+- id: mentoria-serasa
+  post: 03-mentoria
+  order: 4
+  title: Mentoria de carreira
+  by: Serasa Experian
+  detail: Ciclo de mentoria com um profissional da empresa, sobre carreira e as perguntas certas a fazer.
+  kind: mentoria
+  status: draft
+- id: alura-cloudscale
+  post: 06-presente-alura
+  order: 5
+  title: Reconhecimento da Alura
+  by: Alura · CloudScale Challenge
+  detail: Depois do meu relato sobre o desafio, a Alura me presenteou com um livro de arquitetura de software.
+  kind: reconhecimento
+  status: draft

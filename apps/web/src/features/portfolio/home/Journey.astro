@@ -1,0 +1,260 @@
+---
+import type { CollectionEntry } from "astro:content";
+import StepGlyph from "./StepGlyph.astro";
+
+interface Props {
+  steps: CollectionEntry<"timeline">[];
+}
+
+const { steps } = Astro.props;
+---
+
+<section data-numbered
+  id="trajetoria" data-audience="r e"
+  class="relative z-10 overflow-hidden bg-ink-950"
+  aria-labelledby="trajetoria-title"
+  data-journey
+>
+  <div class="flex min-h-svh flex-col justify-center py-24 md:py-0">
+    <div class="mx-auto flex w-full max-w-7xl items-end justify-between gap-6 px-6 md:px-10">
+      <div>
+        <p class="eyebrow"><span data-num></span> — <span data-scramble>Do molde ao sistema</span></p>
+        <h2
+          id="trajetoria-title"
+          data-split
+          class="display mt-5 text-[clamp(2.25rem,6vw,4.5rem)]"
+        >
+          Uma trajetória em <span class="accent-serif">sete</span> peças.
+        </h2>
+      </div>
+      <p class="pb-2 font-mono text-[11px] text-fg-subtle md:hidden" aria-hidden="true">deslize →</p>
+      <div class="hidden w-48 pb-3 md:block" aria-hidden="true">
+        <p class="font-mono text-[10px] text-fg-subtle">role para ver as 7 peças →</p>
+        <span class="mt-2 block h-px w-full bg-line-strong">
+          <span class="block h-px w-full origin-left scale-x-0 bg-accent-soft" data-journey-progress></span>
+        </span>
+      </div>
+    </div>
+
+    <div class="mt-12 md:mt-16" data-journey-viewport>
+      <ol
+        data-journey-track
+        class="flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-6 [scrollbar-width:none] md:gap-6 md:px-10 md:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]"
+      >
+        {
+          steps.map((s, i) => (
+            <li
+              class:list={[
+                "group relative flex h-[62svh] max-h-[34rem] min-h-[24rem] w-[80vw] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[2rem] border border-line p-6 sm:w-[56vw] md:w-[min(26rem,38vw)] md:p-8",
+                i % 2 === 0 ? "bg-ink-900" : "bg-[#15141c] md:mt-16",
+              ]}
+              data-journey-card
+              data-spotlight
+            >
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute -bottom-10 -right-6 select-none font-mono text-[9rem] leading-none text-white/[0.03]"
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div class="relative flex items-start justify-between">
+                <span class="font-mono text-xs text-accent-soft">{String(i + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}</span>
+                {s.data.year && (
+                  <span class="rounded-full border border-line-strong px-2.5 py-0.5 font-mono text-xs text-fg-muted">
+                    {s.data.year}
+                  </span>
+                )}
+              </div>
+              <div class="relative" data-journey-word>
+                <StepGlyph id={s.id} />
+              </div>
+              <div class="relative">
+                <p class="accent-serif text-[clamp(2.5rem,4.5vw,3.5rem)] leading-none">{s.data.marker}</p>
+                <h3 class="mt-4 text-xl font-medium leading-tight tracking-[-0.015em] md:text-2xl">
+                  {s.data.title}
+                </h3>
+                <p class="mt-2 text-fg-muted">{s.data.body}</p>
+                {s.data.soft.length > 0 && (
+                  <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Soft skills">
+                    {s.data.soft.slice(0, 3).map((k) => (
+                      <li class="rounded-full border border-ok/30 bg-ok/5 px-2.5 py-0.5 font-mono text-[10px] text-ok">{k}</li>
+                    ))}
+                  </ul>
+                )}
+                <span class="mt-5 inline-flex items-center gap-2 text-sm text-fg transition-colors group-hover:text-accent-soft">
+                  Ver mais <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">+</span>
+                </span>
+              </div>
+              <button
+                type="button"
+                class="absolute inset-0 z-10 cursor-pointer rounded-[2rem] focus-visible:outline-2 focus-visible:outline-accent-soft"
+                data-journey-open={i}
+                aria-label={`Ver mais sobre ${s.data.marker}: ${s.data.title}`}
+              />
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+
+  <!-- Painel com os detalhes de cada peça -->
+  <dialog class="journey-dialog" data-journey-dialog aria-labelledby="journey-dialog-title">
+    {
+      steps.map((s, i) => (
+        <article class="journey-panel" data-journey-panel={i} hidden>
+          <div class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
+            <div>
+              <p class="font-mono text-xs text-accent-soft">
+                {String(i + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
+                {s.data.period && <span class="ml-2 text-fg-subtle">· {s.data.period}</span>}
+              </p>
+              <div class="mt-6 text-accent-soft">
+                <StepGlyph id={s.id} />
+              </div>
+              <p class="accent-serif mt-6 text-[clamp(3rem,7vw,5rem)] leading-none">{s.data.marker}</p>
+              <h3 id={i === 0 ? "journey-dialog-title" : undefined} class="mt-3 text-2xl font-medium tracking-[-0.02em]">
+                {s.data.title}
+              </h3>
+              <p class="mt-3 text-fg-muted">{s.data.body}</p>
+            </div>
+            <div class="space-y-7">
+              {s.data.did.length > 0 && (
+                <section>
+                  <h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-subtle">O que eu fiz</h4>
+                  <ul class="mt-3 space-y-2">
+                    {s.data.did.map((d, k) => (
+                      <li class="panel-item flex gap-3" style={`--k:${k}`}>
+                        <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-accent-soft" />
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              <div class="grid gap-6 sm:grid-cols-2">
+                {s.data.learned.length > 0 && (
+                  <section>
+                    <h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-subtle">O que aprendi</h4>
+                    <ul class="mt-3 flex flex-wrap gap-1.5">
+                      {s.data.learned.map((l) => (
+                        <li class="rounded-full border border-line-strong px-3 py-1 text-sm text-fg-muted">{l}</li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                {s.data.soft.length > 0 && (
+                  <section>
+                    <h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-subtle">Soft skills</h4>
+                    <ul class="mt-3 flex flex-wrap gap-1.5">
+                      {s.data.soft.map((k) => (
+                        <li class="rounded-full border border-ok/30 bg-ok/10 px-3 py-1 text-sm text-ok">{k}</li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+              </div>
+              {s.data.proofHref && (
+                <a href={s.data.proofHref} data-journey-link class="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">
+                  {s.data.proofLabel ?? "Ver mais"} <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))
+    }
+    <div class="mt-10 flex items-center justify-between gap-3 border-t border-line pt-5">
+      <button type="button" data-journey-prev class="rounded-full border border-line-strong px-4 py-2 font-mono text-xs text-fg-muted transition-colors hover:text-fg">← anterior</button>
+      <button type="button" data-journey-close class="rounded-full border border-line-strong px-4 py-2 font-mono text-xs text-fg-muted transition-colors hover:text-fg">fechar ✕</button>
+      <button type="button" data-journey-next class="rounded-full border border-line-strong px-4 py-2 font-mono text-xs text-fg-muted transition-colors hover:text-fg">próxima →</button>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  import { pauseScroll } from "../../immersive/home-motion";
+
+  const dialog = document.querySelector<HTMLDialogElement>("[data-journey-dialog]");
+  const panels = [...document.querySelectorAll<HTMLElement>("[data-journey-panel]")];
+  let current = 0;
+  const show = (i: number) => {
+    current = (i + panels.length) % panels.length;
+    panels.forEach((p, k) => {
+      p.hidden = k !== current;
+    });
+  };
+  for (const b of document.querySelectorAll<HTMLButtonElement>("[data-journey-open]")) {
+    b.addEventListener("click", () => {
+      if (!dialog) return;
+      show(Number(b.dataset.journeyOpen));
+      dialog.showModal();
+      pauseScroll(true);
+    });
+  }
+  dialog?.addEventListener("close", () => pauseScroll(false));
+  // Clicar fora do painel fecha.
+  dialog?.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  dialog?.querySelector("[data-journey-close]")?.addEventListener("click", () => dialog.close());
+  dialog?.querySelector("[data-journey-prev]")?.addEventListener("click", () => show(current - 1));
+  dialog?.querySelector("[data-journey-next]")?.addEventListener("click", () => show(current + 1));
+  dialog?.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") show(current + 1);
+    if (e.key === "ArrowLeft") show(current - 1);
+  });
+  for (const a of document.querySelectorAll("[data-journey-link]")) {
+    a.addEventListener("click", () => dialog?.close());
+  }
+</script>
+
+<style>
+  .journey-dialog {
+    width: min(64rem, calc(100vw - 2rem));
+    max-height: calc(100svh - 2rem);
+    margin: auto;
+    overflow-y: auto;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 2rem;
+    background: var(--color-ink-900);
+    color: var(--color-fg);
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+  .journey-dialog::backdrop {
+    background: rgb(5 5 8 / 0.7);
+    backdrop-filter: blur(8px);
+  }
+  .journey-dialog[open] {
+    animation: panel-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .journey-panel:not([hidden]) .panel-item {
+    animation: item-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--k) * 80ms + 120ms);
+  }
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+    }
+  }
+  @keyframes item-in {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+  }
+  :global(html[data-motion="reduced"]) .journey-dialog,
+  :global(html[data-motion="reduced"]) .panel-item {
+    animation: none !important;
+  }
+  /* Sem movimento: trilho rolável (com snap). Com movimento em tela ≥ 768px: o scroll vertical
+     move o trilho para o lado (classe adicionada pelo script). */
+  [data-journey].is-pinned [data-journey-track] {
+    width: max-content;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-right: 12vw;
+    padding-bottom: 0;
+  }
+</style>

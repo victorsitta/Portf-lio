@@ -1,0 +1,141 @@
+# Competências. Fontes: o próprio proprietário, o LinkedIn (título e "Sobre", print de 2026-11-28), o README de perfil do GitHub
+# ("Node.js, TypeScript, Python, AWS, Docker, MySQL, PostgreSQL, React, Tailwind CSS, HTML, CSS")
+# e as tecnologias dos repositórios e dos cases. LinkedIn: pendente (exige login).
+# Sem barras de porcentagem: só o que foi usado de verdade.
+- id: linguagens
+  order: 1
+  group: Linguagens
+  items: [TypeScript, JavaScript, Python, HTML, CSS, SQL, C++ (Arduino e ESP32)]
+  status: draft
+- id: front
+  order: 2
+  group: Front-end
+  items: [React.js, Tailwind CSS, Vite, shadcn/ui, Framer Motion, Astro]
+  status: draft
+- id: back
+  order: 3
+  group: Back-end e APIs
+  items:
+    [
+      Node.js,
+      Express,
+      APIs REST,
+      Webservices,
+      Webhooks,
+      Supabase Edge Functions,
+      Automação de processos,
+    ]
+  status: draft
+- id: dados
+  order: 4
+  group: Dados
+  items: [PostgreSQL, MySQL, Supabase (Postgres), DynamoDB, Pandas, NumPy]
+  status: draft
+- id: ia
+  order: 5
+  group: IA e agentes
+  items: [RAG, LangChain, LangGraph, Gemini, FAISS, Streamlit, OpenCV, Redes Bayesianas]
+  status: draft
+- id: cloud
+  order: 6
+  group: Cloud e DevOps
+  items:
+    [
+      AWS,
+      CloudFormation,
+      Docker e containers,
+      Pipelines CI/CD,
+      Monitoramento cloud,
+      Linux,
+      Cloudflare,
+      Coolify,
+      Supabase,
+      Vercel,
+      Netlify,
+    ]
+  status: draft
+# Serviços cobertos pelo AWS Cloud Practitioner (guia do exame CLF-C02) e pelo AWS re/Start.
+- id: aws
+  order: 7
+  group: Serviços AWS
+  items:
+    - EC2
+    - S3
+    - RDS
+    - DynamoDB
+    - Lambda
+    - API Gateway
+    - VPC
+    - IAM
+    - CloudFront
+    - Route 53
+    - CloudWatch
+    - CloudTrail
+    - Elastic Load Balancing
+    - Auto Scaling
+    - SNS
+    - SQS
+    - KMS
+    - Well-Architected
+    - Responsabilidade compartilhada
+    - Custos e Budgets
+  status: draft
+# Estudos para o AWS Certified AI Practitioner (guia do exame AIF-C01) e badges de agentes do Google Cloud.
+- id: ia-fundamentos
+  order: 8
+  group: Fundamentos de IA generativa
+  items:
+    - LLMs e modelos de base
+    - Tokens e janela de contexto
+    - Embeddings e busca vetorial
+    - Engenharia de prompt
+    - Zero-shot, few-shot, chain-of-thought
+    - Temperatura e top-p
+    - RAG vs. fine-tuning
+    - Alucinação e avaliação
+    - Agentes e tool calling
+    - Sistemas multiagente
+    - IA responsável e vieses
+    - Segurança e governança de IA
+  status: draft
+- id: ia-aws
+  order: 9
+  group: IA na AWS e no Google Cloud
+  items:
+    - Amazon Bedrock
+    - Bedrock Guardrails
+    - SageMaker
+    - Amazon Q
+    - Comprehend
+    - Rekognition
+    - Textract
+    - Lex
+    - Transcribe e Polly
+    - Gemini Enterprise
+    - Agent Development Kit (ADK)
+  status: draft
+- id: automacao
+  order: 10
+  group: Automação e atendimento
+  items: [n8n, Typebot, ManyChat, Unichat, Clint, WhatsApp]
+  status: draft
+- id: hardware
+  order: 11
+  group: Hardware
+  items: [Arduino, ESP32, Microcontroladores, CLPs, Aviônica, IoT]
+  status: draft
+- id: ecommerce
+  order: 12
+  group: E-commerce e integrações
+  items: [Shopify, ERP, Mercado Livre, Shopee, TikTok Shop, Magazine Luiza, Estoque e pedidos]
+  status: draft
+- id: colaboracao
+  order: 13
+  group: Colaboração
+  items: [Git e GitHub, Controle de versão, Desenvolvimento colaborativo, Kanban, Métodos ágeis]
+  status: draft
+- id: idiomas
+  order: 14
+  group: Idiomas
+  items: [Português (nativo), Inglês (profissional limitado)]
+  status: draft

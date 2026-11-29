@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+coverage/
+playwright-report/
+test-results/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Materiais de referência do proprietário (contêm dados pessoais): ficam só nesta máquina.
+docs/referencia/

@@ -1,0 +1,162 @@
+---
+import { Image } from "astro:assets";
+import { type CollectionEntry, render } from "astro:content";
+import { blogPhotos } from "../../features/portfolio/blogPhotos";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { visibleCollection } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const all = await visibleCollection("blog");
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: all[(i + 1) % all.length] },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"blog">;
+  next: CollectionEntry<"blog"> | undefined;
+}
+
+const { entry, next } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const minutes = Math.max(1, Math.round((entry.body ?? "").split(/\s+/).length / 200));
+const kindLabel = { diario: "Diário", artigo: "Artigo" } as const;
+const [cover, ...gallery] = blogPhotos(entry.id);
+---
+
+<BaseLayout title={`${d.title} · Blog · João Victor Sitta`} description={d.summary}>
+  <article class="relative z-10">
+    <div class="pointer-events-none fixed inset-x-0 top-0 z-40 h-[3px] origin-left scale-x-0 bg-accent-soft" data-read-progress aria-hidden="true"></div>
+    <header class="mx-auto max-w-3xl px-6 pb-10 pt-32 md:pt-40">
+      <a href="/blog" class="font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← Blog</a>
+      <p class="mt-10 flex flex-wrap items-center gap-3 font-mono text-[11px]" data-reveal>
+        <span class:list={["rounded-full px-2.5 py-0.5", d.kind === "artigo" ? "bg-accent-soft/15 text-accent-soft" : "bg-ok/15 text-ok"]}>{kindLabel[d.kind]}</span>
+        {d.date && <span class="text-fg-subtle">{d.date}</span>}
+        <span class="text-fg-subtle">{minutes} min de leitura</span>
+      </p>
+      <h1 class="display mt-5 text-[clamp(2.25rem,6vw,4rem)]" data-split>{d.title}</h1>
+      <p class="mt-6 text-xl leading-relaxed text-fg-muted" data-reveal>{d.summary}</p>
+    </header>
+
+    {
+      cover && (
+        <figure class="mx-auto mb-12 max-w-5xl px-6" data-reveal>
+          <Image src={cover} alt={d.title} widths={[800, 1400]} sizes="(min-width: 1024px) 64rem, 92vw" class="w-full rounded-[1.75rem] border border-line object-cover" />
+        </figure>
+      )
+    }
+
+    <div class="post mx-auto max-w-3xl px-6 pb-20">
+      <Content />
+    </div>
+
+    {
+      gallery.length > 0 && (
+        <div class="mx-auto grid max-w-5xl gap-4 px-6 pb-20 sm:grid-cols-2">
+          {gallery.map((g) => (
+            <Image src={g} alt="" widths={[600, 1000]} sizes="(min-width: 640px) 32rem, 92vw" class="w-full rounded-2xl border border-line object-cover" data-reveal />
+          ))}
+        </div>
+      )
+    }
+
+    {
+      next && next.id !== entry.id && (
+        <a href={`/blog/${next.id}`} class="group block border-t border-line">
+          <div class="mx-auto flex max-w-5xl items-end justify-between gap-6 px-6 py-16">
+            <div>
+              <span class="font-mono text-xs text-fg-subtle">Próximo texto</span>
+              <p class="mt-3 text-[clamp(1.5rem,4vw,2.5rem)] font-medium leading-tight tracking-[-0.02em] transition-colors group-hover:text-accent-soft">
+                {next.data.title}
+              </p>
+            </div>
+            <span aria-hidden="true" class="text-4xl transition-transform group-hover:translate-x-2">→</span>
+          </div>
+        </a>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .post {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--color-fg-muted);
+  }
+  .post :global(h2) {
+    margin: 2.5rem 0 0.75rem;
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--color-fg);
+  }
+  .post :global(p) {
+    margin: 1rem 0;
+  }
+  .post :global(strong) {
+    color: var(--color-fg);
+    font-weight: 500;
+  }
+  .post :global(a) {
+    color: var(--color-accent-soft);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .post :global(ul),
+  .post :global(ol) {
+    margin: 1rem 0;
+    padding-left: 1.4rem;
+  }
+  .post :global(ul) {
+    list-style: disc;
+  }
+  .post :global(ol) {
+    list-style: decimal;
+  }
+  .post :global(li) {
+    margin: 0.4rem 0;
+  }
+  .post :global(li::marker) {
+    color: var(--color-accent-soft);
+  }
+  .post :global(blockquote) {
+    margin: 2rem 0;
+    border-left: 2px solid var(--color-accent-soft);
+    padding-left: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-fg-subtle);
+  }
+  .post :global(table) {
+    margin: 1.5rem 0;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .post :global(th),
+  .post :global(td) {
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.6rem 0.5rem;
+    text-align: left;
+  }
+  .post :global(th) {
+    color: var(--color-fg);
+    font-weight: 500;
+  }
+</style>
+
+<script>
+  import { startMotion } from "../../features/immersive/home-motion";
+  startMotion("page");
+  // Barra de leitura no topo.
+  const bar = document.querySelector<HTMLElement>("[data-read-progress]");
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+</script>

@@ -1,0 +1,186 @@
+---
+/**
+ * Capa ilustrada (SVG) para projetos sem print. Gerada por código, determinística pelo id:
+ * cada projeto ganha sempre o mesmo desenho, com um motivo por tema.
+ */
+import { createRandom } from "../../lib/random";
+
+interface Props {
+  id: string;
+  name: string;
+  theme: "ia" | "cloud" | "produto" | "estudos";
+}
+
+const { id, name, theme } = Astro.props;
+const seed = [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const rand = createRandom(seed);
+const W = 400;
+const H = 250;
+
+// IA: rede de nós
+const nodes = Array.from({ length: 14 }, () => ({ x: 30 + rand() * 340, y: 25 + rand() * 170 }));
+const links: [number, number][] = [];
+nodes.forEach((n, i) => {
+  const near = nodes
+    .map((m, j) => ({ j, d: Math.hypot(m.x - n.x, m.y - n.y) }))
+    .filter((x) => x.j !== i)
+    .sort((a, b) => a.d - b.d)
+    .slice(0, 2);
+  for (const { j } of near) if (i < j) links.push([i, j]);
+});
+
+// Estudos: linhas de "código"
+const codeLines = Array.from({ length: 7 }, (_, i) => ({
+  indent: [0, 1, 1, 2, 2, 1, 0][i] ?? 0,
+  w: 60 + rand() * 150,
+  accent: rand() > 0.6,
+}));
+
+// Produto: blocos da interface
+const blocks = Array.from({ length: 6 }, (_, i) => ({
+  x: 70 + (i % 3) * 90,
+  y: 92 + Math.floor(i / 3) * 62,
+  tall: rand() > 0.5,
+}));
+---
+
+<svg viewBox={`0 0 ${W} ${H}`} class="cover h-full w-full" role="img" aria-label={`Ilustração do projeto ${name}`}>
+  <rect width={W} height={H} class="fill-ink-850" />
+  <g class="stroke-line" stroke-width="0.6">
+    {Array.from({ length: 9 }, (_, i) => <line x1={(i + 1) * 40} y1="0" x2={(i + 1) * 40} y2={H} />)}
+    {Array.from({ length: 5 }, (_, i) => <line x1="0" y1={(i + 1) * 40} x2={W} y2={(i + 1) * 40} />)}
+  </g>
+
+  {
+    theme === "ia" && (
+      <g>
+        {links.map(([a, b]) => {
+          const p = nodes[a];
+          const q = nodes[b];
+          return p && q ? (
+            <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} class="stroke-accent-soft/40" stroke-width="1" />
+          ) : null;
+        })}
+        {nodes.map((n, i) => (
+          <circle
+            cx={n.x}
+            cy={n.y}
+            r={i % 4 === 0 ? 6 : 3.5}
+            class:list={["node", i % 4 === 0 ? "fill-accent-soft" : "fill-fg-subtle"]}
+            style={`--d:${(i % 7) * 0.3}s`}
+          />
+        ))}
+      </g>
+    )
+  }
+
+  {
+    theme === "cloud" && (
+      <g transform="translate(200 118)">
+        {[0, 1, 2].map((i) => (
+          <g class="layer" style={`--d:${i * 0.25}s`} transform={`translate(0 ${-i * 30})`}>
+            <path
+              d="M -110 0 L 0 -42 L 110 0 L 0 42 Z"
+              class:list={[i === 2 ? "fill-accent/25 stroke-accent-soft" : "fill-ink-800 stroke-line-strong"]}
+              stroke-width="1.2"
+            />
+          </g>
+        ))}
+        <circle cx="0" cy="-60" r="4" class="fill-ok" />
+      </g>
+    )
+  }
+
+  {
+    theme === "produto" && (
+      <g>
+        <rect x="50" y="40" width="300" height="180" rx="10" class="fill-ink-900 stroke-line-strong" stroke-width="1.2" />
+        <rect x="50" y="40" width="300" height="24" rx="10" class="fill-ink-800" />
+        {[0, 1, 2].map((i) => <circle cx={66 + i * 12} cy="52" r="3.5" class="fill-line-strong" />)}
+        <rect x="70" y="74" width="120" height="9" rx="4" class="fill-fg-subtle/60" />
+        {blocks.map((b, i) => (
+          <rect
+            x={b.x}
+            y={b.y}
+            width="78"
+            height={b.tall ? 52 : 40}
+            rx="6"
+            class:list={["block", i === 1 ? "fill-accent-soft/80" : "fill-ink-800"]}
+            style={`--d:${i * 0.15}s`}
+          />
+        ))}
+      </g>
+    )
+  }
+
+  {
+    theme === "estudos" && (
+      <g>
+        <rect x="60" y="40" width="280" height="170" rx="10" class="fill-ink-950 stroke-line-strong" stroke-width="1.2" />
+        <text x="76" y="64" class="fill-ok font-mono text-[11px]">$ python main.py</text>
+        {codeLines.map((l, i) => (
+          <rect
+            x={76 + l.indent * 16}
+            y={78 + i * 17}
+            width={l.w}
+            height="7"
+            rx="3"
+            class={l.accent ? "fill-accent-soft/70" : "fill-fg-subtle/40"}
+          />
+        ))}
+        <rect x="76" y="200" width="8" height="2" class="caret fill-fg" />
+      </g>
+    )
+  }
+
+  <text x="20" y={H - 18} class="fill-fg-muted font-mono text-[11px]">{name.toLowerCase()}</text>
+</svg>
+
+<style>
+  .node {
+    animation: pulse 3s ease-in-out infinite;
+    animation-delay: var(--d);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    50% {
+      transform: scale(1.35);
+      opacity: 1;
+    }
+  }
+  .layer {
+    animation: lift 4s ease-in-out infinite;
+    animation-delay: var(--d);
+  }
+  @keyframes lift {
+    50% {
+      translate: 0 -6px;
+    }
+  }
+  .block {
+    animation: fade 3.6s ease-in-out infinite;
+    animation-delay: var(--d);
+  }
+  @keyframes fade {
+    50% {
+      opacity: 0.55;
+    }
+  }
+  .caret {
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  :global(html[data-motion="reduced"]) .cover * {
+    animation: none !important;
+  }
+</style>

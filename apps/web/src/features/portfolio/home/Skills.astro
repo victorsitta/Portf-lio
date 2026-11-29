@@ -1,0 +1,113 @@
+---
+import type { CollectionEntry } from "astro:content";
+import TechIcon from "../TechIcon.astro";
+import { techIcon } from "../tech-icons";
+
+interface Props {
+  skills: CollectionEntry<"skills">[];
+  softskills?: CollectionEntry<"softskills">[];
+  /** Na home a seção é numerada e filtrável; em /sobre é só o bloco. */
+  standalone?: boolean;
+}
+
+const { skills, softskills = [], standalone = false } = Astro.props;
+const total = skills.reduce((n, s) => n + s.data.items.length, 0);
+// Parede de logos: uma vez cada marca, na ordem em que aparece.
+const seen = new Set<string>();
+const logos = skills
+  .flatMap((s) => s.data.items)
+  .filter((item) => {
+    const icon = techIcon(item);
+    if (!icon || seen.has(icon.slug)) return false;
+    seen.add(icon.slug);
+    return true;
+  });
+---
+
+<section
+  data-numbered={standalone ? undefined : ""}
+  id="competencias"
+  data-audience={standalone ? undefined : "r d"}
+  class="relative overflow-hidden z-10 bg-ink-900"
+  aria-labelledby="competencias-title"
+>
+  <span class="bg-word" aria-hidden="true">STACK</span>
+  <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-36">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow">
+          {!standalone && <><span data-num></span> — </>}<span data-scramble>Competências</span>
+        </p>
+        <h2 id="competencias-title" data-split class="display mt-5 max-w-3xl text-[clamp(2.25rem,6vw,4.5rem)]">
+          Do circuito à <span class="accent-serif">nuvem.</span>
+        </h2>
+      </div>
+      <p class="font-mono text-xs text-fg-subtle">{total} tecnologias usadas em projetos reais</p>
+    </div>
+
+    <ul class="mt-14 flex flex-wrap items-center gap-x-7 gap-y-5" aria-label="Algumas das tecnologias" data-chips>
+      {
+        logos.map((name) => (
+          <li class="group flex flex-col items-center gap-2" title={name}>
+            <TechIcon name={name} size={30} muted class="transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
+            <span class="font-mono text-[9px] text-fg-subtle opacity-0 transition-opacity duration-300 group-hover:opacity-100">{name.replace(/\s*\(.*\)/, "")}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-12 grid gap-px overflow-hidden rounded-[2rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+      {
+        skills.map((s, i) => (
+          <div class="group bg-ink-900 p-6 transition-colors duration-300 hover:bg-ink-850 md:p-7" data-spotlight data-reveal>
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-medium tracking-[-0.01em]">{s.data.group}</h3>
+              <span class="font-mono text-[11px] text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
+            </div>
+            <ul class="mt-5 flex flex-wrap gap-1.5" data-chips>
+              {s.data.items.map((item) => (
+                <li class="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3 py-1 text-sm text-fg-muted transition-colors duration-300 group-hover:border-accent-soft/40 group-hover:text-fg">
+                  <TechIcon name={item} muted />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+    {
+      softskills.length > 0 && (
+        <div class="mt-20">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <h3 class="display text-[clamp(1.75rem,3.5vw,2.5rem)]" data-split>
+              Soft skills, <span class="accent-serif">com prova.</span>
+            </h3>
+            <p class="font-mono text-xs text-fg-subtle">clique para ver onde aparece</p>
+          </div>
+          <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {softskills.map((k, i) => (
+              <li data-reveal>
+                <a
+                  href={k.data.href ?? "#"}
+                  class="soft group flex h-full flex-col rounded-2xl border border-line bg-ink-900 p-5 transition-colors duration-300 hover:border-ok/50"
+                  data-tilt
+                >
+                  <span class="flex items-center justify-between">
+                    <span class="flex items-center gap-2.5 text-lg font-medium">
+                      <span class="h-2 w-2 rounded-full bg-ok" />
+                      {k.data.name}
+                    </span>
+                    <span class="font-mono text-[10px] text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
+                  </span>
+                  <span class="mt-2 text-sm text-fg-muted">{k.data.proof}</span>
+                  <span class="mt-3 font-mono text-[11px] text-ok opacity-0 transition-opacity group-hover:opacity-100">ver prova →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>

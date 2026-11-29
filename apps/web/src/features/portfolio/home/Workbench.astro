@@ -1,0 +1,397 @@
+---
+/**
+ * Bancada do dev: uma caixa com abas. Uma ferramenta por vez, troca com um clique.
+ * Tudo roda no navegador; o selo conta requisições de rede para provar.
+ */
+interface Props {
+  /** Na home a seção é numerada e filtrável; em /ferramentas é só o bloco. */
+  standalone?: boolean;
+}
+const { standalone = false } = Astro.props;
+
+const tools = [
+  { id: "json", name: "JSON", what: "Valida e aponta a linha e a coluna do erro." },
+  { id: "jwt", name: "JWT", what: "Abre o token e avisa sobre alg none e expiração." },
+  { id: "uuid", name: "UUID v7", what: "Gera UUIDs ordenáveis e lê o horário de dentro." },
+  { id: "base64", name: "Base64", what: "Codifica e decodifica, com acentos e emoji." },
+  { id: "hash", name: "SHA-256", what: "Calcula o hash com a Web Crypto do navegador." },
+  { id: "cnpj", name: "CNPJ", what: "Valida o novo CNPJ alfanumérico e gera massa de teste." },
+  { id: "pix", name: "PIX", what: "Lê um copia e cola campo a campo e confere o CRC." },
+] as const;
+
+const sampleJson = `{
+  "projeto": "beyond-code",
+  "ferramentas": 7,
+  "roda_no_navegador": true
+}`;
+const field =
+  "block w-full resize-y rounded-xl border border-line bg-ink-950/60 px-4 py-3 font-mono text-sm leading-relaxed text-fg outline-none transition-colors focus:border-accent-soft";
+const btn =
+  "rounded-full border border-line-strong px-3.5 py-1.5 font-mono text-xs text-fg-muted transition-colors hover:border-accent-soft hover:text-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-ink-950";
+---
+
+<section
+  data-numbered={standalone ? undefined : ""}
+  id="bancada"
+  data-audience={standalone ? undefined : "d"}
+  class="relative z-10 overflow-hidden bg-ink-950"
+  aria-labelledby="bancada-title"
+>
+  <span class="bg-word" aria-hidden="true">FERRAMENTAS</span>
+  <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-40">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow">
+          {!standalone && <><span data-num></span> — </>}<span data-scramble>Na bancada</span>
+        </p>
+        <h2 id="bancada-title" data-split class="display mt-5 max-w-3xl text-[clamp(2.25rem,6vw,4.5rem)]">
+          {tools.length} ferramentas. <span class="accent-serif">Zero servidor.</span>
+        </h2>
+      </div>
+      <p
+        class="flex items-center gap-2 rounded-full border border-ok/40 px-3.5 py-1.5 font-mono text-xs text-ok"
+        aria-live="polite"
+        data-network-badge
+      >
+        <span aria-hidden="true" class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-ok/60"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-ok"></span>
+        </span>
+        <span data-network-count>0 requisições de rede</span>
+      </p>
+    </div>
+
+    <div class="mt-14 overflow-hidden rounded-[1.75rem] border border-line bg-ink-900" data-reveal data-toolbox>
+      <!-- Abas -->
+      <div class="flex gap-1 overflow-x-auto border-b border-line p-2" role="tablist" aria-label="Ferramentas">
+        {
+          tools.map((t, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${t.id}`}
+              aria-controls={`panel-${t.id}`}
+              aria-selected={i === 0 ? "true" : "false"}
+              tabindex={i === 0 ? 0 : -1}
+              data-tool-tab={t.id}
+              class="relative shrink-0 rounded-full px-4 py-2 font-mono text-xs text-fg-muted transition-colors duration-300 hover:text-fg aria-selected:bg-fg aria-selected:text-ink-950"
+            >
+              {t.name}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Painéis -->
+      {
+        tools.map((t, i) => (
+          <div
+            role="tabpanel"
+            id={`panel-${t.id}`}
+            aria-labelledby={`tab-${t.id}`}
+            hidden={i !== 0}
+            data-tool-panel={t.id}
+            class="tool-panel p-5 md:p-7"
+          >
+            <p class="text-sm text-fg-muted">{t.what}</p>
+            <div class="mt-5 grid gap-5 md:grid-cols-[1.3fr_1fr]">
+              {t.id === "json" && (
+                <>
+                  <label class="block">
+                    <span class="sr-only">JSON para validar</span>
+                    <textarea data-in="json" spellcheck="false" rows="7" class={field}>{sampleJson}</textarea>
+                  </label>
+                  <div aria-live="polite" data-out="json" />
+                </>
+              )}
+              {t.id === "jwt" && (
+                <>
+                  <label class="block">
+                    <span class="sr-only">Token JWT</span>
+                    <textarea data-in="jwt" spellcheck="false" rows="7" class={field} placeholder="Cole um JWT aqui" />
+                  </label>
+                  <div aria-live="polite" data-out="jwt" />
+                </>
+              )}
+              {t.id === "uuid" && (
+                <>
+                  <div class="space-y-3">
+                    <label class="block">
+                      <span class="sr-only">UUID para inspecionar</span>
+                      <input data-in="uuid" spellcheck="false" class={field} />
+                    </label>
+                    <button type="button" class={btn} data-action="uuid-new">Gerar outro</button>
+                  </div>
+                  <div aria-live="polite" data-out="uuid" />
+                </>
+              )}
+              {t.id === "base64" && (
+                <>
+                  <div class="space-y-3">
+                    <label class="block">
+                      <span class="sr-only">Texto</span>
+                      <textarea data-in="base64" spellcheck="false" rows="5" class={field}>Olá, João! ✓</textarea>
+                    </label>
+                    <div class="flex gap-2">
+                      <button type="button" class={btn} data-action="b64-encode" aria-pressed="true">Codificar</button>
+                      <button type="button" class={btn} data-action="b64-decode" aria-pressed="false">Decodificar</button>
+                    </div>
+                  </div>
+                  <div aria-live="polite" data-out="base64" />
+                </>
+              )}
+              {t.id === "hash" && (
+                <>
+                  <label class="block">
+                    <span class="sr-only">Texto para o hash</span>
+                    <textarea data-in="hash" spellcheck="false" rows="5" class={field}>beyond-code</textarea>
+                  </label>
+                  <div aria-live="polite" data-out="hash" />
+                </>
+              )}
+              {t.id === "cnpj" && (
+                <>
+                  <div class="space-y-3">
+                    <label class="block">
+                      <span class="sr-only">CNPJ</span>
+                      <input data-in="cnpj" spellcheck="false" class={field} value="12.ABC.345/01DE-35" />
+                    </label>
+                    <button type="button" class={btn} data-action="cnpj-new">Gerar CNPJ de teste</button>
+                  </div>
+                  <div aria-live="polite" data-out="cnpj" />
+                </>
+              )}
+              {t.id === "pix" && (
+                <>
+                  <div class="space-y-3">
+                    <label class="block">
+                      <span class="sr-only">PIX copia e cola</span>
+                      <textarea data-in="pix" spellcheck="false" rows="5" class={field} />
+                    </label>
+                    <p class="font-mono text-[10px] text-fg-subtle">Exemplo fictício: chave e recebedor não existem.</p>
+                  </div>
+                  <div aria-live="polite" data-out="pix" />
+                </>
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    {
+      !standalone && (
+        <a href="/ferramentas" class="mt-6 inline-flex items-center gap-2 font-mono text-xs text-fg-muted transition-colors hover:text-fg">
+          Mais 10 ferramentas na área dev (regex, cron, diff, cores…) <span aria-hidden="true">→</span>
+        </a>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .tool-panel:not([hidden]) {
+    animation: tool-in 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes tool-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  :global(html[data-motion="reduced"]) .tool-panel {
+    animation: none;
+  }
+</style>
+
+<script>
+  import { randomCnpj, validateCnpj } from "../../tools/cnpj";
+  import { fromBase64, toBase64 } from "../../tools/encoding";
+  import { checkJson } from "../../tools/json-check";
+  import { decodeJwt } from "../../tools/jwt";
+  import { buildPix, decodePix } from "../../tools/pix";
+  import { inspectUuid, uuidV7 } from "../../tools/uuid";
+
+  const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel);
+  const esc = (s: string) =>
+    s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
+  const ok = (title: string, body = "") =>
+    `<p class="font-mono text-sm text-ok">✓ ${esc(title)}</p>${body}`;
+  const fail = (title: string, body = "") =>
+    `<p class="font-mono text-sm text-fail">✗ ${esc(title)}</p>${body ? `<p class="mt-2 text-sm text-fg-muted">${esc(body)}</p>` : ""}`;
+  const rows = (items: [string, string][]) =>
+    `<dl class="mt-3 space-y-2 text-sm">${items
+      .map(
+        ([k, v]) =>
+          `<div><dt class="font-mono text-[10px] uppercase tracking-wider text-fg-subtle">${esc(k)}</dt><dd class="break-all font-mono text-fg">${esc(v)}</dd></div>`,
+      )
+      .join("")}</dl>`;
+  const pre = (v: unknown) =>
+    `<pre class="mt-3 max-h-48 overflow-auto rounded-xl bg-ink-950/60 p-3 font-mono text-xs text-fg-muted">${esc(JSON.stringify(v, null, 2))}</pre>`;
+
+  const out = (id: string) => $(`[data-out="${id}"]`);
+  const input = (id: string) => $<HTMLInputElement | HTMLTextAreaElement>(`[data-in="${id}"]`);
+
+  // ── Ferramentas ──
+  const kindLabel = { object: "Objeto", array: "Lista", value: "Valor" } as const;
+  const tools: Record<string, () => void | Promise<void>> = {
+    json() {
+      const r = checkJson(input("json")?.value ?? "");
+      const o = out("json");
+      if (!o) return;
+      o.innerHTML = r.ok
+        ? ok(
+            "JSON válido",
+            `<p class="mt-2 text-sm text-fg-muted">${r.kind === "value" ? "Valor simples." : `${kindLabel[r.kind]} com ${r.keys} ${r.kind === "array" ? "itens" : "chaves"}.`}</p>`,
+          )
+        : fail(r.line !== null ? `Linha ${r.line}, coluna ${r.column}` : "JSON inválido", r.message);
+    },
+    jwt() {
+      const o = out("jwt");
+      const v = input("jwt")?.value.trim() ?? "";
+      if (!o) return;
+      if (!v) {
+        o.innerHTML = `<p class="text-sm text-fg-subtle">Cole um token para ver o conteúdo.</p>`;
+        return;
+      }
+      const r = decodeJwt(v);
+      o.innerHTML = r.ok
+        ? `${r.warnings.length ? r.warnings.map((w) => `<p class="font-mono text-xs text-fail">⚠ ${esc(w)}</p>`).join("") : ok("Sem alertas")}${pre(r.payload)}`
+        : fail("Token inválido", r.message);
+    },
+    uuid() {
+      const o = out("uuid");
+      const r = inspectUuid(input("uuid")?.value ?? "");
+      if (!o) return;
+      o.innerHTML = r.ok
+        ? ok(
+            `UUID versão ${r.version}`,
+            rows(r.time ? [["Criado em", r.time.toLocaleString("pt-BR")]] : [["Horário", "só o v7 guarda horário"]]),
+          )
+        : fail("Não é um UUID", r.message);
+    },
+    base64() {
+      const o = out("base64");
+      const v = input("base64")?.value ?? "";
+      if (!o) return;
+      if (b64Mode === "encode") {
+        o.innerHTML = ok("Codificado", rows([["Base64", toBase64(v)]]));
+      } else {
+        const r = fromBase64(v);
+        o.innerHTML = r.ok ? ok("Decodificado", rows([["Texto", r.text]])) : fail("Não decodificou", r.message);
+      }
+    },
+    async hash() {
+      const o = out("hash");
+      const v = input("hash")?.value ?? "";
+      if (!o) return;
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+      const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      o.innerHTML = ok("SHA-256", rows([["Hash", hex]]));
+    },
+    cnpj() {
+      const o = out("cnpj");
+      const r = validateCnpj(input("cnpj")?.value ?? "");
+      if (!o) return;
+      o.innerHTML = r.ok
+        ? ok("CNPJ válido", rows([["Formatado", r.formatted], ["Tipo", r.alphanumeric ? "alfanumérico (novo)" : "numérico"]]))
+        : fail("CNPJ inválido", r.message);
+    },
+    pix() {
+      const o = out("pix");
+      const r = decodePix(input("pix")?.value ?? "");
+      if (!o) return;
+      o.innerHTML = r.ok
+        ? (r.crcOk ? ok("CRC confere") : fail("CRC não confere", `O certo seria ${r.crcExpected}.`)) +
+          rows(r.fields.map((f) => [f.label, f.value]))
+        : fail("Não é um PIX copia e cola", r.message);
+    },
+  };
+
+  let b64Mode: "encode" | "decode" = "encode";
+  const uuidIn = input("uuid");
+  if (uuidIn) uuidIn.value = uuidV7();
+  const pixIn = input("pix");
+  if (pixIn) {
+    pixIn.value = buildPix({ key: "exemplo@exemplo.com", name: "LOJA EXEMPLO", city: "SAO CARLOS", amount: "42.00", txid: "PEDIDO42" });
+  }
+  // JWT de exemplo, montado aqui (fictício, sem assinatura real).
+  const jwtIn = input("jwt");
+  if (jwtIn) {
+    const part = (o: object) => toBase64(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
+    jwtIn.value = `${part({ alg: "HS256", typ: "JWT" })}.${part({ sub: "visitante", nome: "Exemplo", exp: Math.floor(Date.now() / 1000) + 3600 })}.assinatura-ficticia`;
+  }
+
+  for (const [id, run] of Object.entries(tools)) {
+    input(id)?.addEventListener("input", () => void run());
+    void run();
+  }
+  $("[data-action=uuid-new]")?.addEventListener("click", () => {
+    if (uuidIn) uuidIn.value = uuidV7();
+    void tools.uuid?.();
+  });
+  $("[data-action=cnpj-new]")?.addEventListener("click", () => {
+    const i = input("cnpj");
+    if (i) i.value = randomCnpj();
+    void tools.cnpj?.();
+  });
+  for (const mode of ["encode", "decode"] as const) {
+    $(`[data-action=b64-${mode}]`)?.addEventListener("click", (e) => {
+      const i = input("base64");
+      // Ao trocar o modo, o resultado atual vira a nova entrada.
+      if (mode !== b64Mode && i) {
+        const r = mode === "decode" ? { ok: true as const, text: toBase64(i.value) } : fromBase64(i.value);
+        if (r.ok) i.value = r.text;
+      }
+      b64Mode = mode;
+      for (const b of document.querySelectorAll("[data-action^=b64-]")) {
+        b.setAttribute("aria-pressed", String(b === e.currentTarget));
+      }
+      void tools.base64?.();
+    });
+  }
+
+  // ── Abas (setas do teclado também trocam) ──
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>("[data-tool-tab]")];
+  const select = (tab: HTMLButtonElement, focus = false) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = $(`[data-tool-panel="${t.dataset.toolTab}"]`);
+      if (panel) panel.hidden = !on;
+    }
+    if (focus) tab.focus();
+    tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(t));
+    t.addEventListener("keydown", (e) => {
+      const next = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!next) return;
+      e.preventDefault();
+      const target = tabs[(i + next + tabs.length) % tabs.length];
+      if (target) select(target, true);
+    });
+  });
+
+  // Prova de privacidade: conta requisições de rede depois da primeira interação.
+  const counter = $("[data-network-count]");
+  const badge = $("[data-network-badge]");
+  let since: number | null = null;
+  let count = 0;
+  $("[data-toolbox]")?.addEventListener("pointerdown", () => {
+    since ??= performance.now();
+  });
+  $("[data-toolbox]")?.addEventListener("focusin", () => {
+    since ??= performance.now();
+  });
+  if ("PerformanceObserver" in window) {
+    new PerformanceObserver((list) => {
+      if (since === null) return;
+      for (const entry of list.getEntries()) if (entry.startTime >= since) count++;
+      if (counter) counter.textContent = `${count} ${count === 1 ? "requisição" : "requisições"} de rede`;
+      if (count > 0 && badge) badge.className = badge.className.replaceAll("ok", "fail");
+    }).observe({ type: "resource", buffered: false });
+  }
+</script>

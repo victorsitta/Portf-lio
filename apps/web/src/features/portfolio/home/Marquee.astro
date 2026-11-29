@@ -1,0 +1,53 @@
+---
+/** Letreiro em duas faixas: em cima, o que eu construo; embaixo, como eu trabalho. */
+const build = [
+  "CRMs feitos sob medida",
+  "Agentes de IA com RAG",
+  "Integrações entre sistemas",
+  "Automação no WhatsApp",
+  "Lojas virtuais",
+  "Arquitetura na AWS",
+];
+const craft = [
+  "da ideia ao deploy",
+  "código limpo e testado",
+  "menos clique, mais resultado",
+  "dados no lugar certo",
+  "pronto para crescer",
+  "feito para durar",
+];
+const rows = [
+  { words: build, reverse: false, size: "text-[clamp(1.75rem,4.5vw,3.5rem)]", tone: "text-fg" },
+  {
+    words: craft,
+    reverse: true,
+    size: "text-[clamp(1.1rem,2.4vw,1.9rem)]",
+    tone: "text-fg-subtle",
+  },
+];
+---
+
+<div
+  class="relative z-10 space-y-3 overflow-hidden border-y border-line bg-ink-950 py-6 md:space-y-4 md:py-8"
+  aria-label={[...build, ...craft].join(", ")}
+  role="img"
+  data-marquee
+  data-audience="r"
+>
+  {
+    rows.map((r) => (
+      <div class="marquee-track flex w-max items-center gap-10 whitespace-nowrap" data-reverse={r.reverse || undefined} aria-hidden="true">
+        {[0, 1, 2, 3].map(() =>
+          r.words.map((w, i) => (
+            <span class:list={["flex items-center gap-10 font-medium tracking-[-0.03em]", r.size, r.tone]}>
+              <span class:list={[!r.reverse && (i % 3 === 1 ? "accent-serif" : i % 3 === 2 ? "text-outline" : ""), r.reverse && "font-mono tracking-normal"]}>
+                {r.reverse ? `/ ${w}` : w}
+              </span>
+              {!r.reverse && <span class="h-2 w-2 rotate-45 bg-accent-soft/70" />}
+            </span>
+          )),
+        )}
+      </div>
+    ))
+  }
+</div>

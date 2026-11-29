@@ -1,0 +1,27 @@
+---
+/** Cabeçalho padrão das páginas internas: voltar, rótulo, título gigante e linha de apoio. */
+interface Props {
+  eyebrow: string;
+  back?: { href: string; label: string };
+}
+
+const { eyebrow, back = { href: "/", label: "Início" } } = Astro.props;
+---
+
+<header class="relative overflow-hidden">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_85%_20%,rgba(139,92,246,0.12),transparent_70%)]"
+  >
+  </div>
+  <div class="mx-auto max-w-7xl px-6 pb-14 pt-32 md:px-10 md:pb-20 md:pt-40">
+    <a href={back.href} class="font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← {back.label}</a>
+    <p class="eyebrow mt-10"><span data-scramble>{eyebrow}</span></p>
+    <h1 class="display mt-5 text-[clamp(3rem,11vw,8.5rem)]" data-split>
+      <slot name="title" />
+    </h1>
+    <div class="mt-8 max-w-2xl text-xl leading-relaxed text-fg-muted md:text-2xl" data-reveal>
+      <slot />
+    </div>
+  </div>
+</header>

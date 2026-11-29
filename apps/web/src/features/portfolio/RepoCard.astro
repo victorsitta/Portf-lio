@@ -1,0 +1,119 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { githubUser } from "../../lib/site";
+import ProjectCover from "./ProjectCover.astro";
+import { projectShots } from "./projectShots";
+import TechIcon from "./TechIcon.astro";
+
+interface Props {
+  repo: CollectionEntry<"repos">;
+  large?: boolean;
+  /** Existe uma página /projetos/<id> com a explicação completa. */
+  hasPage?: boolean;
+}
+
+const { repo, large = false, hasPage = false } = Astro.props;
+const d = repo.data;
+const themeLabel = {
+  ia: "IA e dados",
+  cloud: "Cloud",
+  produto: "Produto",
+  estudos: "Estudos",
+} as const;
+const cover = projectShots(repo.id)[0];
+const pageHref = hasPage ? `/projetos/${repo.id}` : undefined;
+---
+
+<article
+  class="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-ink-900 transition-colors duration-300 hover:border-line-strong"
+  data-spotlight
+  data-repo-theme={d.theme}
+>
+  <div class:list={["relative overflow-hidden border-b border-line", large ? "aspect-[16/9]" : "aspect-[16/10]"]}>
+    {
+      cover ? (
+        <Image
+          src={cover.image}
+          alt={`Tela do projeto ${d.name}`}
+          widths={[480, 800, 1200]}
+          sizes={large ? "(min-width: 1024px) 60vw, 92vw" : "(min-width: 1024px) 30vw, 92vw"}
+          class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        />
+      ) : (
+        <ProjectCover id={repo.id} name={d.name} theme={d.theme} />
+      )
+    }
+    {
+      d.demo && (
+        <span class="absolute right-3 top-3 rounded-full border border-ok/40 bg-ink-950/80 px-2.5 py-1 font-mono text-[10px] text-ok backdrop-blur-sm">
+          demo no ar
+        </span>
+      )
+    }
+  </div>
+
+  <div class:list={["flex flex-1 flex-col", large ? "p-7 md:p-8" : "p-6"]}>
+    <span class="font-mono text-[11px] text-accent-soft">{themeLabel[d.theme]}</span>
+    <h3
+      class:list={[
+        "mt-3 font-medium leading-tight tracking-[-0.02em]",
+        large ? "text-[clamp(1.5rem,2.6vw,2.25rem)]" : "text-xl",
+      ]}
+    >
+      {
+        pageHref ? (
+          <a href={pageHref} class="after:absolute after:inset-0 after:content-['']">
+            {d.name}
+          </a>
+        ) : (
+          d.name
+        )
+      }
+    </h3>
+    {d.description && <p class="mt-2 text-fg-muted">{d.description}</p>}
+
+    {
+      d.stack.length > 0 && (
+        <ul class="mt-5 flex flex-wrap gap-1.5">
+          {d.stack.slice(0, large ? 8 : 5).map((s) => (
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 font-mono text-[10px] text-fg-muted"><TechIcon name={s} size={11} />{s}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    <div class="relative z-10 mt-auto flex flex-wrap items-center gap-2 pt-6 text-sm">
+      {
+        pageHref && (
+          <a
+            href={pageHref}
+            class="inline-flex items-center gap-1.5 rounded-full bg-fg px-4 py-1.5 font-medium text-ink-950 transition-colors hover:bg-accent-soft"
+          >
+            Ver projeto <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
+      {
+        d.demo && (
+          <a
+            href={d.demo}
+            class="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3.5 py-1.5 transition-colors hover:border-accent-soft hover:text-accent-soft"
+          >
+            Demo <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+      {
+        d.repo && (
+          <a
+            href={`https://github.com/${githubUser}/${d.repo}`}
+            class="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3.5 py-1.5 transition-colors hover:border-accent-soft hover:text-accent-soft"
+          >
+            Código <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

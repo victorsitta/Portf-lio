@@ -1,0 +1,514 @@
+# Formação e credenciais. Fontes: LinkedIn (prints e lista colada pelo proprietário em 2026-11-28)
+# e Credly (credly.com/users/joao-sitta.f56f3ec0). Rascunho até revisão.
+# Certificados: coloque os arquivos em apps/web/public/certificados/ com o nome do campo `certificate`;
+# o botão "Certificado ↓" só aparece se o arquivo existir.
+# Grupos (campo kind): graduacao, tecnico, certificacao, badge, curso, carreira.
+
+# ── Formação ──────────────────────────────────────────────
+- id: ads
+  order: 1
+  kind: graduacao
+  title: Tecnólogo em Análise e Desenvolvimento de Sistemas
+  institution: UNINTER
+  detail: Programação, banco de dados e APIs REST · colação de grau em fev 2025
+  date: ago 2022 – fev 2025
+  state: concluido
+  status: draft
+- id: mecatronica
+  order: 2
+  kind: tecnico
+  title: Técnico em Mecatrônica
+  institution: ETEC
+  detail: Eletrônica, automação industrial, CLPs e microcontroladores
+  date: jan 2022 – nov 2023
+  state: concluido
+  certificate: /certificados/mecatronica.pdf
+  status: draft
+- id: aeronaves
+  order: 3
+  kind: tecnico
+  title: Ensino médio integrado ao Técnico em Manutenção de Aeronaves (Aviônicos)
+  institution: IFSP
+  detail: A parte eletroeletrônica do avião
+  date: fev 2018 – dez 2021
+  state: concluido
+  certificate: /certificados/aeronaves.pdf
+  status: draft
+
+# ── Certificações ─────────────────────────────────────────
+- id: aws-ccp
+  order: 10
+  kind: certificacao
+  title: AWS Certified Cloud Practitioner
+  badgeImage: aws-ccp.png
+  institution: Amazon Web Services
+  detail: Conceitos de nuvem, segurança, serviços principais e custos
+  date: ago 2026 · válida até ago 2029
+  state: conquistada
+  verifyUrl: https://www.credly.com/users/joao-sitta.f56f3ec0
+  certificate: /certificados/aws-cloud-practitioner.pdf
+  status: draft
+- id: aws-restart
+  order: 11
+  kind: certificacao
+  title: AWS re/Start Graduate
+  institution: Amazon Web Services
+  detail: Linux, redes, Python, bancos de dados, segurança, CloudFormation e serviços AWS
+  date: jul 2026
+  state: conquistada
+  verifyUrl: https://www.credly.com/users/joao-sitta.f56f3ec0
+  status: draft
+- id: aws-aip
+  order: 12
+  kind: certificacao
+  title: AWS Certified AI Practitioner
+  institution: Amazon Web Services
+  detail: IA generativa, modelos de base, Bedrock, IA responsável e governança
+  state: em_preparacao
+  status: draft
+- id: escola-da-nuvem
+  order: 13
+  kind: certificacao
+  title: Programa AWS re/Start, Inteligência Artificial e No Code
+  institution: Escola da Nuvem
+  detail: 306 horas · laboratórios com S3, EC2 e RDS, projeto de chatbot na AWS, IAM e Kubernetes, mentoria técnica
+  date: abr 2026 – ago 2026
+  credentialId: HR27RI9XQJ5QZ
+  state: concluido
+  verifyUrl: https://cursos.escoladanuvem.org/credential-validation
+  certificate: /certificados/escola-da-nuvem.pdf
+  status: draft
+# ── Badges Google Cloud ───────────────────────────────────
+- id: gcp-ia-responsavel
+  order: 20
+  kind: badge
+  title: "IA responsável: como aplicar os princípios de IA com o Google Cloud"
+  institution: Google
+  date: out 2026
+  credentialId: "29053872"
+  state: conquistada
+  status: draft
+- id: gcp-llm
+  order: 21
+  kind: badge
+  title: Introdução aos modelos de linguagem grandes
+  institution: Google
+  date: out 2026
+  credentialId: "29053594"
+  state: conquistada
+  status: draft
+- id: gcp-genai
+  order: 22
+  kind: badge
+  title: Introdução à IA generativa
+  institution: Google
+  date: out 2026
+  credentialId: "29053510"
+  state: conquistada
+  status: draft
+- id: gcp-multi-agent
+  order: 23
+  kind: badge
+  title: Orquestre fluxos de trabalho multiagente com o Gemini Enterprise
+  institution: Google Cloud Skills Boost
+  date: ago 2026
+  credentialId: "26227150"
+  state: conquistada
+  verifyUrl: https://www.credly.com/users/joao-sitta.f56f3ec0
+  status: draft
+- id: gcp-gemini-app
+  order: 24
+  kind: badge
+  title: Como criar seu primeiro aplicativo do Gemini Enterprise
+  institution: Google Cloud Skills Boost
+  date: ago 2026
+  credentialId: "26226639"
+  state: conquistada
+  verifyUrl: https://www.credly.com/users/joao-sitta.f56f3ec0
+  status: draft
+- id: gcp-adk
+  order: 25
+  kind: badge
+  title: Engineer AI Agents with Agent Development Kit (ADK)
+  institution: Google Cloud Skills Boost
+  date: ago 2026
+  state: conquistada
+  verifyUrl: https://www.credly.com/users/joao-sitta.f56f3ec0
+  status: draft
+- id: gcp-fundamentos
+  order: 26
+  kind: badge
+  title: "Fundamentos da computação do Google Cloud: noções básicas da computação em nuvem"
+  institution: Google Cloud Skills Boost
+  date: ago 2026
+  credentialId: "26226767"
+  state: conquistada
+  status: draft
+- id: gcp-load-balancing
+  order: 27
+  kind: badge
+  title: Implementação do Cloud Load Balancing no Compute Engine
+  institution: Google Cloud Skills Boost
+  date: jul 2026
+  credentialId: "26175744"
+  state: conquistada
+  verifyUrl: https://www.credly.com/users/joao-sitta.f56f3ec0
+  status: draft
+- id: gcp-arcade-mar
+  order: 28
+  kind: badge
+  title: Google Cloud Arcade – Brazil (mar 2026)
+  institution: Google Cloud Skills Boost
+  date: mar 2026
+  credentialId: "23373892"
+  state: conquistada
+  status: draft
+- id: gcp-arcade-fev
+  order: 29
+  kind: badge
+  title: Google Cloud Arcade – Brazil (fev 2026)
+  institution: Google Cloud Skills Boost
+  date: mar 2026
+  credentialId: "22770441"
+  state: conquistada
+  status: draft
+
+# ── Cursos ────────────────────────────────────────────────
+- id: alura-imersao-agentes
+  order: 40
+  kind: curso
+  title: Imersão Agentes de IA · Oracle Next Education (ONE)
+  institution: Alura
+  detail: 2 horas · agentes de IA, RAG e mais 14 competências
+  date: jun 2026
+  state: concluido
+  badgeImage: one-oracle.png
+  certificate: /certificados/alura-imersao-agentes.pdf
+  status: draft
+- id: alura-imersao-negocios
+  order: 39
+  kind: curso
+  title: "Imersão ONE: Agentes de IA para Negócios"
+  institution: Alura · Oracle Next Education
+  detail: 4 horas
+  date: set 2026
+  state: concluido
+  verifyUrl: https://cursos.alura.com.br/immersion/certificate/542e157e-f1c1-420c-97ef-2d6250b026d1
+  certificate: /certificados/alura-imersao-agentes-negocios.pdf
+  status: draft
+- id: alura-rag-agentes
+  order: 41
+  kind: curso
+  title: "Flash Skills: RAG e Agentes de IA"
+  institution: Alura
+  date: ago 2026
+  credentialId: bd1915f6-04d6-47c6-85aa-99c2228c6177
+  state: concluido
+  status: draft
+- id: alura-langchain
+  order: 42
+  kind: curso
+  title: "Flash Skills: LLM, LangChain e LangGraph"
+  institution: Alura
+  date: ago 2026
+  credentialId: ccf11fe1-20c8-4e10-b431-3ec13ac806b4
+  state: concluido
+  status: draft
+- id: alura-python-ia
+  order: 43
+  kind: curso
+  title: "Python: Inteligência Artificial Aplicada"
+  institution: Alura
+  date: ago 2026
+  credentialId: 39d54c66-647d-40b3-af0c-6b5b66664f50
+  state: concluido
+  status: draft
+- id: alura-fundamentos-ia
+  order: 44
+  kind: curso
+  title: "Fundamentos de IA: estrutura e abordagens de sistemas inteligentes"
+  institution: Alura
+  date: ago 2026
+  credentialId: 33c709d8-7d6e-4b79-8539-127cfae41004
+  state: concluido
+  status: draft
+- id: alura-produtividade-ia
+  order: 45
+  kind: curso
+  title: "Produtividade: otimizando sua rotina com inteligência artificial"
+  institution: Alura
+  date: ago 2026
+  credentialId: f19afff9-c3df-4001-8739-be338107bd08
+  state: concluido
+  status: draft
+- id: alura-tech-builder
+  order: 46
+  kind: curso
+  title: Challenge Alura Tech Builder
+  institution: Alura
+  date: ago 2026
+  state: concluido
+  status: draft
+- id: indicium
+  order: 47
+  kind: curso
+  title: Programa Lighthouse · Ciclo Básico
+  institution: Indicium AI Academy
+  date: ago 2026
+  credentialId: 6a0f4b4f2362fbfc1b0bdb41
+  state: concluido
+  certificate: /certificados/indicium-lighthouse.pdf
+  status: draft
+- id: alura-git
+  order: 48
+  kind: curso
+  title: Git e GitHub
+  institution: Alura
+  detail: Controle de versão
+  date: jul 2026
+  credentialId: bc8ec05f-3ee3-4b1a-8d9c-e8c8a0503b80
+  state: concluido
+  status: draft
+- id: alura-prompt
+  order: 49
+  kind: curso
+  title: Engenharia de Prompt
+  institution: Alura
+  date: jun 2026
+  credentialId: c59a0703-1098-46f1-be0b-b24e9cb98aa7
+  state: concluido
+  status: draft
+- id: alura-ia
+  order: 50
+  kind: curso
+  title: IA
+  institution: Alura
+  date: jun 2026
+  credentialId: ee959c65-8833-4c29-b247-2c8c39286ae8
+  state: concluido
+  status: draft
+- id: alura-python-dados
+  order: 51
+  kind: curso
+  title: Python para Dados
+  institution: Alura
+  date: jun 2026
+  credentialId: 491d4496-e92e-4642-b66c-27b9a0dfaa02
+  state: concluido
+  status: draft
+- id: alura-pandas
+  order: 52
+  kind: curso
+  title: Pandas
+  institution: Alura
+  date: jun 2026
+  credentialId: bc928250-6bbc-471d-aea7-a8ec33ad6155
+  state: concluido
+  status: draft
+- id: dio-aws-intro
+  order: 53
+  kind: curso
+  title: Introdução à AWS e ao Universo da Computação em Nuvem
+  institution: DIO
+  date: jun 2026
+  state: concluido
+  status: draft
+- id: dio-aws-infra
+  order: 54
+  kind: curso
+  title: Fundamentos Essenciais da Infraestrutura AWS
+  institution: DIO
+  date: jun 2026
+  state: concluido
+  status: draft
+- id: dio-aws-conta
+  order: 55
+  kind: curso
+  title: Configurando sua Conta AWS com Segurança e Eficiência
+  institution: DIO
+  date: jun 2026
+  state: concluido
+  status: draft
+- id: alura-pensamento
+  order: 56
+  kind: curso
+  title: "Pensamento computacional: fundamentos da computação e lógica de programação"
+  institution: Alura
+  detail: 8 horas · resolução de problemas e programação lógica
+  date: mai 2026
+  credentialId: 49b7b769-0c0a-4b3a-a5bd-eb755be0b692
+  state: concluido
+  verifyUrl: https://cursos.alura.com.br/certificate/49b7b769-0c0a-4b3a-a5bd-eb755be0b692
+  certificate: /certificados/alura-pensamento.pdf
+  status: draft
+- id: serasa-transforme-se
+  order: 57
+  kind: curso
+  title: Transforme-se Tecnologia e Dados
+  institution: Serasa Experian
+  detail: TypeScript, Tailwind CSS e mais 6 competências
+  date: ago 2025 – abr 2026
+  state: concluido
+  status: draft
+- id: santander-tech
+  order: 58
+  kind: curso
+  title: Santander Tech
+  institution: Santander Open Academy
+  detail: TypeScript e Node.js
+  state: concluido
+  status: draft
+- id: transforme-se-genai
+  order: 59
+  kind: curso
+  title: Introdução à IA Generativa
+  institution: Comunidade Transforme-se
+  date: nov 2025
+  state: concluido
+  status: draft
+
+# ── Carreira ──────────────────────────────────────────────
+- id: transforme-se-agil
+  order: 70
+  kind: carreira
+  title: Introdução ao Método Ágil
+  institution: Comunidade Transforme-se
+  date: nov 2025
+  state: concluido
+  status: draft
+- id: transforme-se-kanban
+  order: 71
+  kind: carreira
+  title: O Quadro Kanban
+  institution: Comunidade Transforme-se
+  date: nov 2025
+  state: concluido
+  status: draft
+- id: transforme-se-curriculo
+  order: 72
+  kind: carreira
+  title: Preparando o seu currículo e LinkedIn
+  institution: Comunidade Transforme-se
+  date: nov 2025
+  state: concluido
+  status: draft
+- id: transforme-se-entrevistas
+  order: 73
+  kind: carreira
+  title: Dicas e técnicas para se dar bem em entrevistas
+  institution: Comunidade Transforme-se · Serasa Experian
+  date: out 2025
+  state: concluido
+  status: draft
+- id: transforme-se-comunicacao
+  order: 74
+  kind: carreira
+  title: Comunicação para o mercado de trabalho
+  institution: Comunidade Transforme-se · Serasa Experian
+  date: out 2025
+  state: concluido
+  status: draft
+- id: transforme-se-digital
+  order: 75
+  kind: carreira
+  title: Comunicação digital e redes sociais
+  institution: Comunidade Transforme-se · Serasa Experian
+  date: out 2025
+  state: concluido
+  status: draft
+- id: serasa-financeira
+  order: 76
+  kind: carreira
+  title: Educação Financeira
+  institution: Serasa Experian
+  date: jan 2026
+  state: concluido
+  status: draft
+- id: serasa-informatica
+  order: 77
+  kind: carreira
+  title: Informática Básica · Transforme-se
+  institution: Serasa Experian
+  detail: Word e Excel
+  date: set 2025 – out 2025
+  state: concluido
+  status: draft
+
+# ── Data Talks (Indicium AI Academy) ──────────────────────
+- id: data-talks-ai-engineer
+  order: 80
+  kind: carreira
+  title: "Data Talks · De usuário a AI engineer: a virada da sua carreira"
+  institution: Indicium AI Academy
+  detail: 1 hora
+  date: ago 2026
+  credentialId: "6a7bd473f0b21c156a0c3c47"
+  state: concluido
+  certificate: /certificados/data-talks-ai-engineer.pdf
+  status: draft
+- id: data-talks-engenharia-de-dados
+  order: 81
+  kind: carreira
+  title: "Data Talks · Transição para Engenharia de Dados: skills que fazem a diferença"
+  institution: Indicium AI Academy
+  detail: 1 hora
+  date: ago 2026
+  credentialId: "6a7bd4c23b23c3addd0b553e"
+  state: concluido
+  certificate: /certificados/data-talks-engenharia-de-dados.pdf
+  status: draft
+- id: data-talks-pensamento-analytics
+  order: 82
+  kind: carreira
+  title: "Data Talks · Como desenvolver o pensamento de Analytics Engineers antes de atuar na área"
+  institution: Indicium AI Academy
+  detail: 1 hora
+  date: ago 2026
+  credentialId: "6a7bd413bb29fda3830a3a5e"
+  state: concluido
+  certificate: /certificados/data-talks-pensamento-analytics.pdf
+  status: draft
+- id: data-talks-aula-zero-analytics
+  order: 83
+  kind: carreira
+  title: "Data Talks · Aula Zero · Formação em Engenharia de Analytics"
+  institution: Indicium AI Academy
+  detail: 1 hora
+  date: ago 2026
+  credentialId: "6a7bd346041d5e48140a58c0"
+  state: concluido
+  certificate: /certificados/data-talks-aula-zero-analytics.pdf
+  status: draft
+- id: data-talks-aprender-tecnologia
+  order: 84
+  kind: carreira
+  title: "Data Talks · Como aprender sobre tecnologia de forma eficiente"
+  institution: Indicium AI Academy
+  detail: 1 hora
+  date: ago 2026
+  credentialId: "6a7bd3abb5f8f536190aedd8"
+  state: concluido
+  certificate: /certificados/data-talks-aprender-tecnologia.pdf
+  status: draft
+- id: data-talks-transicao-mulheres
+  order: 85
+  kind: carreira
+  title: "Data Talks · Transição de carreira para dados: desafios e estratégias para mulheres"
+  institution: Indicium AI Academy
+  detail: 1 hora
+  date: ago 2026
+  credentialId: "6a7bcdb6b50734768b0831e8"
+  state: concluido
+  certificate: /certificados/data-talks-transicao-mulheres.pdf
+  status: draft
+- id: data-talks-trilhas-dados-ia
+  order: 86
+  kind: carreira
+  title: "Data Talks · Trilhas de carreira em Dados e IA: como começar e como evoluir"
+  institution: Indicium AI Academy
+  detail: 1 hora
+  date: jul 2026
+  credentialId: "6a4d53dfe8fc8ca99808d4c6"
+  state: concluido
+  certificate: /certificados/data-talks-trilhas-dados-ia.pdf
+  status: draft

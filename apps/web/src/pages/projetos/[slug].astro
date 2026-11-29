@@ -1,0 +1,200 @@
+---
+import { Image } from "astro:assets";
+import { type CollectionEntry, getCollection } from "astro:content";
+import ProjectCover from "../../features/portfolio/ProjectCover.astro";
+import { projectShots } from "../../features/portfolio/projectShots";
+import TechIcon from "../../features/portfolio/TechIcon.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { visibleCollection } from "../../lib/content";
+import { githubUser } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const repos = await visibleCollection("repos");
+  const showcases = await getCollection("showcases");
+  const withPage = repos.filter((r) => showcases.some((s) => s.id === r.id));
+  return withPage.map((repo, i) => ({
+    params: { slug: repo.id },
+    props: {
+      repo,
+      showcase: showcases.find((s) => s.id === repo.id) as CollectionEntry<"showcases">,
+      next: withPage[(i + 1) % withPage.length],
+    },
+  }));
+}
+
+interface Props {
+  repo: CollectionEntry<"repos">;
+  showcase: CollectionEntry<"showcases">;
+  next: CollectionEntry<"repos"> | undefined;
+}
+
+const { repo, showcase, next } = Astro.props;
+const d = repo.data;
+const s = showcase.data;
+const images = new Map(projectShots(repo.id).map((shot) => [shot.file, shot.image]));
+const themeLabel = {
+  ia: "IA e dados",
+  cloud: "Cloud",
+  produto: "Produto",
+  estudos: "Estudos",
+} as const;
+const isPhone = (file: string) => /celular|mobile/i.test(file);
+const hostLabel = d.demo ? new URL(d.demo).host : d.name.toLowerCase();
+---
+
+<BaseLayout title={`${d.name} · Projetos · João Victor Sitta`} description={s.intro}>
+  <article class="relative z-10">
+    <header class="relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_85%_10%,rgba(139,92,246,0.12),transparent_70%)]"
+      >
+      </div>
+      <div class="mx-auto max-w-7xl px-6 pb-16 pt-32 md:px-10 md:pt-40">
+        <a href="/projetos" class="font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← Todos os projetos</a>
+        <p class="mt-10 font-mono text-xs text-accent-soft" data-reveal>{themeLabel[d.theme]}</p>
+        <h1 class="display mt-4 max-w-5xl text-[clamp(2.75rem,8vw,6.5rem)]" data-split>{d.name}</h1>
+        {s.role && (
+          <p class="mt-6 inline-flex items-center gap-2 rounded-full border border-accent-soft/50 bg-accent-soft/10 px-3.5 py-1.5 font-mono text-xs text-accent-soft" data-reveal>
+            <span aria-hidden="true">★</span> {s.role}
+          </p>
+        )}
+        <p class="mt-8 max-w-3xl text-xl leading-relaxed text-fg-muted md:text-2xl" data-reveal>{s.intro}</p>
+
+        <div class="mt-10 flex flex-wrap gap-3" data-reveal>
+          {
+            d.demo && (
+              <a
+                href={d.demo}
+                data-magnetic
+                class="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft"
+              >
+                Abrir o projeto <span aria-hidden="true">↗</span>
+              </a>
+            )
+          }
+          {
+            d.repo && (
+              <a
+                href={`https://github.com/${githubUser}/${d.repo}`}
+                class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3.5 text-sm transition-colors hover:border-accent-soft"
+              >
+                Ver código <span aria-hidden="true">↗</span>
+              </a>
+            )
+          }
+        </div>
+
+        {
+          s.highlights.length > 0 && (
+            <ul class="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {s.highlights.map((h, i) => (
+                <li class="rounded-[1.5rem] border border-line bg-ink-900 p-5" data-reveal data-spotlight>
+                  <span class="font-mono text-xs text-accent-soft">{String(i + 1).padStart(2, "0")}</span>
+                  <p class="mt-3 leading-snug">{h}</p>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        {
+          d.stack.length > 0 && (
+            <ul class="mt-6 flex flex-wrap gap-2" data-chips>
+              {d.stack.map((t) => (
+                <li class="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 font-mono text-xs text-fg-muted"><TechIcon name={t} />{t}</li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </header>
+
+    <section class="mx-auto max-w-7xl space-y-24 px-6 pb-28 md:space-y-32 md:px-10" aria-label="Telas do projeto">
+      {
+        s.shots.map((shot, i) => {
+          const image = images.get(shot.file);
+          const phone = isPhone(shot.file);
+          return (
+            <figure
+              class:list={[
+                "grid items-center gap-8 lg:gap-14",
+                phone
+                  ? "lg:grid-cols-[0.6fr_1fr]"
+                  : i % 2 === 1
+                    ? "lg:grid-cols-[1fr_1.6fr]"
+                    : "lg:grid-cols-[1.6fr_1fr]",
+              ]}
+              data-reveal
+            >
+              <div class:list={[i % 2 === 1 && !phone && "lg:order-2"]}>
+                {phone ? (
+                  <div class="mx-auto max-w-[19rem] overflow-hidden rounded-[2.5rem] border-[6px] border-ink-800 bg-ink-900 shadow-2xl">
+                    {image ? (
+                      <Image src={image} alt={`${d.name}: ${shot.title}`} widths={[320, 640]} sizes="19rem" class="h-auto w-full" />
+                    ) : (
+                      <ProjectCover id={`${repo.id}-${i}`} name={shot.title} theme={d.theme} />
+                    )}
+                  </div>
+                ) : (
+                  <div class="overflow-hidden rounded-[1.5rem] border border-line bg-ink-900 shadow-2xl transition-transform duration-700 hover:-translate-y-1">
+                    <div class="flex items-center gap-1.5 border-b border-line px-4 py-3" aria-hidden="true">
+                      <span class="h-2.5 w-2.5 rounded-full bg-line-strong" />
+                      <span class="h-2.5 w-2.5 rounded-full bg-line-strong" />
+                      <span class="h-2.5 w-2.5 rounded-full bg-line-strong" />
+                      <span class="ml-3 truncate rounded-md bg-ink-950 px-3 py-0.5 font-mono text-[11px] text-fg-subtle">
+                        {hostLabel}
+                      </span>
+                    </div>
+                    {image ? (
+                      <Image
+                        src={image}
+                        alt={`${d.name}: ${shot.title}`}
+                        widths={[480, 800, 1200]}
+                        sizes="(min-width: 1024px) 60vw, 92vw"
+                        class="h-auto w-full"
+                      />
+                    ) : (
+                      <div class="aspect-[16/10]">
+                        <ProjectCover id={`${repo.id}-${i}`} name={shot.title} theme={d.theme} />
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+              <figcaption class:list={[i % 2 === 1 && !phone && "lg:order-1"]}>
+                <span class="display block text-outline text-[clamp(3rem,6vw,5rem)]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h2 class="mt-2 text-[clamp(1.75rem,3.5vw,2.75rem)] font-medium leading-tight tracking-[-0.02em]">
+                  {shot.title}
+                </h2>
+                <p class="mt-4 text-lg leading-relaxed text-fg-muted">{shot.caption}</p>
+              </figcaption>
+            </figure>
+          );
+        })
+      }
+    </section>
+
+    {
+      next && next.id !== repo.id && (
+        <a href={`/projetos/${next.id}`} class="group block border-t border-line">
+          <div class="mx-auto flex max-w-7xl items-end justify-between gap-6 px-6 py-20 md:px-10">
+            <div>
+              <span class="font-mono text-xs text-fg-subtle">Próximo projeto</span>
+              <p class="display mt-3 text-[clamp(2.25rem,7vw,5rem)] transition-colors group-hover:text-accent-soft">
+                {next.data.name}
+              </p>
+            </div>
+            <span aria-hidden="true" class="text-4xl transition-transform group-hover:translate-x-2">→</span>
+          </div>
+        </a>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { startMotion } from "../../features/immersive/home-motion";
+  startMotion("page");
+</script>

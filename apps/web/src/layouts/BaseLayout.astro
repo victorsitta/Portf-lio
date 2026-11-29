@@ -1,0 +1,87 @@
+---
+import BackToTop from "../components/BackToTop.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { profiles } from "../lib/site";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const isDev = import.meta.env.DEV;
+---
+
+<!doctype html>
+<html lang="pt-BR" data-motion="full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0c11" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- Até a Fase 6 (publicação aprovada), nada é indexado. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("bc:motion");
+          const prefersReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const reduced = saved === "reduced" || (saved !== "full" && prefersReduced);
+          document.documentElement.dataset.motion = reduced ? "reduced" : "full";
+        } catch {
+          document.documentElement.dataset.motion = "full";
+        }
+        // Lente de público: link (?para=) tem prioridade sobre a escolha salva.
+        try {
+          const map = { tudo: "all", recrutador: "r", empresa: "e", dev: "d" };
+          const fromUrl = map[new URLSearchParams(location.search).get("para")];
+          const saved = localStorage.getItem("bc:lens");
+          document.documentElement.dataset.lens =
+            fromUrl || (["r", "e", "d"].includes(saved) ? saved : "all");
+        } catch {
+          document.documentElement.dataset.lens = "all";
+        }
+      })();
+    </script>
+  </head>
+  <body class="min-h-dvh bg-ink-950 text-fg">
+    <a
+      href="#conteudo"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-md focus:bg-ink-800 focus:px-4 focus:py-2"
+      >Pular para o conteúdo</a
+    >
+    <div class="grain" aria-hidden="true"></div>
+    <SiteHeader />
+    <BackToTop />
+    <main id="conteudo" class="relative" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="relative border-t border-line">
+      <div
+        class="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-10 text-sm text-fg-subtle md:flex-row md:justify-between md:px-10"
+      >
+        <span>João Victor Sitta · São Carlos, SP</span>
+        <span class="flex gap-5">
+          {
+            profiles.map((p) => (
+              <a href={p.href} class="transition-colors hover:text-fg">
+                {p.label}
+              </a>
+            ))
+          }
+        </span>
+        <span class="font-mono text-xs">Feito à mão, documentado em cada decisão.</span>
+      </div>
+    </footer>
+    {
+      isDev && (
+        <div class="pointer-events-none fixed bottom-3 left-3 z-[65] rounded-md border border-line-strong bg-ink-900/90 px-2.5 py-1 font-mono text-[10px] text-fg-muted">
+          rascunho local
+        </div>
+      )
+    }
+  </body>
+</html>

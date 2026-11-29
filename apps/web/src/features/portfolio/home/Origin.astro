@@ -1,0 +1,58 @@
+---
+import { vaseOutlinePoints, vasePath, viewBox } from "../../immersive/system-graph";
+
+const points = vaseOutlinePoints();
+---
+
+<section data-numbered id="origem" data-audience="r" class="relative" aria-labelledby="origem-title" data-origin>
+  <div class="sticky top-0 h-svh overflow-hidden" data-origin-stage>
+    <div
+      class="mx-auto grid h-full max-w-7xl grid-rows-[1fr_auto] px-6 pb-14 pt-24 md:px-10 lg:grid-cols-2 lg:grid-rows-1 lg:items-center lg:pb-0 lg:pt-0"
+    >
+      <!-- Reserva sem WebGL / movimento reduzido: vaso em SVG, pontos sobre o contorno. -->
+      <div class="flex items-center justify-center lg:col-start-1 lg:row-start-1" data-stage-fallback>
+        <svg
+          viewBox={`0 0 ${viewBox.width} ${viewBox.height}`}
+          class="h-full max-h-[42svh] w-auto lg:max-h-[70svh]"
+          role="img"
+          aria-label="Contorno de um vaso de concreto desenhado por pontos."
+        >
+          <path d={vasePath()} class="fill-concrete/[0.06] stroke-concrete/70" stroke-width="1.2" />
+          {points.map((p) => <circle cx={p.x} cy={p.y} r="3.2" class="fill-concrete" />)}
+        </svg>
+      </div>
+      <div
+        class="relative z-10 row-start-2 self-end lg:col-start-2 lg:row-start-1 lg:self-center"
+        data-origin-copy
+      >
+        <p class="eyebrow"><span data-num></span> — <span data-scramble>Origem · 2018</span></p>
+        <h2
+          id="origem-title"
+          data-origin-title
+          class="display mt-5 text-[clamp(2.75rem,8vw,6.5rem)]"
+        >
+          Tudo começou com uma <span class="accent-serif !text-concrete">forma.</span>
+        </h2>
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-fg-muted md:text-xl" data-origin-body>
+          Em 2018, ainda no ensino médio, criei o <strong class="font-medium text-fg">Menino do Vaso</strong>, uma marca de vasos de cimento feitos à mão em São Carlos.
+        </p>
+        <ol class="mt-6 max-w-md space-y-2.5 text-[15px] text-fg-muted" data-origin-body>
+          <li class="flex gap-3"><span class="font-mono text-xs text-concrete">01</span> Comecei fabricando em casa, com uma única forma.</li>
+          <li class="flex gap-3"><span class="font-mono text-xs text-concrete">02</span> Vendi na garagem, em feiras e entregando na porta.</li>
+          <li class="flex gap-3"><span class="font-mono text-xs text-concrete">03</span> Hoje meu pai fabrica; eu cuido, em paralelo, do comercial, do marketing, das entregas e da loja online que eu mesmo construí.</li>
+        </ol>
+        <p class="mt-6 max-w-md text-sm text-fg-subtle" data-origin-body>
+          Foi ali que aprendi a vender, atender e fazer a conta fechar, antes da primeira linha de código.
+          <a href="/experience/menino-do-vaso" class="ml-1 text-concrete underline underline-offset-4 transition-colors hover:text-fg">Conhecer o negócio →</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Com movimento, a seção ganha altura para o scroll dirigir a transformação. */
+  :global(html[data-motion="full"]) [data-origin].is-enhanced {
+    height: 300svh;
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import PageHero from "../components/PageHero.astro";
+import Reliability from "../features/portfolio/home/Reliability.astro";
+import Workbench from "../features/portfolio/home/Workbench.astro";
+import MoreTools from "../features/portfolio/MoreTools.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Área do desenvolvedor · João Victor Sitta"
+  description="Ferramentas que rodam no seu navegador, sem servidor, e laboratórios interativos de engenharia."
+>
+  <div class="relative z-10">
+    <PageHero eyebrow="Área do desenvolvedor">
+      <Fragment slot="title">Ferramentas <span class="accent-serif">sem servidor.</span></Fragment>
+      17 ferramentas que rodam no seu navegador: nada do que você cola sai daqui. Abra a aba de rede e confira.
+    </PageHero>
+
+    <Workbench standalone />
+    <MoreTools />
+    <Reliability standalone />
+
+    
+  </div>
+</BaseLayout>
+
+<script>
+  import { startMotion } from "../features/immersive/home-motion";
+  startMotion("page");
+</script>

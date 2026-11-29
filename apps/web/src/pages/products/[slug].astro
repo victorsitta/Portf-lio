@@ -1,0 +1,180 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import type { ImageMetadata } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { visibleCollection } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const all = await visibleCollection("products");
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: all[(i + 1) % all.length] },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"products">;
+  next: CollectionEntry<"products"> | undefined;
+}
+
+const { entry, next } = Astro.props;
+const d = entry.data;
+const stageLabel = {
+  no_ar: "No ar",
+  em_construcao: "Em construção",
+  planejado: "Planejado",
+} as const;
+const isVase = entry.id === "menino-do-vaso";
+
+// Galeria: imagens em src/assets/<id-do-produto>/ (ex.: prints do site real).
+const allShots = import.meta.glob<{ default: ImageMetadata }>(
+  "../../assets/*/*.{jpg,jpeg,png,webp}",
+  {
+    eager: true,
+  },
+);
+const gallery = Object.entries(allShots)
+  .filter(([path]) => path.includes(`/assets/${entry.id}/`))
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([path, mod]) => ({ src: mod.default, mobile: path.includes("celular") }));
+const desktopShots = gallery.filter((g) => !g.mobile);
+const mobileShots = gallery.filter((g) => g.mobile);
+---
+
+<BaseLayout title={`${d.name} · João Victor Sitta`} description={d.summary}>
+  <article class="relative z-10">
+    <header class:list={["relative overflow-hidden", isVase && "concrete"]}>
+      <div class="mx-auto max-w-7xl px-6 pb-20 pt-32 md:px-10 md:pt-40">
+        <a href="/projetos" class="font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← Projetos</a>
+        <p class="mt-10 flex flex-wrap items-center gap-3 font-mono text-xs" data-reveal>
+          <span class="text-fg-subtle">{d.kind}{d.since && ` · desde ${d.since}`}</span>
+          <span
+            class:list={[
+              "rounded-full border px-2.5 py-0.5",
+              d.stage === "no_ar" ? "border-ok/40 text-ok" : "border-line-strong text-fg-muted",
+            ]}
+          >
+            {stageLabel[d.stage]}
+          </span>
+        </p>
+        <h1
+          class="display relative z-10 mt-5 text-[clamp(3.5rem,13vw,10rem)]"
+          style={`view-transition-name: prod-${entry.id}`}
+        >
+          {d.name}
+        </h1>
+        <p class="relative z-10 mt-8 max-w-2xl text-xl leading-relaxed text-fg-muted md:text-2xl" data-reveal>
+          {d.summary}
+        </p>
+        {
+          d.url && (
+            <a
+              href={d.url}
+              data-magnetic
+              class="relative z-10 mt-10 inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft"
+            >
+              {d.urlLabel ?? "Visitar"} <span aria-hidden="true">↗</span>
+            </a>
+          )
+        }
+      </div>
+      {
+        isVase && (
+          <svg
+            viewBox="0 0 200 220"
+            aria-hidden="true"
+            class="pointer-events-none absolute -right-10 top-24 h-[85%] w-auto opacity-60 md:right-10"
+            data-reveal
+          >
+            <path
+              d="M 50 10 L 150 10 C 140 40, 132 50, 145 80 C 175 120, 180 160, 150 205 L 50 205 C 20 160, 25 120, 55 80 C 68 50, 60 40, 50 10 Z"
+              class="fill-concrete/10 stroke-concrete/50"
+              stroke-width="1"
+            />
+          </svg>
+        )
+      }
+    </header>
+
+    {
+      gallery.length > 0 && (
+        <section class="mx-auto max-w-7xl px-6 pb-24 md:px-10" aria-labelledby="galeria-title">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="galeria-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+              No <span class="accent-serif">ar</span>, de verdade.
+            </h2>
+            {d.url && (
+              <a href={d.url} class="font-mono text-sm text-fg-muted transition-colors hover:text-fg">
+                {d.urlLabel ?? d.url} ↗
+              </a>
+            )}
+          </div>
+          <div class="mt-10 grid gap-5 lg:grid-cols-[1fr_0.42fr]">
+            <div class="grid gap-5">
+              {desktopShots.map((shot, i) => (
+                <figure class="overflow-hidden rounded-[1.75rem] border border-line bg-ink-900" data-reveal>
+                  <div class="flex items-center gap-1.5 border-b border-line px-4 py-3" aria-hidden="true">
+                    <span class="h-2.5 w-2.5 rounded-full bg-line-strong" />
+                    <span class="h-2.5 w-2.5 rounded-full bg-line-strong" />
+                    <span class="h-2.5 w-2.5 rounded-full bg-line-strong" />
+                    <span class="ml-3 truncate font-mono text-[11px] text-fg-subtle">{d.urlLabel}</span>
+                  </div>
+                  <Image
+                    src={shot.src}
+                    alt={`Tela ${i + 1} do site ${d.name}`}
+                    widths={[480, 800, 1200]}
+                    sizes="(min-width: 1024px) 55vw, 92vw"
+                    class="h-auto w-full"
+                  />
+                </figure>
+              ))}
+            </div>
+            {mobileShots.length > 0 && (
+              <div class="lg:sticky lg:top-24 lg:self-start">
+                {mobileShots.map((shot) => (
+                  <figure class="mx-auto max-w-[20rem] overflow-hidden rounded-[2.5rem] border-[6px] border-ink-800 bg-ink-900 shadow-2xl" data-reveal>
+                    <Image src={shot.src} alt={`${d.name} no celular`} widths={[320, 640]} sizes="20rem" class="h-auto w-full" />
+                  </figure>
+                ))}
+                <p class="mt-4 text-center font-mono text-[11px] text-fg-subtle">Versão para celular</p>
+              </div>
+            )}
+          </div>
+        </section>
+      )
+    }
+
+    <ol class="mx-auto max-w-7xl px-6 pb-28 md:px-10">
+      {
+        d.story.map((line, i) => (
+          <li class="grid gap-4 border-t border-line py-10 md:grid-cols-[8rem_1fr] md:py-14" data-reveal>
+            <span class="font-mono text-sm text-accent-soft">{String(i + 1).padStart(2, "0")}</span>
+            <p class="text-[clamp(1.75rem,4.5vw,3.25rem)] font-medium leading-[1.1] tracking-[-0.03em]">{line}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    {
+      next && next.id !== entry.id && (
+        <a href={`/products/${next.id}`} class="group block border-t border-line">
+          <div class="mx-auto flex max-w-7xl items-end justify-between gap-6 px-6 py-20 md:px-10">
+            <div>
+              <span class="font-mono text-xs text-fg-subtle">Próximo projeto</span>
+              <p class="display mt-3 text-[clamp(2.5rem,8vw,6rem)] transition-colors group-hover:text-accent-soft">
+                {next.data.name}
+              </p>
+            </div>
+            <span aria-hidden="true" class="text-4xl transition-transform group-hover:translate-x-2">→</span>
+          </div>
+        </a>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { startMotion } from "../../features/immersive/home-motion";
+  startMotion("page");
+</script>

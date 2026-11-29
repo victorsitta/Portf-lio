@@ -1,0 +1,433 @@
+---
+/**
+ * Caixa de ferramentas da Área dev: 10 ferramentas extras, por categoria, rodando no navegador.
+ */
+const groups = [
+  {
+    name: "Texto e dados",
+    tools: [
+      {
+        id: "regex",
+        name: "Testador de regex",
+        what: "Destaca cada ocorrência e mostra os grupos.",
+      },
+      { id: "diff", name: "Diff de texto", what: "Compara duas versões linha a linha." },
+      { id: "csv", name: "CSV ↔ JSON", what: "Converte planilha em JSON e volta, com aspas e ;" },
+      {
+        id: "jsonts",
+        name: "JSON → TypeScript",
+        what: "Gera as interfaces a partir de um exemplo.",
+      },
+    ],
+  },
+  {
+    name: "Web",
+    tools: [
+      {
+        id: "url",
+        name: "URL",
+        what: "Separa protocolo, caminho e parâmetros; codifica e decodifica.",
+      },
+      {
+        id: "color",
+        name: "Cores e contraste",
+        what: "HEX, RGB, HSL e nota de acessibilidade (WCAG).",
+      },
+    ],
+  },
+  {
+    name: "Tempo",
+    tools: [
+      { id: "time", name: "Timestamp", what: "Unix em segundos ou ms ↔ data, com tempo relativo." },
+      {
+        id: "cron",
+        name: "Cron em português",
+        what: "Explica a expressão e mostra as próximas execuções.",
+      },
+    ],
+  },
+  {
+    name: "Gerar e validar",
+    tools: [
+      { id: "pass", name: "Gerador de senha", what: "Senha forte com a força medida em bits." },
+      { id: "cpf", name: "CPF de teste", what: "Valida CPF e gera números válidos para testes." },
+    ],
+  },
+] as const;
+type Tool = { id: string; name: string; what: string };
+const allTools: Tool[] = groups.flatMap((g) => [...g.tools] as Tool[]);
+const field =
+  "block w-full resize-y rounded-xl border border-line bg-ink-950/60 px-4 py-3 font-mono text-sm leading-relaxed text-fg outline-none transition-colors focus:border-accent-soft";
+const btn =
+  "rounded-full border border-line-strong px-3.5 py-1.5 font-mono text-xs text-fg-muted transition-colors hover:border-accent-soft hover:text-fg";
+---
+
+<section class="mx-auto max-w-7xl px-6 pb-28 md:px-10" aria-labelledby="mais-ferramentas" data-more-tools>
+  <h2 id="mais-ferramentas" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+    Mais <span class="accent-serif">ferramentas.</span>
+  </h2>
+  <p class="mt-3 text-fg-muted">Dez utilidades do dia a dia de quem desenvolve. Tudo no seu navegador.</p>
+
+  <div class="mt-10 grid overflow-hidden rounded-[1.75rem] border border-line bg-ink-900 md:grid-cols-[15rem_1fr]">
+    <nav class="flex gap-1 overflow-x-auto border-b border-line p-3 md:block md:space-y-4 md:border-b-0 md:border-r" aria-label="Ferramentas">
+      {
+        groups.map((g) => (
+          <div class="shrink-0">
+            <p class="hidden px-3 pb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle md:block">{g.name}</p>
+            <div class="flex gap-1 md:block md:space-y-0.5">
+              {g.tools.map((t) => (
+                <button
+                  type="button"
+                  data-mt-tab={t.id}
+                  aria-pressed={t.id === "regex" ? "true" : "false"}
+                  class="block w-max shrink-0 rounded-xl px-3 py-2 text-left text-sm text-fg-muted transition-colors hover:bg-ink-850 hover:text-fg aria-pressed:bg-ink-850 aria-pressed:text-fg md:w-full"
+                >
+                  {t.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </nav>
+
+    <div class="p-5 md:p-7">
+      {
+        allTools.map((t) => (
+          <div data-mt-panel={t.id} hidden={t.id !== "regex"} class="mt-panel">
+            <h3 class="text-xl font-medium">{t.name}</h3>
+            <p class="mt-1 text-sm text-fg-muted">{t.what}</p>
+            <div class="mt-5 grid gap-4 lg:grid-cols-2">
+              {t.id === "regex" && (
+                <>
+                  <div class="space-y-3">
+                    <div class="flex gap-2">
+                      <input data-mt="regex-pattern" class={field} value="(\d{2})/(\d{2})/(\d{4})" aria-label="Expressão" spellcheck="false" />
+                      <input data-mt="regex-flags" class:list={[field, "w-20"]} value="g" aria-label="Flags" spellcheck="false" />
+                    </div>
+                    <textarea data-mt="regex-text" rows="5" class={field} aria-label="Texto" spellcheck="false">Vencimentos: 10/12/2026 e 05/01/2027. Pedido em 29/11/2026.</textarea>
+                  </div>
+                  <div data-mt-out="regex" aria-live="polite" />
+                </>
+              )}
+              {t.id === "diff" && (
+                <>
+                  <div class="grid gap-3">
+                    <textarea data-mt="diff-a" rows="5" class={field} aria-label="Versão antiga" spellcheck="false">{"nome: Ana\nplano: prata\ncidade: São Carlos"}</textarea>
+                    <textarea data-mt="diff-b" rows="5" class={field} aria-label="Versão nova" spellcheck="false">{"nome: Ana\nplano: ouro\ncidade: São Carlos\nfiel: sim"}</textarea>
+                  </div>
+                  <div data-mt-out="diff" aria-live="polite" />
+                </>
+              )}
+              {t.id === "csv" && (
+                <>
+                  <div class="space-y-3">
+                    <textarea data-mt="csv-in" rows="7" class={field} aria-label="CSV ou JSON" spellcheck="false">{'nome;cidade;obs\nAna;São Carlos;"cliente fiel; desde 2020"\nRui;Araraquara;novo'}</textarea>
+                    <div class="flex gap-2">
+                      <button type="button" class={btn} data-mt-action="csv-json">CSV → JSON</button>
+                      <button type="button" class={btn} data-mt-action="json-csv">JSON → CSV</button>
+                    </div>
+                  </div>
+                  <div data-mt-out="csv" aria-live="polite" />
+                </>
+              )}
+              {t.id === "jsonts" && (
+                <>
+                  <textarea data-mt="jsonts-in" rows="9" class={field} aria-label="JSON" spellcheck="false">{'{\n  "id": 42,\n  "cliente": { "nome": "Ana", "fiel": true },\n  "itens": [{ "sku": "FR-1", "qtd": 2, "preco": 9.9 }]\n}'}</textarea>
+                  <div data-mt-out="jsonts" aria-live="polite" />
+                </>
+              )}
+              {t.id === "url" && (
+                <>
+                  <div class="space-y-3">
+                    <textarea data-mt="url-in" rows="4" class={field} aria-label="URL ou texto" spellcheck="false">https://loja.exemplo/busca?q=vaso de cimento&cor=cinza#resultados</textarea>
+                    <div class="flex gap-2">
+                      <button type="button" class={btn} data-mt-action="url-enc">Codificar</button>
+                      <button type="button" class={btn} data-mt-action="url-dec">Decodificar</button>
+                    </div>
+                  </div>
+                  <div data-mt-out="url" aria-live="polite" />
+                </>
+              )}
+              {t.id === "color" && (
+                <>
+                  <div class="grid grid-cols-2 gap-3">
+                    <label class="block text-xs text-fg-subtle">Texto<input data-mt="color-a" class:list={[field, "mt-1"]} value="#b4a2fb" spellcheck="false" /></label>
+                    <label class="block text-xs text-fg-subtle">Fundo<input data-mt="color-b" class:list={[field, "mt-1"]} value="#0b0b10" spellcheck="false" /></label>
+                  </div>
+                  <div data-mt-out="color" aria-live="polite" />
+                </>
+              )}
+              {t.id === "time" && (
+                <>
+                  <div class="space-y-3">
+                    <input data-mt="time-in" class={field} aria-label="Timestamp ou data" spellcheck="false" />
+                    <button type="button" class={btn} data-mt-action="time-now">Agora</button>
+                  </div>
+                  <div data-mt-out="time" aria-live="polite" />
+                </>
+              )}
+              {t.id === "cron" && (
+                <>
+                  <div class="space-y-3">
+                    <input data-mt="cron-in" class={field} value="0 9 * * 1-5" aria-label="Expressão cron" spellcheck="false" />
+                    <div class="flex flex-wrap gap-2">
+                      {["*/15 * * * *", "0 9 * * 1-5", "30 18 * * 5", "0 0 1 * *"].map((c) => (
+                        <button type="button" class={btn} data-mt-cron={c}>{c}</button>
+                      ))}
+                    </div>
+                  </div>
+                  <div data-mt-out="cron" aria-live="polite" />
+                </>
+              )}
+              {t.id === "pass" && (
+                <>
+                  <div class="space-y-3">
+                    <label class="flex items-center gap-3 text-sm text-fg-muted">
+                      Tamanho <input type="range" min="8" max="48" value="20" data-mt="pass-len" class="flex-1 accent-[#b4a2fb]" /> <span data-mt-len class="font-mono">20</span>
+                    </label>
+                    <div class="flex flex-wrap gap-3 text-sm text-fg-muted">
+                      <label><input type="checkbox" data-mt="pass-upper" checked /> maiúsculas</label>
+                      <label><input type="checkbox" data-mt="pass-digits" checked /> números</label>
+                      <label><input type="checkbox" data-mt="pass-symbols" checked /> símbolos</label>
+                    </div>
+                    <button type="button" class={btn} data-mt-action="pass-new">Gerar outra</button>
+                  </div>
+                  <div data-mt-out="pass" aria-live="polite" />
+                </>
+              )}
+              {t.id === "cpf" && (
+                <>
+                  <div class="space-y-3">
+                    <input data-mt="cpf-in" class={field} value="111.444.777-35" aria-label="CPF" spellcheck="false" />
+                    <button type="button" class={btn} data-mt-action="cpf-new">Gerar CPF de teste</button>
+                    <p class="font-mono text-[10px] text-fg-subtle">Só para testes: números válidos, sem dono conhecido.</p>
+                  </div>
+                  <div data-mt-out="cpf" aria-live="polite" />
+                </>
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .mt-panel:not([hidden]) {
+    animation: mt-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes mt-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+</style>
+
+<script>
+  import {
+    contrastRatio,
+    csvToJson,
+    diffLines,
+    explainCron,
+    generatePassword,
+    hexToRgb,
+    jsonToCsv,
+    jsonToTs,
+    parseTimestamp,
+    parseUrl,
+    passwordStrength,
+    randomCpf,
+    relativeTime,
+    rgbToHsl,
+    testRegex,
+    validateCpf,
+    wcag,
+  } from "../tools/devtools";
+
+  const root = document.querySelector<HTMLElement>("[data-more-tools]");
+  if (root) {
+    const $ = <T extends HTMLElement = HTMLInputElement>(k: string) => root.querySelector<T>(`[data-mt="${k}"]`);
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-mt-out="${k}"]`);
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
+    const ok = (t: string) => `<p class="font-mono text-sm text-ok">✓ ${esc(t)}</p>`;
+    const bad = (t: string) => `<p class="font-mono text-sm text-fail">✗ ${esc(t)}</p>`;
+    const pre = (t: string) => `<pre class="mt-3 max-h-72 overflow-auto rounded-xl bg-ink-950/60 p-3 font-mono text-xs text-fg-muted">${esc(t)}</pre>`;
+    const rows = (items: [string, string][]) =>
+      `<dl class="mt-3 space-y-2 text-sm">${items.map(([k, v]) => `<div><dt class="font-mono text-[10px] uppercase tracking-wider text-fg-subtle">${esc(k)}</dt><dd class="break-all font-mono">${esc(v)}</dd></div>`).join("")}</dl>`;
+    const fmt = (d: Date) => d.toLocaleString("pt-BR", { dateStyle: "full", timeStyle: "short" });
+
+    const run: Record<string, () => void> = {
+      regex() {
+        const r = testRegex($("regex-pattern")?.value ?? "", $("regex-flags")?.value ?? "", $<HTMLTextAreaElement>("regex-text")?.value ?? "");
+        const o = out("regex");
+        if (!o) return;
+        if (!r.ok) {
+          o.innerHTML = bad(r.message);
+          return;
+        }
+        o.innerHTML =
+          ok(`${r.matches.length} ocorrência(s)`) +
+          `<ul class="mt-3 space-y-1.5">${r.matches
+            .slice(0, 20)
+            .map((m) => `<li class="rounded-lg bg-ink-950/60 px-3 py-1.5 font-mono text-xs"><span class="text-accent-soft">${esc(m.text)}</span> <span class="text-fg-subtle">@${m.index}</span>${m.groups.length ? ` <span class="text-fg-muted">grupos: ${m.groups.map(esc).join(" · ")}</span>` : ""}</li>`)
+            .join("")}</ul>`;
+      },
+      diff() {
+        const d = diffLines($<HTMLTextAreaElement>("diff-a")?.value ?? "", $<HTMLTextAreaElement>("diff-b")?.value ?? "");
+        const o = out("diff");
+        if (!o) return;
+        const add = d.filter((l) => l.kind === "add").length;
+        const del = d.filter((l) => l.kind === "del").length;
+        o.innerHTML =
+          ok(`+${add} −${del}`) +
+          `<pre class="mt-3 overflow-auto rounded-xl bg-ink-950/60 p-3 font-mono text-xs">${d
+            .map((l) => `<span class="${l.kind === "add" ? "text-ok" : l.kind === "del" ? "text-fail" : "text-fg-subtle"}">${l.kind === "add" ? "+ " : l.kind === "del" ? "- " : "  "}${esc(l.text)}</span>`)
+            .join("\n")}</pre>`;
+      },
+      csv() {
+        const o = out("csv");
+        const v = $<HTMLTextAreaElement>("csv-in")?.value ?? "";
+        if (!o) return;
+        try {
+          o.innerHTML = v.trim().startsWith("[") ? ok("JSON → CSV") + pre(jsonToCsv(JSON.parse(v))) : ok("CSV → JSON") + pre(JSON.stringify(csvToJson(v), null, 2));
+        } catch {
+          o.innerHTML = bad("Não consegui ler. Confira o formato.");
+        }
+      },
+      jsonts() {
+        const o = out("jsonts");
+        if (!o) return;
+        try {
+          o.innerHTML = ok("Interfaces geradas") + pre(jsonToTs(JSON.parse($<HTMLTextAreaElement>("jsonts-in")?.value ?? ""), "Pedido"));
+        } catch {
+          o.innerHTML = bad("JSON inválido.");
+        }
+      },
+      url() {
+        const o = out("url");
+        const v = $<HTMLTextAreaElement>("url-in")?.value ?? "";
+        if (!o) return;
+        const r = parseUrl(v);
+        o.innerHTML = r.ok
+          ? ok("URL lida") + rows([["Protocolo", r.protocol], ["Host", r.host], ["Caminho", r.path], ...r.params.map(([k, val]) => [`?${k}`, val] as [string, string]), ...(r.hash ? [["#", r.hash] as [string, string]] : [])])
+          : bad(r.message);
+      },
+      color() {
+        const o = out("color");
+        const a = hexToRgb($("color-a")?.value ?? "");
+        const b = hexToRgb($("color-b")?.value ?? "");
+        if (!o) return;
+        if (!a || !b) {
+          o.innerHTML = bad("Use cores em HEX, como #b4a2fb.");
+          return;
+        }
+        const ratio = contrastRatio(a, b);
+        const w = wcag(ratio);
+        const hsl = rgbToHsl(a);
+        o.innerHTML =
+          `<div class="rounded-xl p-4 text-lg font-medium" style="background:${esc($("color-b")?.value ?? "")};color:${esc($("color-a")?.value ?? "")}">Texto de exemplo Aa</div>` +
+          rows([
+            ["Contraste", `${ratio}:1`],
+            ["WCAG", `AA ${w.aa ? "✓" : "✗"} · AAA ${w.aaa ? "✓" : "✗"} · texto grande ${w.aaLarge ? "✓" : "✗"}`],
+            ["RGB", `rgb(${a.r}, ${a.g}, ${a.b})`],
+            ["HSL", `hsl(${hsl.h} ${hsl.s}% ${hsl.l}%)`],
+          ]);
+      },
+      time() {
+        const o = out("time");
+        const r = parseTimestamp($("time-in")?.value ?? "");
+        if (!o) return;
+        o.innerHTML = r.ok
+          ? ok(relativeTime(r.date)) + rows([["Data", fmt(r.date)], ["ISO (UTC)", r.date.toISOString()], ["Unix (s)", String(r.seconds)], ["Unix (ms)", String(r.ms)]])
+          : bad(r.message);
+      },
+      cron() {
+        const o = out("cron");
+        const r = explainCron($("cron-in")?.value ?? "");
+        if (!o) return;
+        o.innerHTML = r.ok
+          ? ok(r.text) + `<p class="mt-3 font-mono text-[10px] uppercase tracking-wider text-fg-subtle">próximas execuções</p><ul class="mt-2 space-y-1 font-mono text-xs">${r.next.map((d) => `<li>${esc(fmt(d))}</li>`).join("")}</ul>`
+          : bad(r.message);
+      },
+      pass() {
+        const o = out("pass");
+        const len = Number($("pass-len")?.value ?? 20);
+        const lenEl = root.querySelector("[data-mt-len]");
+        if (lenEl) lenEl.textContent = String(len);
+        const pw = generatePassword(len, { upper: !!$("pass-upper")?.checked, digits: !!$("pass-digits")?.checked, symbols: !!$("pass-symbols")?.checked });
+        const st = passwordStrength(pw);
+        if (o) o.innerHTML = ok(`${st.label} · ${st.bits} bits`) + pre(pw);
+      },
+      cpf() {
+        const o = out("cpf");
+        const r = validateCpf($("cpf-in")?.value ?? "");
+        if (o) o.innerHTML = r.ok ? ok("CPF válido") + rows([["Formatado", r.formatted]]) : bad(r.message);
+      },
+    };
+
+    // Liga as entradas às ferramentas.
+    for (const el of root.querySelectorAll<HTMLInputElement>("[data-mt]")) {
+      const tool = el.dataset.mt?.split("-")[0] ?? "";
+      const key = tool === "regex" || tool === "diff" || tool === "csv" || tool === "jsonts" || tool === "url" || tool === "color" || tool === "time" || tool === "cron" || tool === "pass" || tool === "cpf" ? tool : "";
+      if (!key) continue;
+      el.addEventListener("input", () => run[key]?.());
+      el.addEventListener("change", () => run[key]?.());
+    }
+    const action = (name: string, fn: () => void) => root.querySelector(`[data-mt-action="${name}"]`)?.addEventListener("click", fn);
+    action("csv-json", () => run.csv?.());
+    action("json-csv", () => {
+      const i = $<HTMLTextAreaElement>("csv-in");
+      if (i && !i.value.trim().startsWith("[")) i.value = JSON.stringify(csvToJson(i.value), null, 2);
+      run.csv?.();
+    });
+    action("url-enc", () => {
+      const i = $<HTMLTextAreaElement>("url-in");
+      const o = out("url");
+      if (i && o) o.innerHTML = ok("Codificado") + pre(encodeURIComponent(i.value));
+    });
+    action("url-dec", () => {
+      const i = $<HTMLTextAreaElement>("url-in");
+      const o = out("url");
+      if (!i || !o) return;
+      try {
+        o.innerHTML = ok("Decodificado") + pre(decodeURIComponent(i.value));
+      } catch {
+        o.innerHTML = bad("Texto com % inválido.");
+      }
+    });
+    action("time-now", () => {
+      const i = $("time-in");
+      if (i) i.value = String(Math.floor(Date.now() / 1000));
+      run.time?.();
+    });
+    action("pass-new", () => run.pass?.());
+    action("cpf-new", () => {
+      const i = $("cpf-in");
+      if (i) i.value = randomCpf();
+      run.cpf?.();
+    });
+    for (const b of root.querySelectorAll<HTMLButtonElement>("[data-mt-cron]")) {
+      b.addEventListener("click", () => {
+        const i = $("cron-in");
+        if (i) i.value = b.dataset.mtCron ?? "";
+        run.cron?.();
+      });
+    }
+
+    // Abas da lateral.
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-mt-tab]")];
+    for (const t of tabs) {
+      t.addEventListener("click", () => {
+        for (const o of tabs) o.setAttribute("aria-pressed", String(o === t));
+        for (const p of root.querySelectorAll<HTMLElement>("[data-mt-panel]")) p.hidden = p.dataset.mtPanel !== t.dataset.mtTab;
+      });
+    }
+
+    const timeIn = $("time-in");
+    if (timeIn) timeIn.value = String(Math.floor(Date.now() / 1000));
+    for (const fn of Object.values(run)) fn();
+  }
+</script>

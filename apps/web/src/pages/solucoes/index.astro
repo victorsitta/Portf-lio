@@ -1,0 +1,87 @@
+---
+import PageHero from "../../components/PageHero.astro";
+import { sectors } from "../../content.config";
+import SolutionCard from "../../features/portfolio/SolutionCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { visibleCollection } from "../../lib/content";
+import { slugify } from "../../lib/slug";
+
+const all = await visibleCollection("solutions");
+// Primeiro o que já fiz algo parecido; depois o que construo sob medida.
+const solutions = [...all].sort(
+  (a, b) => Number(Boolean(b.data.proofHref)) - Number(Boolean(a.data.proofHref)),
+);
+const used = sectors.filter((s) => solutions.some((x) => x.data.sectors.includes(s)));
+const builtCount = solutions.filter((s) => s.data.proofHref).length;
+---
+
+<BaseLayout
+  title="Soluções para empresas · João Victor Sitta"
+  description="CRM, atendimento no WhatsApp, agentes de IA, lojas online, integrações e painéis, construídos sob medida."
+>
+  <div class="relative z-10">
+    <PageHero eyebrow="Para empresas">
+      <Fragment slot="title">O que eu <span class="accent-serif">construo.</span></Fragment>
+      Produtos para vender mais, atender melhor e parar de copiar e colar. Os marcados
+      <strong class="font-medium text-ok">já fiz algo assim</strong> têm prova de onde fiz; os
+      <strong class="font-medium text-fg">feito sob medida</strong> eu construo do zero depois que fecharmos. Nada fica pronto na prateleira: tudo é feito para o seu caso.
+    </PageHero>
+
+    <div class="mx-auto max-w-7xl px-6 pb-28 md:px-10">
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por setor" data-filter-group>
+        <button type="button" data-filter="*" aria-pressed="true" class="rounded-full border border-line-strong px-4 py-2 text-sm transition-colors aria-pressed:border-accent-soft aria-pressed:bg-accent-soft aria-pressed:text-ink-950">Todos os setores</button>
+        {
+          used.map((c) => (
+            <button type="button" data-filter={c} data-filter-slug={slugify(c)} aria-pressed="false" class="rounded-full border border-line-strong px-4 py-2 text-sm transition-colors aria-pressed:border-accent-soft aria-pressed:bg-accent-soft aria-pressed:text-ink-950">
+              {c}
+            </button>
+          ))
+        }
+      </div>
+
+      <p class="mt-5 font-mono text-[11px] text-fg-subtle">
+        {solutions.length} produtos · {builtCount} já fiz algo assim · {solutions.length - builtCount} sob medida
+      </p>
+
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          solutions.map((s) => (
+            <li data-filter-item={s.data.sectors.join("|")} data-reveal>
+              <SolutionCard solution={s} />
+            </li>
+          ))
+        }
+      </ul>
+
+      <a href="/negocios" class="group mt-20 flex flex-wrap items-center justify-between gap-4 rounded-[2rem] border border-accent-soft/40 bg-accent/10 p-8 transition-colors hover:border-accent-soft md:p-10" data-reveal>
+        <span>
+          <span class="block font-mono text-xs text-accent-soft">Vai abrir um negócio?</span>
+          <span class="mt-2 block text-[clamp(1.5rem,3vw,2.25rem)] font-medium">Veja o sistema completo do seu ramo funcionando.</span>
+        </span>
+        <span aria-hidden="true" class="text-3xl transition-transform group-hover:translate-x-2">→</span>
+      </a>
+
+      <aside class="mt-6 grid gap-8 rounded-[2rem] border border-line bg-ink-900 p-8 md:grid-cols-[1.4fr_1fr] md:items-center md:p-12" data-reveal>
+        <div>
+          <h2 class="display text-[clamp(2rem,4.5vw,3.25rem)]">Não achou o que precisa?</h2>
+          <p class="mt-4 text-lg text-fg-muted">
+            Esses são exemplos. Se o seu processo tem um gargalo, eu desenho a solução com você.
+          </p>
+        </div>
+        <a
+          href="/#contato"
+          data-magnetic
+          class="inline-flex items-center justify-center gap-2 justify-self-start rounded-full bg-fg px-7 py-4 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft md:justify-self-end"
+          >Conversar sobre o meu caso <span aria-hidden="true">→</span></a
+        >
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { bindFilter } from "../../features/portfolio/filter";
+  import { startMotion } from "../../features/immersive/home-motion";
+  bindFilter(document, "setor");
+  startMotion("page");
+</script>

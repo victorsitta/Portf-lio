@@ -1,0 +1,512 @@
+---
+/**
+ * Demonstração ao vivo de um sistema de negócio: uma janela de app com telas (Painel,
+ * Pedidos, Estoque, Entregas, Mensagens). Pedidos novos chegam sozinhos, os status andam,
+ * o estoque baixa e aparecem avisos. Tudo fictício e marcado como demonstração.
+ */
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  kit: CollectionEntry<"kits">;
+  /** Jeito de desenhar a tela principal e a cor do ramo (kitflows.yaml). */
+  flow?: CollectionEntry<"kitflows"> | undefined;
+}
+
+const { kit, flow } = Astro.props;
+const d = kit.data;
+const view = flow?.data.view ?? "list";
+const columns = flow?.data.columns ?? ["Novos", "Em andamento", "Concluídos"];
+const accent = flow?.data.accent ?? "#b4a2fb";
+/** Quadro: em que coluna fica cada status. Agenda: distribui pelas colunas. */
+const colOf = (status: string, i: number) =>
+  view === "kanban" ? (status === "novo" ? 0 : status === "entregue" ? 2 : 1) : i % 3;
+const brl = (v: number) =>
+  v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+const statusLabel = {
+  novo: "novo",
+  separando: "em preparo",
+  saiu: "a caminho",
+  entregue: "concluído",
+} as const;
+const screens = [
+  { id: "dash", label: "Painel" },
+  { id: "orders", label: d.labels.orders },
+  { id: "stock", label: d.labels.stock },
+  { id: "deliveries", label: d.labels.deliveries },
+  { id: "chat", label: d.labels.chat },
+] as const;
+const maxChart = Math.max(...d.chart);
+---
+
+<div
+  class="kit-demo overflow-hidden rounded-[1.75rem] border border-line-strong bg-ink-950"
+  style={`--kit:${accent};box-shadow:0 40px 120px -40px color-mix(in oklab, ${accent} 55%, transparent)`}
+  data-kit
+  data-view={view}
+  data-incoming={JSON.stringify(d.incoming)}
+>
+  <!-- barra da janela -->
+  <div class="flex items-center gap-3 border-b border-line bg-ink-900 px-4 py-3">
+    <span class="h-2.5 w-2.5 rounded-full bg-fail/70"></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-[#fbbf24]/70"></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-ok/70"></span>
+    <span class="ml-2 truncate font-mono text-[11px] text-fg-muted">{d.name} · sistema</span>
+    <span class="ml-auto flex items-center gap-1.5 font-mono text-[10px] text-ok">
+      <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-ok/60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-ok"></span></span>
+      ao vivo · demonstração
+    </span>
+  </div>
+
+  <div class="grid min-h-[30rem] md:grid-cols-[11rem_1fr]">
+    <!-- menu lateral -->
+    <nav class="flex gap-1 overflow-x-auto border-b border-line p-2 md:flex-col md:border-b-0 md:border-r" aria-label="Telas do sistema">
+      {
+        screens.map((s, i) => (
+          <button
+            type="button"
+            data-kit-tab={s.id}
+            aria-pressed={i === 0 ? "true" : "false"}
+            class="relative shrink-0 rounded-xl px-3 py-2 text-left text-sm text-fg-muted transition-colors hover:bg-ink-850 hover:text-fg aria-pressed:bg-ink-850 aria-pressed:text-fg"
+          >
+            {s.label}
+            {s.id === "orders" && <span class="kit-badge ml-2 hidden rounded-full px-1.5 font-mono text-[10px] text-ink-950" style="background: var(--kit)" data-kit-badge>0</span>}
+          </button>
+        ))
+      }
+    </nav>
+
+    <div class="relative p-4 md:p-6">
+      <!-- Painel -->
+      <section data-kit-screen="dash" class="kit-screen">
+        <div class="grid gap-3 sm:grid-cols-3">
+          {
+            d.kpis.map((k, i) => (
+              <div class="rounded-2xl border border-line bg-ink-900 p-4">
+                <p class="font-mono text-[10px] uppercase tracking-wider text-fg-subtle">{k.label}</p>
+                <p class="mt-2 text-2xl font-medium" data-kpi={i} data-kpi-value={k.value} data-kpi-money={k.money ? "1" : undefined} data-kpi-fixed={k.suffix ? "1" : undefined}>
+                  {k.money ? brl(k.value) : `${k.value}${k.suffix}`}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+        <div class="mt-4 rounded-2xl border border-line bg-ink-900 p-4">
+          <p class="font-mono text-[10px] uppercase tracking-wider text-fg-subtle">Últimos 7 dias</p>
+          <div class="mt-4 flex h-32 items-end gap-2">
+            {
+              d.chart.map((v, i) => (
+                <span class="kit-bar flex-1 rounded-t-md" style={`height:${Math.round((v / maxChart) * 100)}%;--i:${i};background:color-mix(in oklab, var(--kit) 75%, transparent)`} />
+              ))
+            }
+          </div>
+        </div>
+        <ul class="mt-4 space-y-2" data-kit-feed aria-live="polite"></ul>
+      </section>
+
+      <!-- Tela principal: lista, quadro, agenda ou comandas, conforme o ramo -->
+      <section data-kit-screen="orders" class="kit-screen" hidden>
+        {
+          view === "list" && (
+            <ul class="space-y-2" data-kit-orders>
+              {d.orders.map((o) => (
+                <li class="kit-order flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-ink-900 px-4 py-3" data-status={o.status}>
+                  <span class="font-mono text-[11px] text-fg-subtle">{o.code}</span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block truncate text-sm font-medium">{o.who}</span>
+                    <span class="block truncate text-xs text-fg-muted">{o.items}</span>
+                  </span>
+                  {o.total > 0 && <span class="font-mono text-sm">{brl(o.total)}</span>}
+                  <span class="kit-status rounded-full px-2.5 py-0.5 font-mono text-[10px]">{statusLabel[o.status]}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        {
+          view === "tickets" && (
+            <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" data-kit-orders>
+              {d.orders.map((o) => (
+                <li class="kit-order kit-ticket flex flex-col gap-2 rounded-2xl border-2 border-dashed border-line-strong bg-ink-900 p-4" data-status={o.status} data-start="">
+                  <span class="flex items-center justify-between font-mono text-[11px]">
+                    <span style="color: var(--kit)">{o.code}</span>
+                    <span class="text-fg-subtle" data-elapsed>00:00</span>
+                  </span>
+                  <span class="text-sm font-medium">{o.who}</span>
+                  <span class="text-xs text-fg-muted">{o.items}</span>
+                  <span class="kit-status self-start rounded-full px-2.5 py-0.5 font-mono text-[10px]">{statusLabel[o.status]}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        {
+          (view === "kanban" || view === "agenda") && (
+            <div class="grid gap-3 md:grid-cols-3" data-kit-board>
+              {columns.map((c, ci) => (
+                <div class="rounded-2xl border border-line bg-ink-900/60 p-3">
+                  <p class="flex items-center justify-between px-1 font-mono text-[10px] uppercase tracking-wider text-fg-subtle">
+                    <span>{c}</span>
+                    <span class="h-1.5 w-1.5 rounded-full" style="background: var(--kit)" />
+                  </p>
+                  <ul class="mt-3 min-h-24 space-y-2" data-kit-col={ci}>
+                    {d.orders
+                      .map((o, i) => ({ o, i }))
+                      .filter(({ o, i }) => colOf(o.status, i) === ci)
+                      .map(({ o }) => (
+                        <li class="kit-order rounded-xl border border-line bg-ink-950 p-3" data-status={o.status}>
+                          <span class="flex items-center justify-between gap-2 font-mono text-[10px] text-fg-subtle">
+                            {o.code}
+                            <span class="kit-status rounded-full px-2 py-0.5">{statusLabel[o.status]}</span>
+                          </span>
+                          <span class="mt-1.5 block text-sm font-medium leading-snug">{o.who}</span>
+                          <span class="block text-xs text-fg-muted">{o.items}</span>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )
+        }
+      </section>
+
+      <!-- Estoque / grade / frota -->
+      <section data-kit-screen="stock" class="kit-screen" hidden>
+        <ul class="space-y-2">
+          {
+            d.stock.map((s, i) => {
+              const low = s.qty < s.min;
+              return (
+                <li class:list={["rounded-2xl border bg-ink-900 px-4 py-3", low ? "border-fail/40" : "border-line"]} data-stock={i}>
+                  <div class="flex items-center justify-between gap-3 text-sm">
+                    <span class="font-medium">{s.item}</span>
+                    <span class="font-mono" data-stock-qty>
+                      {s.qty} {s.unit}
+                    </span>
+                  </div>
+                  <span class="mt-2 block h-1.5 overflow-hidden rounded-full bg-line">
+                    <span class:list={["block h-full rounded-full", low ? "bg-fail" : "bg-ok"]} style={`width:${Math.min(100, Math.round((s.qty / Math.max(s.min * 2, 1)) * 100))}%`} />
+                  </span>
+                  {low && <span class="mt-2 block font-mono text-[10px] text-fail">abaixo do mínimo ({s.min}) · alerta enviado</span>}
+                </li>
+              );
+            })
+          }
+        </ul>
+      </section>
+
+      <!-- Entregas / rotas / agenda -->
+      <section data-kit-screen="deliveries" class="kit-screen" hidden>
+        <div class="relative h-40 overflow-hidden rounded-2xl border border-line bg-ink-900">
+          <svg viewBox="0 0 400 160" class="absolute inset-0 h-full w-full" aria-hidden="true">
+            <path id={`route-${kit.id}`} d="M 20 130 C 90 130, 90 60, 170 70 S 260 20, 380 40" fill="none" class="stroke-accent-soft" stroke-width="2.5" stroke-dasharray="6 6" />
+            <circle cx="20" cy="130" r="6" class="fill-ink-950 stroke-accent-soft" stroke-width="2" />
+            <circle cx="380" cy="40" r="6" class="fill-ok" />
+            <circle r="7" class="fill-[#fbbf24]">
+              <animateMotion dur="6s" repeatCount="indefinite">
+                <mpath href={`#route-${kit.id}`} />
+              </animateMotion>
+            </circle>
+          </svg>
+        </div>
+        <ul class="mt-3 space-y-2">
+          {
+            d.deliveries.map((x) => (
+              <li class="flex items-center justify-between gap-3 rounded-2xl border border-line bg-ink-900 px-4 py-3 text-sm">
+                <span>
+                  <span class="block font-medium">{x.who}</span>
+                  <span class="block text-xs text-fg-muted">{x.where}</span>
+                </span>
+                <span class="font-mono text-xs text-accent-soft">{x.eta}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- Mensagens -->
+      <section data-kit-screen="chat" class="kit-screen" hidden>
+        <div class="mx-auto flex max-w-sm flex-col gap-2 rounded-2xl border border-line bg-ink-900 p-4" data-kit-chat>
+          {
+            d.chat.map((m) => (
+              <p
+                class:list={[
+                  "kit-msg max-w-[85%] rounded-2xl px-3.5 py-2 text-[13px] leading-snug",
+                  m.from === "cliente" && "self-end rounded-br-md bg-accent-soft/90 text-ink-950",
+                  (m.from === "bot" || m.from === "equipe") && "self-start rounded-bl-md bg-ink-800 text-fg",
+                  m.from === "sistema" && "self-center rounded-full border border-ok/30 bg-ok/10 font-mono text-[10px] text-ok",
+                ]}
+              >
+                {m.text}
+              </p>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- avisos que pulam na tela -->
+      <div class="pointer-events-none absolute bottom-4 right-4 z-10 flex flex-col items-end gap-2" data-kit-toasts aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .kit-screen:not([hidden]) {
+    animation: kit-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes kit-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .kit-bar {
+    transform-origin: bottom;
+    animation: kit-bar 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+  @keyframes kit-bar {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  .kit-order {
+    transition:
+      border-color 0.4s,
+      background-color 0.4s;
+  }
+  .kit-order.is-new {
+    animation: kit-new 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border-color: var(--color-accent-soft);
+  }
+  @keyframes kit-new {
+    from {
+      opacity: 0;
+      transform: translateY(-12px) scale(0.97);
+    }
+  }
+  .kit-order[data-status="novo"] .kit-status {
+    background: rgb(180 162 251 / 0.18);
+    color: var(--color-accent-soft);
+  }
+  .kit-order[data-status="separando"] .kit-status {
+    background: rgb(251 191 36 / 0.15);
+    color: #fbbf24;
+  }
+  .kit-order[data-status="saiu"] .kit-status {
+    background: rgb(96 165 250 / 0.15);
+    color: #60a5fa;
+  }
+  .kit-order[data-status="entregue"] .kit-status {
+    background: rgb(74 222 128 / 0.15);
+    color: var(--color-ok);
+  }
+  .kit-ticket.is-late {
+    border-color: var(--color-fail);
+  }
+  .kit-ticket.is-late [data-elapsed] {
+    color: var(--color-fail);
+  }
+  :global(.kit-toast) {
+    animation: kit-toast 3.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes kit-toast {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    10%,
+    80% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  :global(html[data-motion="reduced"]) .kit-screen,
+  :global(html[data-motion="reduced"]) .kit-bar,
+  :global(html[data-motion="reduced"]) .kit-order {
+    animation: none !important;
+  }
+</style>
+
+<script>
+  import { currentMotion } from "../immersive/motion-preference";
+
+  const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+  const next = { novo: "separando", separando: "saiu", saiu: "entregue", entregue: "entregue" } as const;
+  const label = { novo: "novo", separando: "em preparo", saiu: "a caminho", entregue: "concluído" } as const;
+  type St = keyof typeof next;
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-kit]")) {
+    const incoming = JSON.parse(root.dataset.incoming ?? "[]") as { who: string; items: string; total: number }[];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-kit-tab]")];
+    const ordersTab = tabs.find((t) => t.dataset.kitTab === "orders");
+    const badge = root.querySelector<HTMLElement>("[data-kit-badge]");
+    const list = root.querySelector<HTMLElement>("[data-kit-orders]");
+    const view = root.dataset.view ?? "list";
+    const cols = [...root.querySelectorAll<HTMLElement>("[data-kit-col]")];
+    const colFor = (st: string) => (st === "novo" ? 0 : st === "entregue" ? 2 : 1);
+    /** Coloca o cartão: quadro por status, agenda na coluna mais livre, lista/comandas no topo. */
+    const place = (li: HTMLElement) => {
+      if (cols.length > 0) {
+        const target =
+          view === "kanban"
+            ? cols[colFor(li.dataset.status ?? "novo")]
+            : [...cols].sort((a, b) => a.children.length - b.children.length)[0];
+        target?.prepend(li);
+        for (const c of cols) while (c.children.length > 4) c.lastElementChild?.remove();
+        return;
+      }
+      list?.prepend(li);
+      while (list && list.children.length > 6) list.lastElementChild?.remove();
+    };
+    // Comandas: cronômetro em cada uma; passa de 25 s (na demonstração) e fica vermelha.
+    if (view === "tickets") {
+      const t0 = Date.now();
+      list?.querySelectorAll<HTMLElement>(".kit-ticket").forEach((t, k) => {
+        t.dataset.start = String(t0 - (k + 1) * 9000);
+      });
+      window.setInterval(() => {
+        for (const t of root.querySelectorAll<HTMLElement>(".kit-ticket")) {
+          const sec = Math.floor((Date.now() - Number(t.dataset.start || Date.now())) / 1000);
+          const el = t.querySelector("[data-elapsed]");
+          if (el) el.textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+          t.classList.toggle("is-late", sec > 25 && t.dataset.status !== "entregue");
+        }
+      }, 1000);
+    }
+    const feed = root.querySelector<HTMLElement>("[data-kit-feed]");
+    const toasts = root.querySelector<HTMLElement>("[data-kit-toasts]");
+    let unseen = 0;
+    let counter = 0;
+
+    const show = (id: string) => {
+      for (const t of tabs) t.setAttribute("aria-pressed", String(t.dataset.kitTab === id));
+      for (const s of root.querySelectorAll<HTMLElement>("[data-kit-screen]")) s.hidden = s.dataset.kitScreen !== id;
+      if (id === "orders") {
+        unseen = 0;
+        badge?.classList.add("hidden");
+      }
+      if (id === "chat") void playChat();
+    };
+    for (const t of tabs) t.addEventListener("click", () => show(t.dataset.kitTab ?? "dash"));
+
+    const toast = (text: string) => {
+      if (!toasts) return;
+      const el = document.createElement("p");
+      el.className = "kit-toast rounded-xl border border-accent-soft/50 bg-ink-900/95 px-3.5 py-2 font-mono text-[11px] text-fg shadow-xl backdrop-blur";
+      el.textContent = text;
+      toasts.append(el);
+      setTimeout(() => el.remove(), 3500);
+    };
+
+    // Conversa: mensagens aparecem uma a uma quando a tela de mensagens abre.
+    let chatRun = 0;
+    const playChat = async () => {
+      const mine = ++chatRun;
+      const msgs = [...root.querySelectorAll<HTMLElement>(".kit-msg")];
+      if (currentMotion() !== "full") return;
+      for (const m of msgs) m.style.display = "none";
+      for (const m of msgs) {
+        await new Promise((r) => setTimeout(r, 700));
+        if (mine !== chatRun) return;
+        m.style.display = "";
+        m.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 350, easing: "ease-out" });
+      }
+    };
+
+    const advanceStatuses = () => {
+      for (const li of root.querySelectorAll<HTMLElement>("[data-kit-screen='orders'] .kit-order")) {
+        const st = (li.dataset.status ?? "novo") as St;
+        if (st === "entregue" || Math.random() < 0.4) continue;
+        const n = next[st];
+        li.dataset.status = n;
+        const tag = li.querySelector(".kit-status");
+        if (tag) tag.textContent = label[n];
+        li.classList.remove("is-new");
+        if (view === "kanban") place(li);
+      }
+    };
+
+    const bumpKpis = (total: number) => {
+      for (const el of root.querySelectorAll<HTMLElement>("[data-kpi]")) {
+        const i = Number(el.dataset.kpi);
+        const v = Number(el.dataset.kpiValue);
+        if (el.dataset.kpiMoney && i <= 1) {
+          const nv = v + total;
+          el.dataset.kpiValue = String(nv);
+          el.textContent = brl(nv);
+        } else if (i === 0 && !el.dataset.kpiFixed) {
+          el.dataset.kpiValue = String(v + 1);
+          el.textContent = String(v + 1);
+        } else continue;
+        el.animate([{ color: "var(--color-ok)" }, { color: "inherit" }], { duration: 1200 });
+      }
+    };
+
+    const stockTick = () => {
+      const rows = [...root.querySelectorAll<HTMLElement>("[data-stock]")];
+      const row = rows[counter % Math.max(rows.length, 1)];
+      const qtyEl = row?.querySelector<HTMLElement>("[data-stock-qty]");
+      if (!qtyEl) return;
+      const [num, ...unit] = (qtyEl.textContent ?? "").trim().split(" ");
+      const q = Number(num);
+      if (Number.isFinite(q) && q > 0) qtyEl.textContent = [q - 1, ...unit].join(" ");
+    };
+
+    const arrive = () => {
+      const o = incoming[counter % incoming.length];
+      counter++;
+      if (!o || (!list && cols.length === 0)) return;
+      const li = document.createElement("li");
+      li.className =
+        view === "list"
+          ? "kit-order is-new flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-ink-900 px-4 py-3"
+          : view === "tickets"
+            ? "kit-order kit-ticket is-new flex flex-col gap-2 rounded-2xl border-2 border-dashed border-line-strong bg-ink-900 p-4"
+            : "kit-order is-new rounded-xl border border-line bg-ink-950 p-3";
+      li.dataset.start = String(Date.now());
+      li.dataset.status = "novo";
+      li.innerHTML = `<span class="font-mono text-[11px] text-fg-subtle">agora</span><span class="min-w-0 flex-1"><span class="block truncate text-sm font-medium"></span><span class="block truncate text-xs text-fg-muted"></span></span>${o.total > 0 ? `<span class="font-mono text-sm">${brl(o.total)}</span>` : ""}<span class="kit-status rounded-full px-2.5 py-0.5 font-mono text-[10px]">novo</span>`;
+      const spans = li.querySelectorAll(".min-w-0 > span");
+      if (spans[0]) spans[0].textContent = o.who;
+      if (spans[1]) spans[1].textContent = o.items;
+      // Nas comandas, o primeiro campo vira o cronômetro.
+      if (view === "tickets") li.firstElementChild?.setAttribute("data-elapsed", "");
+      place(li);
+      if (ordersTab?.getAttribute("aria-pressed") !== "true") {
+        unseen++;
+        if (badge) {
+          badge.textContent = String(unseen);
+          badge.classList.remove("hidden");
+        }
+      }
+      if (feed) {
+        const f = document.createElement("li");
+        f.className = "kit-new flex items-center gap-2 rounded-xl border border-line bg-ink-900 px-3 py-2 text-xs text-fg-muted";
+        f.textContent = `● ${o.who} · ${o.items}`;
+        feed.prepend(f);
+        while (feed.children.length > 3) feed.lastElementChild?.remove();
+      }
+      bumpKpis(o.total);
+      stockTick();
+      toast(`Novo: ${o.who}${o.total > 0 ? ` · ${brl(o.total)}` : ""}`);
+      setTimeout(advanceStatuses, 1600);
+    };
+
+    // Só roda quando a demonstração está na tela e o movimento está ligado.
+    let timer: number | undefined;
+    const start = () => {
+      if (timer || currentMotion() !== "full") return;
+      timer = window.setInterval(arrive, 4200);
+      setTimeout(arrive, 1200);
+    };
+    const stop = () => {
+      window.clearInterval(timer);
+      timer = undefined;
+    };
+    new IntersectionObserver(([e]) => (e?.isIntersecting ? start() : stop()), { threshold: 0.25 }).observe(root);
+  }
+</script>

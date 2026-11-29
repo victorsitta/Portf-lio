@@ -1,0 +1,70 @@
+---
+import PageHero from "../components/PageHero.astro";
+import EducationList from "../features/portfolio/EducationList.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { visibleCollection } from "../lib/content";
+
+const items = await visibleCollection("education");
+const groups = [
+  { title: "Formação", kinds: ["graduacao", "tecnico"] },
+  { title: "Certificações", kinds: ["certificacao"] },
+  { title: "Badges", kinds: ["badge"] },
+  { title: "Cursos", kinds: ["curso"] },
+  { title: "Carreira", kinds: ["carreira"] },
+] as const;
+const count = (kinds: readonly string[]) => items.filter((i) => kinds.includes(i.data.kind)).length;
+const credly = "https://www.credly.com/users/joao-sitta.f56f3ec0";
+---
+
+<BaseLayout
+  title="Formação e certificações · João Victor Sitta"
+  description="Análise e Desenvolvimento de Sistemas, técnicos em Mecatrônica e Manutenção de Aeronaves, certificações AWS e Google Cloud."
+>
+  <div class="relative z-10">
+    <PageHero eyebrow="Formação e certificações">
+      <Fragment slot="title">Do avião ao <span class="accent-serif">algoritmo.</span></Fragment>
+      Aviônica, mecatrônica, sistemas, nuvem e agentes de IA. Tudo com link para verificar ou baixar.
+    </PageHero>
+
+    <div class="mx-auto max-w-7xl px-6 pb-28 md:px-10">
+      <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line sm:grid-cols-3 lg:grid-cols-5" data-reveal>
+        {
+          groups.map((g) => (
+            <div class="bg-ink-900 px-5 py-6 md:px-8 md:py-8">
+              <dt class="font-mono text-xs text-fg-subtle">{g.title}</dt>
+              <dd class="display mt-2 text-[clamp(2.5rem,7vw,5rem)]">{count(g.kinds)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      {
+        groups.map((g) => {
+          const list = items.filter((i) => (g.kinds as readonly string[]).includes(i.data.kind));
+          return list.length === 0 ? null : (
+            <section class="mt-20" aria-labelledby={`g-${g.title}`}>
+              <h2 id={`g-${g.title}`} class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+                {g.title}
+              </h2>
+              <div class="mt-8">
+                <EducationList items={list} />
+              </div>
+            </section>
+          );
+        })
+      }
+
+      <a
+        href={credly}
+        data-magnetic
+        class="mt-16 inline-flex items-center gap-2 rounded-full bg-fg px-7 py-4 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft"
+        >Ver medalhas no Credly <span aria-hidden="true">↗</span></a
+      >
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { startMotion } from "../features/immersive/home-motion";
+  startMotion("page");
+</script>

@@ -1,0 +1,105 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import type { ImageMetadata } from "astro";
+import { publicFileExists } from "../../lib/content";
+
+const badgeFiles = import.meta.glob<{ default: ImageMetadata }>(
+  "../../assets/badges/*.{png,jpg,jpeg,webp,svg}",
+  { eager: true },
+);
+const badgeFor = (name: string | undefined) =>
+  name ? Object.entries(badgeFiles).find(([p]) => p.endsWith(`/${name}`))?.[1].default : undefined;
+
+interface Props {
+  items: CollectionEntry<"education">[];
+}
+
+const { items } = Astro.props;
+const isDev = import.meta.env.DEV;
+
+const kindLabel = {
+  tecnico: "Técnico",
+  graduacao: "Graduação",
+  curso: "Curso",
+  certificacao: "Certificação",
+  badge: "Badge",
+  carreira: "Carreira",
+} as const;
+const stateLabel = {
+  concluido: "Concluído",
+  em_andamento: "Em andamento",
+  conquistada: "Conquistada",
+  em_preparacao: "Em preparação",
+} as const;
+const done = (s: keyof typeof stateLabel) => s === "concluido" || s === "conquistada";
+---
+
+<ul class="divide-y divide-line border-y border-line">
+  {
+    items.map((e) => {
+      const hasCert = publicFileExists(e.data.certificate);
+      const badge = badgeFor(e.data.badgeImage);
+      return (
+        <li
+          class="group grid gap-3 py-6 md:grid-cols-[9rem_1fr_auto] md:items-center md:gap-8 md:py-7"
+          data-reveal
+        >
+          <div class="flex items-center gap-3 md:block">
+            {badge && (
+              <Image
+                src={badge}
+                alt=""
+                width={64}
+                height={64}
+                class="h-14 w-14 object-contain transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110 md:mb-2 md:h-16 md:w-16"
+              />
+            )}
+            <span class="font-mono text-xs text-fg-subtle">{kindLabel[e.data.kind]}</span>
+          </div>
+          <div>
+            <p class="text-[clamp(1.25rem,2.4vw,1.75rem)] font-medium leading-tight tracking-[-0.015em] transition-transform duration-500 group-hover:translate-x-1">
+              {e.data.title}
+            </p>
+            <p class="mt-1 text-sm text-fg-muted">
+              {[e.data.institution, e.data.detail, e.data.date].filter(Boolean).join(" · ")}
+            </p>
+            {e.data.credentialId && (
+              <p class="mt-1 font-mono text-[11px] text-fg-subtle">credencial {e.data.credentialId}</p>
+            )}
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <span
+              class:list={[
+                "rounded-full border px-3 py-1 font-mono text-[11px]",
+                done(e.data.state) ? "border-ok/40 text-ok" : "border-line-strong text-fg-muted",
+              ]}
+            >
+              {stateLabel[e.data.state]}
+            </span>
+            {hasCert && e.data.certificate && (
+              <a
+                href={e.data.certificate}
+                download
+                class="inline-flex items-center gap-1.5 rounded-full bg-fg px-3.5 py-1.5 text-xs font-medium text-ink-950 transition-colors hover:bg-accent-soft"
+              >
+                Certificado <span aria-hidden="true">↓</span>
+              </a>
+            )}
+            {e.data.verifyUrl && (
+              <a
+                href={e.data.verifyUrl}
+                class="inline-flex items-center gap-1 rounded-full border border-line-strong px-3 py-1 text-xs text-accent-soft transition-colors hover:border-accent-soft"
+              >
+                Verificar <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {isDev && !hasCert && e.data.certificate && (
+              <span class="font-mono text-[10px] text-fg-subtle">falta {e.data.certificate}</span>
+            )}
+          </div>
+        </li>
+      );
+    })
+  }
+</ul>

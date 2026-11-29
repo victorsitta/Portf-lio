@@ -1,0 +1,133 @@
+---
+import { type CollectionEntry, getCollection } from "astro:content";
+import CapabilityArt from "../../features/portfolio/art/CapabilityArt.astro";
+import ScenarioDay from "../../features/portfolio/ScenarioDay.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { visibleCollection } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const all = await visibleCollection("solutions");
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: all[(i + 1) % all.length] },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"solutions">;
+  next: CollectionEntry<"solutions"> | undefined;
+}
+
+const { entry, next } = Astro.props;
+const d = entry.data;
+const scenario = (await getCollection("scenarios")).find((s) => s.id === entry.id);
+const built = Boolean(d.proofHref);
+---
+
+<BaseLayout title={`${d.name} · Soluções · João Victor Sitta`} description={d.tagline}>
+  <article class="relative z-10">
+    <header class="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-16 pt-32 md:px-10 md:pt-40 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <a href="/solucoes" class="font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← Todas as soluções</a>
+        <p class="mt-10 flex flex-wrap items-center gap-3 font-mono text-xs" data-reveal>
+          <span class="text-accent-soft">{d.category}</span>
+          <span class:list={["rounded-full px-2.5 py-0.5", built ? "bg-ok/15 text-ok" : "border border-line-strong text-fg-muted"]}>
+            {built ? "● já fiz algo assim" : "○ feito sob medida"}
+          </span>
+          <span class="text-fg-subtle">{d.sectors.join(" · ")}</span>
+        </p>
+        <h1 class="display mt-4 text-[clamp(3rem,8vw,6.5rem)]" style={`view-transition-name: sol-${entry.id}`}>
+          {d.name}
+        </h1>
+        <p class="mt-6 max-w-xl text-xl leading-relaxed text-fg-muted md:text-2xl" data-reveal>{d.tagline}</p>
+      </div>
+      <div class="rounded-[2rem] border border-line bg-ink-900 p-5 md:p-8" data-reveal>
+        <CapabilityArt art={d.art} label={d.name} />
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-7xl space-y-5 px-6 pb-24 md:px-10">
+      <section class="grid gap-6 rounded-[2rem] border border-line bg-ink-900 p-7 md:grid-cols-[14rem_1fr] md:p-10" data-reveal>
+        <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-fail">O problema</h2>
+        <p class="text-[clamp(1.5rem,3vw,2.25rem)] font-medium leading-snug tracking-[-0.02em]">{d.problem}</p>
+      </section>
+
+      {scenario && <ScenarioDay scenario={scenario} solutionName={d.name} />}
+
+      <section class="grid gap-6 rounded-[2rem] border border-line bg-ink-900 p-7 md:grid-cols-[14rem_1fr] md:p-10" data-reveal>
+        <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ok">Você recebe</h2>
+        <ul class="grid gap-4 sm:grid-cols-2">
+          {
+            d.outcomes.map((o) => (
+              <li class="flex gap-3 text-lg">
+                <span aria-hidden="true" class="mt-2 h-2 w-2 shrink-0 rotate-45 bg-ok" />
+                {o}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="grid gap-6 rounded-[2rem] border border-line bg-ink-900 p-7 md:grid-cols-[14rem_1fr] md:p-10" data-reveal>
+        <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-accent-soft">Como funciona</h2>
+        <ol class="grid gap-6 md:grid-cols-3">
+          {
+            d.steps.map((s, i) => (
+              <li>
+                <span class="display block text-5xl text-outline">{String(i + 1).padStart(2, "0")}</span>
+                <p class="mt-3 text-lg">{s}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      {
+        d.proofLabel && d.proofHref && (
+          <a
+            href={d.proofHref}
+            class="group flex flex-wrap items-center justify-between gap-4 rounded-[2rem] border border-accent-soft/40 bg-accent/10 p-7 transition-colors hover:border-accent-soft md:p-10"
+            data-reveal
+          >
+            <span>
+              <span class="block font-mono text-xs text-accent-soft">Já construí algo assim</span>
+              <span class="mt-2 block text-[clamp(1.25rem,2.6vw,1.75rem)] font-medium">{d.proofLabel}</span>
+            </span>
+            <span aria-hidden="true" class="text-3xl transition-transform group-hover:translate-x-2">→</span>
+          </a>
+        )
+      }
+
+      <div class="flex flex-wrap items-center gap-3 pt-8" data-reveal>
+        <a
+          href="/#contato"
+          data-magnetic
+          class="inline-flex items-center gap-2 rounded-full bg-fg px-7 py-4 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft"
+          >Quero isso na minha empresa <span aria-hidden="true">→</span></a
+        >
+        <span class="font-mono text-xs text-fg-subtle">Orçamento e prazo dependem do seu caso.</span>
+      </div>
+    </div>
+
+    {
+      next && next.id !== entry.id && (
+        <a href={`/solucoes/${next.id}`} class="group block border-t border-line">
+          <div class="mx-auto flex max-w-7xl items-end justify-between gap-6 px-6 py-20 md:px-10">
+            <div>
+              <span class="font-mono text-xs text-fg-subtle">Próxima solução</span>
+              <p class="display mt-3 text-[clamp(2.25rem,7vw,5rem)] transition-colors group-hover:text-accent-soft">
+                {next.data.name}
+              </p>
+            </div>
+            <span aria-hidden="true" class="text-4xl transition-transform group-hover:translate-x-2">→</span>
+          </div>
+        </a>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { startMotion } from "../../features/immersive/home-motion";
+  startMotion("page");
+</script>

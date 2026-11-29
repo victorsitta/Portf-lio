@@ -1,0 +1,74 @@
+---
+import PageHero from "../components/PageHero.astro";
+import Portrait from "../features/portfolio/home/Portrait.astro";
+import Skills from "../features/portfolio/home/Skills.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { visibleCollection } from "../lib/content";
+
+const steps = await visibleCollection("timeline");
+const skills = await visibleCollection("skills");
+---
+
+<BaseLayout
+  title="Sobre · João Victor Sitta"
+  description="De uma forma de cimento a sistemas com IA: a história de João Victor Sitta, desenvolvedor de software em São Carlos, SP."
+>
+  <div class="relative z-10">
+    <PageHero eyebrow="Sobre">
+      <Fragment slot="title">Da forma ao <span class="accent-serif">sistema.</span></Fragment>
+      Sou João Victor Sitta, desenvolvedor de software e empreendedor de São Carlos, SP. Transformo ideias
+      em sistemas que funcionam: CRMs, integrações, automações e agentes de IA.
+    </PageHero>
+
+    <div class="mx-auto max-w-7xl px-6 md:px-10">
+      <div class="max-w-sm"><Portrait /></div>
+    </div>
+
+    <ol class="mx-auto max-w-7xl px-6 pb-24 pt-10 md:px-10">
+      {
+        steps.map((s, i) => (
+          <li class="grid gap-4 border-t border-line py-12 md:grid-cols-[12rem_1fr] md:gap-10 md:py-16" data-reveal>
+            <div class="flex items-baseline gap-3 md:block">
+              <span class="font-mono text-sm text-accent-soft">{String(i + 1).padStart(2, "0")}</span>
+              <span class="display block text-outline text-[clamp(2.5rem,6vw,4.5rem)] md:mt-2">{s.data.marker}</span>
+            </div>
+            <div>
+              {s.data.year && <p class="font-mono text-xs text-fg-subtle">{s.data.year}</p>}
+              <h2 class="mt-2 text-[clamp(1.75rem,4vw,3rem)] font-medium leading-tight tracking-[-0.03em]">
+                {s.data.title}
+              </h2>
+              <p class="mt-4 max-w-2xl text-xl leading-relaxed text-fg-muted">{s.data.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    {skills.length > 0 && <Skills skills={skills} standalone />}
+
+    <nav aria-label="Continue" class="mx-auto grid max-w-7xl gap-4 px-6 pb-28 md:grid-cols-3 md:px-10">
+      {
+        [
+          { href: "/#engenharia", t: "Onde trabalho", d: "Entende.ai e Draiven" },
+          { href: "/certificacoes", t: "Formação", d: "cursos e certificações" },
+          { href: "/projetos", t: "Projetos", d: "código no GitHub" },
+        ].map((l) => (
+          <a
+            href={l.href}
+            data-spotlight
+            class="group rounded-[1.75rem] border border-line bg-ink-900 p-7 transition-colors hover:border-line-strong"
+          >
+            <span class="block text-2xl font-medium">{l.t}</span>
+            <span class="mt-1 block text-fg-muted">{l.d}</span>
+            <span aria-hidden="true" class="mt-6 block text-2xl transition-transform group-hover:translate-x-2">→</span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</BaseLayout>
+
+<script>
+  import { startMotion } from "../features/immersive/home-motion";
+  startMotion("page");
+</script>

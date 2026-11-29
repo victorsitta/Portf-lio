@@ -1,0 +1,317 @@
+---
+/**
+ * Nexus em modo guia. Botão flutuante + painel com o roteiro.
+ * Sem IA: texto fixo e verificado. O chat com IA entra na fase de custos (aprovação).
+ */
+---
+
+<div class="pointer-events-none fixed bottom-4 right-4 z-[58] flex flex-col items-end gap-3 md:bottom-6 md:right-6" data-nexus>
+  <section
+    class="nexus-panel pointer-events-auto w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-[1.75rem] border border-line-strong bg-ink-900/95 shadow-2xl backdrop-blur-xl"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="nexus-title"
+    hidden
+    data-nexus-panel
+  >
+    <div class="h-[2px] w-full bg-line" aria-hidden="true">
+      <div class="h-full origin-left scale-x-0 bg-accent-soft" data-nexus-timer></div>
+    </div>
+    <div class="p-5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="nexus-orb" aria-hidden="true"></span>
+          <span class="font-mono text-xs text-fg">Nexus <span class="text-fg-subtle">· guia</span></span>
+        </div>
+        <span class="font-mono text-[11px] text-fg-subtle" data-nexus-count></span>
+      </div>
+      <ol class="mt-4 flex flex-wrap gap-1" aria-label="Passos do tour" data-nexus-dots></ol>
+      <h2 id="nexus-title" class="mt-4 text-xl font-medium tracking-[-0.015em]" data-nexus-title></h2>
+      <p class="mt-2 min-h-[4.5rem] text-[15px] leading-relaxed text-fg-muted" aria-live="polite" data-nexus-text></p>
+      <p class="mt-3 flex gap-2 rounded-xl border border-line bg-ink-950/60 px-3 py-2 text-[13px] text-fg-muted" data-nexus-tip hidden>
+        <span aria-hidden="true">💡</span><span data-nexus-tip-text></span>
+      </p>
+      <button
+        type="button"
+        class="mt-3 inline-flex items-center gap-2 rounded-full border border-accent-soft/60 bg-accent-soft/10 px-3.5 py-1.5 text-xs text-accent-soft transition-colors hover:bg-accent-soft hover:text-ink-950"
+        data-nexus-action
+        hidden
+      >
+        <span aria-hidden="true">✦</span> <span data-nexus-action-label></span>
+      </button>
+      <div class="mt-4 flex items-center justify-between gap-2">
+        <div class="flex gap-1.5">
+          <button type="button" data-nexus-prev class="rounded-full border border-line-strong px-3 py-1.5 text-xs transition-colors hover:border-accent-soft" aria-label="Passo anterior">←</button>
+          <button type="button" data-nexus-play class="rounded-full border border-line-strong px-3 py-1.5 font-mono text-xs transition-colors hover:border-accent-soft">Pausar</button>
+          <button type="button" data-nexus-next class="rounded-full bg-fg px-3.5 py-1.5 text-xs font-medium text-ink-950 transition-colors hover:bg-accent-soft">Próximo →</button>
+        </div>
+        <button type="button" data-nexus-stop class="rounded-full px-2.5 py-1.5 font-mono text-xs text-fg-muted transition-colors hover:text-fg">Parar ✕</button>
+      </div>
+    </div>
+  </section>
+
+  <button
+    type="button"
+    class="nexus-launch pointer-events-auto flex items-center gap-2.5 rounded-full border border-line-strong bg-ink-900/90 py-2 pl-2.5 pr-4 text-sm shadow-xl backdrop-blur-xl transition-colors hover:border-accent-soft"
+    data-nexus-start
+    aria-expanded="false"
+  >
+    <span class="nexus-orb" aria-hidden="true"></span>
+    <span><span class="hidden sm:inline">Conhecer com o </span>Nexus</span>
+  </button>
+</div>
+
+<style>
+  .nexus-orb {
+    position: relative;
+    display: inline-block;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 35%, #e9e3ff, #b4a2fb 45%, #6d4fd6 100%);
+  }
+  .nexus-orb::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+    border: 1px solid rgba(180, 162, 251, 0.5);
+    animation: orb 2.4s ease-out infinite;
+  }
+  :global(html[data-motion="reduced"]) .nexus-orb::after {
+    animation: none;
+  }
+  @keyframes orb {
+    from {
+      transform: scale(0.8);
+      opacity: 1;
+    }
+    to {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+  :global([data-nexus-focus]) {
+    box-shadow: inset 0 0 0 2px rgb(180 162 251 / 0.35);
+    transition: box-shadow 0.6s;
+  }
+  .nexus-dot {
+    height: 6px;
+    width: 14px;
+    border-radius: 9999px;
+    background: var(--color-line-strong);
+    transition:
+      width 0.3s,
+      background-color 0.3s;
+  }
+  .nexus-dot[aria-current="step"] {
+    width: 26px;
+    background: var(--color-accent-soft);
+  }
+  .nexus-dot.is-done {
+    background: rgb(180 162 251 / 0.45);
+  }
+  .nexus-panel:not([hidden]) {
+    animation: rise 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  import { scrollToElement } from "../immersive/home-motion";
+  import { currentMotion } from "../immersive/motion-preference";
+  import { currentLens } from "../audience/lens";
+  import { introFor, orderByPosition, readingTime, type TourStep, visibleSteps } from "./tour";
+
+  const root = document.querySelector<HTMLElement>("[data-nexus]");
+  const panel = root?.querySelector<HTMLElement>("[data-nexus-panel]");
+  const startBtn = root?.querySelector<HTMLButtonElement>("[data-nexus-start]");
+  const playBtn = root?.querySelector<HTMLButtonElement>("[data-nexus-play]");
+  const titleEl = root?.querySelector<HTMLElement>("[data-nexus-title]");
+  const textEl = root?.querySelector<HTMLElement>("[data-nexus-text]");
+  const countEl = root?.querySelector<HTMLElement>("[data-nexus-count]");
+  const timerEl = root?.querySelector<HTMLElement>("[data-nexus-timer]");
+  const dotsEl = root?.querySelector<HTMLElement>("[data-nexus-dots]");
+  const tipEl = root?.querySelector<HTMLElement>("[data-nexus-tip]");
+  const tipText = root?.querySelector<HTMLElement>("[data-nexus-tip-text]");
+  const actionBtn = root?.querySelector<HTMLButtonElement>("[data-nexus-action]");
+  const actionLabel = root?.querySelector<HTMLElement>("[data-nexus-action-label]");
+
+  let steps: TourStep[] = [];
+  let index = 0;
+  let playing = false;
+  let timer: number | undefined;
+  let typing: number | undefined;
+  let stepStarted = 0;
+  let stepDuration = 0;
+  let raf = 0;
+
+  const isVisible = (id: string) => {
+    const el = document.getElementById(id);
+    return !!el && el.getClientRects().length > 0;
+  };
+
+  function typeText(text: string) {
+    if (!textEl) return;
+    window.clearInterval(typing);
+    if (currentMotion() !== "full") {
+      textEl.textContent = text;
+      return;
+    }
+    let i = 0;
+    textEl.textContent = "";
+    typing = window.setInterval(() => {
+      i += 2;
+      textEl.textContent = text.slice(0, i);
+      if (i >= text.length) window.clearInterval(typing);
+    }, 18);
+  }
+
+  function tickTimer() {
+    if (!timerEl) return;
+    const p = playing ? Math.min(1, (performance.now() - stepStarted) / stepDuration) : 0;
+    timerEl.style.transform = `scaleX(${p})`;
+    if (playing) raf = requestAnimationFrame(tickTimer);
+  }
+
+  function schedule() {
+    window.clearTimeout(timer);
+    cancelAnimationFrame(raf);
+    const step = steps[index];
+    if (!playing || !step) {
+      if (timerEl) timerEl.style.transform = "scaleX(0)";
+      return;
+    }
+    stepDuration = readingTime(step);
+    stepStarted = performance.now();
+    raf = requestAnimationFrame(tickTimer);
+    timer = window.setTimeout(() => {
+      if (index < steps.length - 1) go(index + 1);
+      else setPlaying(false);
+    }, stepDuration);
+  }
+
+  function setPlaying(value: boolean) {
+    playing = value;
+    if (playBtn) playBtn.textContent = playing ? "Pausar" : "Continuar";
+    schedule();
+  }
+
+  function go(i: number) {
+    index = Math.max(0, Math.min(steps.length - 1, i));
+    const step = steps[index];
+    if (!step) return;
+    const target = document.getElementById(step.target);
+    if (target) {
+      // Seções com animação fixa só fazem sentido no meio da rolagem (com movimento ativo).
+      const extra =
+        step.intoViewports && target.classList.contains("is-enhanced")
+          ? step.intoViewports * window.innerHeight
+          : 0;
+      scrollToElement(target, extra);
+    }
+    if (titleEl) titleEl.textContent = step.title;
+    typeText(step.target === "topo" ? introFor(currentLens()) : step.text);
+    if (countEl) countEl.textContent = `${index + 1} / ${steps.length}`;
+    // Dica e "Experimente".
+    if (tipEl && tipText) {
+      tipEl.hidden = !step.tip;
+      tipText.textContent = step.tip ?? "";
+    }
+    if (actionBtn && actionLabel) {
+      actionBtn.hidden = !step.action;
+      actionLabel.textContent = step.action ? `Experimente: ${step.action.label}` : "";
+    }
+    // Destaque na seção atual e pontos de progresso.
+    for (const el of document.querySelectorAll("[data-nexus-focus]")) el.removeAttribute("data-nexus-focus");
+    target?.setAttribute("data-nexus-focus", "");
+    dotsEl?.querySelectorAll<HTMLElement>(".nexus-dot").forEach((d, k) => {
+      d.toggleAttribute("aria-current", k === index);
+      if (k === index) d.setAttribute("aria-current", "step");
+      d.classList.toggle("is-done", k < index);
+    });
+    schedule();
+  }
+
+  function start() {
+    if (!panel) return;
+    // Só as seções da visão atual, na ordem em que aparecem na página.
+    const top = (id: string) => document.getElementById(id)?.getBoundingClientRect().top ?? 0;
+    steps = orderByPosition(visibleSteps(isVisible), top);
+    if (steps.length === 0) return;
+    if (dotsEl) {
+      dotsEl.replaceChildren(
+        ...steps.map((s, k) => {
+          const li = document.createElement("li");
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "nexus-dot block";
+          b.setAttribute("aria-label", `Ir para: ${s.title}`);
+          b.addEventListener("click", () => go(k));
+          li.append(b);
+          return li;
+        }),
+      );
+    }
+    panel.hidden = false;
+    startBtn?.setAttribute("aria-expanded", "true");
+    if (startBtn) startBtn.hidden = true;
+    setPlaying(true);
+    go(0);
+  }
+
+  function stop() {
+    window.clearTimeout(timer);
+    window.clearInterval(typing);
+    cancelAnimationFrame(raf);
+    playing = false;
+    for (const el of document.querySelectorAll("[data-nexus-focus]")) el.removeAttribute("data-nexus-focus");
+    if (panel) panel.hidden = true;
+    if (startBtn) {
+      startBtn.hidden = false;
+      startBtn.setAttribute("aria-expanded", "false");
+      startBtn.focus();
+    }
+  }
+
+  startBtn?.addEventListener("click", start);
+  root?.querySelector("[data-nexus-stop]")?.addEventListener("click", stop);
+  root?.querySelector("[data-nexus-next]")?.addEventListener("click", () => {
+    if (index >= steps.length - 1) stop();
+    else go(index + 1);
+  });
+  root?.querySelector("[data-nexus-prev]")?.addEventListener("click", () => go(index - 1));
+  playBtn?.addEventListener("click", () => setPlaying(!playing));
+
+  // "Experimente": o Nexus clica pela pessoa e pausa para ela olhar com calma.
+  actionBtn?.addEventListener("click", () => {
+    const step = steps[index];
+    if (!step?.action) return;
+    setPlaying(false);
+    step.action.clicks.forEach((sel, k) => {
+      window.setTimeout(() => document.querySelector<HTMLElement>(sel)?.click(), k * 250);
+    });
+  });
+
+  // Se a pessoa rolar por conta própria, o tour pausa: ela está explorando.
+  const userScroll = () => {
+    if (playing && panel && !panel.hidden) setPlaying(false);
+  };
+  window.addEventListener("wheel", userScroll, { passive: true });
+  window.addEventListener("touchmove", userScroll, { passive: true });
+
+  document.addEventListener("keydown", (e) => {
+    if (!panel || panel.hidden) return;
+    if (e.key === "Escape") stop();
+    // Setas só quando o foco não está num campo ou num painel aberto.
+    const t = e.target as HTMLElement | null;
+    if (t?.closest("input, textarea, [role=tablist], dialog")) return;
+    if (e.key === "ArrowRight") go(index + 1);
+    if (e.key === "ArrowLeft") go(index - 1);
+  });
+</script>

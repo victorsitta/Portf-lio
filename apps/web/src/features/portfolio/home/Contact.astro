@@ -1,0 +1,46 @@
+---
+import { profiles } from "../../../lib/site";
+
+const isDev = import.meta.env.DEV;
+---
+
+<section data-numbered id="contato" class="relative z-10 overflow-hidden bg-ink-950" aria-labelledby="contato-title">
+  <span class="bg-word" aria-hidden="true">CONTATO</span>
+  <div class="mx-auto flex min-h-[80svh] max-w-7xl flex-col justify-center px-6 py-28 md:px-10">
+    <p class="eyebrow"><span data-num></span> — <span data-scramble>Contato</span></p>
+    <h2
+      id="contato-title"
+      data-split
+      class="display mt-6 text-[clamp(3rem,11vw,9.5rem)]"
+    >
+      Vamos construir algo que funcione <span class="accent-serif">de verdade?</span>
+    </h2>
+
+    <ul class="mt-14 grid gap-3 sm:grid-cols-3" data-reveal>
+      {
+        profiles.map((p) => (
+          <li>
+            <a
+              href={p.href}
+              data-spotlight
+              class="group flex items-center justify-between rounded-[1.5rem] border border-line bg-ink-900 px-6 py-5 text-lg transition-colors hover:border-accent-soft"
+            >
+              {p.label}
+              <span aria-hidden="true" class="text-fg-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-soft">
+                ↗
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      isDev && (
+        <p class="mt-8 inline-block self-start rounded-full border border-dashed border-line-strong px-4 py-2 font-mono text-xs text-fg-muted">
+          pendente: canal direto (formulário ou e-mail) e currículo
+        </p>
+      )
+    }
+  </div>
+</section>
