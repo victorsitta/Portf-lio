@@ -47,8 +47,6 @@ const IGNORE = new Set([
   "apis",
   "erp",
   "marketplaces",
-  "rag",
-  "embeddings",
   "grafos",
 ]);
 

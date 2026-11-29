@@ -125,6 +125,13 @@ export const tourSteps: readonly TourStep[] = [
     tip: "Passe o mouse nos logos para ver o nome.",
   },
   {
+    target: "onde-usei",
+    title: "Onde ele usou cada tecnologia.",
+    text: "Cada tecnologia com os lugares onde foi usada de verdade: no trabalho (verde) ou em projetos. Cada lugar é um link para a prova.",
+    tip: "Busque uma tecnologia, por exemplo React ou n8n.",
+    action: { label: "Ver só o que usou no trabalho", clicks: ["[data-tm-filter='trabalho']"] },
+  },
+  {
     target: "como-foi-feito",
     title: "Por dentro deste site.",
     text: "Conteúdo validado por esquema, HTML estático, 3D carregado só quando precisa e testes a cada mudança.",

@@ -35,7 +35,7 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 - ✅ Menu do topo troca entre Tudo / Recrutador / Empresa / Dev, em todas as páginas; cada visão tem seu menu, com "Início".
 - ✅ Link pronto por visão (`/?para=recrutador|empresa|dev`) e botão "Copiar link desta visão".
 - ✅ Seções exclusivas: Recrutador (Por que me contratar + Reconhecimentos), Empresa (Como trabalhamos + dúvidas), Dev (Como este site foi feito).
-- 🔄 Recrutador mais completo: reconhecimentos ✅; "onde usei cada tecnologia" e dúvidas comuns ⏳.
+- ✅ Recrutador mais completo: reconhecimentos, "onde usei cada tecnologia" e dúvidas comuns.
 - ✅ Empresa mais completa: "um dia de..." em cada produto, ilustração única por produto e kits de negócio com demo ao vivo.
 
 ### Empresas e produtos
@@ -123,4 +123,6 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 ### GitHub e Cloudflare (pedido 2026-11-29)
 - ✅ Tudo enviado para https://github.com/victorsitta/Portif-lio (público), branch `main`, sem `docs/referencia/` (dados pessoais).
 - ⏳ Proprietário configura a Cloudflare Pages seguindo `docs/HOSPEDAGEM.md` (inclui `PUBLIC_INCLUDE_DRAFTS=true`).
-- ⏳ "Onde usei cada tecnologia": lógica pronta e testada (`features/portfolio/tech-usage.ts`); a seção na home ainda não foi criada (pausada a pedido).
+- ✅ "Onde usei cada tecnologia": seção `#onde-usei` (Recrutador e Dev) com busca e filtro trabalho/projeto; 47 tecnologias, 21 no trabalho.
+- ✅ Deploy na Cloudflare falhava (wrangler na raiz do monorepo): criado `wrangler.jsonc` servindo `apps/web/dist`; ensaio (`--dry-run`) ok. Página 404 criada.
+- ⏳ Proprietário: colocar `PUBLIC_INCLUDE_DRAFTS=true` nas variáveis **de build** e conferir que o nome do Worker é `portif-lio`.

@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não publicado]
 
+### Adicionado — 2026-11-29 (quinta rodada)
+- "Onde usei cada tecnologia" (busca, filtro e links de prova) e dúvidas comuns de recrutador; passo novo no Nexus.
+
 ### Adicionado — 2026-11-29 (quarta rodada)
 - Sistemas por ramo completos: cor e tela principal próprias, jornada, automações e funcionalidades.
 - 10 ferramentas novas na Área dev: regex, diff, CSV ↔ JSON, JSON → TypeScript, URL, cores e contraste, timestamp, cron, senha e CPF de teste.

@@ -1,27 +1,38 @@
 # Hospedagem na Cloudflare
 
 Repositório: https://github.com/victorsitta/Portif-lio (público). O site é estático (Astro): a
-Cloudflare só roda o build e serve os arquivos. Plano gratuito; domínio próprio é opcional e pago.
+Cloudflare roda o build e serve os arquivos. Plano gratuito; domínio próprio é opcional e pago.
 
-## Configuração (Cloudflare Pages · conectar ao GitHub)
+O projeto foi criado como **Worker** (Workers Builds), que usa `npx wrangler deploy`.
+A configuração está em `wrangler.jsonc`, na raiz: ela diz para servir a pasta `apps/web/dist`.
+Sem esse arquivo, o wrangler tentava adivinhar o app na raiz do monorepo e falhava
+("application detection logic has been run in the root of a workspace").
+
+## Configuração no painel (Workers & Pages → o seu Worker → Settings → Build)
 | Campo | Valor |
 |---|---|
-| Repositório | `victorsitta/Portif-lio`, branch `main` |
-| Framework | Astro (ou "Nenhum") |
 | Comando de build | `pnpm build` |
-| Pasta de saída | `apps/web/dist` |
+| Comando de deploy | `npx wrangler deploy` |
 | Pasta raiz | deixar vazia (raiz do repositório) |
 
-### Variáveis de ambiente
+**O nome do Worker no painel precisa ser igual ao `name` do `wrangler.jsonc` (`portif-lio`).**
+Se você deu outro nome ao Worker, troque o `name` no arquivo para o mesmo nome.
+
+### Variáveis de BUILD (Settings → Build → Variables and secrets)
+Atenção: são as variáveis **de build**. As "Variables and Secrets" de execução do Worker não
+chegam ao build, e por isso o primeiro deploy saiu com só 9 páginas.
+
 | Nome | Valor | Por quê |
 |---|---|---|
-| `NODE_VERSION` | `22.23.5` | O Astro 7 exige Node 22.23.4 ou mais novo |
-| `PNPM_VERSION` | `11.22.0` | Mesma versão usada aqui |
-| `PUBLIC_INCLUDE_DRAFTS` | `true` | **Todo o conteúdo ainda está como rascunho.** Sem esta variável, o site sai quase vazio (só 7 páginas). Com ela, sai completo (65 páginas). |
+| `NODE_VERSION` | `22.23.5` | O Astro 7 exige Node 22.23.4 ou mais novo (o log já detectou certo pelo `.nvmrc`) |
+| `PUBLIC_INCLUDE_DRAFTS` | `true` | **Todo o conteúdo ainda está como rascunho.** Sem ela: 9 páginas. Com ela: 66 páginas. |
 
-Para esconder os rascunhos de novo: apague `PUBLIC_INCLUDE_DRAFTS` e faça um novo deploy. O ideal, com
-o tempo, é revisar cada texto e trocar `status: draft` por `status: published` nos arquivos de
+Para esconder os rascunhos de novo: apague `PUBLIC_INCLUDE_DRAFTS` e faça um novo deploy. O ideal,
+com o tempo, é revisar cada texto e trocar `status: draft` por `status: published` nos arquivos de
 `apps/web/src/content/`.
+
+## Conferido aqui (2026-11-29)
+`npx wrangler deploy --dry-run` leu os 284 arquivos de `apps/web/dist` sem erro (ensaio, sem publicar).
 
 ## O que NÃO vai para o GitHub
 - `docs/referencia/` (contrato e materiais com dados pessoais): fica só nesta máquina (`.gitignore`).

@@ -58,6 +58,31 @@ const habits = [
 ];
 
 const linkedin = profiles.find((p) => p.label === "LinkedIn");
+
+/** Dúvidas que recrutadores costumam ter, respondidas só com fatos do portfólio. */
+const faq = [
+  {
+    q: "Qual é a sua stack principal?",
+    a: "Node.js, TypeScript, Python, React, AWS e Docker. A lista completa, com onde usei cada uma, está logo abaixo.",
+  },
+  {
+    q: "Já colocou IA em produção?",
+    a: "Sim. Na Entende.ai, um agente com RAG, Gemini e LangChain orquestrando um grafo, que aprende com os próprios erros.",
+  },
+  {
+    q: "Trabalha bem em time?",
+    a: "O CRM da Entende.ai foi de cerca de 20% a 100% em time, e a minha turma do Transforme-se me deu o prêmio Colega para Toda Hora.",
+  },
+  { q: "Qual é o seu nível de inglês?", a: "Profissional limitado." },
+  {
+    q: "Onde vejo o seu código?",
+    a: "No GitHub (victorsitta) e na seção de projetos, com telas explicadas de cada um.",
+  },
+  {
+    q: "Tem currículo para baixar?",
+    a: "Sim: o currículo de uma página abre pronto para imprimir ou salvar em PDF.",
+  },
+];
 ---
 
 <section
@@ -149,6 +174,25 @@ const linkedin = profiles.find((p) => p.label === "LinkedIn");
       )
     }
 
+    <div class="mt-16">
+      <h3 class="display text-[clamp(1.75rem,3.5vw,2.5rem)]" data-split>
+        Dúvidas <span class="accent-serif">comuns.</span>
+      </h3>
+      <div class="mt-8 grid gap-3 md:grid-cols-2">
+        {
+          faq.map((f) => (
+            <details class="group rounded-2xl border border-line bg-ink-900 px-6 py-4" data-reveal>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
+                {f.q}
+                <span aria-hidden="true" class="font-mono text-accent-soft transition-transform duration-300 group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 text-fg-muted">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+
     <div class="mt-16 grid gap-10 rounded-[2rem] border border-line bg-ink-900 p-7 md:grid-cols-[1.2fr_1fr] md:items-center md:p-10" data-reveal>
       <div>
         <h3 class="text-xl font-medium tracking-[-0.02em]">Como eu trabalho</h3>
@@ -176,6 +220,9 @@ const linkedin = profiles.find((p) => p.label === "LinkedIn");
 </section>
 
 <style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
   .award::after {
     content: "";
     position: absolute;

@@ -1,4 +1,5 @@
 ---
+import { getCollection } from "astro:content";
 import NexusGuide from "../features/nexus/NexusGuide.astro";
 import AwsAi from "../features/portfolio/home/AwsAi.astro";
 import Business from "../features/portfolio/home/Business.astro";
@@ -17,6 +18,7 @@ import Practices from "../features/portfolio/home/Practices.astro";
 import Reliability from "../features/portfolio/home/Reliability.astro";
 import Skills from "../features/portfolio/home/Skills.astro";
 import Snapshot from "../features/portfolio/home/Snapshot.astro";
+import TechMatrix from "../features/portfolio/home/TechMatrix.astro";
 import Workbench from "../features/portfolio/home/Workbench.astro";
 import TechIcon from "../features/portfolio/TechIcon.astro";
 import { readableHex, techIcon } from "../features/portfolio/tech-icons";
@@ -35,6 +37,9 @@ const [steps, experiences, education, repos, solutions, skills, career, recognit
     visibleCollection("recognitions"),
     visibleCollection("softskills"),
   ]);
+
+// Projetos com página própria (para os links de "onde usei cada tecnologia").
+const withPage = new Set((await getCollection("showcases")).map((x) => x.id));
 
 // Tecnologias que surgem em balões no globo da capa.
 const stageTech = [
@@ -144,6 +149,7 @@ const facts = [
   <Practices />
   <AwsAi />
   {skills.length > 0 && <Skills skills={skills} softskills={softskills} />}
+  <TechMatrix experiences={experiences} repos={repos} withPage={withPage} />
   <ForDevs />
   <Workbench />
   <Reliability />
@@ -168,6 +174,7 @@ const facts = [
   html[data-lens="d"] #como-construo { order: -65; }
   html[data-lens="d"] #laboratorio { order: -60; }
   html[data-lens="d"] #competencias { order: -50; }
+  html[data-lens="d"] #onde-usei { order: -45; }
   html[data-lens="d"] #ia-aws { order: -55; }
   html[data-lens="d"] #engenharia { order: -40; }
   /* Empresa: produtos primeiro, como trabalhamos e cases. */
