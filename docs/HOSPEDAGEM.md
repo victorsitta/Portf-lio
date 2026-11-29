@@ -26,6 +26,8 @@ chegam ao build, e por isso o primeiro deploy saiu com só 9 páginas.
 |---|---|---|
 | `NODE_VERSION` | `22.23.5` | O Astro 7 exige Node 22.23.4 ou mais novo (o log já detectou certo pelo `.nvmrc`) |
 | `PUBLIC_INCLUDE_DRAFTS` | `true` | **Todo o conteúdo ainda está como rascunho.** Sem ela: 9 páginas. Com ela: 66 páginas. |
+| `SITE_URL` | endereço do site, ex.: `https://portif-lio.SEU-USUARIO.workers.dev` | Links canônicos, `sitemap.xml` e imagem de prévia com endereço completo (o WhatsApp e o LinkedIn exigem) |
+| `PUBLIC_ALLOW_INDEX` | `true` | Libera o Google (`robots.txt` e meta `robots`). Sem ela, o site pede para não ser indexado. |
 
 Para esconder os rascunhos de novo: apague `PUBLIC_INCLUDE_DRAFTS` e faça um novo deploy. O ideal,
 com o tempo, é revisar cada texto e trocar `status: draft` por `status: published` nos arquivos de
@@ -40,3 +42,10 @@ com o tempo, é revisar cada texto e trocar `status: draft` por `status: publish
 
 ## Depois de cada mudança
 `git add -A && git commit -m "..." && git push` — a Cloudflare refaz o site sozinha a cada push.
+
+## Aparecer no Google e no WhatsApp (2026-11-29)
+- Imagem de prévia: `apps/web/public/og.png` (1200×630). Textos do blog usam a foto do próprio texto.
+- Ícone da aba: `favicon.svg`; ícone de celular: `apple-touch-icon.png`.
+- `sitemap.xml` (65 endereços) e `robots.txt` são gerados no build.
+- Dados estruturados (Person) na home: nome, cargo, cidade e perfis.
+- Depois de publicar com `SITE_URL` e `PUBLIC_ALLOW_INDEX`, cadastre o site no Google Search Console e envie o `sitemap.xml`.

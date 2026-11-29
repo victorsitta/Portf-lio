@@ -4,6 +4,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não publicado]
 
+### Adicionado — 2026-11-29 (sétima rodada)
+- `/projetos`: números, destaques "por dentro", mural de telas com ampliação e navegação, busca por nome ou tecnologia.
+- `/certificacoes`: vitrine AWS, mural de badges, busca e filtro por instituição.
+- `/sobre`: fases com o que fiz, o que aprendi e soft skills; reconhecimentos com foto.
+
+### Adicionado — 2026-11-29 (sexta rodada)
+- Imagem de prévia (WhatsApp/LinkedIn), favicon, metadados Open Graph e Twitter, link canônico, `sitemap.xml`, `robots.txt` e dados estruturados.
+- Indexação controlada por `PUBLIC_ALLOW_INDEX`; endereço por `SITE_URL`.
+
 ### Adicionado — 2026-11-29 (quinta rodada)
 - "Onde usei cada tecnologia" (busca, filtro e links de prova) e dúvidas comuns de recrutador; passo novo no Nexus.
 

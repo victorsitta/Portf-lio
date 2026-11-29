@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import type { ImageMetadata } from "astro";
 import { publicFileExists } from "../../lib/content";
+import { issuerOf } from "./issuer";
 
 const badgeFiles = import.meta.glob<{ default: ImageMetadata }>(
   "../../assets/badges/*.{png,jpg,jpeg,webp,svg}",
@@ -44,6 +45,9 @@ const done = (s: keyof typeof stateLabel) => s === "concluido" || s === "conquis
         <li
           class="group grid gap-3 py-6 md:grid-cols-[9rem_1fr_auto] md:items-center md:gap-8 md:py-7"
           data-reveal
+          data-edu-item
+          data-issuer={issuerOf(e.data.institution)}
+          data-search={[e.data.title, e.data.institution, e.data.detail].filter(Boolean).join(" ").toLowerCase()}
         >
           <div class="flex items-center gap-3 md:block">
             {badge && (

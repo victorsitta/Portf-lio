@@ -121,6 +121,10 @@
 - `docs/referencia/` fica fora do git (contém e-mail pessoal e materiais privados).
 - `PUBLIC_INCLUDE_DRAFTS=true` mostra os rascunhos no build de produção.
 
+## Atualização 2026-11-29 — galerias e SEO
+- Galerias: `ShotsWall.astro` (mural de telas), `/certificacoes` com vitrine e filtros (`issuer.ts`), `/sobre` refeita.
+- SEO/compartilhamento: `og.png`, favicon, metadados, `sitemap.xml`, `robots.txt`, dados estruturados; variáveis `SITE_URL` e `PUBLIC_ALLOW_INDEX`.
+
 ## Pendências do proprietário
 - Logos da Draiven e da Entende.ai: salvar os arquivos em `apps/web/src/assets/logos/` (ex.: `draiven.svg`, `entende-ai.svg`) e confirmar que pode usar (a regra 4 do CLAUDE.md hoje só permite texto).
 - Revisar todos os textos (estão como `status: draft` em `apps/web/src/content/*.yaml`).

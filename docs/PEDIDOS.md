@@ -48,7 +48,7 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 ### Projetos
 - ✅ Vitrine de projetos melhor (linhas largas com telas) + trilho "Mais projetos" com setas.
 - ✅ Bloco "Negócio e impacto" em /projetos (Menino do Vaso e ONG Fênix).
-- ⏳ Galeria de projetos e de certificados mais bonita (páginas internas).
+- ✅ Galeria de projetos (destaques, mural de 30 telas com ampliação, busca) e de certificados (vitrine AWS, mural de badges, busca e filtro por instituição); /sobre refeita.
 - ✅ Registrar que **liderei** o CPF Invisível (Renda Visível) e fui **desenvolvedor** no EcoS (selo de papel nas páginas dos projetos e no blog).
 
 ### Empresas onde trabalho
@@ -67,7 +67,7 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 - ⏳ Revisar os textos do blog (todos estão como rascunho).
 
 ### Nexus
-- ⏳ Nexus explicando mais cada passo, conduzindo a imersão (incluir as seções novas).
+- ✅ Nexus explicando mais cada passo (18 passos, dicas, "Experimente", ordem da visão).
 
 ### Pendências do proprietário
 - ⛔ Retrato: salvar em `apps/web/src/assets/retrato.jpg`.
@@ -122,7 +122,11 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 
 ### GitHub e Cloudflare (pedido 2026-11-29)
 - ✅ Tudo enviado para https://github.com/victorsitta/Portif-lio (público), branch `main`, sem `docs/referencia/` (dados pessoais).
-- ⏳ Proprietário configura a Cloudflare Pages seguindo `docs/HOSPEDAGEM.md` (inclui `PUBLIC_INCLUDE_DRAFTS=true`).
+- ✅ Site no ar na Cloudflare (Worker `portif-lio`), confirmado pelo proprietário em 2026-11-29.
 - ✅ "Onde usei cada tecnologia": seção `#onde-usei` (Recrutador e Dev) com busca e filtro trabalho/projeto; 47 tecnologias, 21 no trabalho.
 - ✅ Deploy na Cloudflare falhava (wrangler na raiz do monorepo): criado `wrangler.jsonc` servindo `apps/web/dist`; ensaio (`--dry-run`) ok. Página 404 criada.
-- ⏳ Proprietário: colocar `PUBLIC_INCLUDE_DRAFTS=true` nas variáveis **de build** e conferir que o nome do Worker é `portif-lio`.
+- ✅ Variável de build e diretório raiz corrigidos no painel.
+
+### Aparecer no Google e no WhatsApp (2026-11-29)
+- ✅ Imagem de prévia, favicon, metadados de compartilhamento, sitemap, robots e dados estruturados.
+- ⏳ Proprietário: informar o endereço do site e colocar `SITE_URL` e `PUBLIC_ALLOW_INDEX=true` nas variáveis de build.

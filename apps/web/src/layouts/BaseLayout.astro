@@ -7,10 +7,44 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description: string;
+  /** Imagem de prévia (WhatsApp, LinkedIn, Google). Padrão: /og.png. */
+  image?: string | undefined;
+  type?: "website" | "article" | "profile";
 }
 
-const { title, description } = Astro.props;
+const { title, description, image = "/og.png", type = "website" } = Astro.props;
 const isDev = import.meta.env.DEV;
+// Indexação no Google só quando o proprietário liga PUBLIC_ALLOW_INDEX=true na hospedagem.
+const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX === "true";
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
+const ogImage = site ? new URL(image, site).href : image;
+const isHome = Astro.url.pathname === "/";
+// Dados estruturados (Google): quem é o autor do site.
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "João Victor Sitta",
+  jobTitle: "Desenvolvedor Full Stack",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "São Carlos",
+    addressRegion: "SP",
+    addressCountry: "BR",
+  },
+  knowsAbout: [
+    "TypeScript",
+    "Node.js",
+    "Python",
+    "React",
+    "AWS",
+    "Agentes de IA",
+    "RAG",
+    "Automação",
+  ],
+  sameAs: profiles.map((p) => p.href),
+  ...(site ? { url: site.href } : {}),
+};
 ---
 
 <!doctype html>
@@ -22,8 +56,27 @@ const isDev = import.meta.env.DEV;
     <meta name="theme-color" content="#0b0c11" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <!-- Até a Fase 6 (publicação aprovada), nada é indexado. -->
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content={allowIndex ? "index, follow" : "noindex, nofollow"} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <!-- Prévia ao compartilhar (WhatsApp, LinkedIn, X) -->
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="João Victor Sitta" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="João Victor Sitta: do vaso ao algoritmo, ideias viram sistemas que funcionam." />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
     <script is:inline>
       (() => {
         try {

@@ -1,7 +1,10 @@
 ---
 import { getCollection } from "astro:content";
 import PageHero from "../../components/PageHero.astro";
+import ProjectFeature from "../../features/portfolio/ProjectFeature.astro";
 import RepoCard from "../../features/portfolio/RepoCard.astro";
+import ShotsWall from "../../features/portfolio/ShotsWall.astro";
+import { techKey } from "../../features/portfolio/tech-usage";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { visibleCollection } from "../../lib/content";
 import { githubUser } from "../../lib/site";
@@ -13,7 +16,17 @@ const stageLabel = {
   em_construcao: "Em construção",
   planejado: "Planejado",
 } as const;
-const withPage = new Set((await getCollection("showcases")).map((s) => s.id));
+const showcases = await getCollection("showcases");
+const withPage = new Set(showcases.map((s) => s.id));
+const intro = new Map(showcases.map((s) => [s.id, s.data.intro]));
+const names = Object.fromEntries(
+  repos.map((r) => [r.id, r.data.name.split(" · ")[0] ?? r.data.name]),
+);
+// Destaques: projetos com telas explicadas, os que estão no ar primeiro.
+const spotlight = repos
+  .filter((r) => withPage.has(r.id))
+  .sort((a, b) => Number(Boolean(b.data.demo)) - Number(Boolean(a.data.demo)));
+const techCount = new Set(repos.flatMap((r) => r.data.stack.map(techKey))).size;
 const themes = [
   { key: "ia", label: "IA e dados" },
   { key: "cloud", label: "Cloud" },
@@ -34,7 +47,38 @@ const withDemo = repos.filter((r) => r.data.demo).length;
     </PageHero>
 
     <div class="mx-auto max-w-7xl px-6 pb-28 md:px-10">
-      <div class="flex flex-wrap items-center justify-between gap-4">
+      <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line md:grid-cols-4" data-reveal>
+        {
+          [
+            [repos.length, "projetos"],
+            [withDemo, "com demonstração no ar"],
+            [spotlight.length, "com telas explicadas"],
+            [techCount, "tecnologias diferentes"],
+          ].map(([v, l]) => (
+            <div class="bg-ink-900 px-5 py-6 md:px-8">
+              <dd class="display text-[clamp(2.5rem,6vw,4rem)]"><span data-count={v}>{v}</span></dd>
+              <dt class="text-sm text-fg-muted">{l}</dt>
+            </div>
+          ))
+        }
+      </dl>
+
+      <section class="mt-24" aria-labelledby="destaques-title">
+        <h2 id="destaques-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+          Por <span class="accent-serif">dentro.</span>
+        </h2>
+        <p class="mt-3 max-w-xl text-fg-muted">Os projetos com cada tela explicada. Os que estão no ar vêm primeiro.</p>
+        <div class="mt-16 space-y-28 md:space-y-36">
+          {spotlight.map((r, i) => <ProjectFeature repo={r} index={i} total={spotlight.length} intro={intro.get(r.id)} />)}
+        </div>
+      </section>
+
+      <ShotsWall showcases={showcases} names={names} />
+
+      <h2 class="display mt-28 text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+        Todos os <span class="accent-serif">projetos.</span>
+      </h2>
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
         <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por tema">
           <button type="button" data-filter="*" aria-pressed="true" class="rounded-full border border-line-strong px-4 py-2 text-sm transition-colors aria-pressed:border-accent-soft aria-pressed:bg-accent-soft aria-pressed:text-ink-950">Todos</button>
           {
@@ -45,6 +89,13 @@ const withDemo = repos.filter((r) => r.data.demo).length;
             ))
           }
         </div>
+        <input
+          type="search"
+          placeholder="Buscar projeto ou tecnologia…"
+          class="min-w-[14rem] flex-1 rounded-full border border-line-strong bg-ink-900 px-5 py-2.5 text-sm outline-none focus:border-accent-soft md:max-w-xs"
+          data-project-search
+          aria-label="Buscar projeto ou tecnologia"
+        />
         <a href={`https://github.com/${githubUser}`} class="font-mono text-sm text-fg-muted hover:text-fg">
           github.com/{githubUser} ↗
         </a>
@@ -53,7 +104,7 @@ const withDemo = repos.filter((r) => r.data.demo).length;
       <ul class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {
           repos.map((r) => (
-            <li data-filter-item={r.data.theme} data-reveal>
+            <li data-filter-item={r.data.theme} data-search={`${r.data.name} ${r.data.stack.join(" ")} ${r.data.description ?? ""}`.toLowerCase()} data-reveal>
               <RepoCard repo={r} hasPage={withPage.has(r.id)} />
             </li>
           ))
@@ -100,6 +151,19 @@ const withDemo = repos.filter((r) => r.data.demo).length;
 <script>
   import { startMotion } from "../../features/immersive/home-motion";
   import { bindFilter } from "../../features/portfolio/filter";
-  bindFilter();
+  bindFilter(document, "tema");
   startMotion("page");
+
+  // Busca por nome ou tecnologia, somada ao filtro de tema.
+  const search = document.querySelector<HTMLInputElement>("[data-project-search]");
+  const apply = () => {
+    const q = (search?.value ?? "").trim().toLowerCase();
+    const theme = document.querySelector<HTMLElement>("[data-filter][aria-pressed='true']")?.dataset.filter ?? "*";
+    for (const li of document.querySelectorAll<HTMLElement>("li[data-search]")) {
+      const okTheme = theme === "*" || li.dataset.filterItem === theme;
+      li.hidden = !(okTheme && (!q || (li.dataset.search ?? "").includes(q)));
+    }
+  };
+  search?.addEventListener("input", apply);
+  for (const b of document.querySelectorAll("[data-filter]")) b.addEventListener("click", () => requestAnimationFrame(apply));
 </script>

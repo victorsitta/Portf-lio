@@ -1,0 +1,145 @@
+---
+/**
+ * Mural com todas as telas dos projetos. Clicar abre a tela grande, com título, legenda,
+ * o projeto de onde veio e navegação anterior/próxima (setas do teclado também).
+ */
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { projectShots } from "./projectShots";
+
+interface Props {
+  showcases: CollectionEntry<"showcases">[];
+  names: Record<string, string>;
+}
+
+const { showcases, names } = Astro.props;
+const items = showcases.flatMap((s) => {
+  const files = projectShots(s.id);
+  return s.data.shots
+    .map((shot) => ({ shot, image: files.find((f) => f.file === shot.file)?.image, project: s.id }))
+    .filter((x): x is typeof x & { image: NonNullable<typeof x.image> } => Boolean(x.image));
+});
+---
+
+<section class="mt-28" aria-labelledby="mural-title" data-shots>
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <h2 id="mural-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+      Mural de <span class="accent-serif">telas.</span>
+    </h2>
+    <p class="font-mono text-xs text-fg-subtle">{items.length} telas reais · clique para ampliar</p>
+  </div>
+
+  <ul class="mt-10 columns-2 gap-3 md:columns-3 lg:columns-4">
+    {
+      items.map((it, i) => (
+        <li class="mb-3 break-inside-avoid" data-reveal>
+          <button
+            type="button"
+            class="group relative block w-full overflow-hidden rounded-2xl border border-line bg-ink-900 text-left transition-colors hover:border-accent-soft"
+            data-shot={i}
+            aria-label={`Ampliar: ${it.shot.title} (${names[it.project] ?? it.project})`}
+          >
+            <Image
+              src={it.image}
+              alt=""
+              widths={[360, 600]}
+              sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw"
+              class="block w-full transition-transform duration-700 group-hover:scale-[1.04]"
+            />
+            <span class="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-ink-950/95 to-transparent p-3 pt-8 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              <span class="block font-mono text-[10px] text-accent-soft">{names[it.project] ?? it.project}</span>
+              <span class="block text-sm font-medium">{it.shot.title}</span>
+            </span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+
+  <!-- Tela ampliada -->
+  <dialog class="shot-dialog" data-shot-dialog aria-label="Tela ampliada">
+    {
+      items.map((it, i) => (
+        <figure data-shot-panel={i} hidden class="grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-center">
+          <Image src={it.image} alt={it.shot.title} widths={[900, 1400]} sizes="(min-width: 1024px) 60vw, 92vw" loading="lazy" class="w-full rounded-xl border border-line" />
+          <figcaption>
+            <p class="font-mono text-xs text-accent-soft">{names[it.project] ?? it.project}</p>
+            <p class="mt-2 text-2xl font-medium tracking-[-0.02em]">{it.shot.title}</p>
+            <p class="mt-3 text-fg-muted">{it.shot.caption}</p>
+            <a href={`/projetos/${it.project}`} class="mt-6 inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">
+              Ver o projeto inteiro <span aria-hidden="true">→</span>
+            </a>
+          </figcaption>
+        </figure>
+      ))
+    }
+    <div class="mt-6 flex items-center justify-between gap-3 border-t border-line pt-4">
+      <button type="button" data-shot-prev class="rounded-full border border-line-strong px-4 py-2 font-mono text-xs text-fg-muted hover:text-fg">← anterior</button>
+      <span class="font-mono text-xs text-fg-subtle" data-shot-count></span>
+      <button type="button" data-shot-close class="rounded-full border border-line-strong px-4 py-2 font-mono text-xs text-fg-muted hover:text-fg">fechar ✕</button>
+      <button type="button" data-shot-next class="rounded-full border border-line-strong px-4 py-2 font-mono text-xs text-fg-muted hover:text-fg">próxima →</button>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  .shot-dialog {
+    width: min(76rem, calc(100vw - 2rem));
+    max-height: calc(100svh - 2rem);
+    margin: auto;
+    overflow-y: auto;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 1.75rem;
+    background: var(--color-ink-900);
+    color: var(--color-fg);
+    padding: clamp(1rem, 3vw, 2rem);
+  }
+  .shot-dialog::backdrop {
+    background: rgb(5 5 8 / 0.8);
+    backdrop-filter: blur(8px);
+  }
+  .shot-dialog [data-shot-panel]:not([hidden]) {
+    animation: shot-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes shot-in {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+</style>
+
+<script>
+  import { pauseScroll } from "../immersive/home-motion";
+
+  const root = document.querySelector<HTMLElement>("[data-shots]");
+  const dialog = root?.querySelector<HTMLDialogElement>("[data-shot-dialog]");
+  const panels = [...(root?.querySelectorAll<HTMLElement>("[data-shot-panel]") ?? [])];
+  const count = root?.querySelector<HTMLElement>("[data-shot-count]");
+  let current = 0;
+  const show = (i: number) => {
+    current = (i + panels.length) % panels.length;
+    panels.forEach((p, k) => {
+      p.hidden = k !== current;
+    });
+    if (count) count.textContent = `${current + 1} / ${panels.length}`;
+  };
+  for (const b of root?.querySelectorAll<HTMLButtonElement>("[data-shot]") ?? []) {
+    b.addEventListener("click", () => {
+      show(Number(b.dataset.shot));
+      dialog?.showModal();
+      pauseScroll(true);
+    });
+  }
+  dialog?.addEventListener("close", () => pauseScroll(false));
+  dialog?.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  root?.querySelector("[data-shot-close]")?.addEventListener("click", () => dialog?.close());
+  root?.querySelector("[data-shot-prev]")?.addEventListener("click", () => show(current - 1));
+  root?.querySelector("[data-shot-next]")?.addEventListener("click", () => show(current + 1));
+  dialog?.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") show(current + 1);
+    if (e.key === "ArrowLeft") show(current - 1);
+  });
+</script>

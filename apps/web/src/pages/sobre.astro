@@ -1,63 +1,143 @@
 ---
+import { Image } from "astro:assets";
 import PageHero from "../components/PageHero.astro";
-import Portrait from "../features/portfolio/home/Portrait.astro";
+import { blogPhotos } from "../features/portfolio/blogPhotos";
 import Skills from "../features/portfolio/home/Skills.astro";
+import StepGlyph from "../features/portfolio/home/StepGlyph.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { visibleCollection } from "../lib/content";
 
-const steps = await visibleCollection("timeline");
-const skills = await visibleCollection("skills");
+const [steps, skills, softskills, recognitions] = await Promise.all([
+  visibleCollection("timeline"),
+  visibleCollection("skills"),
+  visibleCollection("softskills"),
+  visibleCollection("recognitions"),
+]);
+const facts = [
+  ["São Carlos, SP", "onde vivo e trabalho"],
+  ["desde 2018", "empreendendo com o Menino do Vaso"],
+  ["3 formações", "aviônica, mecatrônica e ADS"],
+  [`${recognitions.length} reconhecimentos`, "dados por outras pessoas"],
+];
 ---
 
 <BaseLayout
   title="Sobre · João Victor Sitta"
-  description="De uma forma de cimento a sistemas com IA: a história de João Victor Sitta, desenvolvedor de software em São Carlos, SP."
+  description="Do vaso ao algoritmo: a história de João Victor Sitta, desenvolvedor de software e empreendedor em São Carlos, SP."
+  type="profile"
 >
   <div class="relative z-10">
     <PageHero eyebrow="Sobre">
-      <Fragment slot="title">Da forma ao <span class="accent-serif">sistema.</span></Fragment>
+      <Fragment slot="title">Do vaso ao <span class="accent-serif">algoritmo.</span></Fragment>
       Sou João Victor Sitta, desenvolvedor de software e empreendedor de São Carlos, SP. Transformo ideias
       em sistemas que funcionam: CRMs, integrações, automações e agentes de IA.
     </PageHero>
 
     <div class="mx-auto max-w-7xl px-6 md:px-10">
-      <div class="max-w-sm"><Portrait /></div>
+      <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line md:grid-cols-4" data-reveal>
+        {
+          facts.map(([v, l]) => (
+            <div class="bg-ink-900 px-5 py-6 md:px-8">
+              <dd class="text-[clamp(1.2rem,2.2vw,1.75rem)] font-medium tracking-[-0.02em]">{v}</dd>
+              <dt class="mt-1 text-sm text-fg-muted">{l}</dt>
+            </div>
+          ))
+        }
+      </dl>
     </div>
 
-    <ol class="mx-auto max-w-7xl px-6 pb-24 pt-10 md:px-10">
+    <!-- A trajetória, fase por fase, com o que aprendi e as soft skills -->
+    <ol class="relative mx-auto max-w-7xl px-6 pb-24 pt-20 md:px-10">
+      <span aria-hidden="true" class="about-line absolute bottom-24 left-[calc(1.5rem+1.25rem)] top-20 hidden w-px origin-top bg-accent-soft/60 md:left-[calc(2.5rem+1.25rem)] md:block"></span>
       {
         steps.map((s, i) => (
-          <li class="grid gap-4 border-t border-line py-12 md:grid-cols-[12rem_1fr] md:gap-10 md:py-16" data-reveal>
-            <div class="flex items-baseline gap-3 md:block">
-              <span class="font-mono text-sm text-accent-soft">{String(i + 1).padStart(2, "0")}</span>
-              <span class="display block text-outline text-[clamp(2.5rem,6vw,4.5rem)] md:mt-2">{s.data.marker}</span>
+          <li class="relative grid gap-6 py-12 md:grid-cols-[2.5rem_14rem_1fr] md:gap-10 md:py-16" data-reveal>
+            <span class="relative z-10 hidden h-10 w-10 items-center justify-center rounded-full border border-accent-soft/60 bg-ink-950 font-mono text-xs text-accent-soft md:flex">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <div>
+              <div class="w-16 text-accent-soft">
+                <StepGlyph id={s.id} />
+              </div>
+              <p class="accent-serif mt-4 text-[clamp(2.5rem,5vw,3.5rem)] leading-none">{s.data.marker}</p>
+              {s.data.period && <p class="mt-2 font-mono text-xs text-fg-subtle">{s.data.period}</p>}
             </div>
             <div>
-              {s.data.year && <p class="font-mono text-xs text-fg-subtle">{s.data.year}</p>}
-              <h2 class="mt-2 text-[clamp(1.75rem,4vw,3rem)] font-medium leading-tight tracking-[-0.03em]">
-                {s.data.title}
-              </h2>
-              <p class="mt-4 max-w-2xl text-xl leading-relaxed text-fg-muted">{s.data.body}</p>
+              <h2 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-medium leading-tight tracking-[-0.03em]">{s.data.title}</h2>
+              <p class="mt-3 max-w-2xl text-lg leading-relaxed text-fg-muted">{s.data.body}</p>
+              {s.data.did.length > 0 && (
+                <ul class="mt-5 space-y-2">
+                  {s.data.did.map((d) => (
+                    <li class="flex gap-3 text-fg-muted">
+                      <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-accent-soft" />
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div class="mt-5 flex flex-wrap gap-1.5">
+                {s.data.learned.map((l) => (
+                  <span class="rounded-full border border-line-strong px-3 py-1 text-xs text-fg-muted">{l}</span>
+                ))}
+                {s.data.soft.map((k) => (
+                  <span class="rounded-full border border-ok/30 bg-ok/10 px-3 py-1 text-xs text-ok">{k}</span>
+                ))}
+              </div>
+              {s.data.proofHref && (
+                <a href={s.data.proofHref} class="mt-5 inline-flex items-center gap-2 text-sm text-fg transition-colors hover:text-accent-soft">
+                  {s.data.proofLabel ?? "Ver mais"} <span aria-hidden="true">→</span>
+                </a>
+              )}
             </div>
           </li>
         ))
       }
     </ol>
 
-    {skills.length > 0 && <Skills skills={skills} standalone />}
+    <!-- Reconhecimentos com foto -->
+    {
+      recognitions.length > 0 && (
+        <section class="mx-auto max-w-7xl px-6 pb-24 md:px-10" aria-labelledby="rec-title">
+          <h2 id="rec-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+            O que outras pessoas <span class="accent-serif">reconheceram.</span>
+          </h2>
+          <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {recognitions.map((r) => {
+              const photo = r.data.post ? blogPhotos(r.data.post)[0] : undefined;
+              return (
+                <li data-reveal>
+                  <a
+                    href={r.data.post ? `/blog/${r.data.post}` : "/blog"}
+                    class="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-ink-900 transition-colors hover:border-accent-soft"
+                  >
+                    {photo && (
+                      <Image src={photo} alt={r.data.title} widths={[400, 700]} sizes="(min-width: 1024px) 30vw, 90vw" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                    )}
+                    <span class="flex flex-1 flex-col p-6">
+                      <span class="text-lg font-medium">{r.data.title}</span>
+                      <span class="mt-1 font-mono text-[11px] text-accent-soft">{r.data.by}</span>
+                      <span class="mt-3 text-sm text-fg-muted">{r.data.detail}</span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )
+    }
 
-    <nav aria-label="Continue" class="mx-auto grid max-w-7xl gap-4 px-6 pb-28 md:grid-cols-3 md:px-10">
+    {skills.length > 0 && <Skills skills={skills} softskills={softskills} standalone />}
+
+    <nav aria-label="Continue" class="mx-auto grid max-w-7xl gap-4 px-6 pb-28 md:grid-cols-4 md:px-10">
       {
         [
-          { href: "/#engenharia", t: "Onde trabalho", d: "Entende.ai e Draiven" },
-          { href: "/certificacoes", t: "Formação", d: "cursos e certificações" },
-          { href: "/projetos", t: "Projetos", d: "código no GitHub" },
+          { href: "/#engenharia", t: "Onde trabalho", d: "Entende.ai, Draiven, Nanomed e Menino do Vaso" },
+          { href: "/projetos", t: "Projetos", d: "telas explicadas e código" },
+          { href: "/certificacoes", t: "Formação", d: "certificados com prova" },
+          { href: "/blog", t: "Blog", d: "diário e artigos" },
         ].map((l) => (
-          <a
-            href={l.href}
-            data-spotlight
-            class="group rounded-[1.75rem] border border-line bg-ink-900 p-7 transition-colors hover:border-line-strong"
-          >
+          <a href={l.href} data-spotlight class="group rounded-[1.75rem] border border-line bg-ink-900 p-7 transition-colors hover:border-line-strong">
             <span class="block text-2xl font-medium">{l.t}</span>
             <span class="mt-1 block text-fg-muted">{l.d}</span>
             <span aria-hidden="true" class="mt-6 block text-2xl transition-transform group-hover:translate-x-2">→</span>
@@ -67,6 +147,22 @@ const skills = await visibleCollection("skills");
     </nav>
   </div>
 </BaseLayout>
+
+<style>
+  .about-line {
+    animation: about-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 40%;
+  }
+  @keyframes about-grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  :global(html[data-motion="reduced"]) .about-line {
+    animation: none;
+  }
+</style>
 
 <script>
   import { startMotion } from "../features/immersive/home-motion";

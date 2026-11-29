@@ -1,8 +1,12 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import PageHero from "../components/PageHero.astro";
 import EducationList from "../features/portfolio/EducationList.astro";
+import { issuerOf } from "../features/portfolio/issuer";
+import TechIcon from "../features/portfolio/TechIcon.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { visibleCollection } from "../lib/content";
+import { publicFileExists, visibleCollection } from "../lib/content";
 
 const items = await visibleCollection("education");
 const groups = [
@@ -14,6 +18,28 @@ const groups = [
 ] as const;
 const count = (kinds: readonly string[]) => items.filter((i) => kinds.includes(i.data.kind)).length;
 const credly = "https://www.credly.com/users/joao-sitta.f56f3ec0";
+
+// Vitrine: certificações AWS (a principal com selo) e o mural de badges.
+const badgeFiles = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/badges/*.{png,jpg,jpeg,webp,svg}",
+  { eager: true },
+);
+const badgeFor = (name: string | undefined) =>
+  name ? Object.entries(badgeFiles).find(([p]) => p.endsWith(`/${name}`))?.[1].default : undefined;
+const aws = items.filter(
+  (i) => i.data.kind === "certificacao" && issuerOf(i.data.institution) === "AWS",
+);
+const badges = items.filter((i) => i.data.kind === "badge");
+
+// Filtro por instituição: as que mais aparecem.
+const issuers = [
+  ...items.reduce(
+    (m, i) => m.set(issuerOf(i.data.institution), (m.get(issuerOf(i.data.institution)) ?? 0) + 1),
+    new Map<string, number>(),
+  ),
+]
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 7);
 ---
 
 <BaseLayout
@@ -32,27 +58,119 @@ const credly = "https://www.credly.com/users/joao-sitta.f56f3ec0";
           groups.map((g) => (
             <div class="bg-ink-900 px-5 py-6 md:px-8 md:py-8">
               <dt class="font-mono text-xs text-fg-subtle">{g.title}</dt>
-              <dd class="display mt-2 text-[clamp(2.5rem,7vw,5rem)]">{count(g.kinds)}</dd>
+              <dd class="display mt-2 text-[clamp(2.5rem,7vw,5rem)]"><span data-count={count(g.kinds)}>{count(g.kinds)}</span></dd>
             </div>
           ))
         }
       </dl>
 
+      <!-- Vitrine AWS -->
+      <section class="mt-24" aria-labelledby="aws-title">
+        <h2 id="aws-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+          Nuvem <span class="accent-serif" style="color:#ff9900">AWS.</span>
+        </h2>
+        <ul class="mt-10 grid gap-4 md:grid-cols-3">
+          {
+            aws.map((c) => {
+              const badge = badgeFor(c.data.badgeImage);
+              const earned = c.data.state === "conquistada" || c.data.state === "concluido";
+              return (
+                <li class:list={["relative overflow-hidden rounded-[1.75rem] border p-7", earned ? "border-[#ff9900]/40 bg-[#ff9900]/5" : "border-dashed border-line-strong bg-ink-900"]} data-reveal data-tilt>
+                  {badge ? (
+                    <Image src={badge} alt={`Selo ${c.data.title}`} width={112} height={112} class="cert-float h-24 w-24 object-contain" />
+                  ) : (
+                    <span class:list={["flex h-16 w-16 items-center justify-center rounded-2xl font-mono text-sm font-bold", earned ? "bg-[#ff9900]/15 text-[#ff9900]" : "border border-dashed border-line-strong text-fg-subtle"]}>aws</span>
+                  )}
+                  <h3 class="mt-6 text-xl font-medium leading-snug">{c.data.title}</h3>
+                  <p class="mt-1 font-mono text-xs text-fg-subtle">{c.data.date}</p>
+                  <p class="mt-3 text-sm text-fg-muted">{c.data.detail}</p>
+                  <div class="mt-5 flex flex-wrap gap-2">
+                    {c.data.verifyUrl && (
+                      <a href={c.data.verifyUrl} class="rounded-full bg-fg px-4 py-1.5 text-xs font-medium text-ink-950 hover:bg-accent-soft">Verificar ↗</a>
+                    )}
+                    {publicFileExists(c.data.certificate) && (
+                      <a href={c.data.certificate} download class="rounded-full border border-line-strong px-4 py-1.5 text-xs hover:border-accent-soft">PDF ↓</a>
+                    )}
+                    {!earned && <span class="rounded-full border border-accent-soft/50 px-3 py-1 font-mono text-[11px] text-accent-soft">em preparação</span>}
+                  </div>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </section>
+
+      <!-- Mural de badges -->
       {
-        groups.map((g) => {
-          const list = items.filter((i) => (g.kinds as readonly string[]).includes(i.data.kind));
-          return list.length === 0 ? null : (
-            <section class="mt-20" aria-labelledby={`g-${g.title}`}>
-              <h2 id={`g-${g.title}`} class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
-                {g.title}
+        badges.length > 0 && (
+          <section class="mt-24" aria-labelledby="badges-title">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <h2 id="badges-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+                Mural de <span class="accent-serif">badges.</span>
               </h2>
-              <div class="mt-8">
-                <EducationList items={list} />
-              </div>
-            </section>
-          );
-        })
+              <a href={credly} class="font-mono text-xs text-fg-muted hover:text-fg">ver no Credly ↗</a>
+            </div>
+            <ul class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+              {badges.map((b, i) => (
+                <li data-reveal>
+                  <a
+                    href={b.data.verifyUrl ?? credly}
+                    class="medal group flex h-full flex-col items-center rounded-[1.5rem] border border-line bg-ink-900 p-5 text-center transition-colors hover:border-[#4285f4]/60"
+                    style={`--i:${i}`}
+                  >
+                    <span class="relative flex h-16 w-16 items-center justify-center">
+                      <span class="absolute inset-0 rotate-45 rounded-2xl border border-[#4285f4]/40 bg-[#4285f4]/10 transition-transform duration-500 group-hover:rotate-[135deg]" />
+                      <TechIcon name="Google Cloud" size={26} />
+                    </span>
+                    <span class="mt-4 text-sm font-medium leading-snug">{b.data.title}</span>
+                    {b.data.date && <span class="mt-2 font-mono text-[10px] text-fg-subtle">{b.data.date}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
       }
+
+      <!-- Tudo, com busca e filtro -->
+      <section class="mt-24" aria-labelledby="tudo-title" data-edu>
+        <h2 id="tudo-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+          Tudo, com <span class="accent-serif">prova.</span>
+        </h2>
+        <div class="sticky top-20 z-20 mt-8 flex flex-wrap items-center gap-2 rounded-[1.5rem] border border-line bg-ink-950/90 p-3 backdrop-blur-md">
+          <input
+            type="search"
+            placeholder="Buscar: IA, AWS, Python, n8n…"
+            aria-label="Buscar certificado ou curso"
+            class="min-w-[12rem] flex-1 rounded-full border border-line-strong bg-ink-900 px-4 py-2 text-sm outline-none focus:border-accent-soft"
+            data-edu-search
+          />
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por instituição">
+            <button type="button" data-edu-issuer="*" aria-pressed="true" class="edu-chip">Todas</button>
+            {issuers.map(([name, n]) => (
+              <button type="button" data-edu-issuer={name} aria-pressed="false" class="edu-chip">
+                {name} <span class="opacity-60">{n}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        {
+          groups.map((g) => {
+            const list = items.filter((i) => (g.kinds as readonly string[]).includes(i.data.kind));
+            return list.length === 0 ? null : (
+              <div class="mt-14" data-edu-group>
+                <h3 class="font-mono text-xs uppercase tracking-[0.14em] text-accent-soft">
+                  {g.title} <span class="text-fg-subtle" data-edu-count>{list.length}</span>
+                </h3>
+                <div class="mt-4">
+                  <EducationList items={list} />
+                </div>
+              </div>
+            );
+          })
+        }
+        <p class="mt-10 hidden text-fg-muted" data-edu-empty>Nada encontrado. Tente outra palavra.</p>
+      </section>
 
       <a
         href={credly}
@@ -64,7 +182,71 @@ const credly = "https://www.credly.com/users/joao-sitta.f56f3ec0";
   </div>
 </BaseLayout>
 
+<style>
+  .edu-chip {
+    border-radius: 9999px;
+    border: 1px solid var(--color-line-strong);
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    color: var(--color-fg-muted);
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .edu-chip[aria-pressed="true"] {
+    border-color: var(--color-accent-soft);
+    background: var(--color-accent-soft);
+    color: var(--color-ink-950);
+  }
+  .cert-float {
+    animation: cert-float 6s ease-in-out infinite;
+  }
+  @keyframes cert-float {
+    50% {
+      transform: translateY(-6px) rotate(-2deg);
+    }
+  }
+  :global(html[data-motion="reduced"]) .cert-float {
+    animation: none;
+  }
+</style>
+
 <script>
   import { startMotion } from "../features/immersive/home-motion";
   startMotion("page");
+
+  // Busca e filtro por instituição em toda a lista; grupos vazios somem.
+  const root = document.querySelector<HTMLElement>("[data-edu]");
+  if (root) {
+    const search = root.querySelector<HTMLInputElement>("[data-edu-search]");
+    const chips = [...root.querySelectorAll<HTMLButtonElement>("[data-edu-issuer]")];
+    let issuer = "*";
+    const apply = () => {
+      const q = (search?.value ?? "").trim().toLowerCase();
+      let total = 0;
+      for (const g of root.querySelectorAll<HTMLElement>("[data-edu-group]")) {
+        let shown = 0;
+        for (const li of g.querySelectorAll<HTMLElement>("[data-edu-item]")) {
+          const ok = (issuer === "*" || li.dataset.issuer === issuer) && (!q || (li.dataset.search ?? "").includes(q));
+          li.hidden = !ok;
+          if (ok) {
+            shown++;
+            li.style.opacity = "1";
+            li.style.transform = "none";
+          }
+        }
+        g.hidden = shown === 0;
+        const c = g.querySelector("[data-edu-count]");
+        if (c) c.textContent = String(shown);
+        total += shown;
+      }
+      root.querySelector("[data-edu-empty]")?.classList.toggle("hidden", total > 0);
+    };
+    search?.addEventListener("input", apply);
+    for (const c of chips) {
+      c.addEventListener("click", () => {
+        issuer = c.dataset.eduIssuer ?? "*";
+        for (const o of chips) o.setAttribute("aria-pressed", String(o === c));
+        apply();
+      });
+    }
+  }
 </script>
