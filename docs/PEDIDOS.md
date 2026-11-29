@@ -119,3 +119,8 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 - ✅ **Auditoria parte por parte** (ver `docs/AUDITORIA.md`): o que falta, ligações entre as partes, partes bugadas, se está bem dividido entre Tudo / Recrutador / Empresa / Dev. Corrigir o que achar.
 - ✅ **Mais ferramentas para dev** (10 novas em /ferramentas, total 17) (importantes, no navegador): regex, timestamp ↔ data, URL encode, cores + contraste (WCAG), JSON → TypeScript, diff de texto, cron em português, CSV ↔ JSON, gerador de senha, CPF de teste.
 - ✅ Feito: cada sistema tem cor própria, tela principal própria (lista / quadro de OS e coletas / agenda por sala, aula ou serviço / comandas com cronômetro), jornada de 7–8 etapas com "o sistema faz sozinho", 6–7 automações e 16 funcionalidades por área (`content/kitflows.yaml`, `KitStory.astro`).
+
+### GitHub e Cloudflare (pedido 2026-11-29)
+- ✅ Tudo enviado para https://github.com/victorsitta/Portif-lio (público), branch `main`, sem `docs/referencia/` (dados pessoais).
+- ⏳ Proprietário configura a Cloudflare Pages seguindo `docs/HOSPEDAGEM.md` (inclui `PUBLIC_INCLUDE_DRAFTS=true`).
+- ⏳ "Onde usei cada tecnologia": lógica pronta e testada (`features/portfolio/tech-usage.ts`); a seção na home ainda não foi criada (pausada a pedido).

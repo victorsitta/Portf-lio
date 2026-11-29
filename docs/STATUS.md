@@ -116,6 +116,11 @@
 - `/ferramentas`: 17 ferramentas (7 na bancada + 10 em `MoreTools.astro`, lógica em `features/tools/devtools.ts`, 13 testes).
 - Auditoria em `docs/AUDITORIA.md`: 65 páginas, 0 links quebrados, 0 vazamento no celular, 0 erros de JS.
 
+## Atualização 2026-11-29 — GitHub
+- Repositório: https://github.com/victorsitta/Portif-lio (público). Hospedagem: `docs/HOSPEDAGEM.md`.
+- `docs/referencia/` fica fora do git (contém e-mail pessoal e materiais privados).
+- `PUBLIC_INCLUDE_DRAFTS=true` mostra os rascunhos no build de produção.
+
 ## Pendências do proprietário
 - Logos da Draiven e da Entende.ai: salvar os arquivos em `apps/web/src/assets/logos/` (ex.: `draiven.svg`, `entende-ai.svg`) e confirmar que pode usar (a regra 4 do CLAUDE.md hoje só permite texto).
 - Revisar todos os textos (estão como `status: draft` em `apps/web/src/content/*.yaml`).
