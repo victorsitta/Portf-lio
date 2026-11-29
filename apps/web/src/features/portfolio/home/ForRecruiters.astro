@@ -7,6 +7,7 @@ import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { profiles } from "../../../lib/site";
 import { blogPhotos } from "../blogPhotos";
+import Portrait from "./Portrait.astro";
 
 interface Props {
   certifications: number;
@@ -95,9 +96,12 @@ const faq = [
   <span class="bg-word" aria-hidden="true">CONTRATAR</span>
   <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-36">
     <p class="eyebrow flex flex-wrap items-center gap-3"><span data-num></span> — <span data-scramble>Para recrutadores</span><span class="rounded-full border border-accent-soft/50 bg-accent-soft/10 px-2.5 py-0.5 font-mono text-[10px] normal-case tracking-normal text-accent-soft">visão Recrutador</span></p>
+    <div class="grid items-end gap-8 md:grid-cols-[1fr_14rem]">
     <h2 id="recrutador-title" data-split class="display mt-5 max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)]">
       Por que me <span class="accent-serif">contratar.</span>
     </h2>
+      <div class="hidden max-w-[14rem] md:block"><Portrait /></div>
+    </div>
 
     <ol class="mt-16 grid gap-4 md:grid-cols-2">
       {

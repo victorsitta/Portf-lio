@@ -17,6 +17,8 @@ Arquitetura: `docs/ARQUITETURA.md`. Imersão: `docs/IMERSAO.md`. Contrato origin
    enviar (PDF, prints, arquivos) ou leitura sem janela, e avisar antes.
 3. **Dados pessoais nunca vão para o site:** endereço, telefone, CPF, RG, histórico escolar,
    contratos, status "buscando emprego". E-mail público só com decisão explícita.
+   Decisão do proprietário (2026-11-29): WhatsApp e e-mail pessoal entram **só na seção Contato**,
+   montados no navegador (não ficam inteiros no HTML). Nada de telefone ou e-mail em outros lugares.
    Antes de publicar um PDF de certificado, abrir e conferir que não tem dado pessoal.
 4. **Nada das empresas** (Entende.ai, Draiven, Nanomed) além do texto aprovado: sem prints,
    código, clientes ou dados internos. O "20% → 100%" do CRM foi informado pelo proprietário.

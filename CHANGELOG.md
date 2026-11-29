@@ -4,6 +4,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não publicado]
 
+### Adicionado — 2026-11-29 (oitava rodada)
+- Retrato, logos das empresas e capa do livro da Alura.
+- Contato: WhatsApp com mensagem pronta por visão, e-mail e LinkedIn (sem o número e o e-mail inteiros no HTML).
+- Menino do Vaso em 6 etapas, com 2 ilustrações novas (forma de fibra de vidro e crescimento).
+- Claude e Codex na stack da Entende.ai.
+
 ### Adicionado — 2026-11-29 (sétima rodada)
 - `/projetos`: números, destaques "por dentro", mural de telas com ampliação e navegação, busca por nome ou tecnologia.
 - `/certificacoes`: vitrine AWS, mural de badges, busca e filtro por instituição.

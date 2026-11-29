@@ -63,6 +63,8 @@ const map: Record<string, SimpleIcon> = {
   "three.js": si.siThreedotjs,
   zod: si.siZod,
   resend: si.siResend,
+  claude: si.siClaude,
+  anthropic: si.siAnthropic,
   biome: si.siBiome,
   yaml: si.siYaml,
   meta: si.siMeta,

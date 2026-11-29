@@ -35,6 +35,8 @@
     - Node.js
     - Supabase Edge Functions
     - Resend
+    - Claude
+    - Codex
     - Gemini
     - LangChain
     - RAG
@@ -107,20 +109,29 @@
   role: Fundador · comercial, marketing e entregas (em paralelo)
   since: "2018"
   current: true
-  about: Vasos de cimento feitos à mão em São Carlos, vendidos em feiras, por encomenda e na loja online.
+  about: Vasos de cimento feitos à mão em São Carlos, com formas próprias de fibra de vidro, vendidos em feiras, por encomenda e na loja online.
   site: https://meninodovaso.com.br
   instagram: https://www.instagram.com/meninodovaso/
-  summary: Meu primeiro negócio, desde o ensino médio. No começo eu fabricava; hoje meu pai cuida da fabricação e eu toco, em paralelo, o comercial, o marketing e as entregas.
+  summary: Meu primeiro negócio, desde o ensino médio. Começou faturando R$ 200 por mês; hoje fatura R$ 5.000. No começo eu fabricava; hoje meu pai cuida da fabricação e eu fico, em paralelo, com o comercial, o marketing e o desenvolvimento.
   capabilities:
+    - title: Formas próprias de fibra de vidro
+      body: Forma pronta é muito cara, então criamos as nossas, em fibra de vidro. Cada modelo novo começa numa forma feita por nós.
+      art: mold
+    - title: Fabricação à mão
+      body: Traço do cimento, acabamento e cura testados até a peça sair bonita e resistente. Hoje meu pai cuida da produção.
+      art: pipeline
+    - title: Feiras e entregas
+      body: Vendíamos nas feiras e na garagem de casa, e entregávamos para quem não tinha como buscar.
+      art: delivery
+    - title: Comercial e marketing
+      body: Atendimento, vendas e divulgação no Instagram e no WhatsApp, além de encomendas.
+      art: broadcast
     - title: Loja online própria
       body: Construí o e-commerce e o catálogo, com fotos, preços e pedidos.
       art: store
-    - title: Comercial e marketing
-      body: Atendimento, vendas e divulgação no Instagram e no WhatsApp, além de feiras e encomendas.
-      art: broadcast
-    - title: Pedidos e entregas
-      body: Do pedido à porta do cliente, com custo, preço e margem de cada peça na ponta do lápis.
-      art: pipeline
+    - title: De R$ 200 a R$ 5.000 por mês
+      body: O faturamento mensal cresceu 25 vezes desde o começo, no ensino médio.
+      art: growth
   stack:
     - E-commerce
     - WhatsApp

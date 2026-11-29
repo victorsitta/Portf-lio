@@ -746,6 +746,35 @@ const { art, label } = Astro.props;
       </g>
     )
   }
+  {
+    art === "mold" && (
+      <g>
+        <path d="M 70 40 L 130 40 C 126 62, 122 70, 136 92 C 152 118, 146 146, 128 160 L 72 160 C 54 146, 48 118, 64 92 C 78 70, 74 62, 70 40 Z" class="mold-left fill-concrete/25 stroke-concrete/60" stroke-width="2" />
+        <path d="M 190 40 L 250 40 C 246 62, 242 70, 256 92 C 272 118, 266 146, 248 160 L 192 160 C 174 146, 168 118, 184 92 C 198 70, 194 62, 190 40 Z" class="mold-right fill-ink-850 stroke-line-strong" stroke-width="2" stroke-dasharray="5 4" />
+        <text x="100" y="180" text-anchor="middle" class="fill-fg-subtle font-mono text-[9px]">forma de fibra</text>
+        <text x="220" y="180" text-anchor="middle" class="fill-fg-subtle font-mono text-[9px]">vaso pronto</text>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <circle cx={92 + i * 4} cy="30" r="3" class="pour fill-concrete" style={`--i:${i}`} />
+        ))}
+        <path d="M 192 160 L 248 160 C 266 146, 272 118, 256 92 C 242 70, 246 62, 250 40 L 190 40 C 194 62, 198 70, 184 92 C 168 118, 174 146, 192 160 Z" class="vase-fill fill-concrete/80" />
+        <path d="M 150 100 l 16 0 m -6 -6 l 6 6 l -6 6" fill="none" class="stroke-accent-soft" stroke-width="2" stroke-linecap="round" />
+      </g>
+    )
+  }
+  {
+    art === "growth" && (
+      <g>
+        <rect x="14" y="16" width="292" height="158" rx="12" class="fill-ink-850 stroke-line" />
+        {[6, 10, 16, 26, 40, 60, 84, 110].map((h, i) => (
+          <rect x={36 + i * 32} y={150 - h} width="20" height={h} rx="4" class="bar fill-ok/75" style={`--i:${i}`} />
+        ))}
+        <text x="32" y="42" class="fill-fg-subtle font-mono text-[9px]">ensino médio</text>
+        <text x="40" y="160" class="fill-fg-muted font-mono text-[10px]">R$ 200</text>
+        <text x="300" y="36" text-anchor="end" class="growth-label fill-ok font-mono text-[14px] font-bold">R$ 5.000/mês</text>
+        <path d="M 46 140 L 302 46" fill="none" class="spark stroke-accent-soft" stroke-width="2" stroke-dasharray="4 4" />
+      </g>
+    )
+  }
 </svg>
 
 <style>
@@ -1062,6 +1091,19 @@ const { art, label } = Astro.props;
   @keyframes so-sign { 0%, 45% { stroke-dashoffset: 120; } 70%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 120; } }
   .so-done { animation: reward 5s ease-out infinite; }
   .dl-proof { animation: reward 5s ease-out infinite; }
+  .mold-left { animation: learn 3.6s ease-in-out infinite; }
+  .pour { animation: drop 1.8s ease-in infinite; animation-delay: calc(var(--i) * 0.2s); }
+  .vase-fill {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: vase-fill 3.6s ease-in-out infinite;
+  }
+  @keyframes vase-fill {
+    0%, 15% { transform: scaleY(0); }
+    70%, 95% { transform: scaleY(1); }
+    100% { transform: scaleY(0); }
+  }
+  .growth-label { animation: reward 4s ease-out infinite; }
 </style>
 
 <script>

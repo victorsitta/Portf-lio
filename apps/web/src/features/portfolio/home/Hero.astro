@@ -1,7 +1,5 @@
 ---
 import LiveSystem from "../../immersive/LiveSystem.astro";
-import Portrait from "./Portrait.astro";
-import { portraitImage } from "./portrait";
 
 interface Props {
   /** Números reais, calculados a partir do conteúdo. */
@@ -82,15 +80,9 @@ const options = [
       </div>
 
       <div class="relative order-1 lg:order-2" data-hero-graph>
-        {
-          portraitImage ? (
-            <Portrait />
-          ) : (
-            <div data-stage-fallback>
-              <LiveSystem />
-            </div>
-          )
-        }
+        <div data-stage-fallback>
+          <LiveSystem />
+        </div>
       </div>
     </div>
 

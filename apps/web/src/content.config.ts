@@ -57,6 +57,8 @@ export const capabilityArts = [
   "quote",
   "service-order",
   "delivery",
+  "mold",
+  "growth",
 ] as const;
 
 /** Setores do catálogo de soluções para empresas. */

@@ -1,46 +1,146 @@
 ---
+/**
+ * Contato: WhatsApp, e-mail e LinkedIn (decisão do proprietário em 2026-11-29).
+ * Número e e-mail não ficam escritos inteiros no HTML: são montados no navegador,
+ * para dificultar a coleta por robôs de spam. A mensagem do WhatsApp muda com a visão.
+ */
 import { profiles } from "../../../lib/site";
+import TechIcon from "../TechIcon.astro";
 
-const isDev = import.meta.env.DEV;
+const linkedin = profiles.find((p) => p.label === "LinkedIn");
+const others = profiles.filter((p) => p.label !== "LinkedIn");
 ---
 
-<section data-numbered id="contato" class="relative z-10 overflow-hidden bg-ink-950" aria-labelledby="contato-title">
+<section data-numbered id="contato" class="relative z-10 overflow-hidden bg-ink-950" aria-labelledby="contato-title" data-contact>
   <span class="bg-word" aria-hidden="true">CONTATO</span>
   <div class="mx-auto flex min-h-[80svh] max-w-7xl flex-col justify-center px-6 py-28 md:px-10">
     <p class="eyebrow"><span data-num></span> — <span data-scramble>Contato</span></p>
-    <h2
-      id="contato-title"
-      data-split
-      class="display mt-6 text-[clamp(3rem,11vw,9.5rem)]"
-    >
+    <h2 id="contato-title" data-split class="display mt-6 text-[clamp(3rem,10vw,8.5rem)]">
       Vamos construir algo que funcione <span class="accent-serif">de verdade?</span>
     </h2>
+    <p class="mt-6 max-w-xl text-lg text-fg-muted" data-contact-lead>Escolha o jeito mais fácil para você. Respondo rápido.</p>
 
-    <ul class="mt-14 grid gap-3 sm:grid-cols-3" data-reveal>
+    <ul class="mt-12 grid gap-3 md:grid-cols-3" data-reveal>
+      <li>
+        <a
+          href="#contato"
+          data-wa
+          data-p1="55"
+          data-p2="16"
+          data-p3="98869"
+          data-p4="5696"
+          class="group flex h-full flex-col justify-between gap-6 rounded-[1.75rem] border border-[#25d366]/40 bg-[#25d366]/10 p-6 transition-colors hover:border-[#25d366] md:p-7"
+          data-spotlight
+        >
+          <span class="flex items-center justify-between">
+            <TechIcon name="WhatsApp" size={28} />
+            <span aria-hidden="true" class="text-xl text-fg-subtle transition-transform group-hover:translate-x-1">→</span>
+          </span>
+          <span>
+            <span class="block text-2xl font-medium">WhatsApp</span>
+            <span class="mt-1 block text-sm text-fg-muted" data-wa-label>A mensagem já vai pronta.</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="#contato"
+          data-mail
+          data-u="joaositta28"
+          data-d="gmail.com"
+          class="group flex h-full flex-col justify-between gap-6 rounded-[1.75rem] border border-line bg-ink-900 p-6 transition-colors hover:border-accent-soft md:p-7"
+          data-spotlight
+        >
+          <span class="flex items-center justify-between">
+            <span aria-hidden="true" class="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-soft/20 text-accent-soft">@</span>
+            <span aria-hidden="true" class="text-xl text-fg-subtle transition-transform group-hover:translate-x-1">→</span>
+          </span>
+          <span>
+            <span class="block text-2xl font-medium">E-mail</span>
+            <span class="mt-1 block break-all font-mono text-sm text-fg-muted" data-mail-label>clique para ver o endereço</span>
+          </span>
+        </a>
+      </li>
       {
-        profiles.map((p) => (
+        linkedin && (
           <li>
             <a
-              href={p.href}
+              href={linkedin.href}
+              class="group flex h-full flex-col justify-between gap-6 rounded-[1.75rem] border border-[#0a66c2]/50 bg-[#0a66c2]/10 p-6 transition-colors hover:border-[#0a66c2] md:p-7"
               data-spotlight
-              class="group flex items-center justify-between rounded-[1.5rem] border border-line bg-ink-900 px-6 py-5 text-lg transition-colors hover:border-accent-soft"
             >
-              {p.label}
-              <span aria-hidden="true" class="text-fg-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-soft">
-                ↗
+              <span class="flex items-center justify-between">
+                <span aria-hidden="true" class="flex h-7 w-7 items-center justify-center rounded-md bg-[#0a66c2] font-bold text-white">in</span>
+                <span aria-hidden="true" class="text-xl text-fg-subtle transition-transform group-hover:translate-x-1">↗</span>
               </span>
+              <span>
+                <span class="block text-2xl font-medium">LinkedIn</span>
+                <span class="mt-1 block text-sm text-fg-muted">Perfil, experiências e recomendações.</span>
+              </span>
+            </a>
+          </li>
+        )
+      }
+    </ul>
+
+    <ul class="mt-6 flex flex-wrap gap-2">
+      {
+        others.map((p) => (
+          <li>
+            <a href={p.href} class="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm text-fg-muted transition-colors hover:border-accent-soft hover:text-fg">
+              <TechIcon name={p.label} size={14} />
+              {p.label} <span aria-hidden="true">↗</span>
             </a>
           </li>
         ))
       }
+      <li>
+        <a href="/resumo" class="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm text-fg-muted transition-colors hover:border-accent-soft hover:text-fg">
+          Currículo em PDF <span aria-hidden="true">↓</span>
+        </a>
+      </li>
     </ul>
-
-    {
-      isDev && (
-        <p class="mt-8 inline-block self-start rounded-full border border-dashed border-line-strong px-4 py-2 font-mono text-xs text-fg-muted">
-          pendente: canal direto (formulário ou e-mail) e currículo
-        </p>
-      )
-    }
   </div>
 </section>
+
+<script>
+  import { currentLens, onLensChange } from "../../audience/lens";
+
+  const root = document.querySelector<HTMLElement>("[data-contact]");
+  const wa = root?.querySelector<HTMLAnchorElement>("[data-wa]");
+  const mail = root?.querySelector<HTMLAnchorElement>("[data-mail]");
+  const waLabel = root?.querySelector<HTMLElement>("[data-wa-label]");
+  const lead = root?.querySelector<HTMLElement>("[data-contact-lead]");
+
+  // Mensagem pronta conforme quem está vendo o site.
+  const texts = {
+    all: { msg: "Oi, João! Vi o seu portfólio e quero conversar.", lead: "Escolha o jeito mais fácil para você. Respondo rápido." },
+    r: { msg: "Oi, João! Vi o seu portfólio e gostaria de conversar sobre uma vaga.", lead: "Para vagas e entrevistas: WhatsApp, e-mail ou LinkedIn." },
+    e: { msg: "Oi, João! Vi o seu portfólio e quero conversar sobre um projeto para a minha empresa.", lead: "Conte o problema; o diagnóstico é sem compromisso." },
+    d: { msg: "Oi, João! Vi o seu portfólio e quero trocar uma ideia sobre um projeto.", lead: "Para trocar ideia sobre código, arquitetura ou um projeto." },
+  } as const;
+
+  const render = () => {
+    const t = texts[currentLens()];
+    if (wa) {
+      const n = [wa.dataset.p1, wa.dataset.p2, wa.dataset.p3, wa.dataset.p4].join("");
+      wa.href = `https://wa.me/${n}?text=${encodeURIComponent(t.msg)}`;
+    }
+    if (waLabel) waLabel.textContent = `"${t.msg}"`;
+    if (lead) lead.textContent = t.lead;
+  };
+  render();
+  onLensChange(render);
+
+  // E-mail montado só no clique (e mostrado no cartão).
+  mail?.addEventListener("click", (e) => {
+    const addr = `${mail.dataset.u}@${mail.dataset.d}`;
+    const label = mail.querySelector("[data-mail-label]");
+    if (label) label.textContent = addr;
+    if (mail.getAttribute("href") !== `mailto:${addr}`) {
+      e.preventDefault();
+      mail.href = `mailto:${addr}`;
+      window.location.href = mail.href;
+    }
+  });
+</script>

@@ -55,7 +55,7 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 - ✅ Draiven: Instagram (resposta automática), chatbots, workflows; mais animações.
 - ✅ Entende.ai: "Nuvem e deploy"; mais animações.
 - ✅ Uma frase sobre cada empresa (do site oficial) e link do site.
-- ⛔ Logos da Draiven e Entende.ai: salvar os arquivos em `apps/web/src/assets/logos/` (o encaixe já está pronto).
+- ✅ Logos da Draiven e Entende.ai (das capturas de tela do proprietário).
 
 ### Dev
 - ✅ Ferramentas na home em abas (uma por vez): JSON, JWT, UUID v7, Base64, SHA-256, CNPJ, PIX.
@@ -70,10 +70,10 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 - ✅ Nexus explicando mais cada passo (18 passos, dicas, "Experimente", ordem da visão).
 
 ### Pendências do proprietário
-- ⛔ Retrato: salvar em `apps/web/src/assets/retrato.jpg`.
-- ⛔ Logos das empresas (acima).
+- ✅ Retrato (foto de terno enviada em 2026-11-29), recortado do peito para cima; aparece em Sobre e em "Por que me contratar" (a capa mantém a esfera).
+- ✅ Logos das empresas.
 - ✅ Fotos dos prêmios/turma no blog e reconhecimentos (pedido do proprietário). Falta só a capa do livro da Alura.
-- ⛔ Canal de contato (formulário ou e-mail público).
+- ✅ Canal de contato: WhatsApp (mensagem pronta por visão), e-mail e LinkedIn; número e e-mail montados no navegador.
 
 ### Qualidade de tudo (pedido 2026-11-28)
 - ⏳ Todas as partes completas, com simulações, animações e desenhos **diferentes para cada uma**,
@@ -87,7 +87,7 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 ### Ajustes (2026-11-29)
 - ✅ Trajetória passava para a próxima seção antes de mostrar todas as peças: percurso maior + barra de progresso.
 - ✅ Nome "Sistemas que pessoas usam todo dia" trocado por "Onde eu trabalho e o que entrego" (rótulo "Experiência").
-- 🔄 Entende.ai também usa **Resend** (adicionado) e "mais coisas": ⛔ aguardando a lista do proprietário.
+- ✅ Entende.ai: Resend, Claude e Codex na stack.
 - ✅ Seção "Como eu construo" refeita como história única (um pedido do WhatsApp atravessa as camadas; desenho fixo + código de cada etapa + escala). Antes estava fragmentada.
 - ✅ IA na AWS: em cada visão aparece só a parte dela (Recrutador: credenciais; Dev: qual serviço usar; Empresa: para empresas). Abas só em Tudo.
 - ✅ **Catálogo de soft skills** (não existia), junto das competências, com prova de onde cada uma aparece.
@@ -113,7 +113,7 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
   financeiro, pós-venda...), cada uma explicada.
 - ✅ Cada um **desenhado de um jeito diferente**, com informações de funcionalidades reais (não cru).
 - Fila depois disso: "onde usei cada tecnologia" (recrutador), galerias de projetos/certificados.
-- ⏳ **Menino do Vaso explicado em detalhe**: fabricação, atendimento, feiras, loja na garagem, entregas e loja virtual — a história de cada etapa (página do case/produto). Preciso de detalhes do proprietário para não inventar (anos, como era cada etapa).
+- ✅ **Menino do Vaso explicado em detalhe** (R$ 200 → R$ 5.000/mês, formas de fibra de vidro, feiras, entregas para quem não podia buscar, pai na fabricação, eu no comercial e desenvolvimento): fabricação, atendimento, feiras, loja na garagem, entregas e loja virtual — a história de cada etapa (página do case/produto). Preciso de detalhes do proprietário para não inventar (anos, como era cada etapa).
 
 ### Auditoria e mais ferramentas (pedido 2026-11-29)
 - ✅ **Auditoria parte por parte** (ver `docs/AUDITORIA.md`): o que falta, ligações entre as partes, partes bugadas, se está bem dividido entre Tudo / Recrutador / Empresa / Dev. Corrigir o que achar.

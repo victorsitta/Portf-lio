@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import { portraitImage as image } from "./portrait";
 
-/** Recorte do peito para cima feito por CSS (object-position + zoom), sem editar o arquivo. */
+/** Retrato (src/assets/retrato.jpg, já recortado do peito para cima). Colorido ao passar o mouse. */
 ---
 
 {
@@ -16,7 +16,7 @@ import { portraitImage as image } from "./portrait";
           sizes="(min-width: 1024px) 30vw, 80vw"
           loading="eager"
           fetchpriority="high"
-          class="h-full w-full origin-[50%_28%] scale-[1.22] object-cover object-[50%_26%] grayscale contrast-[1.08] brightness-[0.92] transition-[filter] duration-700 group-hover:grayscale-0"
+          class="h-full w-full object-cover object-[50%_30%] grayscale contrast-[1.05] brightness-[0.95] transition-[filter] duration-700 group-hover:grayscale-0"
           data-portrait-img
         />
         <div class="pointer-events-none absolute inset-0 bg-accent/25 mix-blend-color" />
