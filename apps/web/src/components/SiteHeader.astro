@@ -44,6 +44,11 @@ const menus: Record<"all" | "r" | "e" | "d", Item[]> = {
         { label: "Destaques", href: `${prefix}#codigo`, hint: "Os projetos com telas explicadas" },
         { label: "Todos os projetos", href: "/projetos", hint: "Código, demos e negócio" },
         { label: "Área dev", href: "/ferramentas", hint: "Ferramentas que rodam no navegador" },
+        {
+          label: "Laboratório",
+          href: "/laboratorio",
+          hint: "Conceitos de engenharia, interativos",
+        },
       ],
     },
     {
@@ -94,6 +99,11 @@ const menus: Record<"all" | "r" | "e" | "d", Item[]> = {
           href: `${prefix}#como-construo`,
           hint: "Arquitetura e clean code",
         },
+        {
+          label: "Laboratório",
+          href: "/laboratorio",
+          hint: "6 conceitos de engenharia, interativos",
+        },
       ],
     },
     {
@@ -130,9 +140,14 @@ const menus: Record<"all" | "r" | "e" | "d", Item[]> = {
         { label: "Bancada", href: `${prefix}#bancada`, hint: "JSON, JWT, UUID, PIX e mais" },
         { label: "Área dev completa", href: "/ferramentas", hint: "Todas as ferramentas" },
         {
+          label: "Cliente HTTP e webhook",
+          href: "/ferramentas#api",
+          hint: "Postman e webhook ao vivo",
+        },
+        {
           label: "Laboratório",
-          href: `${prefix}#laboratorio`,
-          hint: "Retries e jitter na prática",
+          href: "/laboratorio",
+          hint: "Rate limit, circuit breaker, cache, RAG",
         },
       ],
     },
@@ -243,6 +258,15 @@ const lensOptions = [
     }
 
     <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-search-open
+        aria-label="Buscar no site (Ctrl+K)"
+        class="flex items-center gap-2 rounded-full border border-line bg-ink-950/70 px-3 py-1.5 font-mono text-[11px] text-fg-muted backdrop-blur-md transition-colors hover:border-line-strong hover:text-fg"
+      >
+        <span aria-hidden="true">⌕</span><span class="hidden xl:inline">Buscar</span>
+        <kbd class="hidden rounded border border-line px-1 text-[10px] text-fg-subtle xl:inline">Ctrl K</kbd>
+      </button>
       <button
         type="button"
         data-motion-toggle

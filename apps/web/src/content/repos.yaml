@@ -133,7 +133,7 @@
   status: draft
 - id: ecos
   order: 16
-  name: Ecos · sustentabilidade
+  name: EcoS · sustentabilidade
   repo: Ecos-Projeto-Integrador
   description: Projeto integrador em grupo, gamificado, com denúncias por foto e localização e chatbot.
   stack: [React, TypeScript, Supabase]

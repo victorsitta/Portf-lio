@@ -165,6 +165,8 @@ const solutions = defineCollection({
     /** Só aponta para algo real (case, produto, projeto). */
     proofLabel: z.string().optional(),
     proofHref: z.string().startsWith("/").optional(),
+    /** A prova é algo que ainda estou construindo: o selo vira "construindo agora". */
+    inProgress: z.boolean().default(false),
     art: z.enum(capabilityArts),
     status,
   }),
@@ -259,6 +261,12 @@ const kits = defineCollection({
         chat: z.string().default("WhatsApp"),
       })
       .default({ orders: "Pedidos", stock: "Estoque", deliveries: "Entregas", chat: "WhatsApp" }),
+    /** Nomes dos status no ramo (clínica não tem "a caminho"). */
+    statuses: z
+      .object({ novo: z.string(), separando: z.string(), saiu: z.string(), entregue: z.string() })
+      .optional(),
+    /** Texto do alerta quando um item fica abaixo do mínimo. */
+    lowAlert: z.string().optional(),
     pains: z.array(z.string()).min(3),
     modules: z.array(z.object({ name: z.string(), text: z.string() })).min(3),
     kpis: z
@@ -359,6 +367,24 @@ const recognitions = defineCollection({
   }),
 });
 
+/**
+ * Recomendações recebidas no LinkedIn (prints enviados pelo proprietário). Sem nome, foto nem empresa de
+ * quem escreveu: só o cargo em termos gerais e o contexto. O link leva às recomendações no LinkedIn.
+ */
+const recommendations = defineCollection({
+  loader: file("src/content/recommendations.yaml"),
+  schema: z.object({
+    order: z.number().int(),
+    /** Quem ensinou (mentor, professor) fica em destaque. */
+    kind: z.enum(["mentor", "professor", "colega"]).default("colega"),
+    text: z.string(),
+    role: z.string(),
+    context: z.string(),
+    date: z.string(),
+    status,
+  }),
+});
+
 /** Blog: diário (textos do proprietário, adaptados) e artigos. Markdown em src/content/blog/. */
 const blog = defineCollection({
   loader: glob({ pattern: "*.md", base: "src/content/blog" }),
@@ -375,6 +401,7 @@ const blog = defineCollection({
 });
 
 export const collections = {
+  recommendations,
   kitflows,
   kits,
   softskills,

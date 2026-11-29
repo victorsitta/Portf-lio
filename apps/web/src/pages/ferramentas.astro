@@ -1,5 +1,6 @@
 ---
 import PageHero from "../components/PageHero.astro";
+import ApiLab from "../features/portfolio/ApiLab.astro";
 import Reliability from "../features/portfolio/home/Reliability.astro";
 import Workbench from "../features/portfolio/home/Workbench.astro";
 import MoreTools from "../features/portfolio/MoreTools.astro";
@@ -8,19 +9,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="Área do desenvolvedor · João Victor Sitta"
-  description="Ferramentas que rodam no seu navegador, sem servidor, e laboratórios interativos de engenharia."
+  description="Ferramentas para desenvolvedores: cliente HTTP, testador de webhook, PIX, CPF, CNPJ, JWT, JSON e mais, direto no navegador."
+  connect="*"
 >
   <div class="relative z-10">
     <PageHero eyebrow="Área do desenvolvedor">
-      <Fragment slot="title">Ferramentas <span class="accent-serif">sem servidor.</span></Fragment>
-      17 ferramentas que rodam no seu navegador: nada do que você cola sai daqui. Abra a aba de rede e confira.
+      <Fragment slot="title">Ferramentas para <span class="accent-serif">quem constrói.</span></Fragment>
+      Um cliente HTTP, um testador de webhook e 19 utilidades. Quase tudo roda no seu navegador: nada do que
+      você cola sai daqui. Só o webhook usa servidor, e apaga tudo em 24 horas.
     </PageHero>
 
     <Workbench standalone />
+    <ApiLab />
     <MoreTools />
     <Reliability standalone />
-
-    
   </div>
 </BaseLayout>
 

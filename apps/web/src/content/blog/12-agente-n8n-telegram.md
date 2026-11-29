@@ -23,4 +23,3 @@ No n8n dá para montar um agente de IA ligando blocos, sem subir um servidor pr�
 - **Teste com perguntas reais.** As perguntas que as pessoas fazem nunca são as que imaginamos.
 - **Registre tudo.** O histórico mostra onde o agente erra e o que falta na base.
 
-> Rascunho. Vou completar com prints do fluxo antes de publicar.

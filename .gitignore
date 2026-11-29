@@ -13,3 +13,6 @@ Thumbs.db
 
 # Materiais de referência do proprietário (contêm dados pessoais): ficam só nesta máquina.
 docs/referencia/
+
+# Arquivos locais do wrangler dev
+.wrangler/

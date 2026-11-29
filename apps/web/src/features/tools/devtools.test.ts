@@ -91,6 +91,13 @@ describe("cron", () => {
   });
   it("rejeita campos fora do intervalo", () => {
     expect(explainCron("99 * * * *").ok).toBe(false);
+    // 7 também é domingo, inclusive dentro de intervalos (1-7 = todos os dias)
+    const all = explainCron("0 9 * * 1-7", new Date(2026, 10, 28, 10, 0));
+    expect(all.ok && all.next.length).toBe(5);
+    // dia do mês E dia da semana restritos: vale um OU outro (dia 13 ou sexta)
+    const or = explainCron("0 0 13 * 5", new Date(2026, 10, 1, 0, 0));
+    expect(or.ok && or.next.slice(0, 3).map((d) => d.getDate())).toEqual([6, 13, 20]);
+    expect(or.ok && or.text).toContain("ou");
   });
 });
 

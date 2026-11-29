@@ -1,0 +1,191 @@
+---
+/**
+ * Recomendações do LinkedIn, redesenhadas no estilo do site (sem print, sem foto, sem nome de terceiros).
+ * Quem ensinou (mentor e professores) fica em destaque; colegas num mural em colunas.
+ * Com `limit`, o mural mostra só alguns e um botão revela o resto.
+ * O link leva à lista de recomendações no perfil, onde dá para conferir quem escreveu.
+ */
+import type { CollectionEntry } from "astro:content";
+import { profiles } from "../../lib/site";
+import TechIcon from "./TechIcon.astro";
+
+interface Props {
+  items: CollectionEntry<"recommendations">[];
+  /** h2 quando a seção é parte da página (/sobre); h3 dentro de outra seção. */
+  heading?: "h2" | "h3";
+  /** Quantos colegas aparecem antes do "ver mais" (sem limite: todos). */
+  limit?: number;
+}
+const { items, heading = "h3", limit } = Astro.props;
+const Heading = heading;
+const linkedin = profiles.find((p) => p.label === "LinkedIn")?.href;
+const recsUrl = linkedin ? `${linkedin.replace(/\/$/, "")}/details/recommendations/` : undefined;
+const teachers = items.filter((r) => r.data.kind !== "colega");
+const peers = items.filter((r) => r.data.kind === "colega");
+const professors = teachers.filter((r) => r.data.kind === "professor").length;
+const mentors = teachers.filter((r) => r.data.kind === "mentor").length;
+const hiddenCount = limit === undefined ? 0 : Math.max(0, peers.length - limit);
+const who = [
+  professors && `${professors} ${professors === 1 ? "professor" : "professores"}`,
+  mentors && `${mentors} ${mentors === 1 ? "mentor" : "mentores"}`,
+  peers.length && `${peers.length} colegas`,
+]
+  .filter(Boolean)
+  .join(", ");
+---
+
+{
+  items.length > 0 && (
+    <div data-recs>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <Heading id="recs-title" class="display text-[clamp(1.75rem,3.5vw,2.5rem)]" data-split>
+            Recomendado por <span class="accent-serif">quem me viu de perto.</span>
+          </Heading>
+          <p class="mt-2 font-mono text-xs text-fg-muted">
+            {items.length} recomendações no LinkedIn: {who}.
+          </p>
+        </div>
+        {recsUrl && (
+          <a href={recsUrl} class="inline-flex items-center gap-2 py-2 font-mono text-xs text-fg-muted transition-colors hover:text-fg">
+            <TechIcon name="LinkedIn" size={14} /> Conferir no LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+
+      <!-- Quem ensinou: professores e mentor -->
+      {teachers.length > 0 && (
+        <>
+          <p class="mt-8 font-mono text-[10px] uppercase tracking-[0.14em] text-accent-soft">Professores e mentor</p>
+          <ul class="mt-3 gap-4 md:columns-2">
+            {teachers.map((r) => (
+              <li class="mb-4 break-inside-avoid" data-reveal>
+                <figure class="rec-card relative rounded-[1.75rem] border border-accent-soft/30 bg-accent/10 p-7">
+                  <span aria-hidden="true" class="accent-serif absolute -top-4 left-7 text-7xl leading-none text-accent-soft">“</span>
+                  <blockquote class="rec-text mt-4 whitespace-pre-line text-[15px] leading-relaxed text-fg md:text-base" data-rec-text>{r.data.text}</blockquote>
+                  <button type="button" hidden class="mt-2 py-1 font-mono text-xs text-accent-soft hover:underline" aria-expanded="false" data-rec-more-btn>Ler tudo ↓</button>
+                  <figcaption class="mt-6 flex items-start justify-between gap-3 border-t border-line pt-4">
+                    <span>
+                      <span class="block text-sm font-medium">{r.data.role}</span>
+                      <span class="mt-1 block font-mono text-[11px] text-accent-soft">
+                        {r.data.context} · {r.data.date}
+                      </span>
+                    </span>
+                    <span class="shrink-0 rounded-full border border-accent-soft/40 px-2.5 py-0.5 font-mono text-[10px] text-accent-soft">
+                      {r.data.kind === "mentor" ? "mentor" : "professor"}
+                    </span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      <!-- Colegas de turma e de projeto -->
+      {peers.length > 0 && (
+        <>
+          <p class="mt-6 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">Colegas de turma e de projeto</p>
+          <ul class="mt-3 gap-4 md:columns-2 lg:columns-3">
+            {peers.map((r, i) => {
+              const extra = limit !== undefined && i >= limit;
+              return (
+                <li class="mb-4 break-inside-avoid" data-reveal hidden={extra} data-recs-more={extra ? "" : undefined}>
+                  <figure class="rec-card relative rounded-[1.5rem] border border-line bg-ink-900 p-6">
+                    <span aria-hidden="true" class="accent-serif absolute -top-3 left-6 text-5xl leading-none text-accent-soft/80">“</span>
+                    <blockquote class="rec-text mt-3 whitespace-pre-line text-[15px] leading-relaxed text-fg" data-rec-text>{r.data.text}</blockquote>
+                    <button type="button" hidden class="mt-2 py-1 font-mono text-xs text-accent-soft hover:underline" aria-expanded="false" data-rec-more-btn>Ler tudo ↓</button>
+                    <figcaption class="mt-5 border-t border-line pt-3">
+                      <span class="block text-sm font-medium">{r.data.role}</span>
+                      <span class="mt-1 block font-mono text-[11px] text-fg-muted">
+                        {r.data.context} · {r.data.date}
+                      </span>
+                    </figcaption>
+                  </figure>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+
+      {hiddenCount > 0 && (
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 font-mono text-xs text-fg transition-colors hover:border-accent-soft"
+          aria-expanded="false"
+          data-recs-toggle
+        >
+          Ver mais {hiddenCount} recomendações <span aria-hidden="true">↓</span>
+        </button>
+      )}
+      <p class="mt-4 flex items-center gap-1.5 font-mono text-[10px] text-fg-subtle">
+        <TechIcon name="LinkedIn" size={11} /> Textos das recomendações públicas, como foram escritos; sem nomes, a pedido de privacidade.
+      </p>
+    </div>
+  )
+}
+
+<style>
+  .rec-card {
+    transition:
+      border-color 0.35s,
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .rec-card:hover {
+    border-color: color-mix(in oklab, var(--color-accent-soft) 55%, transparent);
+    transform: translateY(-4px);
+  }
+  :global(html[data-motion="reduced"]) .rec-card:hover {
+    transform: none;
+  }
+  /* Textos longos: as primeiras linhas e um "Ler tudo". */
+  .rec-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 8;
+    line-clamp: 8;
+    overflow: hidden;
+  }
+  .rec-text.is-open {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: none;
+  }
+</style>
+
+<script>
+  // "Ler tudo": só aparece quando o texto foi cortado.
+  const fit = () => {
+    for (const t of document.querySelectorAll<HTMLElement>("[data-rec-text]:not(.is-open)")) {
+      const btn = t.nextElementSibling as HTMLButtonElement | null;
+      if (btn?.matches("[data-rec-more-btn]")) btn.hidden = t.scrollHeight <= t.clientHeight + 2;
+    }
+  };
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-rec-more-btn]")) {
+    btn.addEventListener("click", () => {
+      const t = btn.previousElementSibling as HTMLElement | null;
+      const open = !t?.classList.contains("is-open");
+      t?.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Mostrar menos ↑" : "Ler tudo ↓";
+    });
+  }
+  fit();
+  window.addEventListener("resize", fit);
+
+  // "Ver mais": revela o resto do mural (e não esconde de novo, para não pular a página).
+  for (const root of document.querySelectorAll<HTMLElement>("[data-recs]")) {
+    const btn = root.querySelector<HTMLButtonElement>("[data-recs-toggle]");
+    btn?.addEventListener("click", () => {
+      for (const li of root.querySelectorAll<HTMLElement>("[data-recs-more]")) {
+        li.hidden = false;
+        li.style.opacity = "1";
+        li.style.transform = "none";
+      }
+      btn.setAttribute("aria-expanded", "true");
+      btn.remove();
+      fit();
+    });
+  }
+</script>

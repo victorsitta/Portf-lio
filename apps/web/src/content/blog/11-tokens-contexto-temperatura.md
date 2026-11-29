@@ -35,4 +35,3 @@ Controla **o quanto o modelo arrisca** na escolha das próximas palavras.
 | Respostas inventadas | Dê a fonte (RAG) e baixe a temperatura |
 | Respostas sempre iguais | Suba um pouco a temperatura |
 
-> Rascunho escrito a partir dos meus estudos para a AWS AI Practitioner. Vou revisar antes de publicar.

@@ -41,8 +41,8 @@ const withDemo = repos.filter((r) => r.data.demo).length;
   description="Agentes de IA, infraestrutura na AWS, produtos e estudos, com código aberto no GitHub."
 >
   <div class="relative z-10">
-    <PageHero eyebrow="Projetos no GitHub">
-      <Fragment slot="title">Código <span class="accent-serif">aberto.</span></Fragment>
+    <PageHero eyebrow="Projetos">
+      <Fragment slot="title">Do código <span class="accent-serif">ao ar.</span></Fragment>
       {repos.length} projetos, {withDemo} com demonstração no ar. De agentes de IA a lojas online.
     </PageHero>
 
@@ -53,7 +53,7 @@ const withDemo = repos.filter((r) => r.data.demo).length;
             [repos.length, "projetos"],
             [withDemo, "com demonstração no ar"],
             [spotlight.length, "com telas explicadas"],
-            [techCount, "tecnologias diferentes"],
+            [techCount, "tecnologias nos projetos públicos"],
           ].map(([v, l]) => (
             <div class="bg-ink-900 px-5 py-6 md:px-8">
               <dd class="display text-[clamp(2.5rem,6vw,4rem)]"><span data-count={v}>{v}</span></dd>

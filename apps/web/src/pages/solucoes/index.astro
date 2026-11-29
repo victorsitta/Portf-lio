@@ -9,10 +9,12 @@ import { slugify } from "../../lib/slug";
 const all = await visibleCollection("solutions");
 // Primeiro o que já fiz algo parecido; depois o que construo sob medida.
 const solutions = [...all].sort(
-  (a, b) => Number(Boolean(b.data.proofHref)) - Number(Boolean(a.data.proofHref)),
+  (a, b) =>
+    Number(Boolean(b.data.proofHref) && !b.data.inProgress) -
+    Number(Boolean(a.data.proofHref) && !a.data.inProgress),
 );
 const used = sectors.filter((s) => solutions.some((x) => x.data.sectors.includes(s)));
-const builtCount = solutions.filter((s) => s.data.proofHref).length;
+const builtCount = solutions.filter((s) => s.data.proofHref && !s.data.inProgress).length;
 ---
 
 <BaseLayout

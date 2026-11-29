@@ -157,6 +157,7 @@
     - Treino a equipe e acompanho o primeiro semestre
   proofLabel: Estou construindo uma proposta assim para a ONG Fênix
   proofHref: /products/ong-fenix
+  inProgress: true
   art: school
   status: draft
 
@@ -287,7 +288,7 @@
     - Reúno as perguntas e respostas da empresa
     - Treino e testo o assistente com conversas reais
     - Coloco no WhatsApp e acompanho a qualidade
-  proofLabel: Construí um agente RAG que atende pelo Telegram
+  proofLabel: Construí um agente RAG de atendimento (no Telegram; no WhatsApp o desenho é o mesmo)
   proofHref: /projetos/agente-rag-n8n
   art: ai-chat
   status: draft
@@ -404,7 +405,7 @@
     - Mapeio o processo de ponta a ponta com quem faz
     - Entrego o sistema em módulos, começando pelo que mais dói
     - Migro os dados das planilhas e treino a equipe
-  proofLabel: Levei o CRM da Entende.ai de cerca de 20% a 100%
+  proofLabel: Levei o CRM da Entende.ai, um sistema interno de gestão comercial, de cerca de 20% a 100%
   proofHref: /experience/entende-ai
   art: admin
   status: draft

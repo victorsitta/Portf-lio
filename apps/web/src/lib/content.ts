@@ -13,6 +13,7 @@ type Ordered =
   | "skills"
   | "career"
   | "recognitions"
+  | "recommendations"
   | "blog"
   | "softskills"
   | "kits";

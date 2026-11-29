@@ -386,6 +386,8 @@ export function createParticleStage(
   const tick = (now: number) => {
     frame = requestAnimationFrame(tick);
     if (!visible || document.hidden || uniforms.uFade.value <= 0.001) {
+      // Esfera apagada: os balões também (não podem ficar soltos por cima do conteúdo).
+      if (labelLayer && uniforms.uFade.value <= 0.001) labelLayer.style.opacity = "0";
       last = now;
       return;
     }
@@ -424,6 +426,8 @@ export function createParticleStage(
     setFade(v) {
       uniforms.uFade.value = v;
       canvas.style.opacity = String(v);
+      // Balões seguem a esfera na hora, sem esperar o próximo quadro.
+      if (labelLayer && v <= 0.001) labelLayer.style.opacity = "0";
     },
     destroy() {
       if (!running) return;

@@ -111,35 +111,33 @@ function origin(stage: StageHandle | null): void {
     const top = (el: Element) => el.getBoundingClientRect().top + window.scrollY;
     const hero = q("#topo");
     const vh = () => window.innerHeight;
+    // A esfera lê a posição da rolagem direto (sem animação que grava ponto de partida):
+    // um recálculo no meio do caminho (fontes, resize, troca de visão) não a deixa presa.
     const state = { p: 0 };
-    gsap.to(state, {
-      p: 1,
-      ease: "none",
+    const toP = gsap.quickTo(state, "p", {
+      duration: 0.7,
+      ease: "power2.out",
       onUpdate: () => stage.setProgress(state.p),
-      scrollTrigger: {
-        start: () => (hidden() ? 1e7 : top(section) - vh() * 0.7),
-        end: () => (hidden() ? 1e7 + 1 : top(section) + vh() * 1.1),
-        scrub: 0.8,
-        invalidateOnRefresh: true,
-      },
     });
-    const fade = { v: 1 };
-    gsap.to(fade, {
-      v: 0,
-      ease: "none",
-      onUpdate: () => stage.setFade(fade.v),
-      scrollTrigger: {
-        start: () => {
-          const base = hidden() && hero ? hero : section;
-          return top(base) + (base as HTMLElement).offsetHeight - vh() * (hidden() ? 0.9 : 1.1);
-        },
-        end: () => {
-          const base = hidden() && hero ? hero : section;
-          return top(base) + (base as HTMLElement).offsetHeight - vh() * (hidden() ? 0.35 : 0.55);
-        },
-        scrub: true,
-        invalidateOnRefresh: true,
+    ScrollTrigger.create({
+      start: () => (hidden() ? 1e7 : top(section) - vh() * 0.7),
+      end: () => (hidden() ? 1e7 + 1 : top(section) + vh() * 1.1),
+      invalidateOnRefresh: true,
+      onUpdate: (self) => toP(self.progress),
+      onRefresh: (self) => toP(self.progress),
+    });
+    ScrollTrigger.create({
+      start: () => {
+        const base = hidden() && hero ? hero : section;
+        return top(base) + (base as HTMLElement).offsetHeight - vh() * (hidden() ? 0.9 : 1.1);
       },
+      end: () => {
+        const base = hidden() && hero ? hero : section;
+        return top(base) + (base as HTMLElement).offsetHeight - vh() * (hidden() ? 0.35 : 0.55);
+      },
+      invalidateOnRefresh: true,
+      onUpdate: (self) => stage.setFade(1 - self.progress),
+      onRefresh: (self) => stage.setFade(1 - self.progress),
     });
   }
 
@@ -547,8 +545,21 @@ async function enable(kind: MotionPage): Promise<() => void> {
 
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
   ScrollTrigger.refresh();
+  // Altura da página mudou (imagens, "ver mais", seções que aparecem): recalcula as posições.
+  let lastHeight = document.body.scrollHeight;
+  let pending = 0;
+  const heightWatch = new ResizeObserver(() => {
+    const h = document.body.scrollHeight;
+    if (Math.abs(h - lastHeight) < 40) return;
+    lastHeight = h;
+    clearTimeout(pending);
+    pending = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+  });
+  heightWatch.observe(document.body);
 
   return () => {
+    heightWatch.disconnect();
+    clearTimeout(pending);
     gsap.ticker.remove(raf);
     lenis.destroy();
     activeLenis = null;

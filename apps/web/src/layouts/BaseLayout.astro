@@ -1,5 +1,6 @@
 ---
 import BackToTop from "../components/BackToTop.astro";
+import QuickSearch from "../components/QuickSearch.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { profiles } from "../lib/site";
 import "../styles/global.css";
@@ -10,9 +11,14 @@ interface Props {
   /** Imagem de prévia (WhatsApp, LinkedIn, Google). Padrão: /og.png. */
   image?: string | undefined;
   type?: "website" | "article" | "profile";
+  /**
+   * De onde a página pode buscar dados (CSP connect-src). Padrão: só o próprio site.
+   * A área do desenvolvedor libera qualquer endereço para o cliente HTTP.
+   */
+  connect?: string;
 }
 
-const { title, description, image = "/og.png", type = "website" } = Astro.props;
+const { title, description, image = "/og.png", type = "website", connect = "'self'" } = Astro.props;
 const isDev = import.meta.env.DEV;
 // Indexação no Google só quando o proprietário liga PUBLIC_ALLOW_INDEX=true na hospedagem.
 const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX === "true";
@@ -20,6 +26,19 @@ const site = Astro.site;
 const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
 const ogImage = site ? new URL(image, site).href : image;
 const isHome = Astro.url.pathname === "/";
+// Política de conteúdo (só no site publicado: o servidor de desenvolvimento injeta scripts próprios).
+// Scripts, estilos, imagens e fontes só do próprio site. Os cabeçalhos do servidor completam
+// com frame-ancestors, object-src e base-uri (ver public/_headers).
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  `connect-src ${connect}`,
+  "worker-src 'self' blob:",
+  "form-action 'self'",
+].join("; ");
 // Dados estruturados (Google): quem é o autor do site.
 const person = {
   "@context": "https://schema.org",
@@ -51,6 +70,7 @@ const person = {
 <html lang="pt-BR" data-motion="full">
   <head>
     <meta charset="utf-8" />
+    {!isDev && <meta http-equiv="content-security-policy" content={csp} />}
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0b0c11" />
@@ -112,6 +132,7 @@ const person = {
     <main id="conteudo" class="relative" tabindex="-1">
       <slot />
     </main>
+    <QuickSearch />
     <footer class="relative border-t border-line">
       <div
         class="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-10 text-sm text-fg-subtle md:flex-row md:justify-between md:px-10"
@@ -120,13 +141,16 @@ const person = {
         <span class="flex gap-5">
           {
             profiles.map((p) => (
-              <a href={p.href} class="transition-colors hover:text-fg">
+              <a href={p.href} class="-my-2 inline-block py-2 transition-colors hover:text-fg">
                 {p.label}
               </a>
             ))
           }
         </span>
-        <span class="font-mono text-xs">Feito à mão, documentado em cada decisão.</span>
+        <span class="flex gap-5 font-mono text-xs">
+          <a href="/privacidade" class="-my-2 inline-block py-2 transition-colors hover:text-fg">Privacidade</a>
+          <span>Feito à mão, documentado em cada decisão.</span>
+        </span>
       </div>
     </footer>
     {

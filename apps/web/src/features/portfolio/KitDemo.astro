@@ -27,7 +27,8 @@ const statusLabel = {
   separando: "em preparo",
   saiu: "a caminho",
   entregue: "concluído",
-} as const;
+  ...d.statuses,
+};
 const screens = [
   { id: "dash", label: "Painel" },
   { id: "orders", label: d.labels.orders },
@@ -44,6 +45,7 @@ const maxChart = Math.max(...d.chart);
   data-kit
   data-view={view}
   data-incoming={JSON.stringify(d.incoming)}
+  data-statuses={JSON.stringify(statusLabel)}
 >
   <!-- barra da janela -->
   <div class="flex items-center gap-3 border-b border-line bg-ink-900 px-4 py-3">
@@ -187,7 +189,7 @@ const maxChart = Math.max(...d.chart);
                   <span class="mt-2 block h-1.5 overflow-hidden rounded-full bg-line">
                     <span class:list={["block h-full rounded-full", low ? "bg-fail" : "bg-ok"]} style={`width:${Math.min(100, Math.round((s.qty / Math.max(s.min * 2, 1)) * 100))}%`} />
                   </span>
-                  {low && <span class="mt-2 block font-mono text-[10px] text-fail">abaixo do mínimo ({s.min}) · alerta enviado</span>}
+                  {low && <span class="mt-2 block font-mono text-[10px] text-fail">{d.lowAlert ?? `abaixo do mínimo (${s.min}) · alerta enviado`}</span>}
                 </li>
               );
             })
@@ -336,11 +338,11 @@ const maxChart = Math.max(...d.chart);
 
   const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
   const next = { novo: "separando", separando: "saiu", saiu: "entregue", entregue: "entregue" } as const;
-  const label = { novo: "novo", separando: "em preparo", saiu: "a caminho", entregue: "concluído" } as const;
   type St = keyof typeof next;
 
   for (const root of document.querySelectorAll<HTMLElement>("[data-kit]")) {
     const incoming = JSON.parse(root.dataset.incoming ?? "[]") as { who: string; items: string; total: number }[];
+    const label = JSON.parse(root.dataset.statuses ?? "{}") as Record<St, string>;
     const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-kit-tab]")];
     const ordersTab = tabs.find((t) => t.dataset.kitTab === "orders");
     const badge = root.querySelector<HTMLElement>("[data-kit-badge]");
@@ -469,7 +471,9 @@ const maxChart = Math.max(...d.chart);
             : "kit-order is-new rounded-xl border border-line bg-ink-950 p-3";
       li.dataset.start = String(Date.now());
       li.dataset.status = "novo";
-      li.innerHTML = `<span class="font-mono text-[11px] text-fg-subtle">agora</span><span class="min-w-0 flex-1"><span class="block truncate text-sm font-medium"></span><span class="block truncate text-xs text-fg-muted"></span></span>${o.total > 0 ? `<span class="font-mono text-sm">${brl(o.total)}</span>` : ""}<span class="kit-status rounded-full px-2.5 py-0.5 font-mono text-[10px]">novo</span>`;
+      li.innerHTML = `<span class="font-mono text-[11px] text-fg-subtle">agora</span><span class="min-w-0 flex-1"><span class="block truncate text-sm font-medium"></span><span class="block truncate text-xs text-fg-muted"></span></span>${o.total > 0 ? `<span class="font-mono text-sm">${brl(o.total)}</span>` : ""}<span class="kit-status rounded-full px-2.5 py-0.5 font-mono text-[10px]"></span>`;
+      const tagNew = li.querySelector(".kit-status");
+      if (tagNew) tagNew.textContent = label.novo;
       const spans = li.querySelectorAll(".min-w-0 > span");
       if (spans[0]) spans[0].textContent = o.who;
       if (spans[1]) spans[1].textContent = o.items;

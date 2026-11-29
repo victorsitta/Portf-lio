@@ -7,15 +7,17 @@ import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { profiles } from "../../../lib/site";
 import { blogPhotos } from "../blogPhotos";
+import Recommendations from "../Recommendations.astro";
 import Portrait from "./Portrait.astro";
 
 interface Props {
-  certifications: number;
+  total: number;
+  sentence: string;
   recognitions: CollectionEntry<"recognitions">[];
-  courses: number;
+  recommendations: CollectionEntry<"recommendations">[];
 }
 
-const { certifications, courses, recognitions } = Astro.props;
+const { total, sentence, recognitions, recommendations } = Astro.props;
 const kindIcon = { premio: "🏆", convite: "🎤", mentoria: "🧭", reconhecimento: "✦" } as const;
 
 const reasons = [
@@ -34,9 +36,9 @@ const reasons = [
     cta: "Ver a stack",
   },
   {
-    n: `${certifications + courses}`,
+    n: `${total}`,
     title: "Aprendo rápido e provo",
-    body: `${certifications} certificações e badges, entre elas AWS Cloud Practitioner, e ${courses} cursos concluídos.`,
+    body: `${sentence}, cada um com link para verificar.`,
     href: "/certificacoes",
     cta: "Ver certificados",
   },
@@ -174,6 +176,14 @@ const faq = [
           <a href="/blog/01-transforme-se-premios" class="mt-6 inline-flex items-center gap-2 font-mono text-xs text-fg-muted transition-colors hover:text-fg">
             A história por trás dos prêmios <span aria-hidden="true">→</span>
           </a>
+        </div>
+      )
+    }
+
+    {
+      recommendations.length > 0 && (
+        <div class="mt-16">
+          <Recommendations items={recommendations} limit={3} />
         </div>
       )
     }

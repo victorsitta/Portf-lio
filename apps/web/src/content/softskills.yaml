@@ -32,7 +32,7 @@
 - id: aprendizado
   order: 6
   name: Aprendizado contínuo
-  proof: Certificações AWS, badges do Google Cloud e dezenas de cursos concluídos.
+  proof: AWS Cloud Practitioner, AWS re/Start, badges do Google Cloud e dezenas de cursos concluídos.
   href: /certificacoes
   status: draft
 - id: resiliencia

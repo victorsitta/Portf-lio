@@ -57,6 +57,8 @@
   art: delivery
   sectors: [Indústria e distribuição]
   labels: { orders: Coletas, stock: Frota, deliveries: Rotas, chat: Rastreio }
+  statuses: { novo: solicitada, separando: coletada, saiu: em rota, entregue: entregue }
+  lowAlert: frota abaixo do mínimo · alerta enviado
   pains:
     - Coletas combinadas por telefone e anotadas em planilha.
     - Cliente liga o dia todo perguntando onde está a carga.
@@ -107,6 +109,7 @@
   art: service-order
   sectors: [Serviços e agenda]
   labels: { orders: Ordens de serviço, stock: Peças, deliveries: Agenda, chat: WhatsApp }
+  statuses: { novo: aberta, separando: em serviço, saiu: em teste, entregue: pronta }
   pains:
     - Orçamento por telefone, sem registro do que foi aprovado.
     - Peça que falta só é descoberta com o carro aberto.
@@ -167,6 +170,8 @@
   art: calendar
   sectors: [Serviços e agenda]
   labels: { orders: Alunos, stock: Aulas, deliveries: Agenda, chat: WhatsApp }
+  statuses: { novo: novo aluno, separando: em avaliação, saiu: treinando, entregue: ativo }
+  lowAlert: turma cheia · lista de espera avisada
   pains:
     - Mensalidade cobrada no boca a boca e anotada no caderno.
     - Aula lotada ou vazia sem ninguém saber antes.
@@ -209,6 +214,7 @@
   art: rating
   sectors: [Serviços e agenda, Comércio e varejo]
   labels: { orders: Agendamentos, stock: Produtos, deliveries: Leva e traz, chat: WhatsApp }
+  statuses: { novo: agendado, separando: no banho, saiu: leva e traz, entregue: pronto }
   pains:
     - Agenda de banho no papel e horário duplicado.
     - Tutor esquece a vacina e o pet atrasa.
@@ -312,6 +318,8 @@
   art: store
   sectors: [Comércio e varejo]
   labels: { orders: Vendas, stock: Grade, deliveries: Envios, chat: Instagram }
+  statuses: { novo: nova, separando: separando, saiu: enviada, entregue: entregue }
+  lowAlert: grade abaixo do mínimo · reposição sugerida
   pains:
     - Não sabe se tem o M da blusa sem ir até o estoque.
     - Vendas do Instagram anotadas no celular de cada vendedora.
@@ -360,6 +368,8 @@
   art: admin
   sectors: [Serviços e agenda]
   labels: { orders: Consultas, stock: Salas, deliveries: Agenda, chat: WhatsApp }
+  statuses: { novo: agendada, separando: confirmada, saiu: em atendimento, entregue: concluída }
+  lowAlert: agenda cheia · lista de espera avisada
   pains:
     - Paciente falta e o horário fica vazio.
     - Recepção passa a manhã confirmando consulta por telefone.

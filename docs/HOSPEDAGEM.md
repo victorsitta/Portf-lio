@@ -36,6 +36,21 @@ com o tempo, é revisar cada texto e trocar `status: draft` por `status: publish
 ## Conferido aqui (2026-11-29)
 `npx wrangler deploy --dry-run` leu os 284 arquivos de `apps/web/dist` sem erro (ensaio, sem publicar).
 
+## Testador de webhook (Worker + Durable Object) — 2026-11-29
+O `wrangler.jsonc` agora tem `main: apps/edge/src/index.ts`. Só `/api/*` e `/h/*` passam pelo Worker
+(`run_worker_first`); o resto continua saindo direto dos arquivos.
+- Cada endereço de teste é um Durable Object com SQLite (disponível no **plano gratuito**), apagado em 24 h por alarme.
+- Limites: 50 requisições guardadas, 60 por minuto, corpo até 64 KB guardado (1 MB recebido), IP e cookies descartados.
+- No plano gratuito, se o limite diário for atingido, as chamadas falham; não há cobrança.
+- O primeiro deploy com o Durable Object roda a migração `v1` sozinho (`new_sqlite_classes`).
+- Testar local: `pnpm build` e depois `pnpm dev:edge` (http://127.0.0.1:8787). O site em `pnpm dev` (4321) usa esse
+  Worker local para o webhook.
+- O wrangler está fixado em `4.163.0` na raiz (`npx wrangler deploy` usa essa versão).
+
+## Endereço
+Site: https://portif-lio.joaositta28.workers.dev (padrão no `astro.config.mjs`; `SITE_URL` só para domínio próprio).
+Falta no painel: `PUBLIC_ALLOW_INDEX=true` (sem ela o site sai com `noindex`).
+
 ## O que NÃO vai para o GitHub
 - `docs/referencia/` (contrato e materiais com dados pessoais): fica só nesta máquina (`.gitignore`).
 - `node_modules/`, `dist/`, `.astro/`, `.env`.

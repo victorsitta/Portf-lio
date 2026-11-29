@@ -42,7 +42,7 @@ const flowOf = (id: string) => flows.find((f) => f.id === id);
                   {k.data.name}
                 </h2>
                 <p class="mt-1 font-mono text-[10px] text-fg-subtle">
-                  {flowOf(k.id)?.data.journey.length ?? 0} etapas · {flowOf(k.id)?.data.automations.length ?? 0} automações
+                  {flowOf(k.id)?.data.journey.length ?? 0} etapas · {flowOf(k.id)?.data.automations.length ?? 0} regras automáticas
                 </p>
                 <p class="mt-2 flex-1 text-sm text-fg-muted">{k.data.tagline}</p>
                 <span class="mt-4 inline-flex items-center gap-2 text-sm transition-colors group-hover:text-accent-soft">
@@ -62,12 +62,16 @@ const flowOf = (id: string) => flows.find((f) => f.id === id);
             <h2 id="demo-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
               Veja um <span class="accent-serif">ao vivo.</span>
             </h2>
-            <p class="font-mono text-xs text-fg-subtle">{first.data.name} · pedidos chegam sozinhos · clique nas telas</p>
+            <p class="font-mono text-xs text-fg-subtle">{first.data.name} · {first.data.labels.orders.toLowerCase()} chegam sozinhos · clique nas telas</p>
           </div>
           <div class="mt-8">
             <KitDemo kit={first} flow={flowOf(first.id)} />
           </div>
           <p class="mt-4 font-mono text-[10px] text-fg-subtle">Demonstração com dados fictícios. Cada sistema é construído sob medida para o seu negócio.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="/?produto=Um%20sistema%20para%20o%20meu%20neg%C3%B3cio#contato" class="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">Quero um sistema assim →</a>
+            <span class="font-mono text-xs text-fg-subtle">Valor fechado por escrito antes de começar.</span>
+          </div>
         </section>
       )
     }

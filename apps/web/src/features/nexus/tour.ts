@@ -114,14 +114,14 @@ export const tourSteps: readonly TourStep[] = [
   },
   {
     target: "formacao",
-    title: "Do avião ao algoritmo, na formação.",
+    title: "Do vaso ao algoritmo, na formação.",
     text: "Técnico em aviônica, mecatrônica e Análise e Desenvolvimento de Sistemas. A credencial AWS em destaque e os números por instituição.",
     tip: '"Ver todos" leva aos certificados, com link para verificar ou PDF.',
   },
   {
     target: "competencias",
     title: "Stack e soft skills.",
-    text: "Mais de cem tecnologias usadas em projetos reais e as soft skills, cada uma com a prova de onde aparece.",
+    text: "Mais de cem tecnologias e conceitos, as soft skills e o mapa de onde usei cada uma, no trabalho ou em projeto.",
     tip: "Passe o mouse nos logos para ver o nome.",
   },
   {

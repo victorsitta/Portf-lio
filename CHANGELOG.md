@@ -4,6 +4,39 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não publicado]
 
+### Adicionado — 2026-11-29 (décima primeira rodada)
+- 16 recomendações do LinkedIn (professores, mentor e colegas) redesenhadas, sem nomes de terceiros.
+- Selo do AWS re/Start Graduate.
+
+### Corrigido — 2026-11-29 (décima primeira rodada)
+- Esfera presa por cima da Origem depois de recálculos de rolagem; balões soltos quando a esfera some.
+- "Do vaso ao algoritmo" em todo lugar (saiu "Do avião ao algoritmo").
+
+### Adicionado — 2026-11-29 (décima rodada: revisão crítica)
+- `/laboratorio`: limitador de requisições, circuit breaker, cache LRU, hashing consistente, RAG com TF-IDF e system design de encurtador.
+- Hero com cargo e botões por visão; "Quero isso" leva o produto para a mensagem do WhatsApp.
+- `/resumo` com projetos no ar e caminho de contato; GitHub Actions (CI).
+- Selo "construindo agora" no catálogo; nomes de status próprios de cada ramo em `/negocios`.
+
+### Corrigido — 2026-11-29 (décima rodada)
+- Exemplo de arquitetura (idempotência, assinatura do webhook, Pix assíncrono, centavos, outbox).
+- Contagens de credenciais, tecnologias e ferramentas que não batiam; grafias e datas.
+- Cron (7 = domingo; dia do mês OU da semana), NF-e (CNPJ com 000), PIX dinâmico.
+- Worker: teto real de 1 MB, corte UTF-8 seguro, limite de criação de endereços.
+- Celular: alvos de toque, esfera atrás do texto, filtros de certificados.
+
+### Adicionado — 2026-11-29 (nona rodada)
+- Cliente HTTP estilo Postman e testador de webhook ao vivo (`/ferramentas#api`), com Worker próprio (`apps/edge`).
+- Boleto (linha digitável ↔ código de barras, bancário e arrecadação) e chave de NF-e (44 posições, CNPJ alfanumérico).
+- Busca rápida (Ctrl+K ou "/") em todas as páginas.
+- Página `/privacidade`; cabeçalhos de segurança e política de conteúdo (CSP).
+- "Como eu construo": conceito e "por que importa" em cada passo; glossário de conceitos com filtro.
+
+### Corrigido — 2026-11-29 (nona rodada)
+- "Como eu construo": o pedido voltava para o Domínio no passo de testes; agora só desce, e os adaptadores viram "falsos".
+- Contraste (WCAG AA) nos filtros de `/certificacoes` e nos passos da arquitetura com movimento reduzido.
+- Prévia no WhatsApp/LinkedIn e sitemap usavam endereço vazio sem `SITE_URL`.
+
 ### Adicionado — 2026-11-29 (oitava rodada)
 - Retrato, logos das empresas e capa do livro da Alura.
 - Contato: WhatsApp com mensagem pronta por visão, e-mail e LinkedIn (sem o número e o e-mail inteiros no HTML).

@@ -21,7 +21,7 @@ const f = flow.data;
     <h2 id="jornada-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
       Do primeiro contato <span class="accent-serif" style="color: var(--kit)">ao pós-venda.</span>
     </h2>
-    <p class="font-mono text-xs text-fg-subtle">{f.journey.length} etapas · {f.journey.filter((j) => j.auto).length} com automação</p>
+    <p class="font-mono text-xs text-fg-subtle">{f.journey.length} etapas · em {f.journey.filter((j) => j.auto).length} delas o sistema faz sozinho</p>
   </div>
 
   <ol class="relative mt-12 space-y-6 pl-12 md:pl-0">
@@ -64,7 +64,7 @@ const f = flow.data;
     <h2 id="auto-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
       Automações <span class="accent-serif" style="color: var(--kit)">ligadas.</span>
     </h2>
-    <p class="font-mono text-xs text-fg-subtle">{f.automations.length} regras que rodam sem ninguém lembrar</p>
+    <p class="font-mono text-xs text-fg-subtle">{f.automations.length} regras automáticas: rodam sem ninguém lembrar</p>
   </div>
   <ul class="mt-10 grid gap-3 md:grid-cols-2">
     {

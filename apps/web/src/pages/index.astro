@@ -24,19 +24,31 @@ import TechIcon from "../features/portfolio/TechIcon.astro";
 import { readableHex, techIcon } from "../features/portfolio/tech-icons";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { visibleCollection } from "../lib/content";
+import { credentialStats } from "../lib/credentials";
 
-const [steps, experiences, education, repos, solutions, skills, career, recognitions, softskills] =
-  await Promise.all([
-    visibleCollection("timeline"),
-    visibleCollection("experiences"),
-    visibleCollection("education"),
-    visibleCollection("repos"),
-    visibleCollection("solutions"),
-    visibleCollection("skills"),
-    visibleCollection("career"),
-    visibleCollection("recognitions"),
-    visibleCollection("softskills"),
-  ]);
+const [
+  steps,
+  experiences,
+  education,
+  repos,
+  solutions,
+  skills,
+  career,
+  recognitions,
+  softskills,
+  recommendations,
+] = await Promise.all([
+  visibleCollection("timeline"),
+  visibleCollection("experiences"),
+  visibleCollection("education"),
+  visibleCollection("repos"),
+  visibleCollection("solutions"),
+  visibleCollection("skills"),
+  visibleCollection("career"),
+  visibleCollection("recognitions"),
+  visibleCollection("softskills"),
+  visibleCollection("recommendations"),
+]);
 
 // Projetos com página própria (para os links de "onde usei cada tecnologia").
 const withPage = new Set((await getCollection("showcases")).map((x) => x.id));
@@ -77,11 +89,8 @@ const stageAll = [
 
 // Números reais, derivados do conteúdo (nada digitado à mão).
 const firstYear = steps.find((s) => s.data.year)?.data.year ?? 2018;
-const earned = education.filter(
-  (e) =>
-    (e.data.kind === "certificacao" || e.data.kind === "badge") && e.data.state === "conquistada",
-).length;
-const courses = education.filter((e) => e.data.kind === "curso").length;
+const cred = credentialStats(education);
+const earned = cred.certifications + cred.badges;
 const stats = [
   { value: new Date().getFullYear() - firstYear, label: `anos empreendendo, desde ${firstYear}` },
   { value: experiences.filter((e) => e.data.current).length, label: "empresas onde atuo hoje" },
@@ -96,11 +105,11 @@ const facts = [
     label: "Hoje",
     value: current.map((e) => `${e.data.role.split("·")[0]?.trim()} na ${e.data.org}`).join(" · "),
   },
-  { label: "Stack principal", value: "Node.js, TypeScript, Python, React, AWS e Docker" },
+  { label: "Stack principal", value: "Node.js, TypeScript, Python, React e AWS" },
   { label: "Formação", value: "ADS (UNINTER) + técnicos em Aviônicos (IFSP) e Mecatrônica (ETEC)" },
   {
     label: "Credenciais",
-    value: `AWS Cloud Practitioner, ${earned - 1} badges e ${courses} cursos`,
+    value: cred.sentence,
   },
 ];
 ---
@@ -139,7 +148,7 @@ const facts = [
   <Origin />
   <Marquee />
   {career.length > 0 && <Snapshot career={career} facts={facts} />}
-  <ForRecruiters certifications={earned} courses={courses} recognitions={recognitions} />
+  <ForRecruiters total={cred.total} sentence={cred.sentence} recognitions={recognitions} recommendations={recommendations} />
   {steps.length > 0 && <Journey steps={steps} />}
   {experiences.length > 0 && <Engineering experiences={experiences} />}
   {repos.length > 0 && <OpenSource repos={repos} />}
@@ -167,6 +176,12 @@ const facts = [
   #topo {
     order: -100;
   }
+  /* Celular: a esfera fica atrás do texto do topo; mais suave para não atrapalhar a leitura. */
+  @media (max-width: 767px) {
+    canvas[data-stage] {
+      filter: opacity(0.45);
+    }
+  }
   /* Dev: ferramentas primeiro, depois projetos, bastidores, laboratório e stack. */
   html[data-lens="d"] #bancada { order: -90; }
   html[data-lens="d"] #codigo { order: -80; }
@@ -177,6 +192,15 @@ const facts = [
   html[data-lens="d"] #onde-usei { order: -45; }
   html[data-lens="d"] #ia-aws { order: -55; }
   html[data-lens="d"] #engenharia { order: -40; }
+  /* Recrutador: resumo, por que eu, experiência e projetos; a história do vaso vem depois. */
+  html[data-lens="r"] #resumo { order: -90; }
+  html[data-lens="r"] #recrutador { order: -85; }
+  html[data-lens="r"] #engenharia { order: -80; }
+  html[data-lens="r"] #codigo { order: -75; }
+  html[data-lens="r"] #onde-usei { order: -70; }
+  html[data-lens="r"] #formacao { order: -65; }
+  html[data-lens="r"] #trajetoria { order: -60; }
+  html[data-lens="r"] #origem { order: -55; }
   /* Empresa: produtos primeiro, como trabalhamos e cases. */
   html[data-lens="e"] #empresas { order: -90; }
   html[data-lens="e"] #como-trabalhamos { order: -80; }

@@ -15,7 +15,7 @@ const { eyebrow, back = { href: "/", label: "Início" } } = Astro.props;
   >
   </div>
   <div class="mx-auto max-w-7xl px-6 pb-14 pt-32 md:px-10 md:pb-20 md:pt-40">
-    <a href={back.href} class="font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← {back.label}</a>
+    <a href={back.href} class="-my-2 inline-block py-2 font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← {back.label}</a>
     <p class="eyebrow mt-10"><span data-scramble>{eyebrow}</span></p>
     <h1 class="display mt-5 text-[clamp(3rem,11vw,8.5rem)]" data-split>
       <slot name="title" />

@@ -120,8 +120,13 @@ const others = profiles.filter((p) => p.label !== "LinkedIn");
     d: { msg: "Oi, João! Vi o seu portfólio e quero trocar uma ideia sobre um projeto.", lead: "Para trocar ideia sobre código, arquitetura ou um projeto." },
   } as const;
 
+  // Veio de um produto ("Quero isso")? A mensagem já diz qual.
+  const produto = new URLSearchParams(location.search).get("produto")?.slice(0, 80);
   const render = () => {
-    const t = texts[currentLens()];
+    const base = texts[currentLens()];
+    const t = produto
+      ? { ...base, msg: `Oi, João! Vi no seu portfólio: ${produto}. Quero conversar sobre isso para o meu negócio.` }
+      : base;
     if (wa) {
       const n = [wa.dataset.p1, wa.dataset.p2, wa.dataset.p3, wa.dataset.p4].join("");
       wa.href = `https://wa.me/${n}?text=${encodeURIComponent(t.msg)}`;

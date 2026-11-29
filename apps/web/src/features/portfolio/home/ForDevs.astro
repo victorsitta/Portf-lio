@@ -7,7 +7,11 @@ const layers = [
   { t: "Contrato", d: "Esquemas Zod validam tudo no build", tech: ["Zod", "TypeScript"] },
   { t: "Páginas", d: "Astro gera HTML estático, sem servidor", tech: ["Astro", "Tailwind CSS"] },
   { t: "Imersão", d: "GSAP e three.js só carregam quando precisam", tech: ["GSAP", "three.js"] },
-  { t: "Qualidade", d: "Biome, astro check e Vitest a cada mudança", tech: ["Biome", "Vitest"] },
+  {
+    t: "Qualidade",
+    d: "Biome, astro check e Vitest a cada push (GitHub Actions)",
+    tech: ["Biome", "Vitest"],
+  },
 ];
 
 const decisions = [
@@ -30,10 +34,10 @@ const decisions = [
 ];
 
 const numbers = [
-  { v: "0", l: "servidores" },
+  { v: "1", l: "Worker na borda (só o webhook)" },
   { v: "100%", l: "TypeScript strict" },
-  { v: "70+", l: "testes automatizados" },
-  { v: "7", l: "ferramentas no navegador" },
+  { v: "110+", l: "testes automatizados" },
+  { v: "21", l: "ferramentas e 6 demos de engenharia" },
 ];
 ---
 

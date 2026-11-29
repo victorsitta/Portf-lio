@@ -9,7 +9,7 @@ interface Props {
 const { solution } = Astro.props;
 const d = solution.data;
 /** "Já construí" só quando há prova real (case, produto ou projeto). */
-const built = Boolean(d.proofHref);
+const built = Boolean(d.proofHref) && !d.inProgress;
 ---
 
 <a
@@ -22,10 +22,14 @@ const built = Boolean(d.proofHref);
     <span
       class:list={[
         "absolute left-3 top-3 rounded-full px-2.5 py-1 font-mono text-[10px] backdrop-blur-md",
-        built ? "bg-ok/15 text-ok" : "border border-line-strong bg-ink-950/70 text-fg-muted",
+        built
+          ? "bg-ok/15 text-ok"
+          : d.inProgress
+            ? "bg-accent-soft/15 text-accent-soft"
+            : "border border-line-strong bg-ink-950/70 text-fg-muted",
       ]}
     >
-      {built ? "● já fiz algo assim" : "○ feito sob medida"}
+      {built ? "● já fiz algo assim" : d.inProgress ? "◐ construindo agora" : "○ feito sob medida"}
     </span>
   </div>
   <p class="mt-5 font-mono text-[11px] text-accent-soft">{d.category} · {d.sectors[0]}{d.sectors.length > 1 && ` +${d.sectors.length - 1}`}</p>

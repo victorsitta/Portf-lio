@@ -26,7 +26,7 @@ const options = [
   <div class="mx-auto flex min-h-svh max-w-7xl flex-col px-6 pb-8 pt-24 md:px-10 md:pt-28">
     <div class="grid flex-1 items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
       <div class="relative z-10 order-2 lg:order-1">
-        <p class="eyebrow" data-hero-fade data-scramble>João Victor Sitta · full stack · São Carlos, SP</p>
+        <p class="eyebrow" data-hero-fade data-scramble>João Victor Sitta · Dev Full Stack Jr na Entende.ai · São Carlos, SP</p>
 
         <h1
           id="hero-title"
@@ -44,8 +44,20 @@ const options = [
         </h1>
 
         <p class="mt-6 max-w-md text-base leading-relaxed text-fg-muted md:text-lg" data-hero-fade>
-          CRMs, integrações, automações e agentes de IA. Do primeiro rascunho até rodar em produção.
+          <span data-lens-only="not-e">CRMs, integrações, automações e agentes de IA. Do primeiro rascunho até rodar em produção.</span>
+          <span data-lens-only="e">Sistemas, atendimento no WhatsApp e automações que organizam o seu negócio, com valor fechado antes de começar.</span>
         </p>
+        <!-- O próximo passo de cada visão, logo no topo -->
+        <div class="mt-6 flex flex-wrap gap-2" data-hero-fade>
+          <a data-lens-only="r" href="/resumo" class="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">Ver currículo</a>
+          <a data-lens-only="r" href="#contato" class="rounded-full border border-line-strong px-5 py-2.5 text-sm text-fg transition-colors hover:border-accent-soft">Falar comigo</a>
+          <a data-lens-only="e" href="#contato" class="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">Falar no WhatsApp</a>
+          <a data-lens-only="e" href="/solucoes" class="rounded-full border border-line-strong px-5 py-2.5 text-sm text-fg transition-colors hover:border-accent-soft">Ver soluções</a>
+          <a data-lens-only="d" href="/ferramentas" class="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">Abrir as ferramentas</a>
+          <a data-lens-only="d" href="/laboratorio" class="rounded-full border border-line-strong px-5 py-2.5 text-sm text-fg transition-colors hover:border-accent-soft">Laboratório</a>
+          <a data-lens-only="all" href="/projetos" class="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">Ver projetos</a>
+          <a data-lens-only="all" href="#contato" class="rounded-full border border-line-strong px-5 py-2.5 text-sm text-fg transition-colors hover:border-accent-soft">Falar comigo</a>
+        </div>
 
         <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3" role="group" aria-labelledby="lens-question" data-hero-door>
           <p id="lens-question" class="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-subtle">
@@ -104,7 +116,7 @@ const options = [
         href="#origem"
         class="hidden items-center gap-3 font-mono text-[11px] tracking-widest text-fg-subtle transition-colors hover:text-fg md:flex"
       >
-        ROLE
+        ROLE PARA VER
         <span class="relative block h-8 w-px overflow-hidden bg-line">
           <span class="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_1.8s_ease-in-out_infinite] bg-accent-soft"></span>
         </span>
@@ -119,7 +131,7 @@ const options = [
   const feedback = document.querySelector<HTMLElement>("[data-lens-feedback]");
   const messages = {
     all: "",
-    r: "Primeiro: experiência, trajetória e formação. Role ↓",
+    r: "Primeiro: resumo, experiência e projetos. Role ↓",
     e: "Primeiro: o que posso construir para sua empresa. Role ↓",
     d: "Primeiro: código, ferramentas e laboratório. Role ↓",
   } as const;

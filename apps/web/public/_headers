@@ -1,0 +1,14 @@
+# Cabeçalhos de segurança (Cloudflare Workers Static Assets).
+# A política de scripts e conexões fica numa meta tag em cada página (BaseLayout.astro).
+/*
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+
+# Arquivos com hash no nome nunca mudam: cache longo.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

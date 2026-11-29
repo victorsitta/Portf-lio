@@ -1,3 +1,8 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+# Scripts de instalação permitidos (binários do esbuild e do runtime local da Cloudflare).
+allowBuilds:
+  esbuild: true
+  workerd: true

@@ -246,7 +246,11 @@ export function explainCron(expr: string, from: Date = new Date(), count = 5): C
   const hours = expand(ho, 0, 23);
   const days = expand(dm, 1, 31);
   const months = expand(mo, 1, 12);
-  const weekdays = expand(dw.replace("7", "0"), 0, 6);
+  // 0 e 7 são domingo: aceita os dois e normaliza para 0.
+  const weekdays = expand(dw, 0, 7)
+    ?.map((d) => d % 7)
+    .filter((d, i, a) => a.indexOf(d) === i)
+    .sort((a, b) => a - b);
   if (!minutes || !hours || !days || !months || !weekdays)
     return { ok: false, message: "Algum campo está fora do intervalo." };
 
@@ -259,8 +263,15 @@ export function explainCron(expr: string, from: Date = new Date(), count = 5): C
   else if (hours.length === 1 && minutes.length === 1)
     when = `às ${pad(hours[0] ?? 0)}:${pad(minutes[0] ?? 0)}`;
   else when = `nos minutos ${minutes.map(pad).join(", ")} das horas ${hours.join(", ")}`;
-  const dayText =
-    dw !== "*"
+  // Regra do cron: se dia do mês E dia da semana estão restritos, vale um OU outro.
+  const both = dm !== "*" && dw !== "*";
+  const weekText =
+    weekdays.length === 5 && weekdays.join() === "1,2,3,4,5"
+      ? "de segunda a sexta"
+      : `às ${weekdays.map((d) => DIAS[d]).join(", ")}`;
+  const dayText = both
+    ? `no dia ${days.join(", ")} do mês ou ${weekText}`
+    : dw !== "*"
       ? weekdays.length === 5 && weekdays.join() === "1,2,3,4,5"
         ? "de segunda a sexta"
         : `às ${weekdays.map((d) => DIAS[d]).join(", ")}`
@@ -278,8 +289,7 @@ export function explainCron(expr: string, from: Date = new Date(), count = 5): C
     const okWeek = dw === "*" || weekdays.includes(t.getDay());
     if (
       months.includes(t.getMonth() + 1) &&
-      okDay &&
-      okWeek &&
+      (both ? okDay || okWeek : okDay && okWeek) &&
       hours.includes(t.getHours()) &&
       minutes.includes(t.getMinutes())
     ) {

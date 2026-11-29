@@ -77,11 +77,33 @@ export function decodePix(input: string): PixResult {
   try {
     const fields: { label: string; value: string }[] = [];
     for (const f of parseTlv(text)) {
-      if (f.id === "26") {
+      if (f.id === "01") {
+        // 11 = pode pagar várias vezes (estático); 12 = uma vez só (geralmente dinâmico).
+        fields.push({
+          label: "Uso",
+          value:
+            f.value === "12"
+              ? "Pagamento único (12)"
+              : f.value === "11"
+                ? "Reutilizável (11)"
+                : f.value,
+        });
+      } else if (f.id === "26") {
         for (const s of parseTlv(f.value)) {
+          if (s.id === "00") fields.push({ label: "Arranjo", value: s.value });
           if (s.id === "01") fields.push({ label: "Chave PIX", value: s.value });
           if (s.id === "02") fields.push({ label: "Descrição", value: s.value });
+          // Pix dinâmico (cobrança): o valor e os dados ficam numa URL do banco (payload JWS).
+          if (s.id === "25")
+            fields.push({ label: "URL da cobrança (Pix dinâmico)", value: s.value });
         }
+        const sub = parseTlv(f.value);
+        fields.push({
+          label: "Tipo",
+          value: sub.some((x) => x.id === "25")
+            ? "Dinâmico (cobrança com URL)"
+            : "Estático (chave)",
+        });
       } else if (f.id === "62") {
         const tx = parseTlv(f.value).find((s) => s.id === "05");
         if (tx) fields.push({ label: "Identificador (txid)", value: tx.value });

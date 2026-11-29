@@ -1,0 +1,163 @@
+---
+/**
+ * Busca rápida (Ctrl+K, ⌘K ou "/"): páginas, seções, ferramentas, projetos, produtos e blog.
+ * O índice (/busca.json) só é baixado na primeira vez que a busca abre.
+ */
+---
+
+<dialog
+  class="quick-search m-0 mx-auto mt-[12vh] w-[min(40rem,calc(100vw-2rem))] max-w-none rounded-[1.5rem] border border-line-strong bg-ink-900 p-0 text-fg shadow-2xl backdrop:bg-ink-950/70 backdrop:backdrop-blur-sm"
+  aria-label="Buscar no site"
+  data-qs
+>
+  <form method="dialog" class="flex items-center gap-3 border-b border-line px-5 py-4" data-qs-form>
+    <span aria-hidden="true" class="text-fg-subtle">⌕</span>
+    <input
+      type="search"
+      class="min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-fg-subtle"
+      placeholder="Buscar: webhook, CRM, AWS, prêmios…"
+      aria-label="Buscar"
+      aria-controls="qs-list"
+      aria-autocomplete="list"
+      autocomplete="off"
+      spellcheck="false"
+      data-qs-input
+    />
+    <kbd class="rounded-md border border-line px-1.5 py-0.5 font-mono text-[10px] text-fg-subtle">Esc</kbd>
+  </form>
+  <ul id="qs-list" role="listbox" class="max-h-[60vh] overflow-y-auto p-2" data-qs-list></ul>
+  <p class="border-t border-line px-5 py-2.5 font-mono text-[10px] text-fg-subtle">↑ ↓ para escolher · Enter para abrir</p>
+</dialog>
+
+<style>
+  .quick-search[open] {
+    animation: qs-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes qs-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+    }
+  }
+  :global(html[data-motion="reduced"]) .quick-search[open] {
+    animation: none;
+  }
+</style>
+
+<script>
+  import { search, type SearchItem } from "../features/search/search";
+
+  const dialog = document.querySelector<HTMLDialogElement>("[data-qs]");
+  const input = dialog?.querySelector<HTMLInputElement>("[data-qs-input]");
+  const list = dialog?.querySelector<HTMLUListElement>("[data-qs-list]");
+
+  if (dialog && input && list) {
+    let items: SearchItem[] = [];
+    let results: SearchItem[] = [];
+    let active = 0;
+
+    const render = () => {
+      results = search(items, input.value);
+      active = Math.min(active, Math.max(0, results.length - 1));
+      list.replaceChildren();
+      if (!results.length) {
+        const li = document.createElement("li");
+        li.className = "px-4 py-6 text-center text-sm text-fg-muted";
+        li.textContent = items.length ? "Nada encontrado. Tente outra palavra." : "Carregando…";
+        list.append(li);
+        input.removeAttribute("aria-activedescendant");
+        return;
+      }
+      let group = "";
+      results.forEach((r, i) => {
+        if (r.g !== group) {
+          group = r.g;
+          const h = document.createElement("li");
+          h.setAttribute("role", "presentation");
+          h.className = "px-3 pb-1 pt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle";
+          h.textContent = group;
+          list.append(h);
+        }
+        const li = document.createElement("li");
+        li.id = `qs-${i}`;
+        li.setAttribute("role", "option");
+        li.setAttribute("aria-selected", String(i === active));
+        const a = document.createElement("a");
+        a.href = r.h;
+        a.tabIndex = -1;
+        a.className = `block rounded-xl px-3 py-2.5 transition-colors ${i === active ? "bg-ink-800" : "hover:bg-ink-850"}`;
+        const t = Object.assign(document.createElement("span"), { textContent: r.t });
+        t.className = "block text-sm font-medium";
+        const d = Object.assign(document.createElement("span"), { textContent: r.d });
+        d.className = "block truncate text-xs text-fg-muted";
+        a.append(t, d);
+        a.addEventListener("mouseenter", () => {
+          active = i;
+          paint();
+        });
+        a.addEventListener("click", () => dialog.close());
+        li.append(a);
+        list.append(li);
+      });
+      paint();
+    };
+
+    const paint = () => {
+      list.querySelectorAll<HTMLElement>("[role=option]").forEach((li, i) => {
+        li.setAttribute("aria-selected", String(i === active));
+        li.firstElementChild?.classList.toggle("bg-ink-800", i === active);
+      });
+      input.setAttribute("aria-activedescendant", `qs-${active}`);
+      document.getElementById(`qs-${active}`)?.scrollIntoView({ block: "nearest" });
+    };
+
+    const open = async () => {
+      if (dialog.open) return;
+      dialog.showModal();
+      input.select();
+      render();
+      if (!items.length) {
+        try {
+          items = (await (await fetch("/busca.json")).json()) as SearchItem[];
+        } catch {
+          items = [];
+        }
+        render();
+      }
+    };
+
+    input.addEventListener("input", () => {
+      active = 0;
+      render();
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (!results.length) return;
+        active = (active + (e.key === "ArrowDown" ? 1 : -1) + results.length) % results.length;
+        paint();
+      }
+    });
+    dialog.querySelector("[data-qs-form]")?.addEventListener("submit", (e) => {
+      const r = results[active];
+      if (!r) {
+        e.preventDefault();
+        return;
+      }
+      window.location.href = r.h;
+    });
+    // Clicar fora fecha.
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const typing = e.target instanceof HTMLElement && e.target.closest("input, textarea, select, [contenteditable]");
+      if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing)) {
+        e.preventDefault();
+        open();
+      }
+    });
+    for (const b of document.querySelectorAll("[data-search-open]")) b.addEventListener("click", open);
+  }
+</script>

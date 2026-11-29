@@ -1,0 +1,65 @@
+---
+import PageHero from "../components/PageHero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const items = [
+  {
+    t: "Sem cookies, sem rastreio",
+    d: "Este site não usa cookies, ferramentas de análise de visitas, pixels nem anúncios.",
+  },
+  {
+    t: "Duas preferências no seu navegador",
+    d: "A visão escolhida (Tudo, Recrutador, Empresa ou Dev) e se as animações ficam ligadas. Ficam só no seu navegador (localStorage) e você apaga limpando os dados do site.",
+  },
+  {
+    t: "Ferramentas rodam no seu navegador",
+    d: "JSON, JWT, PIX, CPF, CNPJ, boleto e as demais processam tudo aí, sem enviar nada. O cliente HTTP manda a requisição direto do seu navegador para o endereço que você digitar: ela não passa por mim.",
+  },
+  {
+    t: "Testador de webhook guarda por 24 horas",
+    d: "O que chegar no endereço de teste (método, cabeçalhos e corpo) fica no servidor por até 24 horas e depois é apagado. Quem tem o link consegue ver. Não envie dados reais, senhas ou chaves.",
+  },
+  {
+    t: "Hospedagem na Cloudflare",
+    d: "A Cloudflare entrega o site e pode registrar dados técnicos (como endereço IP e navegador) para segurança e funcionamento, conforme a política dela.",
+  },
+  {
+    t: "Contato fica nos serviços de vocês",
+    d: "WhatsApp, e-mail e LinkedIn abrem os próprios serviços. Uso a mensagem só para responder.",
+  },
+];
+---
+
+<BaseLayout title="Privacidade · João Victor Sitta" description="O que este site guarda (quase nada) e por quanto tempo.">
+  <div class="relative z-10">
+    <PageHero eyebrow="Privacidade">
+      <Fragment slot="title">O que este site <span class="accent-serif">guarda.</span></Fragment>
+      Quase nada. Aqui está tudo, sem letra miúda.
+    </PageHero>
+
+    <ol class="mx-auto grid max-w-7xl gap-4 px-6 pb-16 md:grid-cols-2 md:px-10">
+      {
+        items.map((i, n) => (
+          <li class="rounded-[1.75rem] border border-line bg-ink-900 p-7" data-reveal>
+            <span class="font-mono text-xs text-accent-soft">{String(n + 1).padStart(2, "0")}</span>
+            <h2 class="mt-3 text-xl font-medium">{i.t}</h2>
+            <p class="mt-2 text-fg-muted">{i.d}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mx-auto max-w-7xl px-6 pb-28 text-fg-muted md:px-10">
+      <p>
+        Pela LGPD, você pode pedir para saber, corrigir ou apagar qualquer dado seu. Fale comigo pela
+        <a href="/#contato" class="text-fg underline decoration-accent-soft underline-offset-4">seção Contato</a>.
+      </p>
+      <p class="mt-2 font-mono text-xs text-fg-subtle">Atualizado em 29/11/2026.</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { startMotion } from "../features/immersive/home-motion";
+  startMotion("page");
+</script>

@@ -27,4 +27,3 @@ status: draft
 
 Se a resposta depende de cálculo ou de dados que mudam a cada segundo, chame uma ferramenta (uma API, uma consulta ao banco) em vez de buscar texto.
 
-> Rascunho baseado nos meus projetos de agentes. Ainda vou revisar antes de publicar.

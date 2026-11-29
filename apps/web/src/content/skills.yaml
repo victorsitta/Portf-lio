@@ -117,7 +117,7 @@
 - id: automacao
   order: 10
   group: Automação e atendimento
-  items: [n8n, Typebot, ManyChat, Unichat, Clint, WhatsApp]
+  items: [n8n, Typebot, ManyChat, Unnichat, Clint, WhatsApp]
   status: draft
 - id: hardware
   order: 11

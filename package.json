@@ -11,9 +11,11 @@
     "build": "pnpm -r build",
     "check": "biome check . && pnpm -r check",
     "test": "pnpm -r test",
-    "format": "biome check --write ."
+    "format": "biome check --write .",
+    "dev:edge": "wrangler dev"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9"
+    "@biomejs/biome": "2.6.9",
+    "wrangler": "4.163.0"
   }
 }

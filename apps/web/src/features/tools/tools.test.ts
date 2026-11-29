@@ -78,4 +78,25 @@ describe("pix", () => {
     const broken = decodePix(`${code.slice(0, -1)}${code.endsWith("0") ? "1" : "0"}`);
     expect(broken.ok && broken.crcOk).toBe(false);
   });
+
+  it("reconhece Pix dinâmico (URL da cobrança no subcampo 25)", () => {
+    const tlv = (id: string, v: string) => `${id}${String(v.length).padStart(2, "0")}${v}`;
+    const body =
+      tlv("00", "01") +
+      tlv("01", "12") +
+      tlv("26", tlv("00", "br.gov.bcb.pix") + tlv("25", "pix.exemplo.com/qr/v2/cobv/9f2c")) +
+      tlv("52", "0000") +
+      tlv("53", "986") +
+      tlv("58", "BR") +
+      tlv("59", "LOJA EXEMPLO") +
+      tlv("60", "SAO CARLOS") +
+      tlv("62", tlv("05", "***")) +
+      "6304";
+    const r = decodePix(body + crc16(body));
+    expect(r.ok && r.crcOk).toBe(true);
+    const get = (l: string) => (r.ok ? r.fields.find((f) => f.label === l)?.value : undefined);
+    expect(get("Tipo")).toMatch(/Dinâmico/);
+    expect(get("URL da cobrança (Pix dinâmico)")).toBe("pix.exemplo.com/qr/v2/cobv/9f2c");
+    expect(get("Uso")).toMatch(/único/);
+  });
 });

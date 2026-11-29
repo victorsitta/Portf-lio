@@ -9,61 +9,188 @@ const layers = [
   { id: "caso", name: "Caso de uso", hint: "fazerPedido" },
   { id: "dominio", name: "Domínio", hint: "regras puras" },
   { id: "portas", name: "Portas", hint: "interfaces" },
-  { id: "saida", name: "Adaptadores", hint: "Pix · banco · WhatsApp" },
+  {
+    id: "saida",
+    name: "Adaptadores",
+    hint: "Pix · banco · WhatsApp",
+    fake: "Pix falso · memória · silencioso",
+  },
 ];
 
 const steps = [
   {
     layer: "entrada",
     kicker: "01 · A mensagem chega",
-    title: "A rota só traduz e repassa.",
-    text: "O webhook recebe a mensagem do WhatsApp, transforma em dados do sistema e chama o caso de uso. Nenhuma regra de negócio mora aqui.",
-    code: `app.post("/webhook/whatsapp", async (req) => {\n  const pedido = lerMensagem(req.body);\n  return fazerPedido(deps)(pedido);\n});`,
+    title: "A rota confere, traduz e repassa.",
+    concept:
+      "Entrada (controller, rota, webhook): a porta da frente. Confere quem mandou, transforma o formato de fora no formato do sistema e chama o caso de uso.",
+    why: "Se a regra mora na rota, trocar WhatsApp por site ou app obriga a reescrever tudo. E sem conferir a assinatura, qualquer um pode fingir ser o WhatsApp.",
+    text: "O webhook valida a assinatura (X-Hub-Signature-256) e usa o id da mensagem como chave de idempotência: se o WhatsApp reenviar, o pedido não duplica. Responde rápido; nenhuma regra de negócio mora aqui.",
+    code: `app.post("/webhook/whatsapp", async (req) => {\n  if (!assinaturaValida(req)) return resposta(401);\n  const msg = lerMensagem(req.body);\n  await fazerPedido(deps)(msg.pedido, { chave: msg.id });\n  return resposta(200);\n});`,
   },
   {
     layer: "caso",
     kicker: "02 · O caso de uso orquestra",
     title: "Uma ação do sistema, um lugar.",
-    text: "fazerPedido conduz o passo a passo: valida, calcula, cobra, salva e avisa. Recebe as dependências de fora, então dá para testar sem banco nem internet.",
-    code: `export const fazerPedido = (deps: Deps) => async (dados: NovoPedido) => {\n  const pedido = criarPedido(dados);          // domínio\n  const recibo = await deps.pagamento.cobrar(pedido.total);\n  await deps.pedidos.salvar({ ...pedido, recibo });\n  await deps.avisos.confirmar(pedido);\n  return pedido;\n};`,
+    concept:
+      "Caso de uso: uma ação que o usuário faz (fazer pedido, cancelar, pagar). Conduz o passo a passo, mas não guarda regra nem sabe de banco.",
+    why: "Fica fácil achar onde cada coisa acontece, e cada ação pode ser testada sozinha.",
+    text: "fazerPedido salva o pedido como aguardando pagamento e só depois cria a cobrança Pix. O pagamento é confirmado mais tarde, pelo webhook do banco. Recebe as dependências de fora (injeção de dependência).",
+    code: `export const fazerPedido = (deps: Deps) => async (dados: NovoPedido, { chave }: Opcoes) => {\n  const existente = await deps.pedidos.porChave(chave);\n  if (existente) return existente;              // reenvio: mesmo pedido\n  const pedido = criarPedido(dados);            // domínio\n  await deps.pedidos.salvar({ ...pedido, chave, status: "aguardando_pagamento" });\n  const cobranca = await deps.pagamento.criarCobranca(pedido.total, { chave });\n  await deps.avisos.enviarPix(pedido, cobranca.copiaECola);\n  return pedido;\n};`,
   },
   {
     layer: "dominio",
     kicker: "03 · As regras ficam puras",
     title: "Clean code onde mais importa.",
-    text: "O total, o desconto e as validações são funções puras, com nomes que explicam. Compare com a versão de antes.",
+    concept:
+      "Domínio: as regras do negócio (preço, desconto, estoque), escritas como funções puras: mesma entrada, mesma saída, sem efeitos colaterais.",
+    why: "É a parte mais valiosa e a que mais muda a pedido do cliente. Pura, ela é simples de ler e de testar.",
+    text: "Nomes que explicam e dinheiro sempre em centavos inteiros (em ponto flutuante, 0,1 + 0,2 não dá 0,3). Compare com a versão de antes.",
     before: `function calc(p, t) {\n  if (t == 1) return p * 0.9;\n  return p;\n}`,
-    code: `const DESCONTO = { fidelidade: 0.1 } as const;\n\nexport function totalDoPedido(itens: Item[], cliente: Cliente) {\n  const bruto = soma(itens.map((i) => i.preco * i.qtd));\n  const desconto = cliente.fiel ? DESCONTO.fidelidade : 0;\n  return arredondar(bruto * (1 - desconto));\n}`,
+    code: `const DESCONTO_FIDELIDADE = 0.1;\n\nexport function totalDoPedido(itens: Item[], cliente: Cliente): Centavos {\n  const bruto = soma(itens.map((i) => i.precoCentavos * i.qtd));\n  const desconto = cliente.fiel ? Math.round(bruto * DESCONTO_FIDELIDADE) : 0;\n  return bruto - desconto;\n}`,
   },
   {
     layer: "portas",
     kicker: "04 · O que o sistema precisa",
     title: "Interfaces, não fornecedores.",
-    text: 'O caso de uso pede "um pagamento" e "um lugar para salvar". Não sabe se é Pix, cartão, Supabase ou Postgres. Trocar o fornecedor não mexe nas regras.',
-    code: `export interface Pagamento {\n  cobrar(valor: Dinheiro): Promise<Recibo>;\n}\nexport interface Pedidos {\n  salvar(pedido: Pedido): Promise<void>;\n}`,
+    concept:
+      "Porta: um contrato (interface) que diz o que o sistema precisa, como criar uma cobrança ou salvar, sem dizer quem faz.",
+    why: "É o D do SOLID (inversão de dependência): o centro não depende de Pix, Postgres ou WhatsApp. Trocar fornecedor não mexe nas regras.",
+    text: "O caso de uso pede uma cobrança e um lugar para salvar. Não sabe se é Pix, cartão, Supabase ou Postgres.",
+    code: `export interface Pagamento {\n  criarCobranca(valor: Centavos, opts: { chave: string }): Promise<Cobranca>;\n}\nexport interface Pedidos {\n  porChave(chave: string): Promise<Pedido | null>;\n  salvar(pedido: Pedido): Promise<void>;\n}`,
   },
   {
     layer: "saida",
     kicker: "05 · O mundo de verdade",
     title: "Adaptadores conversam com o lado de fora.",
-    text: "Pix, banco de dados e WhatsApp implementam as portas. Nos testes, entram versões falsas; em produção, as reais. O resto do código nem percebe.",
-    code: `class PagamentoPix implements Pagamento {\n  async cobrar(valor: Dinheiro) {\n    const cobranca = await this.api.criar({ valor });\n    return { id: cobranca.txid, pago: false };\n  }\n}`,
+    concept:
+      "Adaptador: a implementação real de uma porta. Fala com a API do Pix, com o banco, com o WhatsApp.",
+    why: "Todo detalhe de fornecedor fica isolado num arquivo só. Se a API mudar, você mexe em um lugar.",
+    text: "O Pix é assíncrono: criar a cobrança não é receber. A mesma chave vira o txid, então repetir a chamada não gera outra cobrança.",
+    code: `class PagamentoPix implements Pagamento {\n  async criarCobranca(valor: Centavos, { chave }: { chave: string }) {\n    const c = await this.api.cob({ valor: emReais(valor), txid: chave });\n    return { txid: c.txid, copiaECola: c.pixCopiaECola }; // pago só quando o banco avisar\n  }\n}`,
   },
   {
-    layer: "dominio",
+    layer: "teste",
     kicker: "06 · Teste em milissegundos",
     title: "Trocar o real pelo falso.",
-    text: "Como tudo entra por portas, o teste do pedido roda sem internet, sem banco e sem cobrar ninguém. É assim que este site tem testes rodando a cada mudança.",
-    code: `it("dá 10% para cliente fiel", async () => {\n  const deps = { pagamento: pixFalso(), pedidos: memoria(), avisos: silencioso() };\n  const pedido = await fazerPedido(deps)({ itens, cliente: { fiel: true } });\n  expect(pedido.total).toBe(90);\n});`,
+    concept:
+      "Dublê de teste (fake, stub, mock): um adaptador de mentira que segue a mesma porta. No desenho, os adaptadores viraram falsos.",
+    why: "O teste roda sem internet, sem banco e sem cobrar ninguém, em milissegundos, a cada mudança (CI).",
+    text: "O desconto é testado direto no domínio (unitário, sem nada falso). Aqui, o caso de uso é testado com dublês: o WhatsApp reenvia a mensagem e mesmo assim só existe uma cobrança.",
+    code: `it("não cobra duas vezes quando o WhatsApp reenvia", async () => {\n  const deps = { pagamento: pixFalso(), pedidos: memoria(), avisos: silencioso() };\n  const a = await fazerPedido(deps)(dados, { chave: "wamid.1" });\n  const b = await fazerPedido(deps)(dados, { chave: "wamid.1" });\n  expect(b.id).toBe(a.id);\n  expect(deps.pagamento.cobrancas).toHaveLength(1);\n});`,
   },
   {
     layer: "escala",
     kicker: "07 · Quando cresce",
     title: "O mesmo desenho aguenta mais.",
-    text: "Com mais pedidos, o aviso vai para uma fila e workers processam em paralelo; o app ganha cópias atrás de um balanceador. As regras do domínio não mudam uma linha.",
-    code: `// antes: await deps.avisos.confirmar(pedido)\nawait deps.fila.publicar("pedido.confirmado", pedido);\n// um worker escuta a fila e envia o WhatsApp`,
+    concept:
+      "Escala horizontal: várias cópias do app atrás de um balanceador, e o trabalho lento vai para uma fila. Para não perder nenhum evento, ele é gravado junto com o pedido (padrão outbox) e publicado depois.",
+    why: "Picos de pedidos não derrubam o sistema, nenhum aviso se perde se a fila cair, e as regras do domínio não mudam uma linha.",
+    text: "Pedido e evento entram na mesma transação; um worker lê a outbox, publica na fila e marca como enviado.",
+    code: `await db.transacao(async (tx) => {\n  await tx.pedidos.salvar(pedido);\n  await tx.outbox.adicionar("pedido.criado", pedido);\n});\n// worker: lê a outbox → publica na fila → marca como enviado`,
   },
 ];
+
+/** Glossário: conceitos que todo dev usa no dia a dia, em linguagem simples. */
+const glossary = [
+  {
+    tag: "Design",
+    name: "SOLID",
+    what: "Cinco regras para código que aguenta mudança: uma responsabilidade por parte, aberto para estender, trocas seguras, interfaces pequenas e depender de contratos.",
+    ex: "As portas deste exemplo são o D: o caso de uso depende de Pagamento, não do Pix.",
+  },
+  {
+    tag: "Design",
+    name: "Injeção de dependência",
+    what: "Passar para uma função aquilo de que ela precisa, em vez de ela criar sozinha.",
+    ex: "fazerPedido(deps): em produção, Pix real; no teste, Pix falso.",
+  },
+  {
+    tag: "Design",
+    name: "DRY, KISS e YAGNI",
+    what: "Não repetir regra, manter simples e não construir o que ninguém pediu ainda.",
+    ex: "Um só totalDoPedido usado no site, no app e no WhatsApp.",
+  },
+  {
+    tag: "Design",
+    name: "Função pura",
+    what: "Mesma entrada, mesma saída, sem mexer em nada fora dela.",
+    ex: "totalDoPedido não lê banco nem relógio: dá para testar com uma linha.",
+  },
+  {
+    tag: "Testes",
+    name: "Pirâmide de testes",
+    what: "Muitos testes unitários rápidos, alguns de integração e poucos de ponta a ponta.",
+    ex: "Desconto: unitário, no domínio. Caso de uso com dublês e webhook com banco: integração. Compra no navegador: ponta a ponta.",
+  },
+  {
+    tag: "Testes",
+    name: "CI (integração contínua)",
+    what: "A cada mudança, um robô roda lint, tipos, testes e build antes de entrar.",
+    ex: "Se o teste do desconto quebrar, a mudança não sobe.",
+  },
+  {
+    tag: "Confiabilidade",
+    name: "Idempotência",
+    what: "Repetir a mesma operação não muda o resultado.",
+    ex: "O WhatsApp reenviou a mensagem? Mesma chave, mesmo pedido, sem cobrar duas vezes.",
+  },
+  {
+    tag: "Confiabilidade",
+    name: "Retry com backoff",
+    what: "Tentar de novo depois de uma falha, esperando cada vez mais, com um pouco de sorteio (jitter) e um teto.",
+    ex: "API do Pix fora? Tenta em cerca de 1 s, 2 s, 4 s, sempre com a mesma chave de idempotência, para não cobrar duas vezes.",
+  },
+  {
+    tag: "Confiabilidade",
+    name: "Padrão outbox",
+    what: "Gravar o evento na mesma transação do dado e publicar depois, para nunca salvar um sem o outro.",
+    ex: "O pedido e o evento pedido.criado entram juntos no banco; um worker publica na fila.",
+  },
+  {
+    tag: "Escala",
+    name: "Fila e workers",
+    what: "O trabalho lento vai para uma fila e processos separados fazem em paralelo.",
+    ex: "Confirmar o pedido na hora; mandar o WhatsApp logo depois.",
+  },
+  {
+    tag: "Escala",
+    name: "Cache",
+    what: "Guardar uma resposta pronta para não calcular ou buscar de novo.",
+    ex: "O cardápio muda uma vez por dia: não precisa ir ao banco a cada cliente.",
+  },
+  {
+    tag: "Escala",
+    name: "Observabilidade",
+    what: "Logs, métricas e rastreamento para saber o que acontece em produção.",
+    ex: "Quantos pedidos por minuto, quanto tempo cada um leva e onde falhou.",
+  },
+  {
+    tag: "Segurança",
+    name: "Validar a entrada",
+    what: "Nunca confiar no que chega de fora: conferir formato, tamanho e tipo.",
+    ex: "O webhook rejeita mensagem sem telefone ou com valor negativo.",
+  },
+  {
+    tag: "Segurança",
+    name: "Segredos fora do código",
+    what: "Chaves e senhas ficam em variáveis de ambiente ou cofres, nunca no repositório.",
+    ex: "A chave do Pix vem do ambiente; o código só sabe o nome dela.",
+  },
+  {
+    tag: "Segurança",
+    name: "Assinatura de webhook",
+    what: "Conferir com HMAC que a mensagem veio mesmo de quem diz ter mandado.",
+    ex: "O webhook só aceita o WhatsApp com X-Hub-Signature-256 válida.",
+  },
+  {
+    tag: "Segurança",
+    name: "Menor privilégio",
+    what: "Cada parte só acessa o que precisa.",
+    ex: "O worker do WhatsApp lê pedidos, mas não pode apagar clientes.",
+  },
+];
+const glossaryTags = [...new Set(glossary.map((g) => g.tag))];
 
 const principles = [
   "Testes automatizados",
@@ -84,7 +211,7 @@ const principles = [
       Um pedido atravessa o sistema. <span class="accent-serif">Acompanhe.</span>
     </h2>
     <p class="mt-6 max-w-2xl text-lg text-fg-muted" data-reveal>
-      Arquitetura limpa, camadas e clean code, contados por um exemplo só: um cliente pede pelo WhatsApp. Role e veja cada parte.
+      Arquitetura limpa, camadas e clean code, contados por um exemplo só: um cliente pede pelo WhatsApp. Role e veja cada parte, com o conceito e o código.
     </p>
   </div>
 
@@ -102,14 +229,14 @@ const principles = [
                   <span class="dot relative z-10 h-3 w-3 shrink-0 rounded-full border border-line-strong bg-ink-950" />
                   <span>
                     <span class="block font-medium">{l.name}</span>
-                    <span class="block font-mono text-[11px] text-fg-subtle">{l.hint}</span>
+                    <span class="block font-mono text-[11px] text-fg-subtle" data-hint={l.hint} data-fake={l.fake}>{l.hint}</span>
                   </span>
                 </li>
               ))
             }
           </ol>
           <!-- Escala: aparece no último passo -->
-          <div class="scale mt-5 grid grid-cols-3 gap-2 font-mono text-[11px]" aria-hidden="true">
+          <div class="scale mt-5 grid grid-cols-3 gap-2 font-mono text-[11px]" aria-hidden="true" data-scale-box>
             <span class="rounded-xl border border-line-strong px-2 py-2 text-center">App ×3</span>
             <span class="rounded-xl border border-accent-soft/60 bg-accent-soft/10 px-2 py-2 text-center text-accent-soft">Fila</span>
             <span class="rounded-xl border border-line-strong px-2 py-2 text-center">Workers</span>
@@ -127,11 +254,16 @@ const principles = [
           <li class="step rounded-[1.75rem] border border-line bg-ink-950/60 p-6 transition-[border-color,opacity] duration-500 md:p-8" data-step={i} data-step-layer={s.layer}>
             <p class="font-mono text-xs text-accent-soft">{s.kicker}</p>
             <h3 class="mt-3 text-[clamp(1.5rem,3vw,2.1rem)] font-medium leading-tight tracking-[-0.02em]">{s.title}</h3>
-            <p class="mt-3 text-fg-muted">{s.text}</p>
+            <div class="mt-4 rounded-xl border border-accent-soft/30 bg-accent-soft/5 p-4">
+              <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-soft">Conceito</p>
+              <p class="mt-1.5 text-fg">{s.concept}</p>
+              <p class="mt-2 text-sm text-fg-muted"><span class="text-fg">Por que importa:</span> {s.why}</p>
+            </div>
+            <p class="mt-4 text-fg-muted">{s.text}</p>
             {s.before && (
               <figure class="mt-5 rounded-xl border border-fail/30 bg-fail/5 p-4">
                 <figcaption class="font-mono text-[10px] text-fail">✗ antes</figcaption>
-                <pre class="mt-2 overflow-x-auto font-mono text-[12.5px] leading-relaxed text-fg-subtle line-through decoration-fail/40"><code>{s.before}</code></pre>
+                <pre class="mt-2 overflow-x-auto font-mono text-[12.5px] leading-relaxed text-fg-muted line-through decoration-fail/50"><code>{s.before}</code></pre>
               </figure>
             )}
             <figure class="mt-4 rounded-xl border border-ok/25 bg-ink-950 p-4">
@@ -142,6 +274,34 @@ const principles = [
         ))
       }
     </ol>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-6 pb-16 md:px-10" data-glossary>
+    <h3 class="display text-[clamp(1.75rem,4vw,2.75rem)]" data-split>Conceitos que <span class="accent-serif">uso todo dia.</span></h3>
+    <p class="mt-3 max-w-2xl text-fg-muted">Os nomes que aparecem em toda conversa técnica, explicados em uma frase e com um exemplo deste mesmo pedido.</p>
+    <div class="mt-6 flex flex-wrap gap-1.5" role="group" aria-label="Filtrar conceitos">
+      <button type="button" class="gl-chip" aria-pressed="true" data-gl-tag="*">Todos</button>
+      {glossaryTags.map((t) => <button type="button" class="gl-chip" aria-pressed="false" data-gl-tag={t}>{t}</button>)}
+    </div>
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        glossary.map((g) => (
+          <li data-gl-item={g.tag}>
+            <details class="gl-card group h-full rounded-[1.5rem] border border-line bg-ink-950/60 p-5 transition-colors hover:border-line-strong open:border-accent-soft/50">
+              <summary class="flex cursor-pointer list-none items-start justify-between gap-3">
+                <span>
+                  <span class="block font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">{g.tag}</span>
+                  <span class="mt-1 block text-lg font-medium">{g.name}</span>
+                  <span class="mt-2 block text-sm text-fg-muted">{g.what}</span>
+                </span>
+                <span class="mt-1 shrink-0 font-mono text-[10px] text-accent-soft"><span class="group-open:hidden">exemplo +</span><span class="hidden group-open:inline">fechar −</span></span>
+              </summary>
+              <p class="mt-3 rounded-xl bg-ink-900 px-3 py-2 text-sm text-fg"><span class="font-mono text-[10px] text-accent-soft">no pedido · </span>{g.ex}</p>
+            </details>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 
   <div class="mx-auto max-w-7xl px-6 pb-28 md:px-10 md:pb-36">
@@ -199,8 +359,42 @@ const principles = [
       opacity: 1;
     }
   }
+  .layer.is-fake {
+    border-style: dashed;
+    border-color: var(--color-ok);
+    background: color-mix(in oklab, var(--color-ok) 10%, transparent);
+  }
+  .layer.is-fake [data-fake] {
+    color: var(--color-ok);
+  }
+  .gl-chip {
+    border-radius: 9999px;
+    border: 1px solid var(--color-line-strong);
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    color: var(--color-fg-muted);
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .gl-chip[aria-pressed="true"] {
+    border-color: var(--color-accent-soft);
+    background: var(--color-accent-soft);
+    color: var(--color-ink-950);
+  }
+  .gl-card[open] p {
+    animation: gl-in 0.35s ease-out;
+  }
+  @keyframes gl-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
   :global(html[data-motion="reduced"]) .packet {
     transition: none;
+  }
+  :global(html[data-motion="reduced"]) .step,
+  :global(html[data-motion="reduced"]) .scale {
+    opacity: 1;
   }
 </style>
 
@@ -210,28 +404,35 @@ const principles = [
   const packet = root?.querySelector<HTMLElement>("[data-packet]");
   const layers = [...(root?.querySelectorAll<HTMLElement>("[data-layer]") ?? [])];
   const steps = [...(root?.querySelectorAll<HTMLElement>("[data-step]") ?? [])];
-  const order = layers.map((l) => l.dataset.layer);
 
+  const scaleBox = root?.querySelector<HTMLElement>("[data-scale-box]");
+
+  // O pedido só desce: entrada, caso de uso, domínio, portas, adaptadores.
+  // "teste" fica nos adaptadores (trocados por falsos) e "escala" desce até a fila.
   const activate = (step: HTMLElement) => {
     const id = step.dataset.stepLayer ?? "";
     for (const s of steps) s.classList.toggle("is-on", s === step);
     const scale = id === "escala";
+    const fake = id === "teste";
     flow?.classList.toggle("is-scale", scale);
-    const target = scale ? layers[layers.length - 1] : layers.find((l) => l.dataset.layer === id);
+    const target = scale || fake ? layers[layers.length - 1] : layers.find((l) => l.dataset.layer === id);
     const idx = target ? layers.indexOf(target) : 0;
     layers.forEach((l, k) => {
-      l.classList.toggle("is-on", l === target);
-      l.classList.toggle("is-past", k < idx);
+      l.classList.toggle("is-on", l === target && !scale);
+      l.classList.toggle("is-past", k < idx || (scale && l === target));
+      l.classList.toggle("is-fake", fake && l === target);
+      const hint = l.querySelector<HTMLElement>("[data-fake]");
+      if (hint) hint.textContent = fake ? (hint.dataset.fake ?? "") : (hint.dataset.hint ?? "");
     });
-    // O pedido (ponto brilhante) desliza até a camada ativa.
-    if (packet && target && flow) {
+    // O ponto brilhante desliza até a camada ativa (ou até a fila, na escala).
+    const dest = scale && scaleBox ? scaleBox : target;
+    if (packet && dest && flow) {
       // No celular o desenho fica escondido (sem offsetParent): não há o que mover.
-      const parent = target.offsetParent as HTMLElement | null;
-      if (!parent) return;
-      const y = target.offsetTop + target.offsetHeight / 2 + parent.offsetTop - 8;
-      packet.style.transform = `translateY(${y}px)`;
+      if (!dest.offsetParent) return;
+      const f = flow.getBoundingClientRect();
+      const d = dest.getBoundingClientRect();
+      packet.style.transform = `translateY(${d.top - f.top + d.height / 2 - 8}px)`;
     }
-    void order;
   };
 
   const io = new IntersectionObserver(
@@ -242,5 +443,15 @@ const principles = [
     { rootMargin: "-40% 0px -40% 0px", threshold: [0, 0.25, 0.5] },
   );
   for (const s of steps) io.observe(s);
+
+  // Glossário: filtro por tema.
+  const chips = [...(root?.querySelectorAll<HTMLButtonElement>("[data-gl-tag]") ?? [])];
+  for (const c of chips) {
+    c.addEventListener("click", () => {
+      const tag = c.dataset.glTag ?? "*";
+      for (const o of chips) o.setAttribute("aria-pressed", String(o === c));
+      for (const li of root?.querySelectorAll<HTMLElement>("[data-gl-item]") ?? []) li.hidden = tag !== "*" && li.dataset.glItem !== tag;
+    });
+  }
   if (steps[0]) activate(steps[0]);
 </script>

@@ -1,0 +1,686 @@
+---
+/**
+ * Cliente HTTP (estilo Postman) + testador de webhook, lado a lado e conectados:
+ * crie um endereço de teste, mande uma requisição daqui e veja chegar ali, na hora.
+ * O cliente roda no navegador; o webhook usa o Worker do site (apps/edge), que apaga tudo em 24 h.
+ */
+import { EXAMPLES, METHODS } from "../tools/http-client";
+
+const field =
+  "w-full rounded-xl border border-line bg-ink-950/60 px-3 py-2 font-mono text-sm text-fg outline-none transition-colors focus:border-accent-soft";
+const tab =
+  "api-tab rounded-full px-3 py-1.5 font-mono text-xs text-fg-muted transition-colors hover:text-fg";
+const btn =
+  "rounded-full border border-line-strong px-3.5 py-1.5 font-mono text-xs text-fg-muted transition-colors hover:border-accent-soft hover:text-fg";
+---
+
+<section id="api" class="mx-auto max-w-7xl px-6 pb-28 md:px-10" aria-labelledby="api-title" data-api-lab>
+  <p class="eyebrow">Cliente HTTP + webhook</p>
+  <h2 id="api-title" class="display mt-4 text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+    Mande daqui, <span class="accent-serif">receba ali.</span>
+  </h2>
+  <p class="mt-3 max-w-2xl text-fg-muted">
+    Um cliente de API no navegador e um endereço de webhook que fica esperando alguém mandar. Teste a integração
+    inteira sem instalar nada.
+  </p>
+
+  <ol class="mt-8 grid gap-2 font-mono text-xs text-fg-muted sm:grid-cols-3">
+    <li class="rounded-2xl border border-line bg-ink-900 px-4 py-3"><span class="text-accent-soft">1</span> Crie um endereço de webhook</li>
+    <li class="rounded-2xl border border-line bg-ink-900 px-4 py-3"><span class="text-accent-soft">2</span> Cole no seu sistema, ou mande pelo cliente</li>
+    <li class="rounded-2xl border border-line bg-ink-900 px-4 py-3"><span class="text-accent-soft">3</span> Veja cada requisição chegar, ao vivo</li>
+  </ol>
+
+  <div class="relative mt-6 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
+    <!-- pacote que atravessa do cliente para o webhook -->
+    <span aria-hidden="true" class="api-packet pointer-events-none absolute z-20 hidden h-3 w-3 rounded-full bg-accent-soft shadow-[0_0_18px_var(--color-accent-soft)]" data-packet></span>
+
+    <!-- CLIENTE -->
+    <div class="min-w-0 rounded-[1.75rem] border border-line bg-ink-900 p-4 md:p-6" data-client>
+      <div class="flex items-center justify-between gap-3">
+        <h3 class="text-lg font-medium">Cliente HTTP</h3>
+        <span class="hidden font-mono text-[11px] text-fg-subtle sm:inline">sai direto do seu navegador</span>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-1.5" aria-label="Exemplos">
+        {EXAMPLES.map((e, i) => (
+          <button type="button" class={btn} data-example={i}>{e.label}</button>
+        ))}
+        <button type="button" class:list={[btn, "hidden border-accent-soft/60 text-accent-soft"]} data-use-hook>→ meu webhook</button>
+      </div>
+
+      <form class="mt-4 flex flex-col gap-2 sm:flex-row" data-send-form>
+        <label class="sr-only" for="api-method">Método</label>
+        <select id="api-method" class:list={[field, "sm:w-32"]} data-method>
+          {METHODS.map((m) => <option value={m}>{m}</option>)}
+        </select>
+        <label class="sr-only" for="api-url">Endereço</label>
+        <input id="api-url" class={field} placeholder="https://api.exemplo.com/recurso" autocomplete="off" spellcheck="false" data-url />
+        <button type="submit" class="rounded-full bg-fg px-5 py-2 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft" data-send>
+          Enviar
+        </button>
+      </form>
+      <p class="mt-2 hidden text-sm text-fail" role="alert" data-url-error></p>
+
+      <div class="mt-4 flex flex-wrap gap-1" role="tablist" aria-label="Partes da requisição">
+        <button type="button" role="tab" class={tab} aria-selected="true" data-tab="params">Parâmetros</button>
+        <button type="button" role="tab" class={tab} aria-selected="false" data-tab="headers">Cabeçalhos</button>
+        <button type="button" role="tab" class={tab} aria-selected="false" data-tab="body">Corpo</button>
+        <button type="button" role="tab" class={tab} aria-selected="false" data-tab="auth">Autenticação</button>
+      </div>
+
+      <div class="mt-3" data-panel="params"><div data-pairs="params"></div></div>
+      <div class="mt-3 hidden" data-panel="headers"><div data-pairs="headers"></div></div>
+      <div class="mt-3 hidden" data-panel="body">
+        <div class="flex flex-wrap gap-3 font-mono text-xs text-fg-muted" role="radiogroup" aria-label="Tipo do corpo">
+          {[["none", "nenhum"], ["json", "JSON"], ["text", "texto"], ["form", "formulário"]].map(([v, l]) => (
+            <label class="flex items-center gap-1.5"><input type="radio" name="api-body" value={v} checked={v === "none"} data-body-kind /> {l}</label>
+          ))}
+        </div>
+        <textarea rows="6" class:list={[field, "mt-2 resize-y"]} placeholder='{"chave": "valor"}' spellcheck="false" aria-label="Corpo da requisição" data-body></textarea>
+        <p class="mt-1 hidden font-mono text-xs text-fail" data-body-error></p>
+        <p class="mt-1 font-mono text-[11px] text-fg-subtle">Formulário: uma linha por campo, no formato chave=valor. GET e HEAD não levam corpo.</p>
+      </div>
+      <div class="mt-3 hidden space-y-2" data-panel="auth">
+        <select class={field} aria-label="Tipo de autenticação" data-auth-kind>
+          <option value="none">Sem autenticação</option>
+          <option value="bearer">Bearer token</option>
+          <option value="basic">Usuário e senha (Basic)</option>
+        </select>
+        <input class:list={[field, "hidden"]} placeholder="token" autocomplete="off" aria-label="Token" data-auth-token />
+        <div class="hidden gap-2 sm:grid-cols-2" data-auth-basic>
+          <input class={field} placeholder="usuário" autocomplete="off" aria-label="Usuário" data-auth-user />
+          <input class={field} type="password" placeholder="senha" autocomplete="off" aria-label="Senha" data-auth-pass />
+        </div>
+        <p class="font-mono text-[11px] text-fg-subtle">Use só chaves de teste. Nada é guardado.</p>
+      </div>
+
+      <!-- Resposta -->
+      <div class="mt-5 rounded-2xl border border-line bg-ink-950/60" data-response>
+        <div class="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3 font-mono text-xs">
+          <span class="api-status rounded-full px-2.5 py-1 text-fg-subtle" data-status>aguardando envio</span>
+          <span class="text-fg-subtle" data-meta></span>
+          <span class="ml-auto flex gap-1" role="tablist" aria-label="Ver resposta">
+            <button type="button" role="tab" class={tab} aria-selected="true" data-rtab="body">Corpo</button>
+            <button type="button" role="tab" class={tab} aria-selected="false" data-rtab="headers">Cabeçalhos</button>
+            <button type="button" role="tab" class={tab} aria-selected="false" data-rtab="curl">curl</button>
+            <button type="button" role="tab" class={tab} aria-selected="false" data-rtab="fetch">fetch</button>
+          </span>
+        </div>
+        <pre class="max-h-80 overflow-auto whitespace-pre-wrap break-all p-4 font-mono text-xs leading-relaxed text-fg-muted" aria-live="polite" data-out>Escolha um exemplo acima ou digite um endereço e clique em Enviar.</pre>
+        <div class="flex justify-end border-t border-line px-3 py-2">
+          <button type="button" class={btn} data-copy-out>copiar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEBHOOK -->
+    <div class="min-w-0 rounded-[1.75rem] border border-line bg-ink-900 p-4 md:p-6" data-hook>
+      <div class="flex items-center justify-between gap-3">
+        <h3 class="text-lg font-medium">Testador de webhook</h3>
+        <span class="flex items-center gap-2 font-mono text-[11px] text-fg-subtle" data-live>
+          <span class="api-dot h-2 w-2 rounded-full bg-fg-subtle"></span><span data-live-text>desligado</span>
+        </span>
+      </div>
+
+      <div class="mt-6 flex flex-col items-start gap-3" data-hook-empty>
+        <p class="text-fg-muted">
+          Gera um endereço único que aceita GET, POST, PUT, PATCH, DELETE e HEAD (o OPTIONS só responde o CORS). Cada requisição aparece aqui na hora, com cabeçalhos e corpo.
+        </p>
+        <button type="button" class="rounded-full bg-accent-soft px-5 py-2.5 text-sm font-medium text-ink-950 transition-transform hover:scale-[1.03]" data-hook-create>
+          Criar endereço de teste
+        </button>
+        <p class="font-mono text-[11px] text-fg-subtle">Vale 24 horas, guarda até 50 requisições e depois apaga tudo. Não mande dados reais.</p>
+        <p class="hidden text-sm text-fail" role="alert" data-hook-error></p>
+      </div>
+
+      <div class="mt-4 hidden" data-hook-ready>
+        <div class="flex items-center gap-2 rounded-xl border border-accent-soft/40 bg-accent-soft/5 p-2">
+          <code class="min-w-0 flex-1 truncate px-2 font-mono text-xs text-fg" data-hook-url></code>
+          <button type="button" class={btn} data-hook-copy>copiar</button>
+        </div>
+        <p class="mt-2 font-mono text-[11px] text-fg-subtle">expira em <span data-hook-left></span> · aceita rotas como <span class="text-fg-muted">/h/…/pedido/criado</span></p>
+        <div class="mt-3 flex flex-wrap gap-1.5">
+          <button type="button" class={btn} data-hook-test>mandar um teste</button>
+          <button type="button" class={btn} data-hook-to-client>usar no cliente</button>
+          <button type="button" class={btn} data-hook-clear>limpar</button>
+          <button type="button" class={btn} data-hook-new>novo endereço</button>
+        </div>
+        <details class="mt-3 rounded-xl border border-line px-3 py-2">
+          <summary class="cursor-pointer font-mono text-xs text-fg-muted">mandar do terminal (curl)</summary>
+          <pre class="mt-2 overflow-x-auto font-mono text-[11px] text-fg-muted" data-hook-curl></pre>
+        </details>
+
+        <ul class="mt-4 max-h-64 space-y-1 overflow-auto" aria-label="Requisições recebidas" data-hook-list></ul>
+        <p class="mt-4 rounded-xl border border-dashed border-line-strong px-4 py-6 text-center font-mono text-xs text-fg-subtle" data-hook-waiting>
+          <span class="api-wait">esperando alguém mandar…</span>
+        </p>
+        <div class="mt-3 hidden rounded-2xl border border-line bg-ink-950/60 p-4" data-hook-detail></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .api-tab[aria-selected="true"] {
+    background: var(--color-accent-soft);
+    color: var(--color-ink-950);
+  }
+  .api-status[data-tone="ok"] { background: color-mix(in oklab, var(--color-ok) 18%, transparent); color: var(--color-ok); }
+  .api-status[data-tone="redirect"] { background: color-mix(in oklab, var(--color-accent-soft) 18%, transparent); color: var(--color-accent-soft); }
+  .api-status[data-tone="client"],
+  .api-status[data-tone="server"],
+  .api-status[data-tone="error"] { background: color-mix(in oklab, var(--color-fail) 18%, transparent); color: var(--color-fail); }
+  .api-dot[data-on="true"] {
+    background: var(--color-ok);
+    box-shadow: 0 0 0 0 var(--color-ok);
+    animation: api-pulse 1.8s ease-out infinite;
+  }
+  @keyframes api-pulse {
+    70% { box-shadow: 0 0 0 7px transparent; }
+  }
+  .api-wait { animation: api-blink 2.4s ease-in-out infinite; }
+  @keyframes api-blink { 50% { opacity: 0.4; } }
+  :global(.api-new) { animation: api-in 0.9s ease-out; }
+  @keyframes api-in {
+    from { background: color-mix(in oklab, var(--color-accent-soft) 25%, transparent); transform: translateY(-4px); }
+  }
+  :global(html[data-motion="reduced"]) .api-dot,
+  :global(html[data-motion="reduced"]) .api-wait,
+  :global(html[data-motion="reduced"] .api-new) { animation: none; }
+</style>
+
+<script>
+  import {
+    EXAMPLES,
+    emptyRequest,
+    finalBody,
+    finalHeaders,
+    formatBytes,
+    type HttpRequest,
+    type Method,
+    buildUrl,
+    checkUrl,
+    jsonBodyError,
+    paramsFromUrl,
+    prettyBody,
+    statusText,
+    statusTone,
+    timeLeft,
+    toCurl,
+    toFetch,
+  } from "../tools/http-client";
+
+  type HookEvent = {
+    seq: number;
+    at: number;
+    method: string;
+    path: string;
+    query: [string, string][];
+    headers: [string, string][];
+    body: string;
+    size: number;
+    truncated: boolean;
+    binary: boolean;
+  };
+
+  const root = document.querySelector<HTMLElement>("[data-api-lab]");
+  if (root) {
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s) as T;
+    const reduced = () => document.documentElement.dataset.motion === "reduced";
+    // No servidor de desenvolvimento do Astro (porta 4321) a API roda à parte, no wrangler dev.
+    const API = location.port === "4321" ? "http://127.0.0.1:8787" : location.origin;
+
+    // ---------- Estado da requisição ----------
+    const state: HttpRequest = emptyRequest();
+    const methodEl = $<HTMLSelectElement>("[data-method]");
+    const urlEl = $<HTMLInputElement>("[data-url]");
+    const bodyEl = $<HTMLTextAreaElement>("[data-body]");
+
+    // Tabela de pares (parâmetros e cabeçalhos)
+    const renderPairs = (which: "params" | "headers") => {
+      const box = $(`[data-pairs="${which}"]`);
+      const list = state[which];
+      box.replaceChildren();
+      list.forEach((p, i) => {
+        const row = document.createElement("div");
+        row.className = "mb-1.5 grid grid-cols-[auto_1fr_1fr_auto] items-center gap-1.5";
+        const on = Object.assign(document.createElement("input"), { type: "checkbox", checked: p.on });
+        on.setAttribute("aria-label", "Ativo");
+        const k = Object.assign(document.createElement("input"), { value: p.key, placeholder: which === "params" ? "chave" : "Nome" });
+        const v = Object.assign(document.createElement("input"), { value: p.value, placeholder: "valor" });
+        for (const el of [k, v]) {
+          el.className = "w-full min-w-0 rounded-lg border border-line bg-ink-950/60 px-2.5 py-1.5 font-mono text-xs text-fg outline-none focus:border-accent-soft";
+          el.spellcheck = false;
+        }
+        k.setAttribute("aria-label", "Nome");
+        v.setAttribute("aria-label", "Valor");
+        const del = Object.assign(document.createElement("button"), { type: "button", textContent: "×" });
+        del.className = "px-2 text-fg-subtle hover:text-fail";
+        del.setAttribute("aria-label", "Remover");
+        on.addEventListener("change", () => { p.on = on.checked; sync(); });
+        k.addEventListener("input", () => { p.key = k.value; sync(); });
+        v.addEventListener("input", () => { p.value = v.value; sync(); });
+        del.addEventListener("click", () => { list.splice(i, 1); renderPairs(which); sync(); });
+        row.append(on, k, v, del);
+        box.append(row);
+      });
+      const add = Object.assign(document.createElement("button"), {
+        type: "button",
+        textContent: which === "params" ? "+ parâmetro" : "+ cabeçalho",
+      });
+      add.className = "rounded-full border border-dashed border-line-strong px-3 py-1 font-mono text-xs text-fg-muted hover:text-fg";
+      add.addEventListener("click", () => {
+        list.push({ key: "", value: "", on: true });
+        renderPairs(which);
+        box.querySelectorAll<HTMLInputElement>("input:not([type])")[list.length * 2 - 2]?.focus();
+      });
+      box.append(add);
+    };
+
+    // Abas
+    const tabs = (attr: string, onPick: (v: string) => void) => {
+      const btns = [...root.querySelectorAll<HTMLButtonElement>(`[${attr}]`)];
+      for (const b of btns) {
+        b.addEventListener("click", () => {
+          for (const o of btns) o.setAttribute("aria-selected", String(o === b));
+          onPick(b.getAttribute(attr) ?? "");
+        });
+      }
+    };
+    tabs("data-tab", (v) => {
+      for (const p of root.querySelectorAll<HTMLElement>("[data-panel]")) p.classList.toggle("hidden", p.dataset.panel !== v);
+    });
+
+    // Corpo e autenticação
+    const kinds = [...root.querySelectorAll<HTMLInputElement>("[data-body-kind]")];
+    for (const k of kinds) k.addEventListener("change", () => { state.bodyKind = k.value as HttpRequest["bodyKind"]; sync(); });
+    bodyEl.addEventListener("input", () => { state.body = bodyEl.value; sync(); });
+    const authKind = $<HTMLSelectElement>("[data-auth-kind]");
+    const authToken = $<HTMLInputElement>("[data-auth-token]");
+    const authBasic = $("[data-auth-basic]");
+    const authUser = $<HTMLInputElement>("[data-auth-user]");
+    const authPass = $<HTMLInputElement>("[data-auth-pass]");
+    const readAuth = () => {
+      const k = authKind.value;
+      state.auth = k === "bearer" ? { kind: "bearer", token: authToken.value } : k === "basic" ? { kind: "basic", user: authUser.value, pass: authPass.value } : { kind: "none" };
+      authToken.classList.toggle("hidden", k !== "bearer");
+      authBasic.classList.toggle("hidden", k !== "basic");
+      authBasic.classList.toggle("grid", k === "basic");
+      sync();
+    };
+    for (const el of [authKind, authToken, authUser, authPass]) el.addEventListener("input", readAuth);
+    methodEl.addEventListener("change", () => { state.method = methodEl.value as Method; sync(); });
+    urlEl.addEventListener("input", () => { state.url = urlEl.value; sync(); });
+
+    // Mostra JSON inválido e mantém curl/fetch atualizados
+    const bodyError = $("[data-body-error]");
+    let view = "body";
+    let last: { body: string; headers: string } | null = null;
+    const out = $("[data-out]");
+    const renderOut = () => {
+      if (view === "curl") out.textContent = state.url ? toCurl(state) : "Digite um endereço.";
+      else if (view === "fetch") out.textContent = state.url ? toFetch(state) : "Digite um endereço.";
+      else if (last) out.textContent = view === "headers" ? last.headers : last.body;
+    };
+    const sync = () => {
+      const err = jsonBodyError(state);
+      bodyError.textContent = err ? `JSON inválido: ${err}` : "";
+      bodyError.classList.toggle("hidden", !err);
+      renderOut();
+    };
+    tabs("data-rtab", (v) => { view = v; renderOut(); });
+
+    const load = (req: Partial<HttpRequest>) => {
+      Object.assign(state, emptyRequest(), req);
+      const qs = state.url.indexOf("?");
+      if (qs >= 0) {
+        state.params = paramsFromUrl(state.url);
+        state.url = state.url.slice(0, qs);
+      }
+      methodEl.value = state.method;
+      urlEl.value = state.url;
+      bodyEl.value = state.body;
+      for (const k of kinds) k.checked = k.value === state.bodyKind;
+      authKind.value = "none";
+      readAuth();
+      renderPairs("params");
+      renderPairs("headers");
+      if (state.bodyKind !== "none") root.querySelector<HTMLButtonElement>('[data-tab="body"]')?.click();
+      sync();
+    };
+    root.querySelectorAll<HTMLButtonElement>("[data-example]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const ex = EXAMPLES[Number(b.dataset.example)];
+        if (ex) load(ex.req);
+      }),
+    );
+
+    // ---------- Enviar ----------
+    const statusEl = $("[data-status]");
+    const metaEl = $("[data-meta]");
+    const urlError = $("[data-url-error]");
+    const sendBtn = $<HTMLButtonElement>("[data-send]");
+    const packet = $("[data-packet]");
+
+    const flyPacket = () => {
+      if (reduced() || !window.matchMedia("(min-width: 1024px)").matches) return;
+      const box = packet.parentElement?.getBoundingClientRect();
+      const a = sendBtn.getBoundingClientRect();
+      const b = $("[data-hook-url]").getBoundingClientRect();
+      if (!box || !b.width) return;
+      packet.classList.remove("hidden");
+      packet.animate(
+        [
+          { transform: `translate(${a.left - box.left + a.width / 2}px, ${a.top - box.top + a.height / 2}px) scale(1)`, opacity: 1 },
+          { transform: `translate(${(a.left + b.left) / 2 - box.left}px, ${Math.min(a.top, b.top) - box.top - 40}px) scale(1.6)`, opacity: 1 },
+          { transform: `translate(${b.left - box.left + 20}px, ${b.top - box.top + b.height / 2}px) scale(0.6)`, opacity: 0 },
+        ],
+        { duration: 700, easing: "cubic-bezier(.5,0,.3,1)" },
+      ).onfinish = () => packet.classList.add("hidden");
+    };
+
+    $("[data-send-form]").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = checkUrl(state.url);
+      urlError.textContent = err ?? "";
+      urlError.classList.toggle("hidden", !err);
+      if (err) return;
+      const url = buildUrl(state.url, state.params);
+      const body = finalBody(state);
+      statusEl.textContent = "enviando…";
+      statusEl.dataset.tone = "";
+      metaEl.textContent = "";
+      sendBtn.disabled = true;
+      if (hook && url.startsWith(hook.url)) flyPacket();
+      const t0 = performance.now();
+      try {
+        const res = await fetch(url, {
+          method: state.method,
+          headers: finalHeaders(state),
+          ...(body !== undefined ? { body } : {}),
+          redirect: "follow",
+        });
+        const text = state.method === "HEAD" ? "" : await res.text();
+        const ms = Math.round(performance.now() - t0);
+        const size = new TextEncoder().encode(text).length;
+        statusEl.textContent = `${res.status} ${statusText[res.status] ?? res.statusText}`;
+        statusEl.dataset.tone = statusTone(res.status);
+        metaEl.textContent = `${ms} ms · ${formatBytes(size)}`;
+        const pretty = prettyBody(text, res.headers.get("content-type"));
+        last = {
+          body: pretty.text || "(sem corpo)",
+          headers: [...res.headers].map(([k, v]) => `${k}: ${v}`).join("\n") || "(o servidor não expôs cabeçalhos ao navegador)",
+        };
+      } catch {
+        statusEl.textContent = "não chegou";
+        statusEl.dataset.tone = "error";
+        metaEl.textContent = `${Math.round(performance.now() - t0)} ms`;
+        last = {
+          body:
+            "O navegador bloqueou ou não alcançou o servidor.\n\nCausas comuns:\n• CORS: o servidor não permite chamadas de outros sites. Copie como curl (aba curl) e rode no terminal.\n• Endereço fora do ar ou http:// numa página https://.\n• Bloqueio por extensão do navegador.",
+          headers: "",
+        };
+      } finally {
+        sendBtn.disabled = false;
+      }
+      root.querySelector<HTMLButtonElement>('[data-rtab="body"]')?.click();
+    });
+
+    $("[data-copy-out]").addEventListener("click", (e) => {
+      navigator.clipboard?.writeText(out.textContent ?? "");
+      const b = e.currentTarget as HTMLButtonElement;
+      b.textContent = "copiado";
+      setTimeout(() => { b.textContent = "copiar"; }, 1200);
+    });
+
+    // ---------- Webhook ----------
+    type Hook = { id: string; url: string; expires: number };
+    let hook: Hook | null = null;
+    let socket: WebSocket | null = null;
+    let poll = 0;
+    let lastSeq = 0;
+    let events: HookEvent[] = [];
+    let selected = 0;
+    const KEY = "bc:hook";
+
+    const liveDot = root.querySelector<HTMLElement>(".api-dot") as HTMLElement;
+    const liveText = $("[data-live-text]");
+    const setLive = (on: boolean, text: string) => {
+      liveDot.dataset.on = String(on);
+      liveText.textContent = text;
+    };
+    const hookError = $("[data-hook-error]");
+    const list = $("[data-hook-list]");
+    const waiting = $("[data-hook-waiting]");
+    const detail = $("[data-hook-detail]");
+    const time = (at: number) => new Date(at).toLocaleTimeString("pt-BR");
+
+    const kv = (title: string, rows: [string, string][]) => {
+      const wrap = document.createElement("div");
+      wrap.className = "mt-3";
+      const h = document.createElement("p");
+      h.className = "font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle";
+      h.textContent = title;
+      const dl = document.createElement("dl");
+      dl.className = "mt-1 grid grid-cols-[minmax(0,10rem)_1fr] gap-x-3 gap-y-0.5 font-mono text-[11px]";
+      for (const [k, v] of rows) {
+        const dt = Object.assign(document.createElement("dt"), { textContent: k });
+        dt.className = "truncate text-accent-soft";
+        const dd = Object.assign(document.createElement("dd"), { textContent: v });
+        dd.className = "break-all text-fg-muted";
+        dl.append(dt, dd);
+      }
+      wrap.append(h, dl);
+      return wrap;
+    };
+
+    const renderDetail = () => {
+      const ev = events.find((e) => e.seq === selected);
+      detail.classList.toggle("hidden", !ev);
+      detail.replaceChildren();
+      if (!ev) return;
+      const head = document.createElement("p");
+      head.className = "font-mono text-xs text-fg";
+      head.textContent = `${ev.method} ${ev.path} · ${time(ev.at)} · ${formatBytes(ev.size)}${ev.truncated ? " (cortado em 64 KB)" : ""}`;
+      detail.append(head);
+      if (ev.query.length) detail.append(kv("Parâmetros", ev.query));
+      detail.append(kv("Cabeçalhos", ev.headers));
+      const t = document.createElement("p");
+      t.className = "mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle";
+      t.textContent = ev.binary ? "Corpo (binário, em base64)" : "Corpo";
+      const pre = document.createElement("pre");
+      pre.className = "mt-1 max-h-60 overflow-auto whitespace-pre-wrap break-all rounded-lg bg-ink-900 p-3 font-mono text-[11px] text-fg-muted";
+      const ctype = ev.headers.find(([k]) => k === "content-type")?.[1] ?? null;
+      pre.textContent = ev.body ? prettyBody(ev.body, ctype).text : "(vazio)";
+      detail.append(t, pre);
+    };
+
+    const renderList = (fresh?: number) => {
+      list.replaceChildren();
+      waiting.classList.toggle("hidden", events.length > 0);
+      for (const ev of events) {
+        const li = document.createElement("li");
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `flex w-full items-center gap-3 rounded-xl border px-3 py-2 text-left font-mono text-xs transition-colors ${ev.seq === selected ? "border-accent-soft bg-accent-soft/10" : "border-line hover:border-line-strong"}${ev.seq === fresh ? " api-new" : ""}`;
+        const m = Object.assign(document.createElement("span"), { textContent: ev.method });
+        m.className = "w-14 shrink-0 font-bold text-accent-soft";
+        const p = Object.assign(document.createElement("span"), { textContent: ev.path });
+        p.className = "min-w-0 flex-1 truncate text-fg";
+        const s = Object.assign(document.createElement("span"), { textContent: `${time(ev.at)} · ${formatBytes(ev.size)}` });
+        s.className = `shrink-0 ${ev.seq === selected ? "text-fg-muted" : "text-fg-subtle"}`;
+        b.append(m, p, s);
+        b.addEventListener("click", () => { selected = ev.seq; renderList(); renderDetail(); });
+        li.append(b);
+        list.append(li);
+      }
+    };
+
+    const add = (ev: HookEvent) => {
+      if (events.some((e) => e.seq === ev.seq)) return;
+      events = [ev, ...events].slice(0, 50);
+      lastSeq = Math.max(lastSeq, ev.seq);
+      selected = ev.seq;
+      renderList(ev.seq);
+      renderDetail();
+    };
+
+    const fetchEvents = async () => {
+      if (!hook) return false;
+      const res = await fetch(`${API}/api/hooks/${hook.id}/events?after=${lastSeq}`).catch(() => null);
+      if (!res) return true;
+      if (res.status === 404) {
+        expire();
+        return false;
+      }
+      const data = (await res.json()) as { expires: number; events: HookEvent[] };
+      for (const ev of [...data.events].reverse()) add(ev);
+      return true;
+    };
+
+    const stopLive = () => {
+      socket?.close();
+      socket = null;
+      clearInterval(poll);
+    };
+
+    const startLive = () => {
+      stopLive();
+      if (!hook) return;
+      try {
+        socket = new WebSocket(`${API.replace(/^http/, "ws")}/api/hooks/${hook.id}/live`);
+        socket.addEventListener("open", () => setLive(true, "ao vivo"));
+        socket.addEventListener("message", (m) => {
+          if (m.data === "pong") return;
+          const msg = JSON.parse(String(m.data)) as { type: string; event?: HookEvent };
+          if (msg.type === "event" && msg.event) add(msg.event);
+          if (msg.type === "cleared") { events = []; renderList(); renderDetail(); }
+        });
+        socket.addEventListener("close", () => {
+          if (!hook) return;
+          // Sem WebSocket (rede ou proxy bloqueando): consulta a cada 4 s.
+          setLive(true, "ao vivo (consultando)");
+          clearInterval(poll);
+          poll = window.setInterval(fetchEvents, 4000);
+        });
+      } catch {
+        poll = window.setInterval(fetchEvents, 4000);
+      }
+    };
+
+    const showHook = () => {
+      $("[data-hook-empty]").classList.toggle("hidden", !!hook);
+      $("[data-hook-ready]").classList.toggle("hidden", !hook);
+      $("[data-use-hook]").classList.toggle("hidden", !hook);
+      if (!hook) {
+        setLive(false, "desligado");
+        return;
+      }
+      $("[data-hook-url]").textContent = hook.url;
+      $("[data-hook-left]").textContent = timeLeft(hook.expires, Date.now());
+      $("[data-hook-curl]").textContent = `curl -X POST '${hook.url}/pedido/criado' \\\n  -H 'Content-Type: application/json' \\\n  -d '{"pedido": 42, "status": "pago"}'`;
+    };
+
+    const save = () => {
+      try {
+        if (hook) localStorage.setItem(KEY, JSON.stringify(hook));
+        else localStorage.removeItem(KEY);
+      } catch {
+        // navegador sem armazenamento: o endereço vale só nesta aba
+      }
+    };
+
+    const expire = () => {
+      stopLive();
+      hook = null;
+      events = [];
+      lastSeq = 0;
+      save();
+      renderList();
+      renderDetail();
+      showHook();
+      hookError.textContent = "O endereço anterior expirou. Crie outro.";
+      hookError.classList.remove("hidden");
+    };
+
+    const open = async (h: Hook) => {
+      hook = h;
+      events = [];
+      lastSeq = 0;
+      selected = 0;
+      save();
+      showHook();
+      renderList();
+      renderDetail();
+      if (await fetchEvents()) startLive();
+    };
+
+    const create = async () => {
+      hookError.classList.add("hidden");
+      const btnCreate = $<HTMLButtonElement>("[data-hook-create]");
+      btnCreate.disabled = true;
+      btnCreate.textContent = "criando…";
+      try {
+        const res = await fetch(`${API}/api/hooks`, { method: "POST" });
+        if (!res.ok) throw new Error(String(res.status));
+        await open((await res.json()) as Hook);
+      } catch {
+        hookError.textContent = "Não consegui criar agora. Tente de novo em instantes.";
+        hookError.classList.remove("hidden");
+      } finally {
+        btnCreate.disabled = false;
+        btnCreate.textContent = "Criar endereço de teste";
+      }
+    };
+
+    $("[data-hook-create]").addEventListener("click", create);
+    $("[data-hook-new]").addEventListener("click", () => { stopLive(); hook = null; create(); });
+    $("[data-hook-clear]").addEventListener("click", async () => {
+      if (!hook) return;
+      await fetch(`${API}/api/hooks/${hook.id}`, { method: "DELETE" }).catch(() => null);
+      events = [];
+      renderList();
+      renderDetail();
+    });
+    $("[data-hook-copy]").addEventListener("click", (e) => {
+      if (!hook) return;
+      navigator.clipboard?.writeText(hook.url);
+      const b = e.currentTarget as HTMLButtonElement;
+      b.textContent = "copiado";
+      setTimeout(() => { b.textContent = "copiar"; }, 1200);
+    });
+    const toClient = () => {
+      if (!hook) return;
+      load({
+        method: "POST",
+        url: `${hook.url}/pedido/criado`,
+        bodyKind: "json",
+        body: '{\n  "pedido": 42,\n  "cliente": "Maria",\n  "status": "pago"\n}',
+        headers: [{ key: "X-Origem", value: "loja-teste", on: true }],
+      });
+      urlEl.focus();
+    };
+    $("[data-hook-to-client]").addEventListener("click", toClient);
+    $("[data-use-hook]").addEventListener("click", toClient);
+    $("[data-hook-test]").addEventListener("click", () => {
+      toClient();
+      $<HTMLFormElement>("[data-send-form]").requestSubmit();
+    });
+
+    setInterval(() => {
+      if (hook) $("[data-hook-left]").textContent = timeLeft(hook.expires, Date.now());
+    }, 30_000);
+
+    // Começa com um exemplo carregado e reabre o endereço salvo (se ainda vale).
+    renderPairs("params");
+    renderPairs("headers");
+    const first = EXAMPLES[0];
+    if (first) load(first.req);
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) ?? "null") as Hook | null;
+      if (saved && saved.expires > Date.now() + 60_000) open(saved);
+    } catch {
+      // sem armazenamento
+    }
+  }
+</script>

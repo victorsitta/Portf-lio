@@ -1,0 +1,176 @@
+# Recomendações do LinkedIn, enviadas pelo proprietário em 2026-11-29 (prints).
+# Sem nomes, fotos ou empresas de terceiros: só o cargo geral e o contexto. Rascunho até revisão.
+- id: colega-restart
+  order: 7
+  text: Fiz o programa AWS re/Start com o João. Uma pessoa incrível, interessada, extremamente capacitado e sempre disposto a ajudar. Aprendi muito com ele tanto tecnicamente como profissionalmente.
+  role: Analista de infraestrutura e redes · AWS e Azure Certified
+  context: Colega no programa AWS re/Start
+  date: ago 2026
+  status: draft
+- id: colega-backend
+  order: 8
+  text: Recomendo o João Victor pelo comprometimento e disciplina que sempre demonstrou durante nossos estudos. Ele tem uma base sólida em desenvolvimento de software, facilidade para aprender tecnologias rapidamente e uma postura muito colaborativa. Certamente agrega valor a qualquer equipe técnica.
+  role: Desenvolvedor backend e SysOps · AWS Certified
+  context: Estudamos juntos na Escola da Nuvem
+  date: ago 2026
+  status: draft
+- id: colega-suporte
+  order: 13
+  text: Estudar ao lado do João na Escola da Nuvem tem sido uma excelente experiência. Ele é um parceiro incrível de curso, muito esforçado, comprometido com os aprendizados e com um conhecimento técnico em constante evolução na área de Cloud. Além de ser extremamente dedicado aos estudos, o João tem um ótimo astral, é super divertido e traz uma energia muito positiva para o grupo com seu bom humor e colaboração. Recomendo com total confiança!
+  role: Analista de suporte técnico · Cloud (AWS), dados e IA
+  context: Estudamos juntos na Escola da Nuvem
+  date: ago 2026
+  status: draft
+- id: colega-dados
+  order: 9
+  text: |-
+    Tive a oportunidade de conhecer o João durante meu período na Escola da Nuvem e, desde então, ele sempre se destacou pela dedicação e comprometimento com tudo o que faz.
+
+    Além de ser muito dedicado, João demonstra uma curiosidade genuína em se aprofundar nos assuntos abordados e em buscar constantemente novas soluções e tendências do mercado. Essa postura proativa, aliada à sua vontade de aprender, é uma característica extremamente valiosa para qualquer profissional da área de tecnologia.
+
+    Recomendo o João com confiança e acredito que ele seguirá construindo uma trajetória de muito sucesso.
+  role: Pesquisador em engenharia e analista de dados · AWS Cloud Practitioner
+  context: Estudamos juntos na Escola da Nuvem
+  date: ago 2026
+  status: draft
+- id: mentor-transforme-se
+  order: 1
+  kind: mentor
+  text: |-
+    Tive a ótima oportunidade de ser mentor do João no programa Transforme-se, da Serasa Experian, e fiquei impressionado com seu compromisso e desenvolvimento na área de tecnologia.
+
+    O João demonstra curiosidade, dedicação e uma verdadeira vontade de evoluir na área. Sua recente conquista da certificação AWS Certified Cloud Practitioner é um excelente exemplo de sua determinação em transformar seu interesse por tecnologia em resultados concretos.
+
+    O que mais se destaca nele é sua mentalidade: está sempre buscando oportunidades para aprender mais, superar desafios e ampliar seus conhecimentos.
+
+    Recomendo-o fortemente para oportunidades que busquem um profissional que combina dedicação, curiosidade e uma forte disposição para aprender e crescer continuamente.
+  role: Analista de dados
+  context: Meu mentor no Transforme-se (Serasa Experian)
+  date: ago 2026
+  status: draft
+- id: colega-ia
+  order: 6
+  text: |-
+    Tive a oportunidade de estudar ao lado do João durante o programa Transforme-se, da Serasa Experian.
+
+    Durante esse período, pude acompanhar sua dedicação, sua postura colaborativa e seu interesse em evoluir na área de tecnologia. Ao longo do programa, trabalhamos com conceitos de desenvolvimento, lógica, JavaScript, TypeScript, back-end, banco de dados e também tivemos contato com aplicações envolvendo inteligência artificial.
+
+    Um ponto que sempre chamou atenção no João foi sua facilidade de comunicação e sua postura de liderança. Ele é uma pessoa carismática, sabe se posicionar bem, consegue interagir com diferentes pessoas e contribui para deixar o ambiente mais leve, participativo e produtivo. Esse tipo de habilidade faz muita diferença em equipes de tecnologia, especialmente em contextos que exigem colaboração, clareza e troca constante.
+
+    Nossa convivência durante o programa foi muito positiva, tanto pelas conversas sobre tecnologia quanto pelas trocas sobre carreira, estudos e próximos passos na área de TI. O João sempre demonstrou vontade de aprender, trocar conhecimento e participar das atividades de forma comprometida.
+
+    Hoje, vendo seu foco em Cloud, AWS, Python, Node.js, Docker e Kubernetes, acredito que ele está seguindo uma direção muito coerente com seu perfil e seus objetivos profissionais. É uma pessoa dedicada, comunicativa, aberta a aprender e interessada em construir uma trajetória sólida na tecnologia.
+
+    Recomendo o João para oportunidades na área de TI, especialmente em ambientes onde possa continuar evoluindo tecnicamente, colaborar com outras pessoas e contribuir também com sua comunicação, liderança e capacidade de engajar o time. Tenho certeza de que sua dedicação e vontade de crescer podem agregar muito em uma equipe.
+  role: Analista de sistemas de IA · LLMOps, RAG e agentes
+  context: Colega no Transforme-se (Serasa Experian)
+  date: jun 2026
+  status: draft
+- id: colega-transforme-se
+  order: 10
+  text: |-
+    Tive a oportunidade de participar do programa Transforme-se com o João e foi uma experiência muito positiva. Durante todo o programa, ele demonstrou comprometimento, dedicação e responsabilidade em todas as atividades que realizou.
+
+    João sempre se mostrou disposto a colaborar com os colegas, contribuindo para um ambiente de aprendizado respeitoso e produtivo. Além disso, sua boa comunicação, proatividade e vontade constante de aprender foram características que se destacaram ao longo da nossa convivência.
+
+    Recomendo o João por seu profissionalismo, empenho e capacidade de trabalhar em equipe. Tenho certeza de que continuará alcançando excelentes resultados em sua trajetória profissional.
+  role: Programação de sistemas e desenvolvimento full stack
+  context: Colega no Transforme-se (Serasa Experian)
+  date: jun 2026
+  status: draft
+- id: colega-programacao
+  order: 12
+  text: Tive a oportunidade de estudar com o João Victor no curso de Programação de Sistemas, onde pude acompanhar de perto sua dedicação, responsabilidade e vontade de aprender. Sempre demonstrou interesse em adquirir novos conhecimentos, colaborou com os colegas e encarou os desafios com comprometimento. Acredito que essas qualidades fazem dele um profissional promissor na área de tecnologia. Recomendo o João com confiança para oportunidades em sua carreira.
+  role: Técnico em administração e programador de sistemas
+  context: Estudamos juntos em Programação de Sistemas
+  date: jul 2026
+  status: draft
+- id: colega-projeto
+  order: 14
+  text: Trabalhamos juntos em um projeto onde o João foi um ótimo líder, super atencioso e organizado. Ótimo profissional!
+  role: Estudante de ciência de dados
+  context: Colega de projeto, com o João na liderança
+  date: jul 2026
+  status: draft
+- id: colega-gestao
+  order: 15
+  text: Estudei com o João e digo, se você busca alguém proativo, focado em ajudar o time e que realmente faz a diferença, o João Victor é essa pessoa. Ele tem uma mente brilhante, com ideias geniais e opiniões fortes que agregam muito valor e podem mudar o rumo de um negócio para melhor. Ter o João no grupo é uma verdadeira vitória!
+  role: Ciência da informação · gestão de informação e processos
+  context: Estudamos juntos
+  date: jun 2026
+  status: draft
+- id: professor-aws
+  order: 2
+  kind: professor
+  text: O João faz parte da minha turma de formação e certificação AWS. Tem demonstrado a cada dia o empenho, absorvendo os conteúdos, praticando, evoluindo a cada dia. Estou certo que se já não está, logo estará pronto para enfrentar os desafios do mundo Cloud.
+  role: Arquiteto cloud sênior e instrutor · AWS
+  context: Meu professor na formação e certificação AWS
+  date: jun 2026
+  status: draft
+- id: colega-lider
+  order: 4
+  text: Recomendo fortemente o João Victor Sitta para oportunidades na área de TI. Durante nossa trajetória no curso Transforme-se, ele provou ser um profissional completo. Foi a mente por trás da ideação do projeto do seu grupo e atuou com maestria como líder, coordenando o time de forma colaborativa e assertiva. No lado técnico, sua entrega em front-end, back-end e banco de dados foi impecável, sempre apoiando os colegas e garantindo a qualidade final por meio de testes rigorosos. Sua iniciativa, maturidade para lidar com feedbacks e habilidade com ferramentas digitais o tornam um profissional pronto para somar em projetos ágeis e dinâmicos.
+  role: Técnica em informática para internet · front-end e back-end
+  context: Colega no Transforme-se (Serasa Experian)
+  date: jun 2026
+  status: draft
+- id: professor-transforme-se
+  order: 0
+  kind: professor
+  text: |-
+    É com a maior satisfação que recomendo João, aluno do curso realizado em parceria entre Serasa, Gerando Falcões e SENAC. Ao longo de sua formação, demonstrou desempenho acima do esperado, destacando-se tanto pelo comprometimento, quanto com dúvidas. Contribuiu ativamente para o ambiente de aprendizado, apoiando colegas, participando de forma qualificada das atividades e, em diversas situações, superando desafios e indo além do conteúdo programado.
+
+    Na disciplina de Educação Financeira, evidenciou excelente compreensão sobre planejamento financeiro e apresentou uma visão clara sobre a trajetória de vida e desafios superados e enfrentados. Sua participação foi consistente, trazendo reflexões relevantes, com o que já estudava e aplicava na sua vida financeira e conectando os conceitos teóricos à prática, o que enriqueceu os debates e fortaleceu o aprendizado coletivo.
+
+    Em Informática Básica, mesmo tendo conhecimentos prévios, manteve uma postura exemplar. E demonstrou iniciativa ao auxiliar os colegas, contribuindo de forma significativa para um ambiente colaborativo e produtivo. Seu engajamento e dedicação superaram as expectativas, espero muito ver João como colega docente no futuro.
+
+    Durante as aulas de Lógica Digital, destacou-se pelo raciocínio lógico e pela capacidade de estruturar soluções. Compreendeu os conceitos com agilidade, aproveitou para estudar conteúdos mais avançados durante as aulas e os aplicou de maneira eficiente durante as ferias mostrando proatividade e autodidata — competências essenciais na área de Tecnologia da Informação.
+
+    No curso de Desenvolvimento de Sistemas, João contribuiu ativamente para a construção do projeto de seu grupo, sendo responsável pelo desenvolvimento do grupo como pilar técnico no grupo que estava como desenvolvedor, e como Product Owner no outro grupo como coordenador de forma colaborativa com as colegas, além de ser o responsável pela ideação do projeto, as ajudava tirando dúvidas coordenando as tarefas e explicando para as colegas como corrigir as partes delas. Manteve uma postura colaborativa, superou os desafios inerentes ao trabalho em grupo e demonstrou aprendizado consistente ao longo do processo.
+
+    Apresentou conhecimento sólido em desenvolvimento front-end (React e JavaScript), realizou com qualidade a integração com banco de dados e demonstrou atenção e excelência na execução de testes nos módulos desenvolvidos por seus colegas. Soube receber feedback de forma madura, corrigindo prontamente os pontos apontados e versionando adequadamente as melhorias por meio do Git.
+
+    João é um profissional comprometido, criativo, participativa e com grande facilidade de aprendizado. Estou certo de que será um ativo valioso em qualquer equipe ou projeto que venha a integrar. Por isso, já o recomendei antes da conclusão do curso e venho aqui o recomendar novamente com total confiança para oportunidades na área de Tecnologia da Informação.
+  role: Professor de tecnologia e mentor de startups
+  context: Meu professor no Transforme-se (Serasa Experian, Gerando Falcões e SENAC)
+  date: jun 2026
+  status: draft
+- id: professora-carreira
+  order: 3
+  kind: professor
+  text: |-
+    Pude acompanhar o desenvolvimento do João durante o curso da Escola da Nuvem, e minha avaliação é muito positiva, validando sua participação nas aulas, a entrega das atividades dentro do prazo estabelecido; e com muito empenho e dedicação em colocar em prática todo aprendizado das aulas.
+
+    Durante as aulas também acompanhei sua evolução pessoal e profissional das habilidades que o mercado da teconologia procura para um profissional, capacitando-o para assumir novas e melhores oportunidades em sua carreira. Vai com tudo, João! Parabéns!!
+  role: Especialista em RH e desenvolvimento humano · mentora de carreira
+  context: Minha professora na Escola da Nuvem
+  date: jun 2026
+  status: draft
+- id: colega-equipe
+  order: 11
+  text: |-
+    Tive o prazer de conhecer o João, e posso dizer que ele é um profissional que faz a diferença tanto pelo conhecimento quanto pela postura.
+
+    Além de ser extremamente comunicativo e inteligente, o João tem facilidade para trabalhar em equipe, compartilhar ideias e encontrar soluções para os desafios do dia a dia. É o tipo de pessoa que transmite confiança, está sempre disposto a ajudar e contribui para manter um ambiente de trabalho leve e colaborativo.
+
+    Sua dedicação, responsabilidade e vontade constante de aprender fazem dele um profissional em quem se pode confiar. Sem dúvida, recomendo o João para qualquer equipe que busque alguém competente, comprometido e excelente de se trabalhar.
+  role: Profissional da indústria automotiva
+  context: Estudamos juntos
+  date: jun 2026
+  status: draft
+- id: colega-fullstack
+  order: 5
+  text: |-
+    Tive a oportunidade de estudar com João Victor Sitta durante o programa Transforme-se, da Serasa Experian, além de participar de momentos de planejamento e discussão de projetos ao seu lado.
+
+    Durante essa experiência, João sempre demonstrou iniciativa, liderança e comprometimento com os objetivos da equipe. Uma característica que sempre me chamou atenção foi sua capacidade de agir com tranquilidade em momentos de pressão, buscando soluções e ajudando o grupo a manter o foco mesmo diante de desafios.
+
+    Além disso, possui excelente comunicação, facilidade para falar em público e grande habilidade para iniciar conversas e integrar pessoas, mesmo em ambientes novos. Seu carisma, capacidade de adaptação e perfil colaborativo fazem com que as equipes das quais participa se mantenham engajadas e motivadas.
+
+    João também demonstra grande dedicação ao desenvolvimento profissional na área de tecnologia, buscando constantemente novos conhecimentos e desafios. É um profissional comprometido com a excelência e alguém que agrega valor tanto pelos conhecimentos técnicos quanto pela capacidade de liderar e inspirar pessoas.
+
+    Sem dúvidas, João é um profissional que qualquer equipe gostaria de ter. Sua combinação de liderança, proatividade, comunicação e comprometimento faz com que ele contribua de forma significativa para os resultados do grupo e para o crescimento das pessoas ao seu redor.
+  role: Desenvolvedor full stack · React, TypeScript e PostgreSQL
+  context: Colega no Transforme-se (Serasa Experian)
+  date: jun 2026
+  status: draft

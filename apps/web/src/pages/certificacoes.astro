@@ -48,7 +48,7 @@ const issuers = [
 >
   <div class="relative z-10">
     <PageHero eyebrow="Formação e certificações">
-      <Fragment slot="title">Do avião ao <span class="accent-serif">algoritmo.</span></Fragment>
+      <Fragment slot="title">Do vaso ao <span class="accent-serif">algoritmo.</span></Fragment>
       Aviônica, mecatrônica, sistemas, nuvem e agentes de IA. Tudo com link para verificar ou baixar.
     </PageHero>
 
@@ -145,11 +145,11 @@ const issuers = [
             class="min-w-[12rem] flex-1 rounded-full border border-line-strong bg-ink-900 px-4 py-2 text-sm outline-none focus:border-accent-soft"
             data-edu-search
           />
-          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por instituição">
-            <button type="button" data-edu-issuer="*" aria-pressed="true" class="edu-chip">Todas</button>
+          <div class="-mx-1 flex w-full gap-1.5 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] md:mx-0 md:w-auto md:flex-wrap md:overflow-visible md:px-0" role="group" aria-label="Filtrar por instituição">
+            <button type="button" data-edu-issuer="*" aria-pressed="true" class="edu-chip shrink-0">Todas</button>
             {issuers.map(([name, n]) => (
-              <button type="button" data-edu-issuer={name} aria-pressed="false" class="edu-chip">
-                {name} <span class="opacity-60">{n}</span>
+              <button type="button" data-edu-issuer={name} aria-pressed="false" class="edu-chip shrink-0 whitespace-nowrap">
+                {name} <span class="font-mono text-[11px]">{n}</span>
               </button>
             ))}
           </div>

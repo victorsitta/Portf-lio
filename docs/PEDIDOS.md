@@ -10,7 +10,7 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 
 ### Capa e home
 - ✅ Hero menor, mais limpo e bonito; frases melhores.
-- ✅ Frase da capa: **"Do vaso ao algoritmo"** (corrigido em 2026-11-29: eu tinha entendido ao contrário). "Do avião ao algoritmo" fica só no caminho da formação.
+- ✅ Frase da capa: **"Do vaso ao algoritmo"** (corrigido em 2026-11-29: eu tinha entendido ao contrário). Em 2026-11-29 o proprietário pediu: **"Do vaso ao algoritmo" em todo lugar**, inclusive na formação e em /certificacoes (não usar mais "Do avião ao algoritmo").
 - ✅ Letreiro que passa para o lado com frases melhores (saiu "Sistemas que não caem").
 - ✅ Botão voltar ao topo.
 - ✅ Esfera da capa sem buracos nas linhas.
@@ -18,7 +18,7 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 - ✅ Girar a esfera 360°: passando o mouse por cima e clicando e arrastando. Velocidade reduzida (estava rápido demais).
 - ✅ Cards da Draiven e Entende.ai sem inclinação torta: agora sobem e brilham.
 - ✅ Seção "Produtos próprios" removida da home (Menino do Vaso e ONG Fênix foram para Projetos).
-- ✅ Formação e credenciais refeita (caminho "do avião ao algoritmo", selo AWS em destaque, números por instituição, faixa de badges).
+- ✅ Formação e credenciais refeita (caminho "do vaso ao algoritmo", selo AWS em destaque, números por instituição, faixa de badges).
 - ✅ Trajetória (7 peças): cada peça clicável abre painel (o que fiz, o que aprendi, soft skills, prova); soft skills no card. Pedido original: caprichar mais, mostrar soft skills em cada fase, **cada peça clicável
   para ver mais** (o que fiz, o que aprendi, soft skills), ser mais completa.
   (Obs.: "sumiu" — na visão Dev ela fica escondida de propósito; em Tudo/Recrutador/Empresa aparece.)
@@ -129,4 +129,44 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 
 ### Aparecer no Google e no WhatsApp (2026-11-29)
 - ✅ Imagem de prévia, favicon, metadados de compartilhamento, sitemap, robots e dados estruturados.
-- ⏳ Proprietário: informar o endereço do site e colocar `SITE_URL` e `PUBLIC_ALLOW_INDEX=true` nas variáveis de build.
+- ✅ Endereço do site informado: https://portif-lio.joaositta28.workers.dev (2026-11-29). Fica como padrão no código.
+- ⏳ Proprietário: colocar `PUBLIC_ALLOW_INDEX=true` nas variáveis de build (o site no ar ainda sai com `noindex`).
+
+### Rodada "faça o que falta" (pedido 2026-11-29)
+- ✅ Fazer o que falta do plano: cabeçalhos de segurança, privacidade, acessibilidade/contraste, boleto, NF-e, Ctrl+K, backlog atualizado, CI no GitHub Actions.
+- ✅ **Cliente HTTP estilo Postman** para desenvolvedores (método, URL, headers, corpo, resposta, tempo, copiar como curl).
+- ✅ **Testador de webhook:** cria um endereço que recebe e fica esperando alguém mandar, mostrando cada requisição na hora.
+- ✅ **No fim de tudo:** revisão crítica (ver `docs/REVISAO-CRITICA.md`) no papel de recrutador, de empresa e de dev: o site está completo? confuso? tudo bate? o que falta? "Ser um crítico absoluto."
+- ✅ Na mesma revisão: ver se **todo contexto se conecta** com o anterior e o próximo, se tudo está imersivo e se nenhuma parte sai do contexto.
+
+### Mais coisas para impressionar recrutador (pedido 2026-11-29)
+- 🔄 `/laboratorio` com 6 demos (limitador, circuit breaker, cache LRU, hashing consistente, RAG, encurtador). Próximas: resposta configurável do webhook, assinatura HMAC, idempotência. Pesquisar e adicionar mais demonstrações técnicas, organizadas em menus (ex.: "Laboratório"):
+  system design (encurtador de URL, limitador de requisições), fila com outbox, cache, RAG simulado,
+  painel de observabilidade, feature flags, pipeline de CI, índices de banco.
+- ⛔ Decisão: **não** dizer que algo foi feito numa empresa ou projeto quando não foi. Cada demo é
+  construída e funciona neste site, rotulada como "demonstração neste site" (é trabalho real do
+  proprietário, que pode defender na entrevista). Combina com a regra do plano: nada fictício parece real.
+
+### "Como eu construo" confuso (pedido 2026-11-29)
+- ✅ O pedido voltava do Adaptador para o Domínio; agora só desce, e no passo dos testes os adaptadores viram "falsos".
+- ✅ Conceito e "por que importa" em cada passo, antes do código; glossário de 16 conceitos com filtro.
+- ✅ Código corrigido depois da revisão de dev (idempotência, assinatura, Pix assíncrono, centavos, outbox).
+
+### Celular perfeito (pedido 2026-11-29)
+- ✅ Varredura das 68 páginas a 375 px: nenhuma rolagem lateral; alvos de toque pequenos corrigidos (chips, rodapé,
+  links soltos, resumos, controles deslizantes); esfera mais suave atrás do texto do topo; filtros de certificados
+  numa linha que rola; menu e visões conferidos.
+- ⏳ Contínuo: conferir cada página nova também a 375 px.
+
+### Selo do re/Start e recomendações do LinkedIn (pedido 2026-11-29)
+- ✅ Selo "AWS re/Start Graduate" recortado do print enviado (fundo transparente) e ligado ao certificado.
+- ✅ 16 recomendações do LinkedIn (3 professores, 1 mentor, 12 colegas) redesenhadas no estilo do site:
+  sem print, sem chavinha, sem lápis, sem foto, sem nome nem empresa de terceiros; só o texto, o cargo geral e o
+  contexto. Professores e mentor em destaque; colegas num mural; "Ler tudo" nos textos longos; link
+  "Conferir no LinkedIn". Aparecem em "Por que me contratar" (home, com "ver mais") e em /sobre.
+- ❓ Mostrar os nomes? Só com autorização de cada pessoa (regra de dados de terceiros).
+
+### Esfera presa na Origem (2026-11-29)
+- ✅ "Às vezes buga": a esfera com os balões ficava por cima do "Tudo começou com uma forma". A transição
+  gravava o ponto de partida a cada recálculo (fontes, resize, troca de visão) e podia travar. Agora lê a rolagem
+  direto; as posições são recalculadas quando a altura da página muda; os balões somem junto com a esfera.

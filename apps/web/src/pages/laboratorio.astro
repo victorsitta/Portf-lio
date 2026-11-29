@@ -1,0 +1,332 @@
+---
+import PageHero from "../components/PageHero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+/** Cada demonstração: problema, conceito, simulação, mundo real e como explicar na entrevista. */
+const demos = [
+  {
+    id: "limitador",
+    n: "01",
+    title: "Limitador de requisições",
+    problem:
+      "Um cliente (ou um robô) manda mil requisições por segundo e derruba a API para todo mundo.",
+    concept:
+      "Token bucket: um balde com fichas que enche num ritmo fixo; cada requisição gasta uma. Permite rajadas curtas e segura o abuso. Janela deslizante: no máximo N requisições nos últimos X segundos.",
+    real: "APIs públicas (GitHub, Stripe, WhatsApp) devolvem 429 quando você passa do limite. O testador de webhook deste site usa janela deslizante: 60 por minuto.",
+    interview:
+      "Eu começaria perguntando o que estamos protegendo e por quem (IP, usuário, chave). Token bucket se quero aceitar rajadas; janela deslizante se quero um teto rígido. Em vários servidores, o contador vai para um lugar compartilhado (Redis, Durable Object) para não multiplicar o limite.",
+  },
+  {
+    id: "breaker",
+    n: "02",
+    title: "Circuit breaker",
+    problem:
+      "O serviço de pagamento ficou lento. Cada pedido espera 30 segundos, as conexões acabam e o site inteiro trava junto.",
+    concept:
+      "Como o disjuntor de casa: depois de algumas falhas seguidas, ele abre e recusa na hora, sem esperar o serviço doente. Depois de um tempo, deixa uma chamada de teste passar (meio-aberto). Se funcionar, fecha.",
+    real: "Microsserviços que dependem de APIs externas (pagamento, frete, IA). Combina com retry com backoff e com uma resposta alternativa (fallback).",
+    interview:
+      "Falha rápida é melhor do que falha lenta: protege o resto do sistema e dá tempo para o serviço se recuperar. Os números (quantas falhas, quanto tempo aberto) saem das métricas reais, não de chute.",
+  },
+  {
+    id: "cache",
+    n: "03",
+    title: "Cache LRU",
+    problem:
+      "A mesma página de produto é consultada milhares de vezes por minuto, e cada consulta vai ao banco.",
+    concept:
+      "Guardar as respostas mais usadas na memória. Quando o espaço acaba, sai o item usado há mais tempo (LRU: least recently used). A taxa de acerto mostra se o cache está ajudando.",
+    real: "Cardápio, catálogo, perfil de usuário, respostas de IA repetidas. Redis, CDN e o próprio navegador fazem isso.",
+    interview:
+      "Os dois problemas difíceis: o que guardar e quando invalidar. Eu uso cache-aside com tempo de expiração (TTL) e apago a chave quando o dado muda. E meço a taxa de acerto antes de dizer que o cache resolveu.",
+  },
+  {
+    id: "hash",
+    n: "04",
+    title: "Hashing consistente",
+    problem:
+      "Os dados estão espalhados em 3 servidores. Entra um quarto e, com hash % n, quase todas as chaves mudam de lugar.",
+    concept:
+      "Servidores e chaves viram pontos num anel. Cada chave vai para o próximo servidor no sentido horário. Quando entra ou sai um servidor, só as chaves vizinhas mudam.",
+    real: "Caches distribuídos, bancos como Cassandra e DynamoDB, balanceadores com afinidade de sessão.",
+    interview:
+      "Com módulo, adicionar um servidor move cerca de 3/4 das chaves; com o anel, cerca de 1/4. Pontos virtuais (vários por servidor) deixam a carga mais equilibrada.",
+  },
+  {
+    id: "rag",
+    n: "05",
+    title: "RAG: a IA que responde com base nos seus documentos",
+    problem: "O modelo de IA não conhece as regras da sua empresa e, quando não sabe, inventa.",
+    concept:
+      "Antes de perguntar à IA, o sistema quebra os documentos em pedaços, acha os mais parecidos com a pergunta e manda só eles junto. A IA responde a partir desses trechos e pode citar a fonte.",
+    real: "Assistentes de atendimento, busca em manuais, FAQ interno. Aqui a busca usa TF-IDF de verdade, no seu navegador; em produção, entram embeddings e um banco vetorial.",
+    interview:
+      "A qualidade do RAG depende mais da busca do que do modelo: tamanho dos pedaços, sobreposição, metadados e reordenação. Eu avalio com um conjunto de perguntas e respostas esperadas antes de trocar de modelo.",
+  },
+  {
+    id: "encurtador",
+    n: "06",
+    title: "System design: encurtador de links",
+    problem: "Projetar um bit.ly: milhões de links, redirecionamento rápido, sem colisão.",
+    concept:
+      "Conta de guardanapo primeiro (quantas requisições, quanto espaço), depois o desenho: gerar um código curto em base62, salvar, e servir o redirecionamento do cache, porque leitura é muito mais comum do que escrita.",
+    real: "É uma das perguntas de system design mais comuns em entrevista. Os mesmos passos servem para qualquer sistema: requisitos, números, desenho, gargalos.",
+    interview:
+      "Eu separo leitura de escrita, coloco cache na frente do banco para os links quentes e uso um contador distribuído (ou faixas de IDs por servidor) para não ter colisão. Os números abaixo dizem quanto de cada coisa preciso.",
+  },
+];
+---
+
+<BaseLayout
+  title="Laboratório · João Victor Sitta"
+  description="Demonstrações interativas de engenharia: limitador de requisições, circuit breaker, cache, hashing consistente, RAG e system design."
+>
+  <div class="relative z-10">
+    <PageHero eyebrow="Laboratório">
+      <Fragment slot="title">Conceitos que <span class="accent-serif">dá para tocar.</span></Fragment>
+      Seis problemas reais de engenharia, cada um com o conceito explicado e uma simulação que você controla.
+      Construídas por mim neste site, rodando no seu navegador.
+    </PageHero>
+
+    <nav aria-label="Demonstrações" class="sticky top-16 z-20 mx-auto max-w-7xl px-6 md:px-10">
+      <ul class="flex gap-1.5 overflow-x-auto rounded-full border border-line bg-ink-950/85 p-1.5 backdrop-blur-md [scrollbar-width:none]">
+        {
+          demos.map((d) => (
+            <li class="shrink-0">
+              <a href={`#${d.id}`} class="block rounded-full px-3.5 py-1.5 font-mono text-xs text-fg-muted transition-colors hover:bg-ink-850 hover:text-fg">
+                {d.n} {d.title.split(":")[0]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="mx-auto max-w-7xl space-y-24 px-6 pb-28 pt-16 md:px-10">
+      {
+        demos.map((d) => (
+          <section id={d.id} class="scroll-mt-32" aria-labelledby={`${d.id}-t`} data-reveal>
+            <p class="font-mono text-xs text-accent-soft">{d.n}</p>
+            <h2 id={`${d.id}-t`} class="display mt-2 text-[clamp(2rem,4.5vw,3.25rem)]">{d.title}</h2>
+            <div class="mt-8 grid gap-4 lg:grid-cols-[1fr_1.3fr]">
+              <div class="space-y-3">
+                <div class="rounded-[1.5rem] border border-fail/30 bg-fail/5 p-5">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-fail">O problema</p>
+                  <p class="mt-2 text-fg">{d.problem}</p>
+                </div>
+                <div class="rounded-[1.5rem] border border-accent-soft/30 bg-accent-soft/5 p-5">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-soft">O conceito</p>
+                  <p class="mt-2 text-fg">{d.concept}</p>
+                </div>
+                <div class="rounded-[1.5rem] border border-line bg-ink-900 p-5">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">No mundo real</p>
+                  <p class="mt-2 text-fg-muted">{d.real}</p>
+                </div>
+                <details class="group rounded-[1.5rem] border border-line bg-ink-900 p-5">
+                  <summary class="flex min-h-8 cursor-pointer list-none items-center justify-between font-mono text-xs text-fg">
+                    Como eu explicaria na entrevista <span class="text-accent-soft group-open:rotate-45 transition-transform">+</span>
+                  </summary>
+                  <p class="mt-3 text-fg-muted">{d.interview}</p>
+                </details>
+              </div>
+              <div class="rounded-[1.75rem] border border-line bg-ink-900 p-5 md:p-6" data-demo={d.id}>
+                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-ok">Simulação · mexa à vontade</p>
+                {d.id === "limitador" && (
+                  <div class="mt-4">
+                    <div class="flex flex-wrap gap-1.5" role="group" aria-label="Algoritmo">
+                      <button type="button" class="lab-chip" aria-pressed="true" data-rl-algo="bucket">Token bucket (5, +1/s)</button>
+                      <button type="button" class="lab-chip" aria-pressed="false" data-rl-algo="window">Janela (5 em 5 s)</button>
+                    </div>
+                    <div class="mt-5 flex items-end gap-4">
+                      <div class="relative h-36 w-24 overflow-hidden rounded-b-2xl border-2 border-t-0 border-line-strong" aria-hidden="true">
+                        <div class="absolute inset-x-0 bottom-0 bg-accent-soft/30 transition-[height] duration-300" data-rl-level style="height:100%" />
+                      </div>
+                      <div>
+                        <p class="text-3xl font-medium" data-rl-count>5</p>
+                        <p class="font-mono text-xs text-fg-subtle" data-rl-label>fichas no balde</p>
+                      </div>
+                    </div>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                      <button type="button" class="lab-btn" data-rl-one>1 requisição</button>
+                      <button type="button" class="lab-btn" data-rl-burst>rajada de 10</button>
+                    </div>
+                    <ol class="mt-4 flex min-h-8 flex-wrap gap-1" aria-label="Últimas requisições" data-rl-log />
+                    <p class="mt-2 font-mono text-xs text-fg-muted" data-rl-stats>aceitas 0 · recusadas (429) 0</p>
+                  </div>
+                )}
+                {d.id === "breaker" && (
+                  <div class="mt-4">
+                    <label class="flex items-center gap-3 text-sm text-fg-muted">
+                      Saúde do serviço
+                      <input type="range" min="0" max="100" value="20" class="h-7 flex-1 accent-[#b4a2fb]" data-cb-fail />
+                      <span class="w-24 font-mono text-xs" data-cb-fail-label>20% de falha</span>
+                    </label>
+                    <div class="mt-5 grid grid-cols-3 gap-2 text-center font-mono text-xs" aria-live="polite">
+                      {["fechado", "aberto", "meio-aberto"].map((s) => (
+                        <div class="cb-state rounded-xl border border-line px-2 py-3 text-fg-subtle" data-cb-state={s}>{s}</div>
+                      ))}
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                      <button type="button" class="lab-btn" data-cb-run>ligar tráfego</button>
+                      <button type="button" class="lab-btn" data-cb-break>derrubar o serviço</button>
+                      <button type="button" class="lab-btn" data-cb-heal>consertar</button>
+                    </div>
+                    <ol class="mt-4 flex min-h-8 flex-wrap gap-1" aria-label="Chamadas" data-cb-log />
+                    <p class="mt-2 font-mono text-xs text-fg-muted" data-cb-stats>sucesso 0 · falha 0 · recusadas na hora 0</p>
+                  </div>
+                )}
+                {d.id === "cache" && (
+                  <div class="mt-4">
+                    <p class="text-sm text-fg-muted">Clique nos produtos como se fossem visitas. O cache guarda 3.</p>
+                    <div class="mt-3 flex flex-wrap gap-2">
+                      {["Vaso P", "Vaso M", "Vaso G", "Cachepô", "Floreira", "Kit"].map((p) => (
+                        <button type="button" class="lab-btn" data-lru-key={p}>{p}</button>
+                      ))}
+                      <button type="button" class="lab-btn" data-lru-auto>100 visitas aleatórias</button>
+                    </div>
+                    <ol class="mt-5 grid grid-cols-3 gap-2" aria-label="Cache" data-lru-slots />
+                    <p class="mt-3 font-mono text-xs text-fg" data-lru-msg>Cache vazio.</p>
+                    <p class="mt-1 font-mono text-xs text-fg-muted" data-lru-stats>acertos 0 · faltas 0 · taxa 0%</p>
+                  </div>
+                )}
+                {d.id === "hash" && (
+                  <div class="mt-4">
+                    <svg viewBox="0 0 300 300" class="mx-auto block w-full max-w-[18rem]" role="img" aria-label="Anel de hashing consistente" data-hash-svg />
+                    <div class="mt-3 flex flex-wrap justify-center gap-2">
+                      <button type="button" class="lab-btn" data-hash-add>+ servidor</button>
+                      <button type="button" class="lab-btn" data-hash-remove>− servidor</button>
+                    </div>
+                    <p class="mt-3 text-center font-mono text-xs text-fg" data-hash-msg />
+                    <p class="mt-1 text-center font-mono text-xs text-fg-muted" data-hash-dist />
+                  </div>
+                )}
+                {d.id === "rag" && (
+                  <div class="mt-4 space-y-3">
+                    <textarea rows="5" class="lab-field" aria-label="Documento da empresa" data-rag-doc>O prazo de entrega é de 2 dias úteis em São Carlos e 5 dias para o resto do estado. Pedidos acima de R$ 200 têm frete grátis. A troca pode ser pedida em até 7 dias após o recebimento, com a peça sem uso. O pagamento aceita Pix e cartão em até 3 vezes sem juros. Vasos grandes são entregues com agendamento pelo WhatsApp. O atendimento funciona de segunda a sábado, das 8h às 18h.</textarea>
+                    <div class="flex gap-2">
+                      <input class="lab-field" value="Em quantas vezes posso pagar?" aria-label="Pergunta" data-rag-q />
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      {["Qual o prazo para Sorocaba?", "Tem frete grátis?", "Posso trocar um vaso?", "Que horas vocês atendem?"].map((q) => (
+                        <button type="button" class="lab-chip" aria-pressed="false" data-rag-ask={q}>{q}</button>
+                      ))}
+                    </div>
+                    <ol class="space-y-2" aria-live="polite" data-rag-out />
+                    <details class="rounded-xl border border-line px-3 py-2">
+                      <summary class="flex min-h-8 cursor-pointer items-center font-mono text-xs text-fg-muted">ver o prompt que iria para a IA</summary>
+                      <pre class="mt-2 whitespace-pre-wrap font-mono text-[11px] text-fg-muted" data-rag-prompt />
+                    </details>
+                  </div>
+                )}
+                {d.id === "encurtador" && (
+                  <div class="mt-4">
+                    <label class="block text-sm text-fg-muted">
+                      Links novos por dia
+                      <input type="range" min="3" max="9" step="0.5" value="6" class="mt-2 h-7 w-full accent-[#b4a2fb]" data-url-writes />
+                    </label>
+                    <label class="mt-3 block text-sm text-fg-muted">
+                      Leituras por escrita
+                      <input type="range" min="1" max="1000" value="100" class="mt-2 h-7 w-full accent-[#b4a2fb]" data-url-ratio />
+                    </label>
+                    <dl class="mt-5 grid grid-cols-2 gap-2" data-url-out />
+                    <ol class="mt-5 grid gap-2 font-mono text-xs sm:grid-cols-5" aria-label="Caminho de um clique">
+                      {["navegador", "CDN / borda", "cache (Redis)", "app", "banco"].map((s, i) => (
+                        <li class="url-hop rounded-xl border border-line px-2 py-3 text-center text-fg-muted" data-hop={i}>{s}</li>
+                      ))}
+                    </ol>
+                    <button type="button" class="lab-btn mt-3" data-url-click>simular um clique no link</button>
+                    <p class="mt-2 font-mono text-xs text-fg-muted" data-url-hop-msg />
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+        ))
+      }
+
+      <section class="rounded-[2rem] border border-line bg-ink-900 p-8 md:p-10" data-reveal>
+        <h2 class="display text-[clamp(1.75rem,4vw,2.5rem)]">Quer ver isso <span class="accent-serif">funcionando de verdade?</span></h2>
+        <p class="mt-3 max-w-2xl text-fg-muted">
+          O testador de webhook da área dev usa um limitador real (60 por minuto), apaga os dados sozinho em 24 horas e
+          avisa ao vivo por WebSocket. E a seção "Como eu construo" mostra a arquitetura por trás de um pedido.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/ferramentas#api" class="rounded-full bg-fg px-6 py-3 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">Testar o webhook →</a>
+          <a href="/#como-construo" class="rounded-full border border-line-strong px-6 py-3 text-sm transition-colors hover:border-accent-soft">Como eu construo →</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  :global(.lab-chip) {
+    border-radius: 9999px;
+    border: 1px solid var(--color-line-strong);
+    padding: 0.35rem 0.85rem;
+    font-size: 0.78rem;
+    color: var(--color-fg-muted);
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  :global(.lab-chip[aria-pressed="true"]) {
+    border-color: var(--color-accent-soft);
+    background: var(--color-accent-soft);
+    color: var(--color-ink-950);
+  }
+  :global(.lab-btn) {
+    border-radius: 9999px;
+    border: 1px solid var(--color-line-strong);
+    padding: 0.45rem 0.95rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    color: var(--color-fg);
+    transition: border-color 0.25s, background-color 0.25s;
+  }
+  :global(.lab-btn:hover) {
+    border-color: var(--color-accent-soft);
+  }
+  :global(.lab-field) {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-line);
+    background: color-mix(in oklab, var(--color-ink-950) 60%, transparent);
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+    color: var(--color-fg);
+    outline: none;
+  }
+  :global(.lab-field:focus) {
+    border-color: var(--color-accent-soft);
+  }
+  .cb-state[data-on="true"][data-cb-state="fechado"] {
+    border-color: var(--color-ok);
+    color: var(--color-ok);
+    background: color-mix(in oklab, var(--color-ok) 12%, transparent);
+  }
+  .cb-state[data-on="true"][data-cb-state="aberto"] {
+    border-color: var(--color-fail);
+    color: var(--color-fail);
+    background: color-mix(in oklab, var(--color-fail) 12%, transparent);
+  }
+  .cb-state[data-on="true"][data-cb-state="meio-aberto"] {
+    border-color: var(--color-accent-soft);
+    color: var(--color-accent-soft);
+    background: color-mix(in oklab, var(--color-accent-soft) 12%, transparent);
+  }
+  .url-hop[data-on="true"] {
+    border-color: var(--color-accent-soft);
+    color: var(--color-fg);
+    background: color-mix(in oklab, var(--color-accent-soft) 14%, transparent);
+  }
+  .url-hop[data-hit="true"] {
+    border-color: var(--color-ok);
+    color: var(--color-ok);
+  }
+</style>
+
+<script>
+  import { startMotion } from "../features/immersive/home-motion";
+  import { mountLab } from "../features/lab/mount";
+  startMotion("page");
+  mountLab(document);
+</script>

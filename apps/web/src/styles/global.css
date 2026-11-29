@@ -199,6 +199,10 @@ html[data-lens="d"] [data-audience]:not([data-audience~="d"]) {
 }
 
 /* Seções exclusivas de uma visão: não aparecem em "Tudo", que mostra o essencial. */
+html[data-lens="r"] [data-lens-only="all"],
+html[data-lens="e"] [data-lens-only="all"],
+html[data-lens="d"] [data-lens-only="all"],
+html[data-lens="e"] [data-lens-only="not-e"],
 html:not([data-lens="r"]) [data-lens-only="r"],
 html:not([data-lens="e"]) [data-lens-only="e"],
 html:not([data-lens="d"]) [data-lens-only="d"] {

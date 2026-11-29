@@ -5,12 +5,16 @@ import { visibleCollection } from "../lib/content";
 import { profiles } from "../lib/site";
 
 /** Currículo de uma página, pronto para imprimir ou salvar em PDF (Ctrl+P). */
-const [experiences, career, education, skills] = await Promise.all([
+const [experiences, career, education, skills, repos] = await Promise.all([
   visibleCollection("experiences"),
   visibleCollection("career"),
   visibleCollection("education"),
   visibleCollection("skills"),
+  visibleCollection("repos"),
 ]);
+// Projetos com demonstração no ar (os primeiros da ordem do proprietário).
+const projects = repos.filter((r) => r.data.demo).slice(0, 4);
+const site = Astro.site?.href.replace(/\/$/, "") ?? "";
 const periodOf = (id: string) => {
   const c = career.find((x) => x.id === id);
   return c ? formatSpan(c.data) : "";
@@ -28,7 +32,7 @@ const mainSkills = skills.filter((s) =>
 <BaseLayout title="Resumo · João Victor Sitta" description="Resumo profissional de João Victor Sitta, desenvolvedor full stack.">
   <div class="relative z-10 mx-auto max-w-4xl px-6 pb-24 pt-28 print:max-w-none print:px-0 print:pt-0 md:px-10">
     <div class="mb-10 flex flex-wrap items-center justify-between gap-4 print:hidden">
-      <a href="/" class="font-mono text-xs text-fg-subtle hover:text-fg">← Início</a>
+      <a href="/" class="-my-2 inline-block py-2 font-mono text-xs text-fg-subtle hover:text-fg">← Início</a>
       <button
         type="button"
         onclick="window.print()"
@@ -44,7 +48,8 @@ const mainSkills = skills.filter((s) =>
         <p class="mt-2 text-lg text-accent-soft">Desenvolvedor Full Stack · Node.js · Python · Docker · AWS</p>
         <p class="mt-1 text-sm text-fg-muted">São Carlos, SP</p>
         <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-          {profiles.map((p) => <li><a href={p.href} class="text-fg-muted underline-offset-4 hover:underline">{p.href.replace("https://", "")}</a></li>)}
+          {site && <li><a href={`${site}/#contato`} class="text-fg underline-offset-4 hover:underline">Contato: {site.replace("https://", "")}/#contato</a></li>}
+          {profiles.map((p) => <li><a href={p.href} class="inline-block py-1 text-fg-muted underline-offset-4 hover:underline">{p.href.replace("https://", "")}</a></li>)}
         </ul>
       </header>
 
@@ -76,6 +81,30 @@ const mainSkills = skills.filter((s) =>
           }
         </ul>
       </section>
+
+      {
+        projects.length > 0 && (
+          <section class="mt-6">
+            <h2 class="resume-h">Projetos no ar</h2>
+            <ul class="space-y-2">
+              {projects.map((p) => (
+                <li class="break-inside-avoid text-sm">
+                  <span class="font-medium">{p.data.name}</span>
+                  {p.data.description && <span class="text-fg-muted"> · {p.data.description}</span>}
+                  {p.data.demo && (
+                    <a href={p.data.demo} class="ml-1 font-mono text-xs text-accent-soft underline-offset-4 hover:underline">
+                      {p.data.demo.replace("https://", "")}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p class="mt-2 text-sm text-fg-muted">
+              Mais em {site.replace("https://", "")}/projetos e demonstrações de engenharia em {site.replace("https://", "")}/laboratorio.
+            </p>
+          </section>
+        )
+      }
 
       <section class="mt-6">
         <h2 class="resume-h">Formação</h2>

@@ -1,13 +1,25 @@
 // Hospedagem na Cloudflare (Workers com arquivos estáticos).
-// O site é estático: o build gera apps/web/dist e a Cloudflare só serve esses arquivos.
+// O build do Astro gera apps/web/dist; o Worker (apps/edge) serve esses arquivos e, só em
+// /api/* e /h/*, roda o testador de webhook (um Durable Object por endereço, apagado em 24 h).
 // O "name" precisa ser igual ao nome do Worker criado no painel da Cloudflare.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "portif-lio",
+  "main": "./apps/edge/src/index.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./apps/web/dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  }
+    "html_handling": "auto-trailing-slash",
+    // Só estes caminhos passam pelo Worker; o resto sai direto dos arquivos (grátis e rápido).
+    "run_worker_first": ["/api/*", "/h/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "HOOKS", "class_name": "HookBin" }]
+  },
+  // Durable Objects com SQLite funcionam no plano gratuito.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["HookBin"] }],
+  // Logs de execução do Worker na Cloudflare (plano gratuito, 20% das requisições). O código não registra corpo.
+  "observability": { "enabled": true, "head_sampling_rate": 0.2 }
 }

@@ -2,9 +2,26 @@
 
 > Leia este arquivo no começo de cada sessão. Atualize no fim.
 
-**Última atualização:** 2026-11-28
-**Fase atual:** site local com home imersiva, 7 tipos de página, filtro por público e Nexus guia
-**Próxima ação:** você revisa textos e visual; envia retrato, certificados (PDF) e LinkedIn. Depois: Playwright/CI (Fase 0) e a oficina de ferramentas (Fase 3).
+**Última atualização:** 2026-11-29
+**Fase atual:** site no ar (https://portif-lio.joaositta28.workers.dev), 67 páginas com rascunhos, Worker com testador de webhook
+**Próxima ação:** proprietário responde as perguntas abertas de `REVISAO-CRITICA.md` (preço, suporte, depoimentos,
+Docker, contexto do CRM, modelo de trabalho), liga `PUBLIC_ALLOW_INDEX=true` e revisa os textos. Do meu lado:
+mais demos no `/laboratorio`, catálogo agrupado por problema, páginas de projeto com problema/papel/decisões,
+Playwright e Lighthouse.
+
+## Rodada de 2026-11-29 (qualidade e ferramentas)
+- Segurança: `public/_headers` (frame-ancestors, nosniff, HSTS, Referrer/Permissions-Policy, COOP) e CSP por página
+  (meta no `BaseLayout`; `/ferramentas` libera `connect-src *` para o cliente HTTP). Página `/privacidade`.
+- Endereço padrão no `astro.config.mjs` (prévia no WhatsApp e sitemap funcionam sem `SITE_URL`).
+- `/ferramentas#api`: cliente HTTP estilo Postman + testador de webhook (Worker `apps/edge`, Durable Object com
+  SQLite, apaga em 24 h, até 50 requisições, 60/min, 64 KB por corpo, descarta IP e cookies).
+- Boleto (bancário e arrecadação) e chave de NF-e em "Mais ferramentas".
+- Busca rápida Ctrl+K / "/" em todas as páginas (`/busca.json` gerado no build).
+- "Como eu construo": caminho do pedido só desce, conceito + "por que importa" em cada passo, glossário com filtro.
+- Acessibilidade: axe-core (WCAG 2.2 AA) nas 66 páginas; corrigidos os contrastes encontrados.
+- Testes: 107 no site + 6 no Worker.
+
+> A tabela abaixo é de 2026-11-28; o histórico completo está no `CHANGELOG.md`.
 
 ## Mapa dos documentos
 | Documento | Para quê |

@@ -97,8 +97,12 @@ const first = s.persona.split(",")[0] ?? s.persona;
     </div>
   </div>
 
-  <!-- Ganhos ilustrativos -->
-  <dl class="mt-10 grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line sm:grid-cols-3">
+  <!-- Ganhos ilustrativos: metas para medir, nunca resultado de cliente -->
+  <p class="mt-10 flex flex-wrap items-center gap-2 text-sm text-fg-muted">
+    <span class="rounded-full border border-line-strong px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-fg">Metas ilustrativas</span>
+    O que dá para medir depois de implantar. Não são resultados de clientes.
+  </p>
+  <dl class="mt-3 grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line sm:grid-cols-3">
     {
       s.gains.map((g) => (
         <div class="bg-ink-950/60 p-6">
@@ -110,7 +114,7 @@ const first = s.persona.split(",")[0] ?? s.persona;
       ))
     }
   </dl>
-  <p class="mt-4 font-mono text-[10px] text-fg-subtle">Cenário ilustrativo: pessoa, conversa e números são fictícios.</p>
+  <p class="mt-4 font-mono text-[11px] text-fg-muted">Cenário ilustrativo: pessoa, conversa e números são fictícios.</p>
 </section>
 
 <style>

@@ -83,7 +83,7 @@ const accent = flow?.data.accent ?? "#b4a2fb";
           <h2 id="demo-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
             O sistema <span class="accent-serif">funcionando.</span>
           </h2>
-          <p class="font-mono text-xs text-fg-subtle">pedidos chegam sozinhos · clique nas telas do menu</p>
+          <p class="font-mono text-xs text-fg-subtle">{entry.data.labels.orders.toLowerCase()} chegam sozinhos · clique nas telas do menu</p>
         </div>
         <div class="mt-8">
           <KitDemo kit={entry} flow={flow} />
@@ -112,7 +112,7 @@ const accent = flow?.data.accent ?? "#b4a2fb";
       </section>
 
       <div class="flex flex-wrap items-center gap-3 pt-6" data-reveal>
-        <a href="/#contato" data-magnetic class="inline-flex items-center gap-2 rounded-full bg-fg px-7 py-4 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">
+        <a href={`/?produto=${encodeURIComponent(`Sistema para ${entry.data.name.toLowerCase()}`)}#contato`} data-magnetic class="inline-flex items-center gap-2 rounded-full bg-fg px-7 py-4 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">
           Quero um desses <span aria-hidden="true">→</span>
         </a>
         <a href="/solucoes" class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3.5 text-sm transition-colors hover:border-accent-soft">

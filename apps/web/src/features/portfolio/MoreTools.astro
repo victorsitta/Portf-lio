@@ -1,6 +1,6 @@
 ---
 /**
- * Caixa de ferramentas da Área dev: 10 ferramentas extras, por categoria, rodando no navegador.
+ * Caixa de ferramentas da Área dev: 12 ferramentas extras, por categoria, rodando no navegador.
  */
 const groups = [
   {
@@ -50,6 +50,21 @@ const groups = [
     name: "Gerar e validar",
     tools: [
       { id: "pass", name: "Gerador de senha", what: "Senha forte com a força medida em bits." },
+    ],
+  },
+  {
+    name: "Documentos do Brasil",
+    tools: [
+      {
+        id: "boleto",
+        name: "Boleto",
+        what: "Linha digitável ↔ código de barras, com banco, valor, vencimento e cada dígito conferido.",
+      },
+      {
+        id: "nfe",
+        name: "Chave de NF-e",
+        what: "Explica as 44 posições (UF, CNPJ, modelo, série, número) e confere o dígito.",
+      },
       { id: "cpf", name: "CPF de teste", what: "Valida CPF e gera números válidos para testes." },
     ],
   },
@@ -66,7 +81,7 @@ const btn =
   <h2 id="mais-ferramentas" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
     Mais <span class="accent-serif">ferramentas.</span>
   </h2>
-  <p class="mt-3 text-fg-muted">Dez utilidades do dia a dia de quem desenvolve. Tudo no seu navegador.</p>
+  <p class="mt-3 text-fg-muted">Doze utilidades do dia a dia de quem desenvolve. Tudo no seu navegador.</p>
 
   <div class="mt-10 grid overflow-hidden rounded-[1.75rem] border border-line bg-ink-900 md:grid-cols-[15rem_1fr]">
     <nav class="flex gap-1 overflow-x-auto border-b border-line p-3 md:block md:space-y-4 md:border-b-0 md:border-r" aria-label="Ferramentas">
@@ -196,12 +211,35 @@ const btn =
                   <div data-mt-out="pass" aria-live="polite" />
                 </>
               )}
+              {t.id === "boleto" && (
+                <>
+                  <div class="space-y-3">
+                    <textarea data-mt="boleto-in" rows="3" class={field} aria-label="Linha digitável ou código de barras" spellcheck="false" />
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" class={btn} data-mt-action="boleto-new">Gerar boleto de teste</button>
+                      <button type="button" class={btn} data-mt-action="boleto-conv">Exemplo de conta de luz</button>
+                    </div>
+                    <p class="font-mono text-[10px] text-fg-subtle">Aceita 47 dígitos (bancário), 48 (arrecadação) ou os 44 do código de barras.</p>
+                  </div>
+                  <div data-mt-out="boleto" aria-live="polite" />
+                </>
+              )}
+              {t.id === "nfe" && (
+                <>
+                  <div class="space-y-3">
+                    <textarea data-mt="nfe-in" rows="3" class={field} aria-label="Chave de acesso" spellcheck="false">5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615</textarea>
+                    <button type="button" class={btn} data-mt-action="nfe-new">Gerar chave de teste</button>
+                    <p class="font-mono text-[10px] text-fg-subtle">Exemplo do manual da NF-e. Já aceita CNPJ com letras (regra de 2026).</p>
+                  </div>
+                  <div data-mt-out="nfe" aria-live="polite" />
+                </>
+              )}
               {t.id === "cpf" && (
                 <>
                   <div class="space-y-3">
                     <input data-mt="cpf-in" class={field} value="111.444.777-35" aria-label="CPF" spellcheck="false" />
                     <button type="button" class={btn} data-mt-action="cpf-new">Gerar CPF de teste</button>
-                    <p class="font-mono text-[10px] text-fg-subtle">Só para testes: números válidos, sem dono conhecido.</p>
+                    <p class="font-mono text-[10px] text-fg-subtle">Só para testes: o número é válido e pode coincidir com o CPF de alguém. Nunca use em cadastro real.</p>
                   </div>
                   <div data-mt-out="cpf" aria-live="polite" />
                 </>
@@ -246,6 +284,8 @@ const btn =
     validateCpf,
     wcag,
   } from "../tools/devtools";
+  import { buildTestBoleto, buildTestNfeKey, mod10, parseBoleto, parseNfeKey } from "../tools/br-docs";
+  import { randomCnpj } from "../tools/cnpj";
 
   const root = document.querySelector<HTMLElement>("[data-more-tools]");
   if (root) {
@@ -361,6 +401,21 @@ const btn =
         const st = passwordStrength(pw);
         if (o) o.innerHTML = ok(`${st.label} · ${st.bits} bits`) + pre(pw);
       },
+      boleto() {
+        const o = out("boleto");
+        const r = parseBoleto($<HTMLTextAreaElement>("boleto-in")?.value ?? "");
+        if (!o) return;
+        o.innerHTML = r.ok
+          ? ok(r.kind === "bancario" ? "Boleto bancário válido" : "Boleto de arrecadação válido") +
+            rows([["Linha digitável", r.lineFormatted], ["Código de barras", r.barcode], ...r.fields])
+          : bad(r.message);
+      },
+      nfe() {
+        const o = out("nfe");
+        const r = parseNfeKey($<HTMLTextAreaElement>("nfe-in")?.value ?? "");
+        if (!o) return;
+        o.innerHTML = r.ok ? ok("Chave válida") + rows([["Chave", r.formatted], ...r.fields]) : bad(r.message);
+      },
       cpf() {
         const o = out("cpf");
         const r = validateCpf($("cpf-in")?.value ?? "");
@@ -371,7 +426,7 @@ const btn =
     // Liga as entradas às ferramentas.
     for (const el of root.querySelectorAll<HTMLInputElement>("[data-mt]")) {
       const tool = el.dataset.mt?.split("-")[0] ?? "";
-      const key = tool === "regex" || tool === "diff" || tool === "csv" || tool === "jsonts" || tool === "url" || tool === "color" || tool === "time" || tool === "cron" || tool === "pass" || tool === "cpf" ? tool : "";
+      const key = tool === "regex" || tool === "diff" || tool === "csv" || tool === "jsonts" || tool === "url" || tool === "color" || tool === "time" || tool === "cron" || tool === "pass" || tool === "cpf" || tool === "boleto" || tool === "nfe" ? tool : "";
       if (!key) continue;
       el.addEventListener("input", () => run[key]?.());
       el.addEventListener("change", () => run[key]?.());
@@ -404,6 +459,26 @@ const btn =
       run.time?.();
     });
     action("pass-new", () => run.pass?.());
+    const setRun = (key: string, value: string) => {
+      const i = $<HTMLTextAreaElement>(`${key}-in`);
+      if (i) i.value = value;
+      run[key]?.();
+    };
+    const due = () => new Date(Date.now() + 10 * 86_400_000);
+    action("boleto-new", () =>
+      setRun("boleto", buildTestBoleto({ bank: ["001", "104", "237", "341", "756"][Math.floor(Math.random() * 5)] ?? "341", cents: 1000 + Math.floor(Math.random() * 90000), due: due() })),
+    );
+    action("boleto-conv", () => {
+      // Conta de energia (segmento 3) de R$ 152,37, dígitos em módulo 10.
+      const body = `83600000001523701234567890123456789012345678`.slice(0, 43);
+      const bar = `${body.slice(0, 3)}${mod10(body)}${body.slice(3)}`;
+      const r = parseBoleto(bar);
+      setRun("boleto", r.ok ? r.line : bar);
+    });
+    action("nfe-new", () => {
+      const d = new Date();
+      setRun("nfe", buildTestNfeKey({ uf: "35", yymm: `${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, "0")}`, cnpj: randomCnpj().replace(/\W/g, ""), number: 1 + Math.floor(Math.random() * 99999), code: String(Math.floor(Math.random() * 1e8)) }));
+    });
     action("cpf-new", () => {
       const i = $("cpf-in");
       if (i) i.value = randomCpf();
@@ -426,6 +501,8 @@ const btn =
       });
     }
 
+    const boletoIn = $<HTMLTextAreaElement>("boleto-in");
+    if (boletoIn) boletoIn.value = buildTestBoleto({ bank: "341", cents: 8990, due: due(), rand: () => 0.42 });
     const timeIn = $("time-in");
     if (timeIn) timeIn.value = String(Math.floor(Date.now() / 1000));
     for (const fn of Object.values(run)) fn();

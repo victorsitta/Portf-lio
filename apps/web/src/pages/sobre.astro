@@ -5,14 +5,16 @@ import { blogPhotos } from "../features/portfolio/blogPhotos";
 import Portrait from "../features/portfolio/home/Portrait.astro";
 import Skills from "../features/portfolio/home/Skills.astro";
 import StepGlyph from "../features/portfolio/home/StepGlyph.astro";
+import Recommendations from "../features/portfolio/Recommendations.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { visibleCollection } from "../lib/content";
 
-const [steps, skills, softskills, recognitions] = await Promise.all([
+const [steps, skills, softskills, recognitions, recommendations] = await Promise.all([
   visibleCollection("timeline"),
   visibleCollection("skills"),
   visibleCollection("softskills"),
   visibleCollection("recognitions"),
+  visibleCollection("recommendations"),
 ]);
 const facts = [
   ["São Carlos, SP", "onde vivo e trabalho"],
@@ -86,7 +88,7 @@ const facts = [
                 ))}
               </div>
               {s.data.proofHref && (
-                <a href={s.data.proofHref} class="mt-5 inline-flex items-center gap-2 text-sm text-fg transition-colors hover:text-accent-soft">
+                <a href={s.data.proofHref} class="mt-3 inline-flex items-center gap-2 py-2 text-sm text-fg transition-colors hover:text-accent-soft">
                   {s.data.proofLabel ?? "Ver mais"} <span aria-hidden="true">→</span>
                 </a>
               )}
@@ -125,6 +127,14 @@ const facts = [
               );
             })}
           </ul>
+        </section>
+      )
+    }
+
+    {
+      recommendations.length > 0 && (
+        <section class="mx-auto max-w-7xl px-6 pb-24 md:px-10">
+          <Recommendations items={recommendations} heading="h2" />
         </section>
       )
     }

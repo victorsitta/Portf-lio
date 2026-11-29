@@ -21,7 +21,7 @@ interface Props {
 const { entry, next } = Astro.props;
 const d = entry.data;
 const scenario = (await getCollection("scenarios")).find((s) => s.id === entry.id);
-const built = Boolean(d.proofHref);
+const built = Boolean(d.proofHref) && !d.inProgress;
 ---
 
 <BaseLayout title={`${d.name} · Soluções · João Victor Sitta`} description={d.tagline}>
@@ -32,7 +32,7 @@ const built = Boolean(d.proofHref);
         <p class="mt-10 flex flex-wrap items-center gap-3 font-mono text-xs" data-reveal>
           <span class="text-accent-soft">{d.category}</span>
           <span class:list={["rounded-full px-2.5 py-0.5", built ? "bg-ok/15 text-ok" : "border border-line-strong text-fg-muted"]}>
-            {built ? "● já fiz algo assim" : "○ feito sob medida"}
+            {built ? "● já fiz algo assim" : d.inProgress ? "◐ construindo agora" : "○ feito sob medida"}
           </span>
           <span class="text-fg-subtle">{d.sectors.join(" · ")}</span>
         </p>
@@ -100,7 +100,7 @@ const built = Boolean(d.proofHref);
 
       <div class="flex flex-wrap items-center gap-3 pt-8" data-reveal>
         <a
-          href="/#contato"
+          href={`/?produto=${encodeURIComponent(d.name)}#contato`}
           data-magnetic
           class="inline-flex items-center gap-2 rounded-full bg-fg px-7 py-4 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft"
           >Quero isso na minha empresa <span aria-hidden="true">→</span></a
