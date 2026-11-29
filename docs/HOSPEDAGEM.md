@@ -13,7 +13,7 @@ Sem esse arquivo, o wrangler tentava adivinhar o app na raiz do monorepo e falha
 |---|---|
 | Comando de build | `pnpm build` |
 | Comando de deploy | `npx wrangler deploy` |
-| Pasta raiz | deixar vazia (raiz do repositório) |
+| Diretório raiz | **vazio** (ou `/`). Nunca `apps/web/dist`: essa pasta só existe depois do build, e a Cloudflare falha com "root directory not found" |
 
 **O nome do Worker no painel precisa ser igual ao `name` do `wrangler.jsonc` (`portif-lio`).**
 Se você deu outro nome ao Worker, troque o `name` no arquivo para o mesmo nome.
