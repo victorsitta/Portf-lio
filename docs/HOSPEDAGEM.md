@@ -25,7 +25,7 @@ chegam ao build, e por isso o primeiro deploy saiu com só 9 páginas.
 | Nome | Valor | Por quê |
 |---|---|---|
 | `NODE_VERSION` | `22.23.5` | O Astro 7 exige Node 22.23.4 ou mais novo (o log já detectou certo pelo `.nvmrc`) |
-| `PUBLIC_INCLUDE_DRAFTS` | `true` | **Todo o conteúdo ainda está como rascunho.** Sem ela: 9 páginas. Com ela: 66 páginas. |
+| `PUBLIC_INCLUDE_DRAFTS` | (não precisa) | Desde 2026-11-29 os rascunhos aparecem por padrão (a variável tinha se perdido e o site caiu para 15 páginas). Só use `false` para esconder. |
 | `SITE_URL` | endereço do site, ex.: `https://portif-lio.SEU-USUARIO.workers.dev` | Links canônicos, `sitemap.xml` e imagem de prévia com endereço completo (o WhatsApp e o LinkedIn exigem) |
 | `PUBLIC_ALLOW_INDEX` | (não precisa) | Desde 2026-11-29 o site é indexado por padrão. Só use `false` (variável de **build**) para esconder do Google. |
 

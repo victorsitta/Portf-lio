@@ -12,6 +12,15 @@
   featured: true
   status: draft
 # Projeto da Imersão Agentes de IA (Alura + ONE), sem repositório público. Prints em src/assets/projetos/agente-rag-n8n/.
+- id: plataforma-de-lojas
+  order: 0
+  name: Plataforma de lojas sem código
+  description: Plataforma que monta lojas online completas sem escrever código, com construtor visual, catálogo, pedidos, entregas por região, cupons, relatórios e e-mails automáticos. A loja do Menino do Vaso roda nela.
+  stack: [Supabase, Cloudflare, Resend, E-commerce, Multiempresa]
+  demo: https://meninodovaso.com.br
+  theme: produto
+  featured: true
+  status: draft
 - id: menino-do-vaso-loja
   order: 0
   name: Menino do Vaso · e-commerce

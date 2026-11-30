@@ -187,3 +187,19 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
   clínica: agenda e lista de espera), com o celular mostrando as mensagens automáticas.
 - ✅ "Do problema à solução": 3 histórias por ramo (problema → como resolve → o que faz sozinho → ganho),
   ganhos sem números inventados.
+- ✅ Site no ar tinha caído para 15 páginas (a variável de build PUBLIC_INCLUDE_DRAFTS se perdeu no painel).
+  Agora o código mostra tudo por padrão; PUBLIC_INCLUDE_DRAFTS=false esconde os rascunhos.
+
+### Plataforma de lojas sem código (pedido 2026-11-29)
+- ✅ O Menino do Vaso não é só um e-commerce: o proprietário criou uma plataforma que monta lojas sem código.
+  Projeto novo em /projetos/plataforma-de-lojas com 17 telas, "como funciona em 5 passos", "o que isso mostra"
+  (recrutador) e "o que isso faz por você" (empresa). Ligado ao Menino do Vaso, ao catálogo (loja online) e ao currículo.
+- ✅ Sem o nome da plataforma em nenhum lugar (pedido do proprietário): telas cortadas só na área de conteúdo,
+  endereço do painel desfocado.
+- ✅ Prints com dados pessoais: telefone dos pedidos desfocado, chave Pix e e-mail cortados; configurações não entram.
+- ⏳ O vídeo (.mp4) não pôde ser assistido; as telas vieram dos prints.
+
+### Escolher a visão ao abrir (pedido 2026-11-29)
+- ✅ Primeira visita: tela "Como você quer ver o site?" (Recrutador, Empresa, Dev, Ver tudo). Lembra a escolha;
+  não aparece em links com ?para= nem depois de escolher. Esc ou clicar fora abre em "Tudo".
+- ✅ Visão Recrutador mais enxuta: o laboratório de retries da home ficou só para Dev (o /laboratorio segue no menu).

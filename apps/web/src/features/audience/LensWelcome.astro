@@ -1,0 +1,132 @@
+---
+/**
+ * Primeira visita: "Como você quer ver o site?". Cada visão abre o site já organizado para quem chega.
+ * Não aparece em links com ?para= nem depois que a pessoa escolheu (fica salvo no navegador).
+ * Sem JavaScript, nada aparece: o site abre normal, em "Tudo".
+ */
+const options = [
+  {
+    lens: "r",
+    icon: "👔",
+    title: "Sou recrutador",
+    what: "O essencial em 2 minutos: resumo, experiência, projetos, recomendações e currículo.",
+  },
+  {
+    lens: "e",
+    icon: "🏪",
+    title: "Tenho uma empresa",
+    what: "O que posso construir para o seu negócio, como funciona e quanto custa.",
+  },
+  {
+    lens: "d",
+    icon: "⌨️",
+    title: "Sou dev",
+    what: "Ferramentas, código, arquitetura e o laboratório de engenharia.",
+  },
+  {
+    lens: "all",
+    icon: "🌱",
+    title: "Quero ver tudo",
+    what: "A história completa, do vaso ao algoritmo.",
+  },
+] as const;
+---
+
+<dialog
+  class="lens-welcome m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 text-fg backdrop:bg-ink-950/80 backdrop:backdrop-blur-md"
+  aria-labelledby="lw-title"
+  data-lens-welcome
+>
+  <div class="flex min-h-full items-center justify-center px-4 py-5 sm:px-5 sm:py-10">
+    <div class="w-full max-w-4xl rounded-[2rem] border border-line-strong bg-ink-900/95 p-5 shadow-2xl md:p-10">
+      <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent-soft">João Victor Sitta · Do vaso ao algoritmo</p>
+      <h2 id="lw-title" class="display mt-3 text-[clamp(1.75rem,5vw,3.5rem)]">
+        Como você quer <span class="accent-serif">ver o site?</span>
+      </h2>
+      <p class="mt-2 max-w-xl text-sm text-fg-muted sm:mt-3 sm:text-base">Escolha uma opção e o site se organiza para você. Dá para trocar a qualquer momento no topo.</p>
+      <ul class="mt-5 grid gap-2 sm:mt-8 sm:grid-cols-2 sm:gap-3">
+        {
+          options.map((o, i) => (
+            <li>
+              <button
+                type="button"
+                class="lw-option group flex h-full w-full items-start gap-3 rounded-[1.25rem] border border-line bg-ink-950/60 p-4 text-left sm:gap-4 sm:rounded-[1.5rem] sm:p-5 transition-colors hover:border-accent-soft focus-visible:border-accent-soft"
+                data-lw-lens={o.lens}
+                style={`--i:${i}`}
+              >
+                <span aria-hidden="true" class="text-2xl sm:text-3xl">{o.icon}</span>
+                <span>
+                  <span class="block font-medium sm:text-lg">{o.title}</span>
+                  <span class="mt-0.5 block text-xs text-fg-muted sm:mt-1 sm:text-sm">{o.what}</span>
+                </span>
+                <span aria-hidden="true" class="ml-auto hidden self-center text-xl text-fg-subtle transition-transform group-hover:translate-x-1 sm:block">→</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .lens-welcome[open] .lw-option {
+    animation: lw-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i) * 70ms + 120ms);
+  }
+  @keyframes lw-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  :global(html[data-motion="reduced"]) .lens-welcome .lw-option {
+    animation: none;
+  }
+</style>
+
+<script>
+  import { pauseScroll } from "../immersive/home-motion";
+  import { type Lens, setLens, shouldWelcome } from "./lens";
+
+  const dialog = document.querySelector<HTMLDialogElement>("[data-lens-welcome]");
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem("bc:lens");
+  } catch {
+    saved = "all"; // sem armazenamento: não insiste a cada página
+  }
+
+  if (dialog && shouldWelcome(location.search, saved)) {
+    const choose = (lens: Lens) => {
+      dialog.close();
+      setLens(lens);
+      for (const b of document.querySelectorAll<HTMLElement>("[data-lens-option]")) {
+        b.setAttribute("aria-pressed", String(b.dataset.lensOption === lens));
+      }
+      window.scrollTo({ top: 0 });
+    };
+    for (const b of dialog.querySelectorAll<HTMLButtonElement>("[data-lw-lens]")) {
+      const v = b.dataset.lwLens;
+      b.addEventListener("click", () => choose(v === "r" || v === "e" || v === "d" ? v : "all"));
+    }
+    // Esc ou clicar fora: abre em "Tudo" e não pergunta de novo.
+    dialog.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      choose("all");
+    });
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog || (e.target as HTMLElement).matches(".lens-welcome > div")) choose("all");
+    });
+    dialog.addEventListener("close", () => {
+      pauseScroll(false);
+      document.documentElement.style.overflow = "";
+    });
+    // Espera a capa carregar para não competir com a primeira pintura.
+    setTimeout(() => {
+      dialog.showModal();
+      pauseScroll(true);
+      document.documentElement.style.overflow = "hidden";
+    }, 450);
+  }
+</script>

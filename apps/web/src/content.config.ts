@@ -191,6 +191,14 @@ const showcases = defineCollection({
     role: z.string().optional(),
     highlights: z.array(z.string()).default([]),
     shots: z.array(z.object({ file: z.string(), title: z.string(), caption: z.string() })).min(1),
+    /** Endereço mostrado na barra das telas (padrão: o do demo). */
+    host: z.string().optional(),
+    /** Como funciona, em passos curtos. */
+    flow: z.array(z.string()).default([]),
+    /** O que o projeto mostra para quem contrata dev. */
+    forRecruiters: z.array(z.string()).default([]),
+    /** O que o projeto faz por quem tem um negócio. */
+    forBusiness: z.array(z.string()).default([]),
   }),
 });
 

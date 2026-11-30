@@ -75,3 +75,12 @@ export function bindLensControls(): void {
   }
   render();
 }
+
+/**
+ * Mostrar a tela "Como você quer ver o site?" só na primeira visita:
+ * não aparece se o link já diz a visão (?para=) nem se a pessoa já escolheu antes.
+ */
+export function shouldWelcome(search: string, saved: string | null): boolean {
+  if (saved) return false;
+  return lensFromParam(new URLSearchParams(search).get("para")) === null;
+}

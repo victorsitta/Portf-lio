@@ -45,8 +45,90 @@
       title: O assistente
       caption: À esquerda, o status da conexão com o modelo e da base vetorial; ao centro, o chat que responde só com o que está nos documentos carregados.
 
+- id: plataforma-de-lojas
+  role: Criei a plataforma
+  host: painel da plataforma
+  intro: "Em vez de construir só a loja do Menino do Vaso, criei uma plataforma que monta lojas online completas sem escrever código. Cada loja tem construtor visual, catálogo, pedidos, entregas, pagamentos, cupons, relatórios, e-mails automáticos e domínio próprio. A loja do Menino do Vaso é a primeira que roda nela."
+  highlights:
+    - "Construtor visual com 10 templates e prévia em computador, tablet e celular"
+    - "Várias lojas no mesmo sistema, cada empresa isolada da outra"
+    - "Frete, cupons e promoções calculados no servidor: o cliente não consegue mexer no preço"
+    - "Rascunho e publicação: a loja só muda quando o dono publica"
+  flow:
+    - Cria a loja e escolhe um template
+    - Cadastra produtos, categorias e preços
+    - Configura entregas, pagamentos e cupons
+    - Publica com o domínio próprio
+    - Vende e acompanha pedidos, funil e relatórios
+  forRecruiters:
+    - "Produto inteiro, do zero: painel, loja pública, checkout, e-mails e analytics, em uso por um negócio real."
+    - "Multiempresa: cada consulta é filtrada pela empresa e pela loja; nenhum dado de uma aparece na outra."
+    - "Regras de dinheiro no servidor: frete, cupons e promoções são recalculados no fechamento, a tela só mostra o mesmo resultado."
+    - "Publicação com versão: o dono edita um rascunho e a loja só muda ao publicar."
+    - "Integrações com Supabase (Edge Functions), Resend (fila de e-mail com cota) e Cloudflare, com domínio próprio por loja."
+    - "Base de conhecimento preparada para um assistente de vendas com RAG, com a chave da IA só no servidor."
+  forBusiness:
+    - "Loja pronta para vender sem pagar programador a cada mudança: você troca cores, textos, banners e produtos sozinho."
+    - "Pedidos da loja, do WhatsApp e do balcão no mesmo lugar, com status do pagamento e da entrega."
+    - "Frete por bairro com taxa e frete grátis, do jeito que a sua cidade funciona."
+    - "Cupons, desconto no Pix e leve 3, pague 2, sem risco de o cliente burlar o preço."
+    - "E-mail automático em cada etapa e lembrete de carrinho abandonado para recuperar venda."
+    - "Você vê quem está na loja agora e em que etapa o cliente desiste."
+  shots:
+    - file: 01-construtor.jpg
+      title: Construtor visual
+      caption: "A loja é montada clicando: escolhe um dos 10 templates, muda cores, fontes e textos e vê o resultado na hora, no computador, no tablet e no celular."
+    - file: 02-loja-virtual.jpg
+      title: Central da loja
+      caption: "Tudo da loja num lugar: link para compartilhar, QR Code, primeiros passos e as ferramentas (páginas, navegação, banners, produtos, pedidos, entregas, pagamentos, SEO)."
+    - file: 03-produtos.jpg
+      title: Catálogo
+      caption: "Produtos com fotos, variações, preço, estoque e categorias, em rascunho ou publicados. Dá para importar da tabela de preço."
+    - file: 04-paginas.jpg
+      title: Páginas
+      caption: "Cria, ordena, oculta e escolhe a página inicial. Carrinho, checkout e produto são páginas do sistema, com estrutura fixa para não quebrar a compra."
+    - file: 05-navegacao.jpg
+      title: Menu e rodapé
+      caption: "Menu do topo com submenu automático de categorias e colunas do rodapé, salvos em rascunho até publicar."
+    - file: 06-entregas.jpg
+      title: Entregas por região
+      caption: "Retirada no local e entrega por bairro, CEP ou cidade, com taxa, frete grátis acima de um valor e simulador. O frete é recalculado no servidor."
+    - file: 07-promocoes.jpg
+      title: Cupons e promoções
+      caption: "Cupons com mínimo e limite de uso, desconto no Pix e leve 3, pague 2. Tudo validado no servidor, com métricas de quanto cada cupom gerou."
+    - file: 08-tempo-real.jpg
+      title: Tempo real
+      caption: "Quem está na loja agora, páginas mais vistas e o funil: visitou, viu produto, carrinho, checkout e pedido, mostrando onde o cliente desiste."
+    - file: 09-visao-geral.jpg
+      title: Visão geral de vendas
+      caption: "Pedidos, faturamento, ticket médio, estoque baixo e o que precisa de atenção, com o gráfico dos últimos 14 dias."
+    - file: 10-relatorios.jpg
+      title: Relatórios
+      caption: "Vendas por dia, status, origem e forma de pagamento, produtos e variações mais vendidos, com exportação em CSV."
+    - file: 16-pedidos.jpg
+      title: Pedidos
+      caption: "Pedidos da loja, do WhatsApp e do balcão, com status do pedido, do pagamento e da entrega acompanhados separadamente, em lista ou quadro."
+    - file: 17-pagamentos.jpg
+      title: Formas de pagamento
+      caption: "Pix, dinheiro, cartão na entrega ou combinar com o vendedor. A loja nunca pede número de cartão."
+    - file: 15-avisos-email.jpg
+      title: E-mails automáticos
+      caption: "Um e-mail em cada etapa do pedido e um lembrete de carrinho abandonado, enviados pela Resend com cota mensal e opção de descadastro."
+    - file: 11-seo.jpg
+      title: SEO e compartilhamento
+      caption: "Título, descrição e imagem de prévia da loja e de cada página, com a prévia do Google e das redes."
+    - file: 12-blog.jpg
+      title: Blog da loja
+      caption: "Posts com tags, curtidas e comentários moderados, para a loja aparecer no Google com conteúdo."
+    - file: 13-banners.jpg
+      title: Banners
+      caption: "Carrossel na página inicial e faixas promocionais com botão e link, ligados ou ocultos."
+    - file: 14-avaliacoes.jpg
+      title: Avaliações
+      caption: "O cliente avalia o produto; a avaliação espera aprovação antes de aparecer e entra na nota do produto."
+
 - id: menino-do-vaso-loja
-  intro: A loja online do meu próprio negócio. Ela leva os vasos que antes eram vendidos na garagem e em feiras para qualquer pessoa da cidade, com catálogo, carrinho e entrega.
+  intro: A loja online do meu próprio negócio, montada na plataforma de lojas sem código que eu criei. Ela leva os vasos que antes eram vendidos na garagem e em feiras para qualquer pessoa da cidade, com catálogo, carrinho e entrega.
   highlights:
     - Catálogo com coleções, filtros e busca
     - Página de produto com parcelamento, carrinho e pedido pelo WhatsApp

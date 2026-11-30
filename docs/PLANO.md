@@ -111,7 +111,7 @@ O selo "0 req." conta requisições de verdade (PerformanceObserver), e a CSP da
 | `/` | home narrativa + 3 portas |
 | `/about` | história completa (ensaio interativo) |
 | `/experience`, `/experience/:slug` | cases profissionais revisados por você |
-| `/products`, `/products/:slug` | Menino do Vaso (vaso 3D), LoveDev, ONG Fênix |
+| `/products`, `/products/:slug` | Menino do Vaso (vaso 3D), plataforma de lojas, ONG Fênix |
 | `/solutions` | problemas que resolvo + demo de automação |
 | `/labs/sistemas-que-nao-caem/:episodio` | série interativa (carro-chefe) |
 | `/tools`, `/tools/:slug` | oficina de ferramentas + DevKit Brasil |
@@ -210,6 +210,6 @@ Cada fase entrega algo que **funciona sozinho** e termina com `STATUS.md`, `BACK
 
 - Confirmar datas, cargos e atribuições na Entende.ai e na Draiven.
 - Cronologia do Menino do Vaso e fotos com direito de uso, se quiser.
-- Estágio real e links do LoveDev e da ONG Fênix (com permissão da ONG).
+- Estágio real e links da plataforma de lojas e da ONG Fênix (com permissão da ONG).
 - Credencial AWS Cloud Practitioner e data da prova AI Practitioner.
 - GitHub, LinkedIn, currículo.

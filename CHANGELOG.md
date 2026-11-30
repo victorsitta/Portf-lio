@@ -4,6 +4,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não publicado]
 
+### Adicionado — 2026-11-29 (décima quarta rodada)
+- Projeto "Plataforma de lojas sem código" com 17 telas, como funciona e leituras para recrutador e empresa.
+- Primeira visita pergunta a visão (Recrutador, Empresa, Dev ou Tudo) e lembra a escolha.
+
+### Corrigido — 2026-11-29 (décima quarta rodada)
+- Site no ar com 15 páginas: os rascunhos agora aparecem por padrão (PUBLIC_INCLUDE_DRAFTS=false esconde).
+
 ### Adicionado — 2026-11-29 (décima terceira rodada)
 - /negocios: cena animada própria para cada um dos 8 ramos e "Do problema à solução" com automações e ganhos.
 

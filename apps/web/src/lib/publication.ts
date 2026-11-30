@@ -18,9 +18,10 @@ export function visibleOnly<T extends { status: PublicationStatus }>(
 }
 
 /**
- * Rascunhos aparecem em dev e, na hospedagem, só se a variável PUBLIC_INCLUDE_DRAFTS=true
- * estiver definida (decisão do proprietário; remover a variável esconde de novo).
+ * Decisão do proprietário (2026-11-29): o site no ar mostra tudo, inclusive o que ainda está em revisão,
+ * sem depender de variável no painel (ela já se perdeu uma vez e o site ficou com 15 páginas).
+ * Para esconder os rascunhos de novo: variável de build PUBLIC_INCLUDE_DRAFTS=false.
  */
 export const currentVisibility: VisibilityContext = {
-  includeDrafts: import.meta.env.DEV || import.meta.env.PUBLIC_INCLUDE_DRAFTS === "true",
+  includeDrafts: import.meta.env.DEV || import.meta.env.PUBLIC_INCLUDE_DRAFTS !== "false",
 };

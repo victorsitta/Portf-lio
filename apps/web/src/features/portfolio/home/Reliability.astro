@@ -8,7 +8,7 @@ interface Props {
 const { standalone = false } = Astro.props;
 ---
 
-<section data-numbered={standalone ? undefined : ""} id="laboratorio" data-audience={standalone ? undefined : "r d"} class="relative overflow-hidden z-10 bg-ink-900" aria-labelledby="laboratorio-title">
+<section data-numbered={standalone ? undefined : ""} id="laboratorio" data-audience={standalone ? undefined : "d"} class="relative overflow-hidden z-10 bg-ink-900" aria-labelledby="laboratorio-title">
   <span class="bg-word" aria-hidden="true">LABORATÓRIO</span>
   <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-40">
     <p class="eyebrow">{!standalone && <><span data-num></span> — </>}<span data-scramble>Laboratório de resiliência</span></p>
