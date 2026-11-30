@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import CapabilityArt from "../../features/portfolio/art/CapabilityArt.astro";
+import CaseStudy from "../../features/portfolio/CaseStudy.astro";
 import { companyLogo } from "../../features/portfolio/companyLogo";
 import TechIcon from "../../features/portfolio/TechIcon.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -80,10 +81,31 @@ const logo = companyLogo(entry.id);
       </ul>
     </header>
 
+    {
+      d.case && (
+        <div class="mx-auto max-w-7xl px-6 pb-20 md:px-10">
+          <CaseStudy data={d} />
+        </div>
+      )
+    }
+
     <div class="mx-auto grid max-w-7xl gap-10 px-6 pb-28 md:px-10 lg:grid-cols-[13rem_1fr]">
       <!-- Índice que acompanha a rolagem (desktop). -->
       <nav aria-label="Capacidades deste case" class="hidden lg:block">
         <ol class="sticky top-28 space-y-1 border-l border-line" data-cap-index>
+          {
+            d.case && (
+              <li>
+                <a
+                  href="#case"
+                  class="-ml-px block border-l-2 border-transparent py-2 pl-4 text-sm text-fg-subtle transition-colors duration-300 hover:text-fg"
+                >
+                  <span class="mr-2 font-mono text-[10px] text-accent-soft">··</span>
+                  O case
+                </a>
+              </li>
+            )
+          }
           {
             d.capabilities.map((c, i) => (
               <li>

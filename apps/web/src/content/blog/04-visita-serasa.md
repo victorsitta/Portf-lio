@@ -4,7 +4,7 @@ title: "Ninguém cresce sozinho"
 summary: A visita à Serasa Experian com a turma do Transforme-se me lembrou quantas histórias cabem numa foto.
 kind: diario
 tags: [carreira, transforme-se]
-status: draft
+status: review
 ---
 
 Visitei a Serasa Experian com a turma do Transforme-se. Foi muito mais do que conhecer uma empresa: foi ver de perto um lugar onde pessoas, tecnologia e aprendizado andam juntos.

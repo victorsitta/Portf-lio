@@ -4,6 +4,28 @@
 # Rascunho: o proprietário revisa os textos.
 
 - id: vida-acolhimento
+  # Papel e contexto informados pelo proprietário em 2026-11-30.
+  role: Desenvolvi a plataforma inteira (voluntário)
+  stage: prototipo
+  context: >-
+    Um time de enfermagem de Carazinho (RS) procurava voluntários para o TCC. Eu me voluntariei e
+    desenvolvi a plataforma inteira, sozinho; o time entrou com o conhecimento da área de saúde.
+  problem: >-
+    Quem está mal precisa ser ouvido agora, e ter de se identificar para pedir ajuda já é uma barreira.
+  decisions:
+    - choice: Anonimato por padrão
+      why: Diminui a barreira de pedir ajuda para quem tem vergonha ou medo de ser reconhecido.
+      tradeoff: Dificulta responsabilizar quem abusa — por isso a denúncia fica a poucos cliques.
+    - choice: Fila com posição e tempo estimado
+      why: Esperar sem saber quanto tempo falta é pior do que esperar sabendo.
+      tradeoff: Promete um tempo que depende de haver voluntário disponível.
+    - choice: Contato de emergência sempre à vista (CVV 188, SAMU 192)
+      why: A plataforma não substitui serviço de saúde, e isso precisa estar claro na tela.
+      tradeoff: Nenhum — é um limite assumido de propósito.
+  limits:
+    - Não substitui atendimento de saúde nem acompanhamento profissional.
+    - Demonstração pública, sem operação real com voluntários.
+    - Trabalho voluntário para o TCC de um time de enfermagem — o desenvolvimento é meu, a pesquisa e o conteúdo da área são deles.
   intro: Uma plataforma de acolhimento emocional gratuita, que conecta quem precisa ser ouvido a voluntários treinados, com anonimato por padrão.
   highlights:
     - Conversa anônima com voluntários, em fila com posição e tempo estimado
@@ -34,6 +56,24 @@
       caption: Acesso simples, com o lembrete de emergência presente em todas as telas.
 
 - id: cloudscale-saas
+  stage: prototipo
+  context: Projeto próprio para estudar RAG na prática, com demonstração pública no Streamlit.
+  problem: >-
+    Achar uma resposta em manual, FAQ e política interna toma tempo, e o que o modelo responde de
+    cabeça não dá para conferir.
+  decisions:
+    - choice: Busca por similaridade com FAISS, no próprio aplicativo
+      why: Resolve a recuperação sem serviço pago nem banco vetorial para manter.
+      tradeoff: O índice vive junto da aplicação — não escala sozinho nem é compartilhado.
+    - choice: Responder sempre citando a fonte
+      why: Quem lê consegue conferir de onde saiu a resposta, em vez de confiar no modelo.
+      tradeoff: Resposta mais longa, e presa ao que foi indexado.
+    - choice: Interface em Streamlit
+      why: A demonstração fica no ar sem eu manter um front-end próprio.
+      tradeoff: Interface limitada — é uma demonstração, não um produto.
+  limits:
+    - Demonstração pública com documentos de exemplo; não roda em nenhuma empresa.
+    - A qualidade da resposta depende do que está indexado, não de conhecimento geral.
   intro: Um assistente corporativo que responde perguntas sobre manuais, planos, FAQs, LGPD e APIs, sempre com base nos documentos da empresa e citando as fontes.
   highlights:
     - RAG com busca por similaridade (FAISS)
@@ -46,9 +86,31 @@
       caption: À esquerda, o status da conexão com o modelo e da base vetorial; ao centro, o chat que responde só com o que está nos documentos carregados.
 
 - id: plataforma-de-lojas
-  role: Criei a plataforma
+  role: Construí a plataforma inteira, sozinho
   host: painel da plataforma
-  intro: "Em vez de construir só a loja do Menino do Vaso, criei uma plataforma que monta lojas online completas sem escrever código. Cada loja tem construtor visual, catálogo, pedidos, entregas, pagamentos, cupons, relatórios, e-mails automáticos e domínio próprio. A loja do Menino do Vaso é a primeira que roda nela."
+  stage: producao
+  context: Produto próprio. Nasceu da necessidade da loja do Menino do Vaso e hoje é a plataforma em que ela roda.
+  problem: >-
+    Loja pronta cobra mensalidade e trava o que dá para mudar. Fazer um site só para o meu negócio
+    resolveria uma vez e não serviria para a próxima loja.
+  decisions:
+    - choice: Várias lojas no mesmo sistema, em vez de um site por cliente
+      why: Uma correção vale para todas as lojas, e uma loja nova começa pronta.
+      tradeoff: Toda consulta precisa ser filtrada pela empresa — um filtro esquecido vaza dado de uma loja na outra.
+    - choice: Frete, cupom e promoção recalculados no servidor
+      why: O que a tela mostra não pode ser o que decide o valor cobrado.
+      tradeoff: Mais uma ida ao servidor no fechamento do pedido.
+    - choice: Rascunho e publicação separados
+      why: O dono edita a loja à vontade sem mexer no que o cliente está vendo.
+      tradeoff: Cada página passa a ter dois estados para manter.
+    - choice: Back-end em Supabase Edge Functions, borda na Cloudflare
+      why: Sem servidor para manter e com domínio próprio por loja.
+      tradeoff: Limite de tempo por execução e dependência da plataforma.
+  limits:
+    - Produto próprio — hoje com uma loja real em uso, não com dezenas de clientes.
+    - O painel não é público — as telas são do meu ambiente, com dados do meu negócio.
+    - Manutenção, disponibilidade e suporte são meus.
+  intro: 'Em vez de fazer só a loja do Menino do Vaso, construí a plataforma que monta lojas. Escrevi tudo — painel, construtor visual, catálogo, carrinho, pedidos, entregas, cupons, relatórios e e-mails — em TypeScript, React e Node, com Supabase e Cloudflare. O "sem código" é do lado de quem usa: o lojista monta a loja dele arrastando e clicando, e a loja do Menino do Vaso foi a primeira a rodar nela.'
   highlights:
     - "Construtor visual com 10 templates e prévia em computador, tablet e celular"
     - "Várias lojas no mesmo sistema, cada empresa isolada da outra"
@@ -128,7 +190,7 @@
       caption: "O cliente avalia o produto; a avaliação espera aprovação antes de aparecer e entra na nota do produto."
 
 - id: menino-do-vaso-loja
-  intro: A loja online do meu próprio negócio, montada na plataforma de lojas sem código que eu criei. Ela leva os vasos que antes eram vendidos na garagem e em feiras para qualquer pessoa da cidade, com catálogo, carrinho e entrega.
+  intro: A loja online do meu próprio negócio, rodando na plataforma de e-commerce que eu construí. Ela leva os vasos que antes eram vendidos na garagem e em feiras para qualquer pessoa da cidade, com catálogo, carrinho e entrega.
   highlights:
     - Catálogo com coleções, filtros e busca
     - Página de produto com parcelamento, carrinho e pedido pelo WhatsApp
@@ -159,6 +221,24 @@
 
 - id: cpf-invisivel
   role: Liderei o projeto (Transforme-se · Serasa Experian)
+  stage: prototipo
+  context: Programa Transforme-se (Serasa Experian). Eu liderei o projeto e gravei o vídeo de apresentação.
+  problem: >-
+    Quem trabalha na informalidade tem renda e não tem como provar. Sem comprovação, fica de fora do
+    crédito — e acaba no empréstimo mais caro.
+  decisions:
+    - choice: Score alternativo a partir da regularidade financeira
+      why: O que essa pessoa tem é histórico de entrada e saída de dinheiro, não holerite.
+      tradeoff: Regularidade não é renda comprovada — é indício, e precisaria de validação de verdade.
+    - choice: Quiz como porta de entrada
+      why: Em um minuto a pessoa descobre se está invisível para o sistema financeiro.
+      tradeoff: Simplifica um assunto que não é simples.
+    - choice: Cursos e gamificação junto do score
+      why: Crédito sem educação financeira vira dívida.
+      tradeoff: Alonga o caminho entre chegar no site e conseguir o que a pessoa veio buscar.
+  limits:
+    - É uma proposta de programa, não um produto no ar — nenhuma análise de crédito real foi feita.
+    - Os números das telas vêm da pesquisa do projeto; não são resultados obtidos.
   intro: Renda Visível propõe tornar visível a renda de quem trabalha na informalidade, para abrir caminho ao crédito com um score alternativo.
   highlights:
     - Score alternativo a partir da regularidade financeira
@@ -187,10 +267,28 @@
 
 - id: ecos
   role: Desenvolvedor no time (Transforme-se · Serasa Experian)
-  intro: Projeto integrador em grupo sobre sustentabilidade, com conteúdo interativo, desafios de conhecimento e denúncias ambientais.
+  stage: prototipo
+  context: Projeto integrador em grupo, no programa Transforme-se (Serasa Experian).
+  problem: >-
+    Conteúdo ambiental costuma ser texto longo que quase ninguém lê até o fim.
+  decisions:
+    - choice: Conteúdo em desafios e progresso, não em texto corrido
+      why: Quem responde e acerta lembra mais do que quem só lê.
+      tradeoff: Quem quer apenas ler precisa passar pela gamificação.
+    - choice: Menu de acessibilidade na própria página
+      why: Conteúdo público precisa alcançar quem enxerga pouco ou navega pelo teclado.
+      tradeoff: Mais interface para manter e testar.
+  limits:
+    - Projeto de formação, feito em grupo — eu fui desenvolvedor, não autor do conteúdo.
+    - Nunca teve usuários reais nem medição de impacto.
+  intro: >-
+    Projeto integrador em grupo sobre sustentabilidade, com conteúdo interativo, jogos educativos,
+    desafios de conhecimento, denúncias ambientais, chatbot e um feed onde os alunos trocam ideias.
   highlights:
     - Navegação por temas com visual imersivo
-    - Desafios e progresso gamificado
+    - Jogos educativos e desafios com progresso gamificado
+    - Chatbot e feed para os alunos trocarem ideias
+    - Denúncia ambiental por foto e localização
     - Gráfico interativo e linha do tempo
     - Menu de acessibilidade
   shots:
@@ -214,6 +312,23 @@
       caption: Impactos pouco falados, explorados num gráfico interativo de ocupação do solo.
 
 - id: agente-rag-n8n
+  stage: prototipo
+  context: Imersão Agentes de IA (Alura + Oracle ONE). Não há repositório público — a prova são os prints dos fluxos.
+  problem: >-
+    Responder dúvidas sobre documentos longos no canal onde a pessoa já está, sem ela precisar ler tudo.
+  decisions:
+    - choice: Base vetorial e MySQL como duas ferramentas do mesmo agente
+      why: Documento e dado estruturado respondem perguntas diferentes.
+      tradeoff: O agente precisa escolher a ferramenta certa — e às vezes escolhe errado.
+    - choice: Memória da conversa
+      why: Pergunta curta quase sempre depende da anterior.
+      tradeoff: O contexto cresce a cada rodada e custa mais tokens.
+    - choice: Atendimento pelo Telegram
+      why: A conversa acontece onde a pessoa já está, sem instalar nada.
+      tradeoff: Fica preso às regras e aos limites da plataforma.
+  limits:
+    - Feito durante um curso, sem repositório público e sem usuários reais.
+    - Não passou por teste de carga nem por revisão de segurança.
   intro: Agentes construídos no n8n durante a Imersão Agentes de IA (Alura + Oracle ONE). Eles leem documentos, guardam o conhecimento numa base vetorial e respondem por chat e pelo Telegram.
   highlights:
     - Embeddings e modelo de chat da Cohere

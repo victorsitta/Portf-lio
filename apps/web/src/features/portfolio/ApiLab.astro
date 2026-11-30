@@ -13,7 +13,7 @@ const RESPOND_STATUS = [
 ];
 
 const field =
-  "w-full rounded-xl border border-line bg-ink-950/60 px-3 py-2 font-mono text-sm text-fg outline-none transition-colors focus:border-accent-soft";
+  "w-full rounded-xl border border-line bg-ink-950/60 px-3 py-2 font-mono text-sm text-fg outline-none transition-colors focus:border-accent-soft focus-visible:ring-2 focus-visible:ring-accent-soft/40";
 const tab =
   "api-tab rounded-full px-3 py-1.5 font-mono text-xs text-fg-muted transition-colors hover:text-fg";
 const btn =
@@ -321,7 +321,8 @@ const btn =
         const k = Object.assign(document.createElement("input"), { value: p.key, placeholder: which === "params" ? "chave" : "Nome" });
         const v = Object.assign(document.createElement("input"), { value: p.value, placeholder: "valor" });
         for (const el of [k, v]) {
-          el.className = "w-full min-w-0 rounded-lg border border-line bg-ink-950/60 px-2.5 py-1.5 font-mono text-xs text-fg outline-none focus:border-accent-soft";
+          el.className =
+        "w-full min-w-0 rounded-lg border border-line bg-ink-950/60 px-2.5 py-1.5 font-mono text-xs text-fg outline-none focus:border-accent-soft focus-visible:ring-2 focus-visible:ring-accent-soft/40";
           el.spellcheck = false;
         }
         k.setAttribute("aria-label", "Nome");

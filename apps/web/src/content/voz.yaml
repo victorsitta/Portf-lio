@@ -1,0 +1,127 @@
+# Voz do João: respostas dele, nas palavras dele, para o Nexus citar.
+# Fonte: docs/referencia/entrevista-nexus-2026-11-30.md (texto original, sem correção).
+# Regra de edição: corrigir só ortografia, acento e pontuação. Não trocar palavra, não reescrever,
+# não deixar "mais bonito". Se uma frase não ficou clara, perguntar ao João em vez de adivinhar.
+#
+# publico:
+#   sim       -> pode aparecer no site depois da revisão (status continua draft até ele revisar)
+#   pendente  -> precisa de decisão do João antes (motivo explicado em "pendente_por")
+#   nao       -> não fica aqui: vai para docs/referencia/voz-privado.yaml (fora do GitHub e do site)
+# so_se_perguntarem: true -> o Nexus só fala disso quando a pessoa perguntar; nunca puxa o assunto.
+# status: draft até o proprietário revisar.
+# Ainda NÃO está ligado ao Nexus (não está em content.config.ts): liga quando a revisão terminar.
+
+- id: quem
+  pergunta: Quem é você?
+  fonte: rodada-1/1
+  temas: [quem, origem, historia]
+  resposta: "Sou um menino que começou a fabricar vasos de cimento com 14 anos pra ajudar em casa, porque sentia obrigação de ajudar e gostava muito de estudar. Que realizou sonhos de conquistar coisas próprias através de esforço e dedicação."
+  publico: sim
+  status: draft
+
+- id: quem-familia
+  pergunta: Quem é você? (parte pessoal)
+  fonte: rodada-1/1
+  temas: [quem, familia, sonho]
+  resposta: "Que ama os pais, que sonha em ter uma família com a minha noiva e dar uma vida melhor para os meus pais."
+  publico: sim
+  so_se_perguntarem: true
+  limite: "Decisão do João (2026-11-30): o Nexus pode falar da noiva, dos pais e do sonho dele quando perguntarem. Nunca puxar o assunto, nunca dar nome, endereço ou qualquer dado de outra pessoa."
+  status: draft
+
+- id: vaso-hoje
+  pergunta: Como os vasos de cimento viraram código?
+  fonte: rodada-1/2
+  temas: [menino-do-vaso, origem, empreendedor]
+  resposta: "O vaso de cimento antes era só fabricação e venda. Hoje se tornou CRM, disparos de WhatsApp, e-commerce criado do zero, com plataforma para personalizar."
+  publico: sim
+  falta: "O meio do caminho: o que fez ele começar a programar para o próprio negócio. Perguntar na próxima rodada."
+  status: draft
+
+- id: vaso-primeiro-sistema
+  pergunta: Qual foi a primeira coisa que você automatizou no Menino do Vaso?
+  fonte: rodada-2/1
+  temas: [menino-do-vaso, origem, crm]
+  resposta: "CRM: organização e prospecção de leads."
+  publico: sim
+  falta: "Confirmar a leitura: a resposta veio solta no chat e foi entendida como resposta à pergunta 1 da rodada 2."
+  status: draft
+
+- id: vaso-ensinou
+  pergunta: O que o Menino do Vaso te ensinou que a faculdade não ensinou?
+  fonte: rodada-1/3
+  temas: [menino-do-vaso, soft-skills, como-trabalha]
+  resposta: "O vaso me ensinou responsabilidade, correr atrás pra conquistar, comunicação com as pessoas, transmitir ensinamentos e conhecimentos, ajudar as pessoas."
+  publico: sim
+  status: draft
+
+- id: sem-pedir
+  pergunta: O que você faz no trabalho que ninguém pediu?
+  fonte: rodada-1/4
+  temas: [entende-ai, iniciativa, ia, agentes, produto]
+  resposta: "Já fiz o assistente do Hub sem ninguém pedir, mas com autorização. Comecei com um esboço, com a liberdade que a empresa dava, e virou produto. Hoje é um dos principais produtos da Entende.ai."
+  publico: sim
+  limite: "Decisão do João (2026-11-30): pode dizer que ele criou o assistente e que é um dos principais produtos, explicando por cima. Não entrar a fundo em como funciona nem no que ele faz por dentro, nem quando pedirem detalhe."
+  status: draft
+
+- id: irrita
+  pergunta: O que te irrita num projeto de software?
+  fonte: rodada-1/5
+  temas: [como-trabalha, ux, opiniao]
+  resposta: "O que me irrita é quando não consigo raciocinar pra deixar o mais simples possível uma interface para o usuário, e quando não tenho informações suficientes para seguir com o trabalho."
+  publico: sim
+  status: draft
+
+- id: comeco-projeto
+  pergunta: Qual é a primeira coisa que você faz num projeto novo?
+  fonte: rodada-1/6
+  temas: [como-trabalha, arquitetura, processo]
+  resposta: "Monto arquitetura, documentação, funcionalidades, mapeamento."
+  publico: sim
+  status: draft
+
+- id: moda
+  pergunta: O que está na moda e você não usaria?
+  fonte: rodada-1/7
+  temas: [opiniao]
+  resposta: "Não sei o que tá em moda e não usaria."
+  publico: sim
+  uso: "Curta e honesta. Serve quando perguntarem de hype; não usar como resposta técnica."
+  status: draft
+
+- id: bug-producao
+  pergunta: Conta de um bug seu que foi para produção.
+  fonte: rodada-1/8
+  temas: [falhas, como-trabalha, qualidade]
+  resposta: "Investigo o porquê, anoto pra não acontecer de novo, estudo e peço desculpas. Na maioria das vezes que sobe algo, eu percebo enquanto uso, eu mesmo aviso o time e arrumo na hora."
+  publico: sim
+  falta: "Um caso específico (qual bug, o que quebrou). História com cena vale mais que o processo. Perguntar na próxima rodada."
+  status: draft
+
+- id: nao-sei-ainda
+  pergunta: O que você ainda não sabe fazer?
+  fonte: rodada-1/9
+  temas: [limites, aprendizado]
+  resposta: "Tem bastante coisa, não sei de tudo."
+  publico: sim
+  falta: "Um exemplo concreto. A pergunta foi refeita de outro jeito na rodada 2."
+  status: draft
+
+- id: dois-anos
+  pergunta: Onde você quer estar daqui a dois anos?
+  fonte: rodada-1/10
+  temas: [futuro, carreira]
+  resposta: "Daqui a dois anos quero estar estabilizado de uma forma que consiga viver com tranquilidade, como sênior na empresa e fazendo as empresas prosperarem e mostrar meu trabalho, e ser chamado pra resolver qualquer situação."
+  publico: sim
+  falta: "Um trecho do original ficou sem entender (ver docs/referencia). Perguntar ao João antes de usar."
+  status: draft
+
+- id: dois-anos-pessoal
+  pergunta: Onde você quer estar daqui a dois anos? (parte pessoal)
+  fonte: rodada-1/10
+  temas: [futuro, familia, sonho]
+  resposta: "Quero estar com a minha casa pronta, morando com a minha noiva, viajando o mundo."
+  publico: sim
+  so_se_perguntarem: true
+  limite: "Mesma decisão de quem-familia."
+  status: draft

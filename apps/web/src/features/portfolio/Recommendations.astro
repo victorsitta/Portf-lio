@@ -59,7 +59,7 @@ const kindLabel = { mentor: "mentor", professor: "professor", colega: "colega" }
         </div>
       </div>
 
-      <ul class="rec-track mt-5" data-rec-track>
+      <ul class="rec-track mt-5" data-rec-track data-lenis-prevent>
         {sorted.map((r) => (
           <li class="rec-slide" data-rec-kind={r.data.kind === "colega" ? "colega" : "ensinou"}>
             <figure class:list={["rec-card flex h-full flex-col rounded-[1.5rem] border p-6", r.data.kind === "colega" ? "border-line bg-ink-900" : "border-accent-soft/30 bg-accent/10"]}>
@@ -141,8 +141,12 @@ const kindLabel = { mentor: "mentor", professor: "professor", colega: "colega" }
     border: 1px solid var(--color-line-strong);
     transition: border-color 0.2s;
   }
-  .rec-arrow:hover {
+  .rec-arrow:hover:not(:disabled) {
     border-color: var(--color-accent-soft);
+  }
+  .rec-arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
   }
   .rec-card {
     transition: border-color 0.35s;
@@ -182,15 +186,44 @@ const kindLabel = { mentor: "mentor", professor: "professor", colega: "colega" }
           c.setAttribute("aria-pressed", String(c === chip));
         }
         for (const s of slides) s.hidden = f !== "*" && s.dataset.recKind !== f;
-        track?.scrollTo({ left: 0 });
+        if (track) track.scrollLeft = 0;
         requestAnimationFrame(fit);
       });
     }
 
     // Setas: anda um cartão por vez.
+    // A faixa tem scroll-behavior: smooth, e a rolagem suave da página (Lenis) cancelava esse
+    // movimento: clicar na seta não andava nada. Aqui a conta é feita na mão e, se em 450 ms a
+    // faixa não tiver saído do lugar, ela vai direto (mesma solução do trilho de projetos).
     const step = () => (slides.find((s) => !s.hidden)?.offsetWidth ?? 320) + 16;
-    root.querySelector("[data-rec-prev]")?.addEventListener("click", () => track?.scrollBy({ left: -step() }));
-    root.querySelector("[data-rec-next]")?.addEventListener("click", () => track?.scrollBy({ left: step() }));
+    const andar = (dir: 1 | -1) => {
+      if (!track) return;
+      const de = track.scrollLeft;
+      const para = Math.max(0, Math.min(track.scrollWidth - track.clientWidth, de + dir * step()));
+      track.scrollTo({ left: para, behavior: "smooth" });
+      setTimeout(() => {
+        if (Math.abs(track.scrollLeft - de) < 4) {
+          // A rolagem suave foi cancelada: vai direto, desligando o "smooth" por um instante.
+          track.style.scrollBehavior = "auto";
+          track.scrollLeft = para;
+          track.style.scrollBehavior = "";
+        }
+        sincronizarSetas();
+      }, 450);
+    };
+    const prev = root.querySelector<HTMLButtonElement>("[data-rec-prev]");
+    const next = root.querySelector<HTMLButtonElement>("[data-rec-next]");
+    // As setas apagam nas pontas, em vez de ficarem lá sem fazer nada.
+    const sincronizarSetas = () => {
+      if (!track) return;
+      const fim = track.scrollWidth - track.clientWidth;
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft >= fim - 2;
+    };
+    prev?.addEventListener("click", () => andar(-1));
+    next?.addEventListener("click", () => andar(1));
+    track?.addEventListener("scroll", sincronizarSetas, { passive: true });
+    sincronizarSetas();
 
     fit();
     window.addEventListener("resize", fit);

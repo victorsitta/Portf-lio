@@ -73,6 +73,9 @@ export function bindLensControls(): void {
       render();
     });
   }
+  // A visão também muda de fora daqui (pelo Nexus, por exemplo). Sem isto, a página
+  // se reorganizava e o seletor do topo continuava marcando a visão anterior.
+  onLensChange(render);
   render();
 }
 

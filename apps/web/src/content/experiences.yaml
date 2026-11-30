@@ -24,8 +24,10 @@
     - title: E-mail que se entrega sozinho
       body: Uma automação lê os e-mails e entrega cada um ao sistema da empresa certa.
       art: mail-router
-    - title: Agente de IA autônomo
-      body: Assistente em produção com RAG, Gemini e LangChain orquestrando um grafo; aprende com os próprios erros.
+    # Só por cima, por decisão do proprietário (2026-11-30): o que é e de quem é a autoria.
+    # Como ele funciona por dentro é da empresa e não entra no site.
+    - title: O assistente de IA do Hub
+      body: Criei o assistente, hoje um dos principais produtos da empresa, em produção.
       art: agent
     - title: Nuvem e deploy
       body: Back-end em Supabase Edge Functions, deploy com Coolify e borda na Cloudflare.
@@ -34,6 +36,7 @@
     - TypeScript
     - Node.js
     - Supabase Edge Functions
+    - Docker
     - Resend
     - Claude
     - Codex
@@ -42,6 +45,73 @@
     - RAG
     - Coolify
     - Cloudflare
+  # Case no padrão de 10 pontos. Nada aqui vem de tela, código ou dado interno da empresa:
+  # o que está escrito é a participação informada pelo proprietário e a descrição pública do produto.
+  # ❓ A confirmar com o proprietário: vínculo (CLT/PJ), modelo de trabalho, tamanho do time
+  # e a janela exata do "20% → 100%". Enquanto não confirmar, não entra no site.
+  case:
+    stage: producao
+    problem: >-
+      Numa operação comercial, a informação do cliente fica espalhada: conversa num lugar, e-mail em
+      outro, planilha num terceiro. Quem vende perde tempo procurando e esquece de voltar no cliente.
+    users: Times comerciais que usam a plataforma no dia a dia.
+    mine:
+      - Desenvolvi e evoluí funcionalidades do CRM — pipelines, regras de negócio e automações.
+      - Fiz a importação de contatos e empresas a partir de planilha e de foto de cartão ou cartaz.
+      - Trabalhei no módulo aéreo (cotação, emissão de bilhetes e eventos) integrado à API da consolidadora.
+      # Decisão do proprietário (2026-11-30): sobre o assistente, só por cima — que ele criou e
+      # que é um dos principais produtos. Sem entrar em como funciona.
+      - Criei o assistente de IA do Hub, hoje um dos principais produtos da empresa.
+      - Uso Docker para subir o ambiente local de todos os projetos da empresa (imagens e contêineres) e testar antes de ir para produção.
+      - Cuidei de partes do back-end e do deploy (Supabase Edge Functions, Coolify, Cloudflare).
+    team: >-
+      O produto é da empresa e foi construído em time. Peguei o CRM com cerca de 20% pronto e ele chegou
+      a 100% com a equipe; o que está acima é a minha parte, não o produto inteiro.
+    flow:
+      - label: Entrada
+        note: planilha, foto de cartão, e-mail ou cadastro na mão
+      - label: Leitura e validação
+        note: os dados viram contato e empresa, com checagem antes de salvar
+      - label: CRM
+        note: pipeline, regras de negócio e histórico do cliente
+      - label: Automações
+        note: o e-mail que chega é entregue ao sistema da empresa certa
+      - label: Agente de IA
+        note: busca nos documentos (RAG) e responde com o que encontrou
+    flowNote: Desenho conceitual do caminho da informação. Não representa a arquitetura interna da empresa.
+    decisions:
+      - choice: Back-end em Supabase Edge Functions, junto do banco
+        why: A regra roda ao lado dos dados, sem servidor para manter nem máquina para escalar à mão.
+        tradeoff: Limite de tempo e de memória por execução, e o código fica preso ao jeito da plataforma.
+      - choice: Agente de IA com RAG em vez de instrução fixa no prompt
+        why: A resposta fica presa aos documentos consultados, em vez de depender da memória do modelo.
+        tradeoff: A qualidade passa a depender da busca — documento mal indexado é resposta ruim.
+      - choice: Agente organizado como grafo de passos (LangChain)
+        why: Cada passo é explícito, dá para ver onde parou e repetir só a parte que falhou.
+        tradeoff: Mais código e mais latência do que uma chamada única ao modelo.
+      - choice: Módulo aéreo ligado à API da consolidadora
+        why: Preço e emissão vêm da fonte oficial, sem tabela paralela para manter.
+        tradeoff: A disponibilidade e o formato são de terceiros; quando a API muda, o módulo muda.
+    challenges:
+      - Transformar a foto de um cartão de visita em contato e empresa com os campos no lugar certo.
+      - Decidir, sozinho, para qual sistema cada e-mail que chega deve ser entregue.
+      - Fazer o agente seguir um caminho previsível em vez de responder de improviso.
+    limits:
+      - Código, telas e dados da empresa não são públicos — aqui só há descrição e ilustração conceitual.
+      - Os testes e a observabilidade do produto são internos; não posso mostrá-los.
+      - A qualidade do agente depende dos documentos indexados — não é conhecimento geral.
+    results:
+      - title: CRM de cerca de 20% para 100%
+        note: >-
+          Participei dessa evolução nos meus primeiros meses na empresa, trabalhando em time. Não é um
+          resultado individual nem uma medida de desempenho do produto.
+        source: Informado pelo proprietário; medida interna da empresa, sem auditoria pública.
+    evidence:
+      - label: entende.ai
+        href: https://www.entende.ai/pt-BR
+        note: Site oficial do produto (fonte da descrição pública).
+      - label: Sem código ou tela
+        note: Produto da empresa; não há repositório nem demo pública para mostrar.
   status: draft
 - id: draiven
   order: 2
@@ -75,6 +145,59 @@
     - Unnichat
     - Clint
     - Webhooks
+  # ❓ A confirmar: desde quando exatamente, se o vínculo é PJ e quais fluxos podem ser citados.
+  case:
+    bond: Freelance
+    stage: producao
+    problem: >-
+      Cliente manda mensagem fora do horário e ninguém responde; o lead esfria. E o que chega pelo
+      WhatsApp, pelo Instagram e pela planilha é copiado à mão para o CRM, com erro e atraso.
+    users: Equipes de atendimento e vendas das empresas atendidas pela plataforma.
+    mine:
+      - Montei fluxos de WhatsApp — base de contatos, segmentação de público e campanha automatizada.
+      - Fiz a resposta automática no Instagram (palavra-chave no comentário → resposta no direct).
+      - Construí chatbots que perguntam, entendem o interesse e entregam o lead ao vendedor.
+      - Liguei CRM, WhatsApp e planilhas com n8n e webhooks, sem ninguém copiar e colar.
+    flow:
+      - label: Gatilho
+        note: mensagem no WhatsApp ou comentário no Instagram
+      - label: Chatbot
+        note: perguntas curtas que qualificam o interesse
+      - label: Webhook
+        note: o evento sai da ferramenta no instante em que acontece
+      - label: Workflow
+        note: valida, organiza e decide para onde cada dado vai
+      - label: CRM e aviso
+        note: o lead entra no CRM e o vendedor é avisado
+    flowNote: Desenho conceitual. Sem nomes de clientes, números ou painéis de quem contratou.
+    decisions:
+      - choice: Webhook em vez de consultar a ferramenta de tempo em tempo
+        why: O evento chega no instante em que acontece, sem gastar chamada à toa.
+        tradeoff: Exige tratar evento repetido e evento perdido — quem recebe precisa aguentar as duas coisas.
+      - choice: Fluxos em n8n, não script solto
+        why: O caminho fica visível e editável, e qualquer pessoa do time entende onde ele quebrou.
+        tradeoff: Cada integração nova é mais um nó para manter, e a lógica fica espalhada pelo desenho.
+      - choice: Qualificação em chatbot (Typebot), antes do vendedor
+        why: Dá para mudar a pergunta sem mexer em código, e o vendedor recebe o lead já com contexto.
+        tradeoff: A conversa fica presa ao desenho do fluxo; pergunta fora do roteiro não é entendida.
+      - choice: Instagram via ManyChat
+        why: Usa o caminho oficial de comentário e direct, sem automação por fora das regras da Meta.
+        tradeoff: Dependência da plataforma e das regras dela, que mudam sem avisar.
+    challenges:
+      - Responder um comentário no direct em segundos, sem disparar para quem não pediu.
+      - Manter CRM, WhatsApp e planilha com a mesma informação, sem digitação.
+      - Segmentar base de contatos para a campanha falar com quem interessa.
+    limits:
+      - Os fluxos e os painéis são do cliente — não há print, número nem nome aqui.
+      - Volume e resultado comercial das campanhas são dados do cliente; não divulgo.
+      - A automação depende das regras das plataformas (janela de 24 h do WhatsApp, limites da Meta).
+    evidence:
+      - label: Demonstração da API do WhatsApp
+        href: /whatsapp
+        note: Simulação minha, feita para o site, com template, disparo e webhooks. Nenhuma mensagem é enviada.
+      - label: draiven.io
+        href: https://draiven.io/
+        note: Site oficial da plataforma (fonte da descrição pública).
   status: draft
 - id: nanomed
   order: 3
@@ -102,6 +225,33 @@
     - APIs
     - ERP
     - Marketplaces
+  case:
+    stage: producao
+    problem: >-
+      Quando o estoque e o preço vivem em sistemas diferentes, a loja vende o que não tem e o
+      marketplace mostra o preço de ontem. A correção é manual, canal por canal.
+    users: Operação de e-commerce da empresa, em vários canais de venda.
+    mine:
+      - Mantive a sincronização de produtos, estoque e pedidos entre o ERP e os marketplaces.
+      - Customizei a loja Shopify com HTML, CSS e JavaScript.
+      - Acompanhei o desempenho das vendas e fiz a ponte entre marketing e tecnologia.
+    flow:
+      - label: ERP
+        note: cadastro, preço e estoque como fonte única
+      - label: Integração
+        note: envia produto e preço, recebe pedido de cada canal
+      - label: Canais
+        note: Shopify, Mercado Livre, Shopee, TikTok Shop e Magazine Luiza
+    decisions:
+      - choice: ERP como fonte única de produto, preço e estoque
+        why: Um lugar para corrigir, e todos os canais seguem o mesmo número.
+        tradeoff: Quando a integração cai, o canal fica com o dado velho até voltar.
+    limits:
+      - Experiência encerrada em junho de 2026; não tenho acesso para medir resultado hoje.
+      - Dados de venda e de operação são da empresa; não divulgo.
+    evidence:
+      - label: Sem demo pública
+        note: Operação interna da empresa, sem repositório ou tela para mostrar.
   status: draft
 - id: menino-do-vaso
   order: 4
@@ -126,8 +276,8 @@
     - title: Comercial e marketing
       body: Atendimento, vendas e divulgação no Instagram e no WhatsApp, além de encomendas.
       art: broadcast
-    - title: Plataforma de lojas sem código
-      body: Criei uma plataforma que monta lojas completas sem código (construtor visual, pedidos, entregas, cupons, relatórios e e-mails); a loja do Menino do Vaso roda nela.
+    - title: Plataforma de e-commerce multiempresa
+      body: Construí a plataforma inteira (TypeScript, React, Node e Supabase) para o lojista montar a loja dele sem escrever código; a do Menino do Vaso foi a primeira a rodar nela.
       art: store
     - title: De R$ 200 a R$ 5.000 por mês
       body: O faturamento mensal cresceu 25 vezes desde o começo, no ensino médio.
@@ -136,4 +286,46 @@
     - E-commerce
     - WhatsApp
     - Instagram
+  case:
+    bond: Negócio próprio
+    stage: producao
+    problem: >-
+      Forma de vaso pronta é caríssima e feira é venda de um dia. Para o negócio crescer, precisava
+      de molde próprio, de encomenda organizada e de uma loja que vendesse sem eu estar presente.
+    users: Clientes de vaso de cimento em São Carlos e região, na feira, por encomenda e online.
+    mine:
+      - Criei as formas de fibra de vidro e acertei o traço do cimento, o acabamento e a cura.
+      - Vendi em feira e na garagem, atendi encomenda e cuidei das entregas.
+      - Hoje cuido do comercial, do marketing e do desenvolvimento; meu pai cuida da fabricação.
+      - Construí a plataforma de e-commerce em que a loja do Menino do Vaso roda — escrevi todo o código para o lojista não precisar escrever nenhum.
+    flow:
+      - label: Molde próprio
+        note: cada modelo novo começa numa forma feita por nós
+      - label: Produção
+        note: traço, acabamento e cura da peça
+      - label: Venda
+        note: feira, encomenda pelo WhatsApp e Instagram, e loja online
+      - label: Entrega
+        note: retirada ou entrega para quem não tem como buscar
+    decisions:
+      - choice: Fazer as próprias formas, em fibra de vidro
+        why: Forma pronta custava mais do que o negócio podia pagar, e trava o catálogo no que o mercado vende.
+        tradeoff: Cada modelo novo exige tempo e tentativa antes de virar produto.
+      - choice: Loja na minha própria plataforma, não num serviço pago por mês
+        why: Mexo no que eu quiser e a mensalidade não come a margem de um negócio pequeno.
+        tradeoff: Manutenção, disponibilidade e suporte são meus.
+    results:
+      - title: De R$ 200 para R$ 5.000 por mês
+        note: Faturamento mensal, do começo no ensino médio até hoje.
+        source: Informado pelo proprietário; dado do próprio negócio, sem auditoria externa.
+    limits:
+      - Negócio pequeno e familiar — o número acima é faturamento, não lucro.
+      - Cuido do comercial em paralelo ao trabalho como desenvolvedor.
+    evidence:
+      - label: meninodovaso.com.br
+        href: https://meninodovaso.com.br
+        note: Loja online, rodando na plataforma que eu construí.
+      - label: "@meninodovaso"
+        href: https://www.instagram.com/meninodovaso/
+        note: Instagram do negócio, com as peças reais.
   status: draft

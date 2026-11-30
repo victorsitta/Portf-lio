@@ -4,7 +4,7 @@ title: "Voltar à sala onde tudo começou"
 summary: Fui convidado para falar na boas-vindas da 5ª turma do Transforme-se, logo depois da minha formatura.
 kind: diario
 tags: [carreira, transforme-se, comunicação]
-status: draft
+status: review
 ---
 
 Pouco depois da minha formatura, fui convidado a voltar ao Transforme-se São Carlos para o evento de boas-vindas da **5ª turma**, junto de duas amigas do programa.

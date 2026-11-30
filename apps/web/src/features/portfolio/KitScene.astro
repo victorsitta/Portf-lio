@@ -86,6 +86,41 @@ const phone: Record<string, { app: string; msgs: Msg[] }> = {
     ],
   },
 };
+/**
+ * Agenda ilustrativa da clínica (nomes fictícios, como todo o resto da demonstração).
+ * Cada posição é [paciente, tipo de atendimento].
+ */
+const AGENDA: [string, string][][] = [
+  [
+    ["M. Silva", "retorno"],
+    ["R. Alves", "consulta"],
+    ["P. Dias", "exame"],
+  ],
+  [
+    ["C. Rocha", "consulta"],
+    ["—", "desmarcou"],
+    ["L. Prado", "retorno"],
+  ],
+  [
+    ["A. Menon", "avaliação"],
+    ["T. Faria", "consulta"],
+    ["B. Lima", "retorno"],
+  ],
+  [
+    ["D. Souza", "consulta"],
+    ["E. Nunes", "exame"],
+    ["F. Mota", "consulta"],
+  ],
+];
+
+/** Paradas da rota da transportadora (demonstração): [x, y, ordem, bairro, horário]. */
+const PARADAS: [number, number, number, string, string, "acima" | "abaixo"][] = [
+  [180, 120, 1, "Centro", "09:40", "acima"],
+  [300, 250, 2, "Vila Nova", "10:25", "acima"],
+  // A terceira fica logo abaixo do comprovante que aparece no topo: rótulo para baixo.
+  [400, 90, 3, "Jd. Paulista", "11:10", "abaixo"],
+];
+
 const ph = phone[kit] ?? phone["oficina-mecanica"];
 const msgs = ph?.msgs ?? [];
 ---
@@ -184,16 +219,36 @@ const msgs = ph?.msgs ?? [];
           <path d="M70 310 C 120 210, 150 150, 180 120 S 270 230, 300 250 S 370 140, 400 90" class="lg-route s-kit" stroke-width="4" fill="none" stroke-dasharray="12 10" />
           <rect x="44" y="292" width="52" height="40" rx="6" class="f-kit" />
           <text x="70" y="317" text-anchor="middle" class="t-ink">CD</text>
-          {[
-            [180, 120, 1],
-            [300, 250, 2],
-            [400, 90, 3],
-          ].map(([x, y, n]) => (
+          {/* As paradas tinham só um ✓: sem bairro nem horário, a rota não parecia uma rota. */}
+          {PARADAS.map(([x, y, n, bairro, hora, lado]) => (
             <g>
               <circle cx={x} cy={y} r="16" class="f-ink s-kit" stroke-width="3" />
-              <text x={x} y={(y ?? 0) + 4} text-anchor="middle" class={`t-fg lg-p${n}`}>✓</text>
+              <text x={x} y={y + 5} text-anchor="middle" class={`t-fg lg-p${n}`}>
+                ✓
+              </text>
+              <text
+                x={x}
+                y={lado === "acima" ? y - 24 : y + 34}
+                text-anchor="middle"
+                class="t-fg"
+                style="font-size:11.5px"
+              >
+                {bairro}
+              </text>
+              <text
+                x={x}
+                y={lado === "acima" ? y + 34 : y + 48}
+                text-anchor="middle"
+                class="t-muted"
+                style="font-size:10px"
+              >
+                {hora}
+              </text>
             </g>
           ))}
+          <text x="44" y="356" class="t-muted" style="font-size:11px">
+            Rota 07 · 3 paradas · veículo 03
+          </text>
           <g class="lg-truck">
             <rect x="-22" y="-12" width="28" height="22" rx="3" class="f-fg" />
             <path d="M6 -6 h10 l8 8 v8 h-18 z" class="f-kit" />
@@ -338,28 +393,57 @@ const msgs = ph?.msgs ?? [];
       kit === "clinica" && (
         <g>
           <rect x="30" y="40" width="390" height="320" rx="16" class="f-ink s-line" stroke-width="2" />
-          <text x="50" y="72" class="t-fg">Agenda · amanhã</text>
-          <path d="M394 56 v14 m-7 -7 h14" class="s-kit" stroke-width="4" stroke-linecap="round" />
-          {["8h", "9h", "10h", "11h"].map((h, r) => (
-            <text x="50" y={118 + r * 62} class="t-muted">{h}</text>
+          <text x="50" y="68" class="t-fg">Agenda · amanhã</text>
+          <path d="M394 54 v12 m-6 -6 h12" class="s-kit" stroke-width="4" stroke-linecap="round" />
+          {/* Colunas: quem atende. Sem isso a agenda parecia uma grade vazia. */}
+          {["Dra. Ana", "Dr. Luiz", "Sala 3"].map((quem, c) => (
+            <text x={104 + c * 104} y="92" class="t-muted" style="font-size:12px">
+              {quem}
+            </text>
           ))}
-          {[0, 1, 2, 3].map((r) =>
-            [0, 1, 2, 3].map((c) => {
-              const miss = r === 1 && c === 1;
+          <path d="M96 100 H410" class="s-line" stroke-width="1" />
+          {["8h", "9h", "10h", "11h"].map((h, r) => (
+            <text x="50" y={132 + r * 58} class="t-muted">
+              {h}
+            </text>
+          ))}
+          {AGENDA.map((linha, r) =>
+            linha.map((item, c) => {
+              const desmarcou = r === 1 && c === 1;
               return (
-                <rect
-                  x={100 + c * 76}
-                  y={92 + r * 62}
-                  width="66"
-                  height="48"
-                  rx="8"
-                  class={miss ? "cl-slot cl-miss" : "cl-slot"}
-                  style={`--i:${r * 4 + c}`}
-                />
+                <g>
+                  <rect
+                    x={96 + c * 104}
+                    y={108 + r * 58}
+                    width="98"
+                    height="44"
+                    rx="8"
+                    class={desmarcou ? "cl-slot cl-miss" : "cl-slot"}
+                    style={`--i:${r * 3 + c}`}
+                  />
+                  <text
+                    x={106 + c * 104}
+                    y={126 + r * 58}
+                    class={desmarcou ? "t-fg cl-name cl-name--off" : "t-fg cl-name"}
+                    style={`--i:${r * 3 + c}; font-size:11.5px`}
+                  >
+                    {item[0]}
+                  </text>
+                  <text
+                    x={106 + c * 104}
+                    y={141 + r * 58}
+                    class={desmarcou ? "t-muted cl-name cl-name--off" : "t-muted cl-name"}
+                    style={`--i:${r * 3 + c}; font-size:10px`}
+                  >
+                    {item[1]}
+                  </text>
+                </g>
               );
             }),
           )}
-          <text x="209" y="183" text-anchor="middle" class="t-fg cl-miss-t">✓ espera</text>
+          {/* O horário que vagou volta preenchido, com quem estava na lista de espera. */}
+          <text x="210" y="184" class="t-fg cl-miss-t" style="font-size:11.5px">J. Costa</text>
+          <text x="210" y="199" class="t-okk cl-miss-t" style="font-size:10px">da lista ✓</text>
         </g>
       )
     }
@@ -426,6 +510,7 @@ const msgs = ph?.msgs ?? [];
   .t-kit { fill: var(--kit); font-weight: 600; }
   .ln-ticket text { font-size: 9.5px; }
   .t-fail { fill: var(--color-fail); font-weight: 600; }
+  .t-okk { fill: var(--color-ok); font-weight: 600; }
   /* Só as peças que giram ou crescem usam a própria caixa como referência
      (aplicar em tudo desloca as rotações desenhadas no SVG, como as orelhas do cachorro). */
   .of-wrench,
@@ -571,6 +656,10 @@ const msgs = ph?.msgs ?? [];
     70%, 94% { fill: color-mix(in oklab, var(--color-ok) 70%, var(--color-ink-900)); }
     100% { fill: var(--color-ink-950); }
   }
+  .cl-name { opacity: 0; animation: cl-name var(--loop) infinite; animation-delay: calc(var(--i) * 0.08s); }
+  @keyframes cl-name { 0%, 6% { opacity: 0; } 14%, 94% { opacity: 1; } 100% { opacity: 0; } }
+  .cl-name--off { animation-name: cl-name-off; }
+  @keyframes cl-name-off { 0%, 6% { opacity: 0; } 14%, 48% { opacity: 1; } 54%, 100% { opacity: 0; } }
   .cl-miss-t { opacity: 0; animation: cl-miss-t var(--loop) infinite; }
   @keyframes cl-miss-t { 0%, 68% { opacity: 0; } 72%, 94% { opacity: 1; } 100% { opacity: 0; } }
 
@@ -581,6 +670,7 @@ const msgs = ph?.msgs ?? [];
   :global(html[data-motion="reduced"]) .kit-scene .lg-p1,
   :global(html[data-motion="reduced"]) .kit-scene .lg-p2,
   :global(html[data-motion="reduced"]) .kit-scene .lg-p3,
+  :global(html[data-motion="reduced"]) .kit-scene .cl-name:not(.cl-name--off),
   :global(html[data-motion="reduced"]) .kit-scene .cl-miss-t {
     opacity: 1;
   }

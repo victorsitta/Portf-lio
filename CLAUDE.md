@@ -4,7 +4,7 @@ Portfólio de João Victor Sitta. **Anote todo pedido do proprietário em `docs/
 (com status) assim que ele pedir, e leia esse arquivo no início de cada sessão.
 Leia `docs/STATUS.md` no início de cada sessão e atualize
 `docs/STATUS.md`, `docs/BACKLOG.md` e `CHANGELOG.md` no fim. Plano: `docs/PLANO.md`.
-Arquitetura: `docs/ARQUITETURA.md`. Imersão: `docs/IMERSAO.md`. Contrato original: `docs/referencia/`.
+Arquitetura: `docs/ARQUITETURA.md`. Nexus (o agente): `docs/NEXUS-ESPEC.md`. Imersão: `docs/IMERSAO.md`. Contrato original: `docs/referencia/`.
 
 ## Regras do proprietário (obrigatórias)
 
@@ -29,6 +29,10 @@ Arquitetura: `docs/ARQUITETURA.md`. Imersão: `docs/IMERSAO.md`. Contrato origin
    Logos só com arquivo enviado pelo proprietário (em `apps/web/src/assets/logos/`).
 5. Tudo que custa dinheiro fica por último; nenhum deploy, gasto ou publicação sem aprovação.
 6. Commit só quando o proprietário pedir.
+7. **Publicar = commit + push no repositório** (github.com/victorsitta/Portif-lio, `main`); a Cloudflare sobe
+   sozinha a partir dele. **Nunca `wrangler deploy` desta máquina**: o wrangler daqui está logado em outra conta
+   que o proprietário **não quer usar**. Em 2026-11-30 isso mandou uma cópia para lá por engano;
+   ela foi apagada no mesmo dia.
 
 ## Como trabalhar
 

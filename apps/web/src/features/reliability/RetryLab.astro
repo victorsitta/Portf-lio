@@ -75,7 +75,7 @@ const chip =
         </button>
       ))
     }
-    <button type="button" class="ml-auto rounded-full px-2 py-1.5 font-mono text-[11px] text-fg-subtle hover:text-fg" data-reseed title="Sorteia de novo (outra semente)">↻ sortear</button>
+    <button type="button" class="ml-auto rounded-full px-2 py-1.5 font-mono text-[11px] text-fg-subtle transition-opacity hover:text-fg disabled:cursor-default disabled:opacity-30" data-reseed title="Sorteia de novo (outra semente)">↻ sortear</button>
   </div>
 
   <!-- Estratégia -->
@@ -181,7 +181,7 @@ const chip =
         <p class="font-mono text-[11px] text-fg-subtle" data-code-title>{STRATEGY_INFO[cfg.strategy].name} · em código</p>
         <button type="button" class="rounded-full border border-line-strong px-3 py-1 font-mono text-[11px] text-fg-muted hover:text-fg" data-copy>copiar</button>
       </div>
-      <pre class="mt-2 overflow-x-auto font-mono text-[12.5px] leading-relaxed text-fg"><code data-code>{STRATEGY_INFO[cfg.strategy].code}</code></pre>
+      <pre tabindex="0" role="region" aria-label="Código da estratégia" class="mt-2 overflow-x-auto font-mono text-[12.5px] leading-relaxed text-fg"><code data-code>{STRATEGY_INFO[cfg.strategy].code}</code></pre>
       <p class="mt-3 text-xs text-fg-subtle">Em produção: limite de tentativas, teto de espera e só repetir o que é seguro repetir (idempotente).</p>
     </div>
   </div>
@@ -218,8 +218,25 @@ const chip =
       if (el) el.textContent = text;
     };
 
+    /** Estratégias sem sorteio: o resultado é sempre o mesmo, a semente não muda nada. */
+    const TEM_SORTEIO: Record<string, boolean> = {
+      immediate: false,
+      backoff: false,
+      full: true,
+      equal: true,
+      decorrelated: true,
+    };
+
     const render = () => {
       const strategy = cfg.strategy ?? "backoff";
+      const sorteio = $<HTMLButtonElement>("[data-reseed]");
+      if (sorteio) {
+        const usa = TEM_SORTEIO[strategy] ?? true;
+        sorteio.disabled = !usa;
+        sorteio.title = usa
+          ? "Sorteia de novo (outra semente)"
+          : "Esta estratégia não sorteia nada: sem jitter, o resultado é sempre o mesmo";
+      }
       const rows = compareStrategies(cfg);
       const cur = rows.find((r) => r.strategy === strategy)?.result;
       const best = bestStrategy(rows);
@@ -337,5 +354,9 @@ const chip =
     for (const tr of root.querySelectorAll<HTMLElement>("[data-row]")) {
       tr.addEventListener("click", () => setStrategy(tr.dataset.row as RetryStrategy));
     }
+
+    // Uma renderização no início: sem ela, o estado do botão "sortear" só acertava depois do
+    // primeiro clique em outra coisa (e ele ficava ligado numa estratégia que não sorteia nada).
+    render();
   }
 </script>

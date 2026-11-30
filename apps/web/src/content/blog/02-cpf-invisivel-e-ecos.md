@@ -4,8 +4,7 @@ title: "CPF invisível: tecnologia para quem trabalha e não aparece"
 summary: Liderei o projeto que criou o Renda Visível e fui desenvolvedor no EcoS. Dois projetos sobre problemas reais do Brasil.
 kind: diario
 tags: [projetos, impacto, liderança]
-date: "2026"
-status: draft
+status: review
 ---
 
 Milhões de pessoas trabalham e geram renda todos os dias, mas não conseguem comprovar isso. Ficam fora do sistema financeiro: sem crédito, sem oportunidade de crescer.

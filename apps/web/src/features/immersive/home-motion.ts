@@ -295,7 +295,11 @@ function business(mm: gsap.MatchMedia): void {
     if (!progress) return;
     const len = progress.getTotalLength();
     gsap.set(progress, { strokeDasharray: len, strokeDashoffset: len });
-    const trigger = { trigger: section, start: "top 55%", end: "bottom 75%" };
+    // A régua é o próprio desenho, não a seção inteira: a seção segue com o catálogo de
+    // soluções embaixo, então a mensagem só chegava até "Validação" e a pessoa já tinha
+    // passado da tela. Termina enquanto o fluxo ainda está visível (2026-11-30).
+    const flow = q("[data-business-flow]", section) ?? section;
+    const trigger = { trigger: flow, start: "top 85%", end: "bottom 45%" };
     gsap.to(progress, {
       strokeDashoffset: 0,
       ease: "none",

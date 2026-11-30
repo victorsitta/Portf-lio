@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { type CollectionEntry, getCollection } from "astro:content";
+import ProjectContext from "../../features/portfolio/ProjectContext.astro";
 import ProjectCover from "../../features/portfolio/ProjectCover.astro";
 import { projectShots } from "../../features/portfolio/projectShots";
 import TechIcon from "../../features/portfolio/TechIcon.astro";
@@ -39,6 +40,12 @@ const themeLabel = {
   estudos: "Estudos",
 } as const;
 const isPhone = (file: string) => /celular|mobile/i.test(file);
+// Estado real do projeto, para ninguém confundir demonstração com produto no ar.
+const stageLabel = {
+  producao: "em produção",
+  prototipo: "protótipo · demonstração",
+  estudo: "estudo",
+} as const;
 const hostLabel = s.host ?? (d.demo ? new URL(d.demo).host : d.name.toLowerCase());
 ---
 
@@ -57,6 +64,11 @@ const hostLabel = s.host ?? (d.demo ? new URL(d.demo).host : d.name.toLowerCase(
         {s.role && (
           <p class="mt-6 inline-flex items-center gap-2 rounded-full border border-accent-soft/50 bg-accent-soft/10 px-3.5 py-1.5 font-mono text-xs text-accent-soft" data-reveal>
             <span aria-hidden="true">★</span> {s.role}
+          </p>
+        )}
+        {s.stage && (
+          <p class="mt-6 font-mono text-xs text-fg-subtle" data-reveal>
+            Estado: <span class="text-fg-muted">{stageLabel[s.stage]}</span>
           </p>
         )}
         <p class="mt-8 max-w-3xl text-xl leading-relaxed text-fg-muted md:text-2xl" data-reveal>{s.intro}</p>
@@ -109,6 +121,8 @@ const hostLabel = s.host ?? (d.demo ? new URL(d.demo).host : d.name.toLowerCase(
       </div>
     </header>
 
+    <ProjectContext data={s} />
+
     {
       s.flow.length > 0 && (
         <section class="mx-auto max-w-7xl px-6 pb-20 md:px-10" aria-labelledby="flow-title">
@@ -159,8 +173,8 @@ const hostLabel = s.host ?? (d.demo ? new URL(d.demo).host : d.name.toLowerCase(
                   </li>
                 ))}
               </ul>
-              <a href={`/?produto=${encodeURIComponent("Loja online com a minha plataforma")}#contato`} class="mt-6 inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">
-                Quero uma loja assim <span aria-hidden="true">→</span>
+              <a href={`/?produto=${encodeURIComponent(d.name)}#contato`} class="mt-6 inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">
+                Quero algo assim <span aria-hidden="true">→</span>
               </a>
             </div>
           )}
@@ -201,13 +215,7 @@ const hostLabel = s.host ?? (d.demo ? new URL(d.demo).host : d.name.toLowerCase(
                     )}
                   </div>
                 ) : (
-                  <div
-                    class="cursor-zoom-in overflow-hidden rounded-[1.5rem] border border-line bg-ink-900 shadow-2xl transition-transform duration-700 hover:-translate-y-1"
-                    role={image ? "button" : undefined}
-                    tabindex={image ? 0 : undefined}
-                    aria-label={image ? `Ampliar a tela: ${shot.title}` : undefined}
-                    data-zoom={image ? "" : undefined}
-                  >
+                  <div class="cursor-zoom-in overflow-hidden rounded-[1.5rem] border border-line bg-ink-900 shadow-2xl transition-transform duration-700 hover:-translate-y-1">
                     <div class="flex items-center gap-1.5 border-b border-line px-4 py-3" aria-hidden="true">
                       <span class="h-2.5 w-2.5 rounded-full bg-line-strong" />
                       <span class="h-2.5 w-2.5 rounded-full bg-line-strong" />
@@ -218,13 +226,20 @@ const hostLabel = s.host ?? (d.demo ? new URL(d.demo).host : d.name.toLowerCase(
                       {image && <span class="ml-auto shrink-0 font-mono text-[11px] text-fg-subtle">ampliar ⤢</span>}
                     </div>
                     {image ? (
-                      <Image
-                        src={image}
-                        alt={`${d.name}: ${shot.title}`}
-                        widths={[480, 800, 1200]}
-                        sizes="(min-width: 1024px) 60vw, 92vw"
-                        class="h-auto w-full"
-                      />
+                      <div
+                        role="button"
+                        tabindex={0}
+                        aria-label={`Ampliar a tela: ${shot.title}`}
+                        data-zoom
+                      >
+                        <Image
+                          src={image}
+                          alt={`${d.name}: ${shot.title}`}
+                          widths={[480, 800, 1200]}
+                          sizes="(min-width: 1024px) 60vw, 92vw"
+                          class="h-auto w-full"
+                        />
+                      </div>
                     ) : (
                       <div class="aspect-[16/10]">
                         <ProjectCover id={`${repo.id}-${i}`} name={shot.title} theme={d.theme} />

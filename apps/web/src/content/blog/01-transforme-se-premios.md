@@ -4,11 +4,10 @@ title: "Dois prêmios e uma lição: quando alguém precisar, ajude"
 summary: Na formatura do Transforme-se, recebi os prêmios Nota 1000 e Colega para Toda Hora, este votado pela turma. Foi o que mais me marcou.
 kind: diario
 tags: [carreira, transforme-se, soft skills]
-date: "2026"
-status: draft
+status: review
 ---
 
-Terminei o **Transforme-se**, o programa de Tecnologia e Dados da Serasa Experian com a Gerando Falcões, a AMA e o Senac São Carlos. Saí de lá outra pessoa: com mais conhecimento, novas amizades e muita vontade de levar essa oportunidade para outras pessoas.
+Terminei o **Transforme-se**, o programa de Tecnologia e Dados da Serasa Experian com a Gerando Falcões, a AMA (Associação Meninos do Aracy) e o Senac São Carlos. Saí de lá outra pessoa: com mais conhecimento, novas amizades e muita vontade de levar essa oportunidade para outras pessoas.
 
 Na formatura, recebi dois prêmios:
 

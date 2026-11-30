@@ -20,6 +20,8 @@ export interface Turn {
   by?: "ia" | "local" | "regra";
   /** Resumo do diagnóstico (cartão com "Copiar e falar com o João"). */
   lead?: string;
+  /** Frase do João que sustenta a resposta (cartão de citação). */
+  quote?: { text: string; about: string };
 }
 
 export interface Handlers {
@@ -28,6 +30,7 @@ export interface Handlers {
     navigate?: string;
     action?: "lead";
     lead?: string;
+    quote?: { text: string; about: string };
     audience?: Audience;
     by: Turn["by"];
   }) => void;

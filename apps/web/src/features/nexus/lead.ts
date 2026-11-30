@@ -6,7 +6,14 @@
 import { normalize } from "./ask";
 
 export type LeadKey = "ramo" | "problema" | "hoje" | "prazo";
-export type LeadAnswers = Partial<Record<LeadKey, string>>;
+/**
+ * Respostas do diagnóstico. `ideia` e `maisPerto` vêm do modo consultor da IA: o sistema que a
+ * pessoa e o Nexus desenharam juntos e o trabalho do João mais parecido com ele.
+ */
+export type LeadAnswers = Partial<Record<LeadKey | "ideia" | "maisPerto", string>>;
+
+/** Onde o pedido de cotação espera a pessoa chegar na seção Contato (só nesta aba). */
+export const QUOTE_STORE = "bc:nexus-cotacao";
 
 export interface LeadStep {
   key: LeadKey;
@@ -130,7 +137,9 @@ export function leadSummary(a: LeadAnswers): string {
     a.problema && `O que mais pesa hoje: ${a.problema}.`,
     a.hoje && `Hoje fazemos com: ${a.hoje}.`,
     a.prazo && `Prazo: ${a.prazo}.`,
-    "Gostaria de conversar sobre uma solução.",
+    a.ideia && `O que desenhamos no Nexus: ${a.ideia}.`,
+    a.maisPerto && `Parecido com o que você já fez: ${a.maisPerto}.`,
+    a.ideia ? "Gostaria de uma cotação." : "Gostaria de conversar sobre uma solução.",
   ];
   return parts.filter(Boolean).join(" ");
 }

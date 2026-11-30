@@ -7,8 +7,14 @@
 import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
 import { indexTerms } from "../../features/nexus/agent";
-import { docsFrom, type KnowledgeDoc, markdownToText } from "../../features/nexus/knowledge";
+import {
+  docsFrom,
+  type KnowledgeDoc,
+  markdownToText,
+  vozDocs,
+} from "../../features/nexus/knowledge";
 import { visibleCollection } from "../../lib/content";
+import { currentVisibility, isVisible } from "../../lib/publication";
 import { sitePages } from "../../lib/site-map";
 
 /** Só alguns campos de cada item (sem dados de demonstração, números ilustrativos nem ids). */
@@ -33,6 +39,7 @@ export const GET: APIRoute = async () => {
     timeline,
     blog,
     guia,
+    voz,
   ] = await Promise.all([
     visibleCollection("faq"),
     visibleCollection("experiences"),
@@ -50,11 +57,14 @@ export const GET: APIRoute = async () => {
     visibleCollection("timeline"),
     visibleCollection("blog"),
     visibleCollection("guia"),
+    getCollection("voz"),
   ]);
 
   const projectPage = (id: string) => showcases.some((s) => s.id === id);
 
   const docs: KnowledgeDoc[] = [
+    // As palavras do João: só o que ele liberou (publico: sim), respeitando o rascunho como o resto.
+    ...vozDocs(voz.filter((v) => isVisible(v.data.status, currentVisibility))),
     ...docsFrom(
       "pagina",
       sitePages.map((p) => ({ id: p.h, title: p.t, href: p.h, data: { g: p.g, d: p.d } })),

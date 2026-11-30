@@ -104,7 +104,7 @@ const devQa = [
 ];
 ---
 
-<section data-numbered id="ia-aws" data-audience="r e d" class="relative z-10 overflow-hidden bg-ink-950" aria-labelledby="ia-aws-title" data-aws>
+<section data-numbered id="ia-aws" data-audience="e d" data-deep class="relative z-10 overflow-hidden bg-ink-950" aria-labelledby="ia-aws-title" data-aws>
   <span class="bg-word" aria-hidden="true">AWS</span>
   <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-36">
     <div class="flex flex-wrap items-end justify-between gap-6">
@@ -168,7 +168,7 @@ const devQa = [
             <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-subtle">
               {mode === "d" ? "Eu preciso de…" : "Sua empresa quer…"}
             </p>
-            <ul class="mt-4 space-y-2" role="listbox" aria-label="Necessidades">
+            <ul class="mt-4 space-y-2" aria-label="Necessidades">
               {services.map((s, i) => (
                 <li>
                   <button

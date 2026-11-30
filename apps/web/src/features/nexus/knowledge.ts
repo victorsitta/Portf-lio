@@ -19,7 +19,8 @@ export type KnowledgeKind =
   | "recomendacao"
   | "trajetoria"
   | "blog"
-  | "guia";
+  | "guia"
+  | "voz";
 
 export interface KnowledgeDoc {
   id: string;
@@ -29,6 +30,13 @@ export interface KnowledgeDoc {
   href: string;
   /** Termos já processados (sinônimos, plural, erro de digitação), separados por espaço. Feito no build. */
   k?: string;
+  /** Frase do João, exatamente como está no voz.yaml (vira o cartão de citação). */
+  quote?: string;
+  /**
+   * Trecho que só pode ser usado quando a pergunta é sobre aquilo (vida pessoal).
+   * Palavras separadas por espaço; a busca só considera o trecho se a pergunta tiver uma delas.
+   */
+  gate?: string;
 }
 
 /** Campos visuais ou internos que não ajudam a responder. */
@@ -132,4 +140,37 @@ export function docsFrom(
       href: it.href,
     }));
   });
+}
+
+/** Assuntos pessoais: decisão do João (2026-11-30), só quando a pessoa pergunta. */
+export const PERSONAL_GATE =
+  "noiva noivo namorada namorado casado casada casamento esposa familia pais pai mae sonho sonhos vida pessoal futuro filhos";
+
+export interface VozEntry {
+  id: string;
+  data: {
+    pergunta: string;
+    resposta: string;
+    temas: string[];
+    publico: "sim" | "nao" | "pendente";
+    so_se_perguntarem: boolean;
+  };
+}
+
+/**
+ * As respostas do João que podem ir para o site. Só `publico: sim`.
+ * O texto indexado junta a pergunta e a resposta; a citação é a resposta, sem mexer.
+ */
+export function vozDocs(entries: VozEntry[]): KnowledgeDoc[] {
+  return entries
+    .filter((e) => e.data.publico === "sim")
+    .map((e) => ({
+      id: `voz:${e.id}`,
+      kind: "voz" as const,
+      title: `Nas palavras do João: ${e.data.pergunta}`,
+      text: clean(`${e.data.pergunta} ${e.data.resposta} ${e.data.temas.join(" ")}`),
+      href: "/sobre",
+      quote: e.data.resposta,
+      ...(e.data.so_se_perguntarem ? { gate: PERSONAL_GATE } : {}),
+    }));
 }

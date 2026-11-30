@@ -27,7 +27,7 @@
   order: 3
   q: O que ele fez na Entende.ai?
   keys: [entende, crm]
-  answer: "Ele pegou o CRM da Entende.ai com uns 20% prontos e levou até 100%, em time e com usuários reais. Quer ver o case?"
+  answer: "Na Entende.ai ele é dev full stack júnior, numa plataforma de inteligência comercial. Pegou o CRM com uns 20% pronto e levou até 100% junto com o time: pipelines, regras de negócio, automações e a importação de contatos até por foto de cartão. Também trabalhou no módulo aéreo, criou o assistente de IA do Hub, que hoje é um dos principais produtos da empresa, e cuida de partes do back-end e do deploy. Quer ver o case?"
   links:
     - { label: "Ver o case", href: "/experience/entende-ai" }
   status: draft
@@ -36,7 +36,7 @@
   order: 4
   q: O que ele faz na Draiven?
   keys: [draiven]
-  answer: "Lá ele monta automações de WhatsApp e Instagram, chatbots e workflows com n8n e Typebot, desde junho de 2026."
+  answer: "Desde junho de 2026 ele faz automações como freelancer na Draiven: campanhas de WhatsApp com base segmentada, resposta automática no Instagram quando alguém comenta, chatbots que entendem o interesse e passam o lead para o vendedor, e a ligação entre CRM, WhatsApp e planilhas com n8n e webhooks, sem ninguém copiar e colar."
   links:
     - { label: "Ver a Draiven", href: "/experience/draiven" }
   status: draft
@@ -45,7 +45,7 @@
   order: 5
   q: O que ele fez na Nanomed?
   keys: [nanomed]
-  answer: "Na Nanomed (mar a jun de 2026) ele integrou o e-commerce de ponta a ponta, do ERP aos marketplaces."
+  answer: "Na Nanomed (março a junho de 2026) ele cuidou do e-commerce de ponta a ponta: o ERP como fonte única de produto, preço e estoque, sincronizado com Shopify, Mercado Livre, Shopee, TikTok Shop e Magazine Luiza. Também customizou a loja Shopify e fez a ponte entre marketing e tecnologia."
   links:
     - { label: "Ver a Nanomed", href: "/experience/nanomed" }
   status: draft
@@ -64,7 +64,7 @@
   order: 7
   q: O que é o Menino do Vaso?
   keys: [vaso, empreendedor, negocio]
-  answer: "É o primeiro negócio dele, desde o ensino médio: vasos de cimento feitos à mão em São Carlos. Saiu de R$ 200 para R$ 5.000 por mês."
+  answer: "O Menino do Vaso é o primeiro negócio dele, desde o ensino médio: vasos de cimento feitos à mão em São Carlos, com formas de fibra de vidro que ele mesmo criou. Começou vendendo em feira e na garagem, faturando R$ 200 por mês; hoje fatura R$ 5.000. O pai cuida da fabricação e ele do comercial, do marketing e da tecnologia: a loja roda numa plataforma de e-commerce que ele construiu."
   links:
     - { label: "A história", href: "/#origem" }
     - { label: "Menino do Vaso", href: "/experience/menino-do-vaso" }
@@ -74,7 +74,7 @@
   order: 8
   q: Ele criou uma plataforma de lojas?
   keys: [loja, ecommerce, plataforma]
-  answer: "Sim. Em vez de fazer só a loja do Menino do Vaso, ele criou uma plataforma que monta lojas online completas sem código. Quer ver as telas?"
+  answer: "Sim. Em vez de fazer só a loja do Menino do Vaso, ele construiu a plataforma que monta lojas — em TypeScript, React, Node e Supabase. Quem usa não escreve código; ele escreveu todo. Quer ver as telas?"
   links:
     - { label: "Ver as 17 telas", href: "/projetos/plataforma-de-lojas" }
   status: draft
@@ -83,7 +83,7 @@
   order: 9
   q: Quais projetos ele tem?
   keys: [projeto, portfolio, github]
-  answer: "Tem a plataforma de lojas sem código, o CRM da Entende.ai, automações de atendimento e projetos de estudo no GitHub, todos com as telas explicadas."
+  answer: "Tem a plataforma de e-commerce que ele construiu do zero, o CRM da Entende.ai, automações de atendimento e projetos de estudo no GitHub, todos com as telas explicadas."
   links:
     - { label: "Projetos", href: "/projetos" }
     - { label: "No GitHub", href: "/#codigo" }

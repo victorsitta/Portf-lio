@@ -36,7 +36,8 @@ const themeLabel = {
   <a
     href={`/projetos/${repo.id}`}
     class:list={["relative block lg:col-span-7", flip && "lg:order-2"]}
-    aria-label={`Ver o projeto ${d.name}`}
+    aria-hidden="true"
+    tabindex="-1"
     data-feature-media
   >
     {
@@ -53,11 +54,11 @@ const themeLabel = {
       )
     }
     <div class="relative overflow-hidden rounded-2xl border border-line-strong bg-ink-950 shadow-[0_40px_120px_-40px_rgba(139,92,246,0.45)]" data-tilt>
-      <div class="flex items-center gap-2 border-b border-line bg-ink-900 px-4 py-2.5">
+      <div class="flex items-center gap-2 border-b border-line bg-ink-900 px-4 py-2.5" aria-hidden="true">
         <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
         <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
         <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
-        <span class="ml-3 truncate rounded-full bg-ink-850 px-3 py-0.5 font-mono text-[10px] text-fg-subtle">{host}</span>
+        <span class="ml-3 truncate rounded-full bg-ink-850 px-3 py-0.5 font-mono text-[10px] text-fg-muted">{host}</span>
       </div>
       <div class="aspect-[16/10] overflow-hidden">
         {

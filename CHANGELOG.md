@@ -2,7 +2,103 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Nada foi publicado ainda.
 
-## [Não publicado]
+### Melhorado — 2026-11-30 (Nexus conversa sobre as empresas e convida aos 5 s)
+- Respostas sobre Entende.ai, Draiven, Nanomed e Menino do Vaso: panorama conversado (papel, o que fez,
+  resultado), em vez de um número solto. O pesquisador lê a página da experiência antes de responder.
+- Convite do Nexus aparece 5 s depois de entrar ("Pergunte qualquer coisa sobre o João"), espera a escolha de
+  visão fechar e fica 15 s.
+
+### Adicionado — 2026-11-30 (a voz do João no Nexus e o modo consultor)
+- As respostas do João (`content/voz.yaml`) entram no Nexus: só as `publico: sim`; as pessoais só quando a
+  pergunta é sobre elas (noiva, pais, sonho). A frase dele aparece num cartão de citação, nas palavras dele.
+  Ela não vira link e não aparece ao ler a página /sobre.
+- Modo consultor: quando é uma empresa com uma necessidade (e só então), o Nexus entende o problema, propõe
+  uma ideia de sistema do tamanho certo, mostra o trabalho mais parecido do João e diz com honestidade o que
+  ele ainda não fez igual. Sem preço e sem "faz de tudo".
+- Pedido de cotação pelo WhatsApp: o resumo (com a ideia desenhada) vai pronto na mensagem do botão de
+  WhatsApp da seção Contato; a pessoa envia do WhatsApp dela. Nada guardado no servidor e o número continua
+  montado só no navegador.
+- Testes: 45 do Worker e 184 do site.
+
+### Melhorado — 2026-11-30 (Nexus mais humano e mais fundo)
+- Respostas em dois níveis: curtas por padrão (até 60 palavras) e até 250 palavras quando a pessoa pede
+  detalhe ("detalha", "como funciona", "por que", "arquitetura", "código"…). Só o detalhe usa mais tokens.
+- Regras de estilo no prompt: sem "Ótima pergunta", "Espero ter ajudado", adjetivo de folheto ou pergunta no
+  fim de toda mensagem; fato em vez de elogio, limite dito sem rodeio, recomendação de terceiros no lugar de
+  autoelogio. Teste que reprova frase de robô (`temTique`), sem custo de IA.
+- Pesquisador com 4 rodadas de ferramenta (eram 3) e 6 turnos de conversa (eram 4), para cruzar projetos.
+- Limites: 600 perguntas/dia no site (eram 400), 120/dia e 14/min por pessoa (eram 80 e 10), 900 tokens por
+  resposta (eram 700). Não enviado ao ar.
+
+
+### Adicionado — 2026-11-30 (vigésima oitava rodada)
+- Auditoria que roda nesta máquina (`pnpm --filter @beyond/web auditoria`): LCP, CLS, peso, acessibilidade
+  (axe-core, WCAG 2.2 AA), erros de console e cinco fluxos críticos, com relatório em `docs/auditoria/`.
+  Sem dependência nova: usa o Edge da máquina e o axe-core que já estava aqui.
+
+### Corrigido — 2026-11-30 (vigésima oitava rodada)
+- Acessibilidade: de 54 violações numa página para zero nas onze medidas. Lista com papel errado na seção
+  de IA, botões cujo nome não batia com o texto que se lê, blocos de código sem acesso por teclado,
+  contraste do endereço nos cartões de projeto e do currículo, e alvos de toque pequenos no currículo.
+- O simulador "Sistemas que não caem · Ep. 1" só existia na home da visão Dev, mas o site mandava para
+  `/laboratorio` quem quisesse ver simuladores. Agora ele está lá também.
+
+### Melhorado — 2026-11-30 (vigésima sétima rodada)
+- Catálogo para empresas agrupado em cinco frentes (CRM e gestão comercial, automação de processos,
+  integração de sistemas, sistemas e lojas virtuais, IA aplicada), cada uma com o benefício em uma
+  frase. Antes eram nove rótulos soltos, três deles com uma solução só.
+- A home (visão Empresa) mostra as cinco frentes em vez de uma amostra de seis cartões.
+- O campo `category` virou lista fechada, com teste que segura as cinco frentes.
+
+### Adicionado — 2026-11-30 (vigésima sexta rodada)
+- Páginas de projeto com "Contexto, decisões e limites": de onde o projeto veio, que problema resolve,
+  cada decisão com o que ela custa, e o que o projeto não é. O estado real (produção, protótipo ou
+  estudo) aparece no topo, para ninguém confundir demonstração com produto no ar.
+
+### Corrigido — 2026-11-30 (vigésima sexta rodada)
+- O botão "Quero isso" das páginas de projeto levava sempre o nome da loja para o contato, fosse qual
+  fosse o projeto aberto; agora leva o nome do projeto.
+
+### Corrigido — 2026-11-30 (vigésima quinta rodada)
+- Fluxo "Do formulário ao WhatsApp" só chegava até "Validação" e a pessoa já tinha passado da tela:
+  a animação media a seção inteira (que continua com o catálogo embaixo). Agora mede o próprio desenho.
+
+### Melhorado — 2026-11-30 (vigésima quinta rodada)
+- Projetos: 6 destaques em vez de 13, só os que têm página própria e tela real. A home virou
+  "Trabalhos selecionados" (três em linha larga, três em cartão); os outros 13 continuam no arquivo
+  de /projetos, com filtro. O trilho "Mais projetos" saiu da home.
+- Hero por visão: assinatura e frase grande mudam conforme quem está vendo, com linha de serviços
+  para empresas e linha de stack para devs.
+- Estrutura das jornadas revista: no Recrutador, competências logo após "onde usei", e guias e IA na
+  AWS saíram (continuam nas visões Empresa e Dev); na Empresa, a prova vem antes do conteúdo sobre IA;
+  no Dev, os projetos sobem para logo depois do laboratório.
+
+### Melhorado — 2026-11-30 (vigésima quarta rodada)
+- Home "Tudo" enxuta: de 18 para 9 seções. O que saiu (kit do dev, trajetória, como eu construo,
+  IA na AWS, guias, onde usei cada tecnologia, bancada, laboratório e o catálogo de soluções) continua
+  inteiro na visão que pede por ele e nas páginas dedicadas; nada foi apagado.
+- Seção "Daqui em diante": doze caminhos em três colunas (desenvolvedores, empresas, sobre mim) para
+  tudo o que saiu da home.
+- Hero com cara de portfólio: assinatura "Do vaso ao algoritmo", retrato, nome e cargo de relance,
+  onde estou hoje com link para cada case, duas ações e as credenciais numa linha.
+
+### Corrigido — 2026-11-30 (vigésima quarta rodada)
+- Links que apontavam para seções da home agora escondidas em "Tudo" (menu do topo, busca Ctrl+K e
+  Nexus) passaram a levar à página dedicada ou à visão correspondente.
+
+### Adicionado — 2026-11-30 (vigésima terceira rodada)
+- Case no padrão de 10 pontos nas páginas de experiência: contexto, problema e quem sentia, a minha parte
+  separada da parte do time, o caminho da informação, as decisões com o que cada uma custa, o que foi difícil,
+  o resultado com a fonte declarada, os limites e as evidências. Entende.ai, Draiven, Nanomed e Menino do Vaso.
+  Nada de tela, código ou dado interno das empresas; o que depende de confirmação ficou fora do site.
+- Diagnóstico do plano de refatoração em `docs/DIAGNOSTICO-REFATORACAO.md` (inventário conferido e conflitos
+  com pedidos anteriores).
+
+### Melhorado — 2026-11-30 (vigésima terceira rodada)
+- Hero: havia dois seletores de visão na mesma tela (um no menu do topo e outro logo abaixo do texto).
+  Ficou só o do topo, junto com o botão "Copiar link" desta visão.
+- Hero sem os quatro contadores (eles continuam em "O essencial, de relance"): no lugar, a graduação em ADS
+  e a AWS Certified Cloud Practitioner, lidas de `education.yaml`. O topo ficou com duas ações e uma dica de rolagem.
 
 ### Corrigido — 2026-11-30 (vigésima segunda rodada)
 - IA "não respondia" no ar: o navegador não manda Origin no GET da ficha de acesso; agora vale Sec-Fetch-Site/Referer.

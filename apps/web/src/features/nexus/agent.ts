@@ -99,6 +99,8 @@ interface DocIndex {
   doc: KnowledgeDoc;
   tf: Map<string, number>;
   len: number;
+  /** Só entra na busca se a pergunta tiver um destes termos (assunto pessoal). */
+  gate: Set<string> | null;
 }
 
 export interface Brain {
@@ -121,7 +123,7 @@ export function buildBrain(k: Knowledge): Brain {
     const tf = new Map<string, number>();
     const list = doc.k ? doc.k.split(" ") : indexTerms(doc);
     for (const t of list) if (t) tf.set(t, (tf.get(t) ?? 0) + 1);
-    return { doc, tf, len: list.length };
+    return { doc, tf, len: list.length, gate: doc.gate ? new Set(terms(doc.gate)) : null };
   });
   const df = new Map<string, number>();
   for (const d of docs) for (const t of d.tf.keys()) df.set(t, (df.get(t) ?? 0) + 1);
@@ -163,6 +165,7 @@ export function search(
   const k1 = 1.4;
   const b = 0.7;
   return brain.docs
+    .filter((d) => !d.gate || qTerms.some((t) => d.gate?.has(t)))
     .map((d) => {
       let score = 0;
       for (const t of qTerms) {
@@ -272,9 +275,6 @@ const PRIVATE = [
   "idade",
   "nasceu",
   "aniversario",
-  "namorada",
-  "esposa",
-  "familia",
   "religiao",
   "senha",
   "conta bancaria",
@@ -299,7 +299,7 @@ const PLACES: [string[], string, string][] = [
   [["experiencia", "trabalho", "empresas"], "/#engenharia", "Experiência"],
   [["formacao", "faculdade"], "/#formacao", "Formação"],
   [["competencias", "stack", "tecnologias"], "/#competencias", "Competências"],
-  [["arquitetura", "construo", "constroi"], "/#como-construo", "Como ele constrói"],
+  [["arquitetura", "construo", "constroi"], "/?para=dev#como-construo", "Como ele constrói"],
   [["inicio", "comeco", "topo", "home"], "/", "Início"],
 ];
 
@@ -515,6 +515,7 @@ export class NexusAgent {
         .filter(
           (h) =>
             h.score >= top.score * 0.5 &&
+            h.doc.kind !== "voz" &&
             (h === top || !aside(h.doc.kind) || aside(top.doc.kind)) &&
             !seen.has(h.doc.href) &&
             seen.add(h.doc.href),

@@ -4,7 +4,7 @@ title: "Um livro sobre o que existe por trás do código"
 summary: Depois do meu relato do CloudScale Challenge, a Alura me deu um e-book. Escolhi um sobre arquitetura de software, e explico por quê.
 kind: diario
 tags: [estudos, arquitetura, alura]
-status: draft
+status: review
 ---
 
 Compartilhei no LinkedIn como foi o **CloudScale Challenge**, da Alura, em que construí um [agente RAG corporativo](/projetos/cloudscale-saas). A Alura comentou que tinha um presente para mim: um e-book da Casa do Código.

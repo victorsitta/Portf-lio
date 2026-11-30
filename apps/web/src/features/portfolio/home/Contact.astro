@@ -105,6 +105,7 @@ const others = profiles.filter((p) => p.label !== "LinkedIn");
 
 <script>
   import { currentLens, onLensChange } from "../../audience/lens";
+  import { QUOTE_STORE } from "../../nexus/lead";
 
   const root = document.querySelector<HTMLElement>("[data-contact]");
   const wa = root?.querySelector<HTMLAnchorElement>("[data-wa]");
@@ -122,11 +123,22 @@ const others = profiles.filter((p) => p.label !== "LinkedIn");
 
   // Veio de um produto ("Quero isso")? A mensagem já diz qual.
   const produto = new URLSearchParams(location.search).get("produto")?.slice(0, 80);
+  // Pedido de cotação montado com o Nexus (fica só nesta aba até a pessoa enviar).
+  const cotacao = () => {
+    try {
+      return sessionStorage.getItem(QUOTE_STORE)?.slice(0, 1200) ?? "";
+    } catch {
+      return "";
+    }
+  };
   const render = () => {
     const base = texts[currentLens()];
-    const t = produto
-      ? { ...base, msg: `Oi, João! Vi no seu portfólio: ${produto}. Quero conversar sobre isso para o meu negócio.` }
-      : base;
+    const pedido = cotacao();
+    const t = pedido
+      ? { msg: pedido, lead: "Seu pedido do Nexus já está na mensagem. É só enviar pelo WhatsApp: o João vê, monta o valor e te responde." }
+      : produto
+        ? { ...base, msg: `Oi, João! Vi no seu portfólio: ${produto}. Quero conversar sobre isso para o meu negócio.` }
+        : base;
     if (wa) {
       const n = [wa.dataset.p1, wa.dataset.p2, wa.dataset.p3, wa.dataset.p4].join("");
       wa.href = `https://wa.me/${n}?text=${encodeURIComponent(t.msg)}`;
@@ -136,6 +148,16 @@ const others = profiles.filter((p) => p.label !== "LinkedIn");
   };
   render();
   onLensChange(render);
+  window.addEventListener("bc:cotacao", render);
+  // Enviado: o pedido sai da aba (não fica para a próxima conversa).
+  wa?.addEventListener("click", () => {
+    if (!cotacao()) return;
+    try {
+      sessionStorage.removeItem(QUOTE_STORE);
+    } catch {
+      // nada a limpar
+    }
+  });
 
   // E-mail montado só no clique (e mostrado no cartão).
   mail?.addEventListener("click", (e) => {

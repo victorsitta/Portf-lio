@@ -11,13 +11,14 @@ interface Props {
 const { repos } = Astro.props;
 const showcases = await getCollection("showcases");
 const intro = new Map(showcases.map((s) => [s.id, s.data.intro]));
-// Vitrine: projetos com página completa (prints explicados), em linhas largas.
-const spotlight = repos
-  .filter((r) => intro.has(r.id))
-  .sort((a, b) => Number(Boolean(b.data.demo)) - Number(Boolean(a.data.demo)))
-  .slice(0, 4);
-// Trilho: os outros destaques, rolando para o lado.
-const rail = repos.filter((r) => r.data.featured && !spotlight.includes(r)).slice(0, 8);
+// Trabalhos selecionados (2026-11-30): só os destaques — seis, cada um com página própria
+// e tela real. Os três primeiros em linhas largas; os outros três em cartão. O resto dos
+// projetos continua inteiro em /projetos, com filtro.
+const selected = repos
+  .filter((r) => r.data.featured && intro.has(r.id))
+  .sort((a, b) => Number(Boolean(b.data.demo)) - Number(Boolean(a.data.demo)));
+const spotlight = selected.slice(0, 3);
+const rest = selected.slice(3);
 ---
 
 <section data-numbered id="codigo" data-audience="r d" class="relative overflow-hidden z-10 bg-ink-900" aria-labelledby="codigo-title">
@@ -27,8 +28,12 @@ const rail = repos.filter((r) => r.data.featured && !spotlight.includes(r)).slic
       <div>
         <p class="eyebrow"><span data-num></span> — <span data-scramble>Projetos</span></p>
         <h2 id="codigo-title" data-split class="display mt-5 max-w-3xl text-[clamp(2.25rem,6vw,4.5rem)]">
-          Agentes, cloud e <span class="accent-serif">produtos.</span>
+          Trabalhos <span class="accent-serif">selecionados.</span>
         </h2>
+        <p class="mt-5 max-w-xl text-fg-muted" data-reveal>
+          Seis projetos com tela, demonstração e explicação do que cada um resolve.
+          Os outros {repos.length - selected.length} ficam no arquivo, com filtro.
+        </p>
       </div>
       <a
         href={`https://github.com/${githubUser}`}
@@ -42,23 +47,14 @@ const rail = repos.filter((r) => r.data.featured && !spotlight.includes(r)).slic
     </div>
 
     {
-      rail.length > 0 && (
-        <div class="mt-32">
-          <div class="flex flex-wrap items-end justify-between gap-4">
-            <h3 class="text-2xl font-medium tracking-[-0.02em]">Mais projetos</h3>
-            <div class="flex items-center gap-2">
-              <button type="button" data-rail-prev aria-label="Projetos anteriores" class="rail-btn">←</button>
-              <button type="button" data-rail-next aria-label="Próximos projetos" class="rail-btn">→</button>
-            </div>
-          </div>
-          <ul class="rail -mx-6 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-6 md:-mx-10 md:px-10" data-rail>
-            {rail.map((r) => (
-              <li class="w-[82vw] shrink-0 snap-start sm:w-[22rem]">
-                <RepoCard repo={r} hasPage={intro.has(r.id)} />
-              </li>
-            ))}
-          </ul>
-        </div>
+      rest.length > 0 && (
+        <ul class="mt-28 grid gap-4 md:grid-cols-3">
+          {rest.map((r) => (
+            <li>
+              <RepoCard repo={r} hasPage={intro.has(r.id)} />
+            </li>
+          ))}
+        </ul>
       )
     }
 
@@ -73,59 +69,5 @@ const rail = repos.filter((r) => r.data.featured && !spotlight.includes(r)).slic
 </section>
 
 <style>
-  .rail-btn {
-    display: inline-flex;
-    height: 2.75rem;
-    width: 2.75rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9999px;
-    border: 1px solid var(--color-line-strong);
-    color: var(--color-fg);
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s, opacity 0.3s;
-  }
-  .rail-btn:hover:not(:disabled) {
-    background: var(--color-accent-soft);
-    border-color: var(--color-accent-soft);
-    color: var(--color-ink-950);
-  }
-  .rail-btn:disabled {
-    opacity: 0.3;
-    cursor: default;
-  }
-  .rail {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-line-strong) transparent;
-  }
+  /* (o trilho de "mais projetos" saiu da home em 2026-11-30; o arquivo é /projetos) */
 </style>
-
-<script>
-  // Setas do trilho: andam um card por vez e se apagam nas pontas.
-  const rail = document.querySelector<HTMLElement>("[data-rail]");
-  const prev = document.querySelector<HTMLButtonElement>("[data-rail-prev]");
-  const next = document.querySelector<HTMLButtonElement>("[data-rail-next]");
-  const step = () => (rail?.querySelector<HTMLElement>(":scope > li")?.offsetWidth ?? 320) + 16;
-  const sync = () => {
-    if (!rail || !prev || !next) return;
-    const box = rail.getBoundingClientRect();
-    const first = rail.querySelector(":scope > li")?.getBoundingClientRect();
-    const last = rail.querySelector(":scope > li:last-child")?.getBoundingClientRect();
-    prev.disabled = !first || first.left >= box.left - 8;
-    next.disabled = !last || last.right <= box.right + 8;
-  };
-  const move = (dir: 1 | -1) => {
-    if (!rail) return;
-    const from = rail.scrollLeft;
-    rail.scrollBy({ left: dir * step(), behavior: "smooth" });
-    // Se a rolagem suave não andar (aba em segundo plano, por exemplo), pula direto.
-    setTimeout(() => {
-      if (Math.abs(rail.scrollLeft - from) < 4) rail.scrollLeft = from + dir * step();
-    }, 450);
-  };
-  prev?.addEventListener("click", () => move(-1));
-  next?.addEventListener("click", () => move(1));
-  rail?.addEventListener("scroll", sync, { passive: true });
-  rail?.addEventListener("scrollend", sync);
-  window.addEventListener("resize", sync);
-  sync();
-</script>

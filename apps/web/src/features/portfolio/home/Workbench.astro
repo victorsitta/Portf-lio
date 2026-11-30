@@ -25,7 +25,7 @@ const sampleJson = `{
   "roda_no_navegador": true
 }`;
 const field =
-  "block w-full resize-y rounded-xl border border-line bg-ink-950/60 px-4 py-3 font-mono text-sm leading-relaxed text-fg outline-none transition-colors focus:border-accent-soft";
+  "block w-full resize-y rounded-xl border border-line bg-ink-950/60 px-4 py-3 font-mono text-sm leading-relaxed text-fg outline-none transition-colors focus:border-accent-soft focus-visible:ring-2 focus-visible:ring-accent-soft/40";
 const btn =
   "rounded-full border border-line-strong px-3.5 py-1.5 font-mono text-xs text-fg-muted transition-colors hover:border-accent-soft hover:text-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-ink-950";
 ---
@@ -34,6 +34,7 @@ const btn =
   data-numbered={standalone ? undefined : ""}
   id="bancada"
   data-audience={standalone ? undefined : "d"}
+  data-deep={standalone ? undefined : ""}
   class="relative z-10 overflow-hidden bg-ink-950"
   aria-labelledby="bancada-title"
 >

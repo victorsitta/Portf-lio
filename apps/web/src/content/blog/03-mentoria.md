@@ -4,7 +4,7 @@ title: "Mentoria: aprender a fazer as perguntas certas"
 summary: O ciclo de mentoria da Serasa Experian me deu menos respostas prontas e mais perguntas boas. E um amigo.
 kind: diario
 tags: [carreira, mentoria]
-status: draft
+status: review
 ---
 
 Participei de um ciclo de mentoria promovido pela Serasa Experian, com um profissional que eu admiro muito.

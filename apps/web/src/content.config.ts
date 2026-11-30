@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { solutionCategories } from "./features/portfolio/categories";
 import { publicationStatuses } from "./lib/publication";
 
 const status = z.enum(publicationStatuses);
@@ -71,6 +72,54 @@ export const sectors = [
   "Qualquer empresa",
 ] as const;
 
+/**
+ * Padrão de case (plano de refatoração de 2026-11-30): contexto, problema, minha parte,
+ * arquitetura conceitual, decisões, implementação, qualidade, resultados, limites e evidências.
+ * Tudo opcional: o que não estiver confirmado pelo proprietário fica fora do site.
+ * Regra: nada de tela, código, cliente ou dado interno das empresas.
+ */
+const caseStudy = z.object({
+  /** CLT, Freelance (PJ), voluntário... só quando confirmado. */
+  bond: z.string().optional(),
+  /** Em que estado está o que foi construído. */
+  stage: z.enum(["producao", "prototipo", "estudo"]).optional(),
+  /** Problema de negócio e quem sentia o problema. */
+  problem: z.string().optional(),
+  users: z.string().optional(),
+  /** O que foi meu e o que foi do time — sem assumir produto coletivo como individual. */
+  mine: z.array(z.string()).default([]),
+  team: z.string().optional(),
+  /** Arquitetura conceitual: passos do fluxo, sem detalhe proprietário. */
+  flow: z.array(z.object({ label: z.string(), note: z.string().optional() })).default([]),
+  flowNote: z.string().optional(),
+  /** Decisões técnicas: a escolha, por que serve e o que ela custa. */
+  decisions: z
+    .array(
+      z.object({
+        choice: z.string(),
+        why: z.string(),
+        tradeoff: z.string(),
+        /** Só quando a alternativa foi realmente avaliada. */
+        instead: z.string().optional(),
+      }),
+    )
+    .default([]),
+  /** Desafios resolvidos na implementação. */
+  challenges: z.array(z.string()).default([]),
+  /** Testes, validação, segurança e tratamento de falhas — só o que existe de verdade. */
+  quality: z.array(z.string()).default([]),
+  /** Resultado com a fonte explícita (quem informou, como foi medido). */
+  results: z
+    .array(z.object({ title: z.string(), note: z.string(), source: z.string() }))
+    .default([]),
+  /** Limites honestos e próximos passos. */
+  limits: z.array(z.string()).default([]),
+  /** Evidência pública: demo, repositório, página. Sem link quando não há prova pública. */
+  evidence: z
+    .array(z.object({ label: z.string(), href: z.string().optional(), note: z.string() }))
+    .default([]),
+});
+
 const experiences = defineCollection({
   loader: file("src/content/experiences.yaml"),
   schema: z.object({
@@ -92,6 +141,8 @@ const experiences = defineCollection({
       .array(z.object({ title: z.string(), body: z.string(), art: z.enum(capabilityArts) }))
       .min(1),
     stack: z.array(z.string()),
+    /** Case no padrão de 10 pontos. Sem isto, a página mostra só as capacidades. */
+    case: caseStudy.optional(),
     status,
   }),
 });
@@ -156,7 +207,7 @@ const solutions = defineCollection({
   schema: z.object({
     order: z.number().int(),
     name: z.string(),
-    category: z.string(),
+    category: z.enum(solutionCategories),
     sectors: z.array(z.enum(sectors)).min(1),
     tagline: z.string(),
     problem: z.string(),
@@ -187,6 +238,19 @@ const showcases = defineCollection({
   loader: file("src/content/showcases.yaml"),
   schema: z.object({
     intro: z.string(),
+    /**
+     * Contexto honesto do projeto (plano de 2026-11-30): em que estado ele está, de onde veio,
+     * que problema resolve, o que foi decidido e o que ele não é. Tudo opcional.
+     */
+    stage: z.enum(["producao", "prototipo", "estudo"]).optional(),
+    /** De onde o projeto veio (curso, projeto integrador, negócio próprio, TCC). */
+    context: z.string().optional(),
+    problem: z.string().optional(),
+    decisions: z
+      .array(z.object({ choice: z.string(), why: z.string(), tradeoff: z.string() }))
+      .default([]),
+    /** O que o projeto não é, sem maquiagem. */
+    limits: z.array(z.string()).default([]),
     /** Meu papel no projeto (ex.: "Liderei o projeto"). */
     role: z.string().optional(),
     highlights: z.array(z.string()).default([]),
@@ -430,6 +494,28 @@ const guia = defineCollection({
   }),
 });
 
+/**
+ * Voz do João: respostas dele, nas palavras dele, para o Nexus citar.
+ * Só `publico: sim` entra no conhecimento; `nao` e `pendente` ficam só no arquivo (ver voz.test.ts).
+ */
+const voz = defineCollection({
+  loader: file("src/content/voz.yaml"),
+  schema: z.object({
+    pergunta: z.string(),
+    fonte: z.string(),
+    temas: z.array(z.string()).default([]),
+    resposta: z.string(),
+    publico: z.enum(["sim", "nao", "pendente"]),
+    so_se_perguntarem: z.boolean().default(false),
+    limite: z.string().optional(),
+    motivo: z.string().optional(),
+    pendente_por: z.string().optional(),
+    falta: z.string().optional(),
+    uso: z.string().optional(),
+    status,
+  }),
+});
+
 /** Nexus Pergunte: perguntas e respostas aprovadas sobre o João (sem IA). */
 const faq = defineCollection({
   loader: file("src/content/faq.yaml"),
@@ -444,6 +530,7 @@ const faq = defineCollection({
 });
 
 export const collections = {
+  voz,
   guia,
   faq,
   recommendations,

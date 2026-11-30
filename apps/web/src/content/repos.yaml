@@ -1,6 +1,8 @@
 # Repositórios públicos de github.com/victorsitta, lidos em 2026-11-28.
 # Descrições resumidas a partir do README (ou do campo About, quando não há README).
-# Rascunho: o proprietário decide o que fica. `featured: true` aparece na home.
+# Rascunho: o proprietário decide o que fica.
+# `featured: true` = destaque (2026-11-30): só os seis com página própria e tela real.
+# Os demais continuam inteiros no arquivo de /projetos, com filtro. Nada foi apagado.
 - id: cloudscale-saas
   order: 1
   name: CloudScale · agente RAG corporativo
@@ -14,9 +16,21 @@
 # Projeto da Imersão Agentes de IA (Alura + ONE), sem repositório público. Prints em src/assets/projetos/agente-rag-n8n/.
 - id: plataforma-de-lojas
   order: 0
-  name: Plataforma de lojas sem código
-  description: Plataforma que monta lojas online completas sem escrever código, com construtor visual, catálogo, pedidos, entregas por região, cupons, relatórios e e-mails automáticos. A loja do Menino do Vaso roda nela.
-  stack: [Supabase, Cloudflare, Resend, E-commerce, Multiempresa]
+  name: Plataforma de e-commerce multiempresa
+  description: Construí a plataforma inteira — painel, construtor visual, catálogo, pedidos, entregas por região, cupons, relatórios e e-mails — para que o lojista monte a loja dele sem escrever uma linha de código. Várias lojas rodam no mesmo sistema; a do Menino do Vaso foi a primeira.
+  stack:
+    [
+      TypeScript,
+      React,
+      Node.js,
+      Tailwind CSS,
+      Supabase,
+      PostgreSQL,
+      Docker,
+      Cloudflare,
+      Resend,
+      Multiempresa,
+    ]
   demo: https://meninodovaso.com.br
   theme: produto
   featured: true
@@ -28,7 +42,7 @@
   stack: [E-commerce, Catálogo, Mobile-first]
   demo: https://meninodovaso.com.br
   theme: produto
-  featured: true
+  featured: false
   status: draft
 - id: agente-rag-n8n
   order: 0
@@ -45,7 +59,7 @@
   description: Supervisor que coordena agentes de busca na web e em artigos científicos, com interface Gradio.
   stack: [Python, LangGraph, Gemini, Gradio]
   theme: ia
-  featured: true
+  featured: false
   status: draft
 - id: cloudformation-tcc
   order: 3
@@ -54,7 +68,7 @@
   description: Infraestrutura como código para gestão de documentos multi-tenant.
   stack: [CloudFormation, Lambda, API Gateway, DynamoDB, S3, KMS]
   theme: cloud
-  featured: true
+  featured: false
   status: draft
 - id: vida-acolhimento
   order: 4
@@ -75,7 +89,7 @@
   description: Botões que disparam webhooks do n8n e iniciam automações de WhatsApp.
   stack: [Node.js, n8n, Unnichat]
   theme: produto
-  featured: true
+  featured: false
   status: draft
 - id: studyquest
   order: 9
@@ -84,7 +98,7 @@
   description: Estudos gamificados de Física, Química e Biologia para estudantes com TDAH e Autismo nível 1.
   stack: [React, TypeScript, Framer Motion, Node.js, JWT]
   theme: produto
-  featured: true
+  featured: false
   status: draft
 - id: pneumologic-ai
   order: 10
@@ -148,7 +162,7 @@
   stack: [React, TypeScript, Supabase]
   demo: https://ecosustentabilidade.netlify.app
   theme: produto
-  featured: false
+  featured: true
   status: draft
 - id: cpf-invisivel
   order: 17
@@ -167,7 +181,7 @@
   description: Primeiros passos com HTML, CSS e JavaScript.
   stack: [HTML, CSS, JavaScript]
   theme: estudos
-  featured: true
+  featured: false
   status: draft
 - id: sistema-bancario
   order: 19
@@ -175,5 +189,5 @@
   repo: SistemaBancario-Python
   stack: [Python]
   theme: estudos
-  featured: true
+  featured: false
   status: draft

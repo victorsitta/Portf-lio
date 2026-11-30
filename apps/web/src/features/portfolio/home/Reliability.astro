@@ -8,7 +8,8 @@ interface Props {
 const { standalone = false } = Astro.props;
 ---
 
-<section data-numbered={standalone ? undefined : ""} id="laboratorio" data-audience={standalone ? undefined : "d"} class="relative z-10 overflow-hidden bg-ink-900" aria-labelledby="laboratorio-title">
+<section data-numbered={standalone ? undefined : ""} id="laboratorio" data-audience={standalone ? undefined : "d"}
+  data-deep={standalone ? undefined : ""} class="relative z-10 overflow-hidden bg-ink-900" aria-labelledby="laboratorio-title">
   <span class="bg-word" aria-hidden="true">LABORATÓRIO</span>
   <div class="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
     <p class="eyebrow">{!standalone && <><span data-num></span> — </>}<span data-scramble>Sistemas que não caem · Ep. 1</span></p>
@@ -26,9 +27,13 @@ const { standalone = false } = Astro.props;
           <li><span class="font-mono text-accent-soft">02</span> Placar lado a lado no mesmo cenário</li>
           <li><span class="font-mono text-accent-soft">03</span> O código de cada uma, pronto para copiar</li>
         </ul>
-        <a href="/laboratorio" class="mt-8 inline-flex items-center gap-2 py-2 font-mono text-xs text-accent-soft hover:underline">
-          Mais 7 sistemas no laboratório →
-        </a>
+        {
+          !standalone && (
+            <a href="/laboratorio" class="mt-8 inline-flex items-center gap-2 py-2 font-mono text-xs text-accent-soft hover:underline">
+              Mais 7 sistemas no laboratório →
+            </a>
+          )
+        }
       </div>
       <div data-reveal>
         <RetryLab />

@@ -1,20 +1,20 @@
 ---
+import { Image } from "astro:assets";
 import { CV_PDF } from "../../../lib/site";
 import LiveSystem from "../../immersive/LiveSystem.astro";
+import { portraitImage as portrait } from "./portrait";
 
 interface Props {
-  /** Números reais, calculados a partir do conteúdo. */
-  stats: { value: number; suffix?: string; label: string }[];
+  /**
+   * Duas credenciais confirmadas, vindas de education.yaml (sem texto digitado à mão).
+   * Os contadores saíram do topo em 2026-11-30: ficam no "Essencial, de relance".
+   */
+  credentials: { title: string; detail: string }[];
+  /** Onde estou hoje, de experiences.yaml (current: true), com link para o case. */
+  current: { id: string; org: string; role: string }[];
 }
 
-const { stats } = Astro.props;
-
-const options = [
-  { lens: "all", title: "Tudo" },
-  { lens: "r", title: "Recrutador" },
-  { lens: "e", title: "Empresa" },
-  { lens: "d", title: "Dev" },
-] as const;
+const { credentials, current } = Astro.props;
 ---
 
 <section id="topo" class="relative" aria-labelledby="hero-title">
@@ -27,20 +27,61 @@ const options = [
   <div class="mx-auto flex min-h-svh max-w-7xl flex-col px-6 pb-8 pt-24 md:px-10 md:pt-28">
     <div class="grid flex-1 items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
       <div class="relative z-10 order-2 lg:order-1">
-        <p class="eyebrow" data-hero-fade data-scramble>João Victor Sitta · Dev Full Stack Jr na Entende.ai · São Carlos, SP</p>
+        <!-- Assinatura: muda com a visão, porque o assunto muda (2026-11-30). -->
+        <p class="eyebrow" data-hero-fade>
+          <span data-audience="r" data-scramble>Do vaso ao algoritmo</span>
+          <span data-lens-only="e" data-scramble>Tecnologia sob medida para o seu negócio</span>
+          <span data-lens-only="d" data-scramble>Código, ferramentas e laboratório</span>
+        </p>
 
-        <h1
-          id="hero-title"
-          class="mt-6"
-          aria-label="Do vaso ao algoritmo: ideias viram sistemas que funcionam."
-        >
-          <span class="block text-base text-fg-muted md:text-lg" data-hero-fade aria-hidden="true"
-            >Do vaso ao algoritmo:</span
+        <!-- Cartão de visita: nome e o que eu sou, legível de relance (cara de portfólio). -->
+        <div class="mt-6 flex items-center gap-4" data-hero-fade>
+          {
+            portrait && (
+              <Image
+                src={portrait}
+                alt="Retrato de João Victor Sitta"
+                widths={[96, 144]}
+                sizes="72px"
+                loading="eager"
+                fetchpriority="high"
+                class="h-14 w-14 shrink-0 rounded-full border border-line object-cover object-[50%_25%] md:h-16 md:w-16"
+              />
+            )
+          }
+          <div>
+            <p class="text-xl font-medium md:text-2xl">João Victor Sitta</p>
+            <p class="text-sm text-fg-subtle md:text-base">Desenvolvedor Full Stack · São Carlos, SP</p>
+          </div>
+        </div>
+
+        <!-- A frase grande também muda: cada visitante chegou por um motivo diferente. -->
+        <h1 id="hero-title" class="mt-8" aria-label="Ideias viram sistemas que funcionam.">
+          <span
+            data-audience="r"
+            class="display block text-[clamp(2.5rem,6.2vw,5.5rem)]"
+            data-hero-title
+            aria-hidden="true"
           >
-          <span class="display mt-3 block text-[clamp(2.75rem,7vw,6.25rem)]" data-hero-title aria-hidden="true">
             <span class="block">ideias viram</span>
             <span class="block">sistemas que</span>
             <span class="block"><span class="accent-serif pr-2">funcionam.</span></span>
+          </span>
+          <span
+            data-lens-only="e"
+            class="display block text-[clamp(2.5rem,6.2vw,5.5rem)]"
+            aria-hidden="true"
+          >
+            <span class="block">seu processo</span>
+            <span class="block">vira <span class="accent-serif pr-2">sistema.</span></span>
+          </span>
+          <span
+            data-lens-only="d"
+            class="display block text-[clamp(2.5rem,6.2vw,5.5rem)]"
+            aria-hidden="true"
+          >
+            <span class="block">sistemas que</span>
+            <span class="block"><span class="accent-serif pr-2">não caem.</span></span>
           </span>
         </h1>
 
@@ -48,6 +89,26 @@ const options = [
           <span data-lens-only="not-e">CRMs, integrações, automações e agentes de IA. Do primeiro rascunho até rodar em produção.</span>
           <span data-lens-only="e">Sistemas, atendimento no WhatsApp e automações que organizam o seu negócio, com valor fechado antes de começar.</span>
         </p>
+        <!-- Onde estou hoje: o que o recrutador procura primeiro, com link para o case. -->
+        {
+          current.length > 0 && (
+            <ul class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2" data-audience="r" data-hero-fade>
+              {current.map((c) => (
+                <li>
+                  <a
+                    href={`/experience/${c.id}`}
+                    class="group -my-1 inline-flex items-center gap-2 py-1 text-sm text-fg-muted transition-colors hover:text-fg"
+                  >
+                    <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-ok" />
+                    <span class="font-medium text-fg">{c.org}</span>
+                    <span class="text-fg-subtle">{c.role}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+
         <!-- O próximo passo de cada visão, logo no topo -->
         <div class="mt-6 flex flex-wrap gap-2" data-hero-fade>
           <a data-lens-only="r" href={CV_PDF} download class="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">Baixar currículo (PDF) ↓</a>
@@ -60,36 +121,40 @@ const options = [
           <a data-lens-only="all" href="#contato" class="rounded-full border border-line-strong px-5 py-2.5 text-sm text-fg transition-colors hover:border-accent-soft">Falar comigo</a>
         </div>
 
-        <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3" role="group" aria-labelledby="lens-question" data-hero-door>
-          <p id="lens-question" class="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-subtle">
-            Ver como
-          </p>
-          <div class="inline-flex rounded-full border border-line-strong bg-ink-950/60 p-1 backdrop-blur-md">
-            {
-              options.map((o) => (
-                <button
-                  type="button"
-                  data-lens-option={o.lens}
-                  aria-pressed="false"
-                  class="rounded-full px-3.5 py-1.5 text-sm text-fg-muted transition-colors duration-300 hover:text-fg aria-pressed:bg-accent-soft aria-pressed:text-ink-950 sm:px-4"
-                >
-                  {o.title}
-                </button>
-              ))
-            }
-          </div>
-        </div>
-        <div class="mt-3 flex min-h-6 flex-wrap items-center gap-3">
-          <p class="font-mono text-[11px] text-fg-subtle" aria-live="polite" data-lens-feedback></p>
-          <button
-            type="button"
-            hidden
-            data-lens-share
-            class="rounded-full border border-line-strong px-3 py-1 font-mono text-[10px] text-fg-muted transition-colors hover:border-accent-soft hover:text-fg"
-          >
-            Copiar link desta visão
-          </button>
-        </div>
+        <!-- Formação e certificação confirmadas, em uma linha discreta (sem contador). -->
+        <ul class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-fg-subtle" data-audience="r" data-hero-fade>
+          {
+            credentials.map((c, i) => (
+              <li class="flex items-center gap-3">
+                <span>
+                  {c.title}
+                  {c.detail && <span> · {c.detail}</span>}
+                </span>
+                {i < credentials.length - 1 && (
+                  <span aria-hidden="true" class="text-line">
+                    |
+                  </span>
+                )}
+              </li>
+            ))
+          }
+          <li>
+            <a href="/certificacoes" class="-my-1 inline-block py-1 font-mono text-[11px] transition-colors hover:text-fg">
+              todas as credenciais →
+            </a>
+          </li>
+        </ul>
+        <!-- No lugar das credenciais: o que interessa a quem tem empresa e a quem é dev. -->
+        <p class="mt-8 max-w-lg text-[13px] leading-relaxed text-fg-subtle" data-lens-only="e" data-hero-fade>
+          CRM e gestão comercial · automação de WhatsApp e Instagram · integração de sistemas ·
+          lojas e sistemas sob medida · IA aplicada ao atendimento.
+        </p>
+        <p class="mt-8 max-w-lg text-[13px] leading-relaxed text-fg-subtle" data-lens-only="d" data-hero-fade>
+          TypeScript · Node.js · React · Python · PostgreSQL e Supabase · AWS e Cloudflare ·
+          n8n e webhooks · RAG e LangChain.
+        </p>
+
+        <p class="mt-6 min-h-5 font-mono text-[11px] text-fg-subtle" aria-live="polite" data-lens-feedback></p>
       </div>
 
       <div class="relative order-1 lg:order-2" data-hero-graph>
@@ -99,20 +164,7 @@ const options = [
       </div>
     </div>
 
-    <div class="relative z-10 mt-10 flex flex-wrap items-end justify-between gap-6 border-t border-line pt-6">
-      <dl class="grid flex-1 grid-cols-2 gap-x-8 gap-y-4 sm:flex sm:flex-wrap sm:gap-x-12" data-hero-door>
-        {
-          stats.map((s) => (
-            <div class="flex items-baseline gap-2.5">
-              <dd class="display text-3xl md:text-4xl">
-                <span data-count={s.value}>{s.value}</span>
-                {s.suffix && <span class="text-accent-soft">{s.suffix}</span>}
-              </dd>
-              <dt class="max-w-[9rem] text-xs leading-tight text-fg-subtle">{s.label}</dt>
-            </div>
-          ))
-        }
-      </dl>
+    <div class="relative z-10 mt-10 flex flex-wrap items-end justify-end gap-6 border-t border-line pt-6">
       <a
         href="#origem"
         class="hidden items-center gap-3 font-mono text-[11px] tracking-widest text-fg-subtle transition-colors hover:text-fg md:flex"
@@ -127,8 +179,10 @@ const options = [
 </section>
 
 <script>
-  import { currentLens, lenses, onLensChange } from "../../audience/lens";
+  import { currentLens, onLensChange } from "../../audience/lens";
 
+  // O seletor de visão e o "copiar link" ficam só no menu do topo (antes havia um segundo
+  // menu aqui no hero). Aqui sobra uma linha dizendo o que vem primeiro nesta visão.
   const feedback = document.querySelector<HTMLElement>("[data-lens-feedback]");
   const messages = {
     all: "",
@@ -136,26 +190,9 @@ const options = [
     e: "Primeiro: o que posso construir para sua empresa. Role ↓",
     d: "Primeiro: código, ferramentas e laboratório. Role ↓",
   } as const;
-  const share = document.querySelector<HTMLButtonElement>("[data-lens-share]");
   const render = () => {
-    const lens = currentLens();
-    if (feedback) feedback.textContent = messages[lens];
-    if (share) {
-      share.hidden = lens === "all";
-      share.textContent = "Copiar link desta visão";
-    }
+    if (feedback) feedback.textContent = messages[currentLens()];
   };
-  // Link pronto para mandar a um recrutador, empresa ou dev: abre o site já filtrado.
-  share?.addEventListener("click", async () => {
-    const url = new URL(window.location.pathname, window.location.origin);
-    url.searchParams.set("para", lenses[currentLens()].param);
-    try {
-      await navigator.clipboard.writeText(url.toString());
-      share.textContent = "Link copiado ✓";
-    } catch {
-      share.textContent = url.toString();
-    }
-  });
   render();
   onLensChange(render);
 </script>

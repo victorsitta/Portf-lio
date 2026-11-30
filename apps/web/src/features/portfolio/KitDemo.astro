@@ -36,6 +36,12 @@ const screens = [
   { id: "deliveries", label: d.labels.deliveries },
   { id: "chat", label: d.labels.chat },
 ] as const;
+/** Horários da agenda do dia (demonstração): de 30 em 30 minutos a partir das 8h. */
+const HORARIOS = Array.from({ length: 12 }, (_, i) => {
+  const minutos = 8 * 60 + i * 30;
+  return `${String(Math.floor(minutos / 60)).padStart(2, "0")}:${String(minutos % 60).padStart(2, "0")}`;
+});
+
 const maxChart = Math.max(...d.chart);
 ---
 
@@ -142,7 +148,25 @@ const maxChart = Math.max(...d.chart);
           )
         }
         {
-          (view === "kanban" || view === "agenda") && (
+          view === "agenda" && (
+            <ol class="kit-agenda" data-kit-orders>
+              {d.orders.map((o, i) => (
+                <li class="kit-order kit-appt" data-status={o.status}>
+                  <span class="kit-appt-hour font-mono text-[11px]">{HORARIOS[i] ?? "—"}</span>
+                  <span class="kit-appt-body">
+                    <span class="block truncate text-sm font-medium">{o.who}</span>
+                    <span class="block truncate text-xs text-fg-muted">{o.items}</span>
+                  </span>
+                  <span class="kit-status shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[10px]">
+                    {statusLabel[o.status]}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )
+        }
+        {
+          view === "kanban" && (
             <div class="grid gap-3 md:grid-cols-3" data-kit-board>
               {columns.map((c, ci) => (
                 <div class="rounded-2xl border border-line bg-ink-900/60 p-3">
@@ -302,6 +326,55 @@ const maxChart = Math.max(...d.chart);
   .kit-order[data-status="entregue"] .kit-status {
     background: rgb(74 222 128 / 0.15);
     color: var(--color-ok);
+  }
+  /* Agenda do dia: uma linha do tempo, não um quadro de colunas. */
+  :global(.kit-agenda) {
+    position: relative;
+    display: grid;
+    gap: 0.4rem;
+    padding-left: 4.4rem;
+  }
+  :global(.kit-agenda::before) {
+    content: "";
+    position: absolute;
+    left: 3.6rem;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    width: 1px;
+    background: var(--color-line-strong);
+  }
+  :global(.kit-appt) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-ink-900);
+    padding: 0.6rem 0.9rem;
+  }
+  :global(.kit-appt::before) {
+    content: "";
+    position: absolute;
+    left: -0.85rem;
+    height: 0.5rem;
+    width: 0.5rem;
+    border-radius: 9999px;
+    background: var(--kit);
+  }
+  :global(.kit-appt-hour) {
+    position: absolute;
+    left: -4.4rem;
+    width: 3rem;
+    text-align: right;
+    color: var(--color-fg-muted);
+  }
+  :global(.kit-appt-body) {
+    min-width: 0;
+    flex: 1;
+  }
+  :global(.kit-appt.is-new) {
+    border-color: color-mix(in oklab, var(--kit) 60%, transparent);
   }
   .kit-ticket.is-late {
     border-color: var(--color-fail);
@@ -466,12 +539,14 @@ const maxChart = Math.max(...d.chart);
       li.className =
         view === "list"
           ? "kit-order is-new flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-ink-900 px-4 py-3"
-          : view === "tickets"
-            ? "kit-order kit-ticket is-new flex flex-col gap-2 rounded-2xl border-2 border-dashed border-line-strong bg-ink-900 p-4"
-            : "kit-order is-new rounded-xl border border-line bg-ink-950 p-3";
+          : view === "agenda"
+            ? "kit-order kit-appt is-new"
+            : view === "tickets"
+              ? "kit-order kit-ticket is-new flex flex-col gap-2 rounded-2xl border-2 border-dashed border-line-strong bg-ink-900 p-4"
+              : "kit-order is-new rounded-xl border border-line bg-ink-950 p-3";
       li.dataset.start = String(Date.now());
       li.dataset.status = "novo";
-      li.innerHTML = `<span class="font-mono text-[11px] text-fg-subtle">agora</span><span class="min-w-0 flex-1"><span class="block truncate text-sm font-medium"></span><span class="block truncate text-xs text-fg-muted"></span></span>${o.total > 0 ? `<span class="font-mono text-sm">${brl(o.total)}</span>` : ""}<span class="kit-status rounded-full px-2.5 py-0.5 font-mono text-[10px]"></span>`;
+      li.innerHTML = `<span class="${view === "agenda" ? "kit-appt-hour font-mono text-[11px]" : "font-mono text-[11px] text-fg-subtle"}">agora</span><span class="${view === "agenda" ? "kit-appt-body min-w-0" : "min-w-0 flex-1"}"><span class="block truncate text-sm font-medium"></span><span class="block truncate text-xs text-fg-muted"></span></span>${o.total > 0 ? `<span class="font-mono text-sm">${brl(o.total)}</span>` : ""}<span class="kit-status rounded-full px-2.5 py-0.5 font-mono text-[10px]"></span>`;
       const tagNew = li.querySelector(".kit-status");
       if (tagNew) tagNew.textContent = label.novo;
       const spans = li.querySelectorAll(".min-w-0 > span");

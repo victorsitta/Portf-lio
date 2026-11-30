@@ -8,6 +8,7 @@ import Contact from "../features/portfolio/home/Contact.astro";
 import DevKit from "../features/portfolio/home/DevKit.astro";
 import Education from "../features/portfolio/home/Education.astro";
 import Engineering from "../features/portfolio/home/Engineering.astro";
+import Explore from "../features/portfolio/home/Explore.astro";
 import ForBusiness from "../features/portfolio/home/ForBusiness.astro";
 import ForDevs from "../features/portfolio/home/ForDevs.astro";
 import ForRecruiters from "../features/portfolio/home/ForRecruiters.astro";
@@ -23,6 +24,7 @@ import Skills from "../features/portfolio/home/Skills.astro";
 import Snapshot from "../features/portfolio/home/Snapshot.astro";
 import TechMatrix from "../features/portfolio/home/TechMatrix.astro";
 import Workbench from "../features/portfolio/home/Workbench.astro";
+import PriceSupport from "../features/portfolio/PriceSupport.astro";
 import TechIcon from "../features/portfolio/TechIcon.astro";
 import { readableHex, techIcon } from "../features/portfolio/tech-icons";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -95,13 +97,26 @@ const stageAll = [
 // Números reais, derivados do conteúdo (nada digitado à mão).
 const firstYear = steps.find((s) => s.data.year)?.data.year ?? 2018;
 const cred = credentialStats(education);
-const earned = cred.certifications + cred.badges;
-const stats = [
-  { value: new Date().getFullYear() - firstYear, label: `anos empreendendo, desde ${firstYear}` },
-  { value: experiences.filter((e) => e.data.current).length, label: "empresas onde atuo hoje" },
-  { value: earned, label: "certificações e badges" },
-  { value: repos.length, label: "projetos públicos" },
-];
+// Os contadores saíram do topo em 2026-11-30 (ficam no "Essencial, de relance").
+// No lugar deles, as duas credenciais confirmadas, lidas de education.yaml.
+const heroCredentials = ["ads", "aws-ccp"].flatMap((id) => {
+  const e = education.find((x) => x.id === id);
+  if (!e) return [];
+  const date = e.data.date ?? "";
+  // "ago 2022 – fev 2025" → "fev 2025"; "ago 2026 · válida até ago 2029" → "válida até ago 2029".
+  const when = date.includes("·") ? date.split("·").pop()?.trim() : date.split("–").pop()?.trim();
+  return [{ title: e.data.title, detail: [e.data.institution, when].filter(Boolean).join(" · ") }];
+});
+// Onde estou hoje (experiences.yaml), para a linha de status do topo.
+const heroCurrent = experiences
+  .filter((e) => e.data.current)
+  // Só a primeira parte do cargo no topo ("Freelance · automação (RPA)…" fica longo demais);
+  // o cargo inteiro continua na página do case.
+  .map((e) => ({
+    id: e.id,
+    org: e.data.org,
+    role: (e.data.role.split("·")[0] ?? e.data.role).trim(),
+  }));
 
 // "Em 30 segundos": o que um recrutador precisa saber primeiro.
 const current = experiences.filter((e) => e.data.current);
@@ -153,7 +168,7 @@ const glance = {
     }
   </div>
 
-  <Hero stats={stats} />
+  <Hero credentials={heroCredentials} current={heroCurrent} />
   <DevKit />
   <Origin />
   <Marquee />
@@ -164,6 +179,7 @@ const glance = {
   {repos.length > 0 && <OpenSource repos={repos} />}
   <Business solutions={solutions} />
   <ForBusiness />
+  <PriceSupport />
   {education.length > 0 && <Education education={education} />}
   <Practices />
   <AwsAi />
@@ -173,6 +189,7 @@ const glance = {
   <ForDevs />
   <Workbench />
   <Reliability />
+  <Explore />
   <Contact />
   <NexusGuide />
   <LensWelcome years={new Date().getFullYear() - firstYear} recommendations={recommendations.length} />
@@ -199,9 +216,9 @@ const glance = {
   html[data-lens="d"] #kit-dev { order: -98; }
   html[data-lens="d"] #bancada { order: -95; }
   html[data-lens="d"] #laboratorio { order: -90; }
+  html[data-lens="d"] #codigo { order: -88; }
   html[data-lens="d"] #como-construo { order: -80; }
   html[data-lens="d"] #como-foi-feito { order: -75; }
-  html[data-lens="d"] #codigo { order: -70; }
   html[data-lens="d"] #guias { order: -65; }
   html[data-lens="d"] #ia-aws { order: -60; }
   html[data-lens="d"] #competencias { order: -55; }
@@ -213,14 +230,15 @@ const glance = {
   html[data-lens="r"] #engenharia { order: -80; }
   html[data-lens="r"] #codigo { order: -75; }
   html[data-lens="r"] #onde-usei { order: -70; }
+  html[data-lens="r"] #competencias { order: -68; }
   html[data-lens="r"] #formacao { order: -65; }
   html[data-lens="r"] #trajetoria { order: -60; }
   html[data-lens="r"] #origem { order: -55; }
-  html[data-lens="r"] #guias { order: -50; }
   /* Empresa: produtos primeiro, como trabalhamos e cases. */
   html[data-lens="e"] #empresas { order: -90; }
   html[data-lens="e"] #como-trabalhamos { order: -80; }
-  html[data-lens="e"] #engenharia { order: -70; }
+  html[data-lens="e"] #preco { order: -79; }
+  html[data-lens="e"] #engenharia { order: -78; }
   html[data-lens="e"] #ia-aws { order: -75; }
   html[data-lens="e"] #guias { order: -72; }
 </style>

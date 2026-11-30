@@ -9,6 +9,49 @@ Docker, contexto do CRM, modelo de trabalho), liga `PUBLIC_ALLOW_INDEX=true` e r
 mais demos no `/laboratorio`, catálogo agrupado por problema, páginas de projeto com problema/papel/decisões,
 Playwright e Lighthouse.
 
+## Rodada de 2026-11-30 (plano do Nexus com voz)
+- Pedido: o Nexus falar, narrar o tour e responder por atalho em qualquer página; econômico e acertivo.
+- Pesquisa feita (documentação oficial da OpenAI + relatos reais na internet, leitura sem janela):
+  `gpt-6-luna` e `gpt-6.1-terra` são de texto e não falam; quem fala é `gpt-realtime-2.1-mini`
+  (US$ 10/20 por 1M de tokens de áudio, chave efêmera, ferramentas) ou `gpt-live-1.1` (US$ 0,05/min).
+- Plano completo em `docs/NEXUS-VOZ.md`: 3 camadas (MP3 pré-gerado do tour = custo zero; voz do navegador
+  como reserva; conversa ao vivo atrás de clique, push-to-talk e teto de minutos), atalhos, o que o agente
+  deveria fazer para recrutador/empresa/dev, 10 ajustes vindos do que deu errado para outras pessoas.
+- **Nada implementado, nada gasto, nada publicado.**
+- **Decisão do proprietário: voz fora.** O Nexus fica só em texto. `docs/NEXUS-VOZ.md` fica arquivado como plano.
+- Em vez disso: `docs/NEXUS-COMPLETO.md` — o que falta no agente para ficar completo com a IA que já temos
+  (12 lacunas, A a L), uma seção sobre respostas que não pareçam de robô (com verificação automática de estilo)
+  e 11 ideias novas. Minha ordem: estilo primeiro, depois `ler_codigo`, depois inglês + atalho + levar a
+  conversa, depois "cole a vaga". Esperando o proprietário escolher.
+
+## Rodada de 2026-11-30 (voz do João, modo consultor, cotação)
+- `voz.yaml` ligado (só público; pessoal só quando perguntam), cartão de citação, modo consultor para empresas,
+  pedido de cotação pronto no WhatsApp da seção Contato. 45 + 184 testes, `pnpm check` limpo. **Não está no ar.**
+- Não testado com a IA de verdade (gasta): só com modelo falso e conversa salva.
+
+## Nexus: documento único
+- `docs/NEXUS-ESPEC.md` é a especificação que vale (o que faz, o que falta em ordem, regras, pendências).
+
+## Rodada de 2026-11-30 (Nexus mais humano e mais fundo — implementado)
+- Feito no motor (`apps/edge/src/nexus/flow.ts`): resposta curta por padrão e até 250 palavras quando pedem
+  detalhe; regras contra tique de robô e de propaganda com fato; 4 rodadas e 6 turnos no pesquisador.
+- Limites em `wrangler.jsonc`: 600/dia no site, 120/dia e 14/min por pessoa, 900 tokens. **Não está no ar.**
+- Testes: 38 Worker + 172 site, `pnpm check` limpo.
+- Recomendação do agente ideal na seção 0 de `docs/NEXUS-EM-NOME-DO-JOAO.md`.
+- Entrevista rodada 1 respondida: `voz.yaml` com 12 entradas (9 públicas depois da revisão, 3 pendentes de
+  decisão: família/noiva e o detalhe do assistente do Hub da Entende.ai). Ainda não ligado ao Nexus.
+- **Próxima ação:** proprietário responde a rodada 2 e as 3 decisões; depois ligar `voz.yaml` no Nexus com
+  o cartão de citação, trecho da fonte, `ler_codigo` e "cole a vaga".
+
+## Rodada de 2026-11-30 (o Nexus falando em nome do João)
+- `docs/NEXUS-EM-NOME-DO-JOAO.md`: por que ele soa artificial hoje (nenhuma frase dele foi escrita pelo
+  proprietário), os três arquivos de conteúdo que resolvem isso (`voz.yaml`, `opinioes.yaml`,
+  `historias.yaml`), as regras de propaganda com evidência em vez de elogio, o que muda no motor para
+  aprofundar (dois níveis de resposta, página inteira antes do detalhe, 5 rodadas, revisor antes de enviar)
+  e o ciclo do recado.
+- **Próxima ação do proprietário: responder as 50 perguntas da seção 7.** Sem as palavras dele, o resto é
+  maquiagem. Nada implementado ainda.
+
 ## Rodada de 2026-11-30 (tudo pela IA, PDF, segurança)
 - Nexus: agente com ferramentas (`gpt-6-luna` pesquisa, `gpt-6.1-terra` responde); fora do tema e diagnóstico
   também pela IA (`registrar_diagnostico` → resumo + soluções no cartão). Plano B local só se a IA estiver fora.
@@ -16,7 +59,7 @@ Playwright e Lighthouse.
 - Currículo: `@page` sem margem e respiro em `.cv` (PDF não sai mais cortado/escuro); `<main>` duplicado removido.
 - Segurança conferida: chave só no Worker (segredo), ficha assinada 30 min presa ao visitante, só navegador e
   só o próprio site, limites 10/min e 80/dia por pessoa, 30/min e 400/dia no total, CSP + cabeçalhos, sem source
-  maps nem segredos no build, nada de conversa guardado. Falta do lado do proprietário: limite de gasto na OpenAI.
+  maps nem segredos no build, nada de conversa guardado. Limite de gasto na OpenAI definido pelo proprietário.
 - Testes: 169 site + 33 Worker, 0 erros de tipo. Não enviado ao GitHub ainda.
 
 ## Rodada de 2026-11-29 (qualidade e ferramentas)
@@ -186,3 +229,254 @@ Playwright e Lighthouse.
 - Biome não analisa variáveis usadas em templates `.astro` (regras desligadas nesses arquivos; tipos cobertos pelo `astro check`).
 - Ainda faltam Playwright/axe, CI e orçamento de bundle (size-limit).
 - Three.js (~181 KB gz) é carregado sob demanda, só na home e só com movimento ativo.
+
+## Rodada de 2026-11-30 (plano mestre de refatoração — P0)
+- Plano do proprietário copiado para `docs/referencia/plano-refatoracao-2026-11-30.md` e anotado em `PEDIDOS.md`.
+- Diagnóstico em `docs/DIAGNOSTICO-REFATORACAO.md`: inventário conferido (23 seções na home, 4 visões,
+  19 projetos, 27 soluções, 8 kits, 16 recomendações, 7 fases, 14 credenciais conquistadas), o que o plano
+  já encontra pronto, e a lista de conflitos com pedidos anteriores do proprietário.
+- Baseline: `pnpm check` 0 erros (150 arquivos), `pnpm test` 169 (site) + 34 (Worker) passando.
+- **Nada de código mudou.** P1–P4 aguardam a decisão do proprietário sobre os conflitos.
+
+## Rodada de 2026-11-30 (credibilidade e hero)
+- Cases no padrão de 10 pontos: novo bloco `case` em `content.config.ts` + `features/portfolio/CaseStudy.astro`,
+  renderizado em `/experience/[slug]` antes das capacidades, com índice "O case" na lateral.
+  Preenchido para Entende.ai, Draiven, Nanomed e Menino do Vaso — só com o que é verificável; o que depende
+  do proprietário ficou como comentário no YAML, fora do site.
+- Hero: saiu o segundo seletor de visão (ficava logo abaixo do menu do topo) e saíram os 4 contadores.
+  Entraram a graduação em ADS e a AWS Certified Cloud Practitioner, lidas de `education.yaml`.
+  O "Copiar link desta visão" foi para o menu do topo, ao lado do seletor.
+- Conferido no local (1440 px e 375 px): home nas visões Tudo e Recrutador, `/experience/entende-ai`
+  e `/experience/draiven`.
+
+## Rodada de 2026-11-30 (home enxuta e hero de portfólio)
+- Home "Tudo": 18 → 9 seções (topo, origem, resumo, engenharia, código, formação, competências,
+  explorar, contato). Mecanismo novo `data-deep` em `global.css`: a seção some só em "Tudo" e continua
+  inteira na visão que pede por ela. Marcadas: kit-dev, letreiro, trajetória, como-construo, ia-aws,
+  guias, onde-usei, bancada, laboratório e empresas.
+- Nova seção `Explore.astro` ("Daqui em diante", só em "Tudo"): 12 caminhos em três colunas, cada um
+  para a página dedicada ou para a visão que mostra a seção inteira (`/?para=dev#como-construo`).
+- Links corrigidos para o que saiu de "Tudo": menu do topo, `lib/site-map.ts` (busca e Nexus) e
+  `features/nexus/agent.ts`. O passeio do Nexus já se adapta sozinho (só seções visíveis).
+- Hero: assinatura "Do vaso ao algoritmo", retrato + nome + cargo, a frase grande, "onde estou hoje"
+  lido de `experiences.yaml` com link para cada case, duas ações e as credenciais numa linha.
+- Conferido no local a 1440 px e 375 px nas quatro visões. `pnpm check` 0 erros, `pnpm test` 169 + 34,
+  `pnpm build` 83 páginas.
+
+## Rodada de 2026-11-30 (projetos, visões e correção do fluxo)
+- Projetos: `featured` passou de 13 para **6 destaques**, só os que têm página própria e tela real
+  (plataforma de lojas, CloudScale, agente RAG no n8n, VIDA+, EcoS, Renda Visível). Os outros 13
+  continuam inteiros no arquivo de /projetos, com filtro. A home virou "Trabalhos selecionados":
+  três em linha larga, três em cartão, e o trilho "Mais projetos" saiu (o arquivo é /projetos).
+- Fluxo "Do formulário ao WhatsApp" parava na Validação: a régua da animação era a seção inteira
+  (que segue com o catálogo embaixo). Agora a régua é o próprio desenho (`[data-business-flow]`),
+  e a mensagem chega ao WhatsApp enquanto o fluxo ainda está na tela.
+- Hero por visão: assinatura e frase grande mudam com quem está vendo
+  (Tudo/Recrutador "ideias viram sistemas que funcionam"; Empresa "seu processo vira sistema";
+  Dev "sistemas que não caem"), com a linha de serviços na visão Empresa e a de stack na visão Dev.
+  "Onde estou hoje" e as credenciais só em Tudo e Recrutador.
+- Estrutura de cada jornada revista com olhar de RH, empresa e dev sênior:
+  - Recrutador (14 → 12): competências logo depois de "onde usei"; guias e IA na AWS saíram
+    (são conteúdo, não sinal de contratação) e continuam nas visões Empresa e Dev.
+  - Empresa: a prova (experiência) subiu para antes do conteúdo sobre IA.
+  - Dev: projetos subiram para logo depois do laboratório; experiência continua no fim.
+
+## Rodada de 2026-11-30 (páginas de projeto)
+- `showcases.yaml` ganhou contexto honesto: `stage` (produção/protótipo/estudo), `context` (de onde veio),
+  `problem`, `decisions` (escolha, por que, o que custa) e `limits` ("o que este projeto não é").
+- Novo `features/portfolio/ProjectContext.astro`, renderizado em `/projetos/[slug]` logo depois do
+  cabeçalho; o estado também aparece no topo da página.
+- Preenchidos os seis destaques: plataforma de lojas (produção), CloudScale, agente RAG no n8n, VIDA+,
+  EcoS e Renda Visível. Cada um diz o que não é (demonstração, projeto de curso, proposta de programa).
+- ❓ Pendente do proprietário: qual foi o papel dele no time do VIDA+ (a página não afirma nenhum).
+- Corrigido: o botão de negócio mandava sempre "Loja online com a minha plataforma" para o contato,
+  em qualquer projeto; agora manda o nome do projeto aberto.
+- `pnpm check` 0 erros, `pnpm test` 169 + 34, `pnpm build` 83 páginas.
+
+## VIDA+ (informado pelo proprietário em 2026-11-30)
+- Um time de enfermagem de Carazinho (RS) procurava voluntários para o TCC. O proprietário se
+  voluntariou e **desenvolveu a plataforma inteira sozinho**; o time entrou com o conhecimento da
+  área de saúde. Papel na página: "Desenvolvi a plataforma inteira (voluntário)".
+
+## Rodada de 2026-11-30 (as cinco frentes do catálogo)
+- As 27 soluções tinham nove rótulos soltos ("Operação" com nove, "Gestão", "Impacto" e
+  "Integrações" com uma cada). Agora são as cinco frentes do plano: CRM e gestão comercial (9),
+  Automação de processos (6), Integração de sistemas (3), Sistemas e lojas virtuais (7), IA aplicada (2).
+- `features/portfolio/categories.ts` guarda a lista e o benefício de cada frente (em uma frase, sem
+  jargão); `content.config.ts` importa de lá e o campo `category` virou enum — não dispersa de novo.
+- `/solucoes`: bloco "Tudo isso cabe em cinco frentes" antes do "Comece pelo seu problema".
+  A navegação principal continua sendo pelo problema do cliente; a frente responde "o que isso é".
+- Home (visão Empresa): as cinco frentes no lugar da amostra de seis cartões.
+- `categories.test.ts`: toda solução cai numa frente, nenhuma frente fica vazia, a soma bate com o
+  catálogo e todo benefício está escrito. 172 testes no site + 34 no Worker.
+
+## Rodada de 2026-11-30 (medição e correções de acessibilidade)
+- Novo `apps/web/scripts/auditoria.mjs` (`pnpm --filter @beyond/web auditoria`): roda **nesta máquina**,
+  com o Edge sem janela, sobre o `dist`. Mede LCP, CLS, TTFB, peso, requisições, axe-core (WCAG 2.2 AA),
+  erros de console e âncoras sem destino em 11 páginas, e executa 5 fluxos críticos. Sem dependência nova:
+  usa o Edge que já existe e o axe-core que já estava no projeto. Relatório em `docs/auditoria/<data>.md`.
+- Medição com `prefers-reduced-motion: reduce`: sem isso o axe lê a cor de elementos no meio da animação
+  e acusa 50+ falhas de contraste que não existem com a página parada.
+- Baseline: LCP de 184 a 400 ms, CLS até 0,028, páginas de 458 KB a 1,4 MB. Metas do plano (LCP 2,5 s,
+  CLS 0,1) folgadas. INP não é medido aqui: depende de interação de gente de verdade.
+- Acessibilidade: de 54 violações em uma página para **0 em todas as 11**. Corrigidos:
+  - `role="listbox"` com `<li>` e botões dentro (IA na AWS) → lista simples.
+  - Nome acessível que não contém o texto visível: busca, Nexus, vitrine de projetos e telas ampliáveis.
+  - Blocos de código que rolam para o lado sem acesso por teclado → `tabindex` e rótulo.
+  - Contraste: endereço da moldura dos projetos, detalhe das credenciais no topo e `--subtle` do currículo
+    (4,2:1 → 5,2:1); alvos de toque pequenos no cabeçalho do currículo.
+- **Achado importante:** o simulador "Sistemas que não caem · Ep. 1" só existia na home da visão Dev, e o
+  link "Engineering Lab" de "Daqui em diante" prometia simuladores em `/laboratorio`, onde ele não estava.
+  Agora o simulador também mora em `/laboratorio`.
+- Fluxos críticos passando: trocar de visão reordena a home, validador de JSON aponta linha e coluna,
+  simulador de retries muda o placar, busca rápida acha, Nexus abre.
+
+## Rodada de 2026-11-30 (varredura: tudo responde mesmo?)
+Pedido do proprietário: "o sistema ao vivo tem que funcionar mesmo... precisa impressionar".
+A auditoria ganhou uma **varredura**: em 12 páginas ela clica em todo botão, aba e caixa e digita em
+todo campo, e aponta o que não reage. Resultado final: 0 controles mudos nas 12 páginas (as duas
+exceções de /ferramentas estão explicadas no relatório, em "Conhecidos e esperados").
+
+Bugs reais encontrados e corrigidos:
+- **Setas das recomendações não andavam** (/sobre e home): a faixa tem `scroll-behavior: smooth` e a
+  rolagem suave da página (Lenis) cancelava o movimento — clicar não fazia nada. Agora a conta é feita
+  na mão, com volta de segurança em 450 ms desligando o "smooth", e as setas apagam nas pontas.
+- **"↻ sortear" do simulador de retries parecia quebrado**: em estratégias sem jitter (sem espera e
+  backoff puro) a semente não muda nada. O botão agora fica apagado nessas, com o motivo no título.
+- **O simulador do Ep. 1 não rodava no `render()` inicial**: o estado do botão só acertava depois do
+  primeiro clique em outra coisa.
+- A varredura também mostrou o que **não** era bug: exemplo já carregado no cliente HTTP, controle que
+  já estava ligado, e `/api/*` do Worker respondendo 404 na medição estática. Está tudo dito no relatório.
+
+Afinação do detector (para não acusar o site à toa): fecha a capa de boas-vindas antes de varrer,
+ignora controle já ligado e "voltar ao topo", enxerga rolagem de elementos e posição da página, e
+espera 520 ms (a volta de segurança do trilho leva 450 ms).
+
+## Rodada de 2026-11-30 (painel do Nexus enxuto)
+Pedido do proprietário: "dá uma melhorada na cara do chat, tem muita informação ali de atalhos;
+talvez otimizar num único botão, três pontinhos" e "não queria essa barra de rolagem de tanto atalho:
+rolagem só se tiver bastante mensagem".
+- O cabeçalho tinha três ícones (tour, nova conversa, fechar) e havia mais uma fileira fixa de três
+  atalhos em cima do campo de escrever. Agora há **um menu de três pontinhos** com tudo:
+  orçamento, falar com o João, baixar o currículo, tour guiado, nova conversa e privacidade.
+  Abre no clique, fecha no Esc, no clique fora e ao escolher um item.
+- Saiu o selo "assistente" ao lado do nome e o rodapé virou uma linha só
+  ("Respostas a partir do portfólio"); o aviso de Enter/Shift+Enter saiu.
+- Sugestões de 4 para 3 e espaçamentos menores: a tela de boas-vindas **cabe sem barra de rolagem**
+  (sobra 0 px a 1440×900 e a 1440×760). A rolagem volta a significar "a conversa está longa".
+- **Bug corrigido:** trocar a visão dentro do Nexus reorganizava a página, mas o seletor do topo
+  continuava marcando a visão anterior. `bindLensControls` não ouvia `onLensChange` — agora ouve,
+  e isso vale para qualquer lugar que troque a visão.
+
+## Rodada de 2026-11-30 (simulações por ramo: parecer real)
+Continuação do pedido "tudo precisa parecer real, não só as telas básicas".
+- **Clínica · cena do topo**: era uma grade de blocos vazios, cara de rascunho. Virou uma agenda de
+  verdade: colunas por quem atende (Dra. Ana, Dr. Luiz, Sala 3), horários, paciente e tipo de
+  atendimento em cada bloco, e o horário que desmarca volta preenchido com quem estava na lista de
+  espera. Nomes fictícios, como o resto da demonstração.
+- **Painel da agenda**: `view: agenda` era desenhado com o mesmo componente do `kanban` — clínica,
+  academia e pet shop mostravam colunas iguais às da oficina e da transportadora. Agora a agenda tem
+  painel próprio: linha do dia, horário à esquerda, consulta, serviço e status que anda
+  (agendada → em atendimento → concluída). O encaixe que chega entra como "agora".
+- **Armadilha do Astro**: o item que chega é criado por JavaScript e não recebe o atributo de escopo
+  do estilo, então nascia sem o visual da agenda. As regras da agenda passaram a ser `:global`.
+- Os oito ramos continuam com cena de topo própria (a do pet shop é um cachorro na banheira, a da
+  academia é a barra com o gráfico). O que se repetia era o painel; agora são quatro desenhos
+  diferentes (lista, comandas, quadro e agenda) para oito ramos.
+
+## Rodada de 2026-11-30 (varredura das simulações, parte 2)
+Conferido um a um, no navegador, com as animações pausadas em pontos do laço:
+- **8 cenas de ramo**: todas com rótulo de verdade (10 a 14 textos cada; a clínica, refeita, tem 42).
+  A da transportadora tinha só três ✓ na rota: agora as paradas têm bairro e horário
+  (Centro 09:40, Vila Nova 10:25, Jd. Paulista 11:10) e a rota se identifica
+  ("Rota 07 · 3 paradas · veículo 03"). O rótulo da terceira parada desce, para não bater no
+  comprovante que aparece no topo.
+- **7 demos do laboratório** (limitador, breaker, cache, hash, RAG, encurtador, idempotência):
+  todos respondem. O encurtador parecia mudo num teste automático porque a mensagem dele só aparece
+  depois de ~1,5 s (o caminho do clique passa por cinco saltos antes de concluir) — com a espera
+  certa, ele mostra "Achou no cache" ou "Link frio: foi até o banco".
+- **/whatsapp**: as três abas funcionam (trocar de template muda a prévia e o corpo do POST; trocar o
+  status muda o payload do webhook). O que não reagia nos testes era o botão "copiar", como esperado.
+- **Home da visão Dev**: "Como eu construo", "IA na AWS" e a bancada respondem. O Base64 aceita acento
+  e emoji ("João 🇧🇷 teste" → `Sm/Do28g8J+Hp/Cfh7cgdGVzdGU=`) e recusa texto que não é base64 com
+  a explicação certa.
+Conclusão da varredura: não há simulação parada ou vazia no site. Os dois ajustes desta parte foram a
+rota da transportadora e (na parte 1) a agenda e a cena da clínica.
+
+## Rodada de 2026-11-30 (revisão dos textos do blog)
+Os nove textos lidos um a um (seis do diário, três artigos de IA).
+- **Duplicação com o guia**: "Um agente de IA no Telegram com n8n" repetia o guia 04 (as peças do
+  agente) e "RAG na prática" repetia o guia 05. Os dois passaram a mandar o passo a passo para o guia
+  e ficar com o que é só deles: a experiência. O do n8n ganhou o aprendizado real do projeto (o agente
+  tinha base vetorial e MySQL como ferramentas, e às vezes escolhia a errada).
+- **Datas**: dois textos tinham `date: "2026"`, que saía solto ao lado do título enquanto os outros
+  sete não tinham data nenhuma. Tirei as duas, seguindo a regra do próprio esquema
+  ("vazio se a data não foi confirmada"). **Decidido em 2026-11-30: o blog fica sem data.**
+  O proprietário não lembra, e `docs/referencia/linkedin-posts.md` também não tem (só "no dia 21" e
+  "no dia 20", sem mês nem ano). Não inventar data: se um dia ele consultar o LinkedIn, o campo
+  `date` aceita texto livre ("abr 2026") e os nove podem ser preenchidos.
+- **Estado**: os nove passaram de `draft` para `review` — revisados por mim; publicar é decisão do
+  proprietário (`published`). Lembrando que o site no ar mostra rascunho e revisão por decisão dele.
+- Conferido: nenhum nome de terceiro (o mentor e as colegas aparecem sem nome), nenhum dado pessoal,
+  e os cinco links internos dos textos levam a páginas que existem.
+
+### ❓ Duas coisas para o proprietário conferir
+1. ✅ **EcoS** (respondido em 2026-11-30): tinha chatbot e feed mesmo. Quem estava incompleta era a
+   página do projeto — as telas capturadas não mostravam essas partes. Chatbot, feed, jogos
+   educativos e denúncia por foto entraram na descrição e nos destaques do projeto.
+2. ✅ **AMA** (respondido em 2026-11-30): Associação Meninos do Aracy, a ONG que apoiava os alunos no
+   Transforme-se. A sigla passou a vir explicada no texto dos prêmios.
+
+## Rodada de 2026-11-30 (Docker, o assistente da Entende.ai e Preço e suporte)
+Três respostas do proprietário viraram site:
+- **Docker** (pendência aberta desde a revisão crítica): ele usa para subir o ambiente local — imagens
+  e contêineres para rodar o projeto na máquina e testar antes de produção — nos projetos da
+  Entende.ai, no VIDA+ e na plataforma de lojas. Docker entrou nas três stacks, então agora aparece em
+  "onde usei cada tecnologia" com lastro, em vez de ser uma palavra solta na lista de competências.
+  A pergunta do FAQ deixou de dizer só "usa, sim" e passou a dizer para quê.
+- **O assistente da Entende.ai**: o proprietário informou que criou o assistente, hoje um dos
+  principais produtos da empresa. O case deixou de dizer "participei do agente de IA" e passou a
+  "criei o assistente de IA do Hub, hoje um dos principais produtos da empresa".
+  **Só por cima**: o `PEDIDOS.md` registra a decisão dele, vinda de outra sessão, de não entrar em
+  como o assistente funciona. A primeira versão que escrevi citava RAG e grafo de passos; tirei as
+  duas linhas (o card e a lista "a minha parte"). O arquivo deste projeto é editado por mais de uma
+  sessão ao mesmo tempo — ler `PEDIDOS.md` antes de mexer em conteúdo de empresa não é opcional.
+- **Preço e suporte** (`features/portfolio/PriceSupport.astro`): nova seção em /solucoes e na visão
+  Empresa, logo depois de "Como trabalhamos". Responde como o valor é fechado (diagnóstico → escopo e
+  valor por escrito → começa depois do aceite), o que entra no valor, o que o cliente paga direto ao
+  fornecedor (API da Meta, hospedagem, IA por uso — sem acréscimo), o que acontece depois da entrega
+  e o que faz o preço variar. Está no menu da visão Empresa, no "Daqui em diante" e na busca.
+  **Nenhum valor foi inventado**: a regra do projeto proíbe prometer preço ou SLA sem definição.
+
+### ❓ Para o proprietário definir (a seção já tem o lugar pronto)
+1. **Período de acompanhamento depois da entrega** — hoje está "combinado no contrato". Sugestão:
+   30 dias para corrigir defeito do que foi entregue.
+2. **Plano de suporte mensal** — existe? O que cobre (correções, pequenos ajustes, tempo de resposta)?
+3. **Faixa de preço** — mostrar ou não. Hoje a seção explica o método e não mostra valor; mostrar uma
+   faixa ("a partir de R$ X") filtra quem não tem orçamento, mas prende você a um número.
+
+## Rodada de 2026-11-30 (links e critérios de aceite)
+- Novo `apps/web/scripts/links.mjs` (`pnpm --filter @beyond/web links`): confere todo href interno do
+  build — página, arquivo ou âncora — e sai com erro se achar link quebrado.
+  **9.544 links em 83 páginas, nenhum quebrado.** (A primeira versão do script acusou 30 links falsos
+  porque tratava `?para=empresa` como parte do caminho; corrigido antes de acusar o site.)
+- Novo `docs/ACEITE.md`: os dez critérios de aceite do plano respondidos um a um, com a evidência de
+  cada resposta. Oito ✅, um ✅ com ressalva (o "poucos segundos" é julgamento humano) e um 🔶 parcial
+  (teclado inteiro, leitor de tela e estados de erro de cada ferramenta não foram medidos).
+
+## Rodada de 2026-11-30 (critério 9 fechado: teclado e estados de erro)
+- A auditoria ganhou dois testes: **teclado** (aperta Tab de verdade pelo protocolo do navegador, até
+  70 paradas por página, e confere indicador de foco, `tabindex` positivo e se o foco chega ao
+  conteúdo) e **estados de erro** (entrada inválida em cinco ferramentas tem de virar mensagem).
+- Resultado: 4 páginas sem nenhuma parada sem indicador, sem `tabindex` positivo, primeira parada é
+  "Pular para o conteúdo"; as cinco ferramentas respondem com mensagem de erro.
+- **Dois defeitos eram dos meus testes, não do site:** (1) procurar só `outline`/`box-shadow` acusava
+  os campos das ferramentas, que marcam o foco mudando a borda — agora o teste compara o elemento com
+  um gêmeo sem foco, que é como o olho compara; (2) o Base64 começa em "Codificar", onde todo texto é
+  válido — o teste passou a pedir "Decodificar" antes.
+- **Melhoria real:** os campos das ferramentas ganharam `focus-visible:ring-2`, para o foco não
+  depender de 1px de borda.
+- ⚠️ **Corrida entre sessões:** uma medição acusou 14 imagens 404 em /projetos. Os arquivos existiam;
+  a outra sessão estava reconstruindo o `dist` durante a leitura. Repetindo a auditoria, limpo.
+  Se aparecer 404 de `/_astro/*`, conferir se há build rodando antes de sair consertando.
+- `docs/ACEITE.md`: critério 9 fechado. Dos dez, nove ✅ e um ✅ com ressalva (o "poucos segundos").

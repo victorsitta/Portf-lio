@@ -40,3 +40,23 @@ describe("diagnóstico de clientes", () => {
     expect(pageHints("/").suggestions).toEqual([]);
   });
 });
+
+describe("pedido de cotação (modo consultor)", () => {
+  it("leva a ideia desenhada e o trabalho mais parecido", () => {
+    const s = leadSummary({
+      ramo: "Distribuidora",
+      problema: "cotação demora",
+      hoje: "planilha",
+      prazo: "o quanto antes",
+      ideia: "um sistema de cotação que monta o preço pelo catálogo",
+      maisPerto: "CRM com pipeline",
+    });
+    expect(s).toContain("O que desenhamos no Nexus: um sistema de cotação");
+    expect(s).toContain("Parecido com o que você já fez: CRM com pipeline");
+    expect(s).toContain("Gostaria de uma cotação.");
+  });
+
+  it("sem ideia, continua sendo uma conversa", () => {
+    expect(leadSummary({ ramo: "Pet shop" })).toContain("Gostaria de conversar sobre uma solução.");
+  });
+});

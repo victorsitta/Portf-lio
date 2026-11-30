@@ -4,7 +4,7 @@ title: "Tokens, janela de contexto e temperatura, sem jargão"
 summary: Três conceitos que explicam a maior parte dos comportamentos estranhos de um modelo de linguagem.
 kind: artigo
 tags: [ia, llm, fundamentos]
-status: draft
+status: review
 ---
 
 ## Tokens

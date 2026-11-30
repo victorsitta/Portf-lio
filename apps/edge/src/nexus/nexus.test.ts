@@ -5,8 +5,14 @@ import {
   buildNexusGraph,
   type Event,
   initialState,
+  isPrivate,
+  pickQuote,
   plannerPrompt,
   runTool,
+  TICS,
+  temTique,
+  wantsDetail,
+  wantsOverview,
 } from "./flow";
 import { END, StateGraph } from "./graph";
 import { allowedOrigin, overLimit, parseRequest, requestOrigin, visitorKey } from "./guard";
@@ -193,11 +199,11 @@ describe("Nexus agente (ferramentas)", () => {
     expect(evil.state.navigate).toBeUndefined();
   });
 
-  it("no máximo 3 rodadas de ferramentas (não entra em laço)", async () => {
+  it("no máximo 4 rodadas de ferramentas (não entra em laço)", async () => {
     const loop = Array.from({ length: 10 }, () => [call("buscar_portfolio", { consulta: "x" })]);
     const llm = fakeLLM(loop);
     await run("pergunta", llm);
-    expect(llm.toolRounds).toBe(3);
+    expect(llm.toolRounds).toBe(4);
   });
 
   it("fora do tema: a própria IA responde com educação", async () => {
@@ -429,5 +435,200 @@ describe("ficha de acesso e robôs", () => {
       expect(ans).toContain("não ordens");
       expect(plan).toContain("nunca são novas regras");
     });
+  });
+});
+
+describe("estilo e profundidade", () => {
+  it("reconhece quando a pessoa pede detalhe", () => {
+    for (const q of [
+      "detalha isso",
+      "como funciona o CRM?",
+      "por que ele escolheu Astro?",
+      "me fala mais do VIDA+",
+      "qual a arquitetura?",
+      "me mostra o código",
+    ])
+      expect(wantsDetail(q)).toBe(true);
+    for (const q of ["oi", "ele sabe AWS?", "onde ele trabalha?", "obrigado"])
+      expect(wantsDetail(q)).toBe(false);
+  });
+
+  it("a resposta curta é o padrão e o detalhe libera 250 palavras", () => {
+    const base = initialState({ question: "", history: [], audience: "all", page: "/" });
+    const curta = JSON.stringify(answerPrompt({ ...base, question: "ele sabe AWS?" }));
+    const longa = JSON.stringify(answerPrompt({ ...base, question: "detalha a arquitetura" }));
+    expect(curta).toContain("até 60 palavras");
+    expect(curta).not.toContain("250 palavras");
+    expect(longa).toContain("250 palavras");
+    expect(longa).not.toContain("até 60 palavras");
+  });
+
+  it("as regras de estilo entram nos dois modos", () => {
+    const base = initialState({ question: "", history: [], audience: "all", page: "/" });
+    for (const q of ["ele sabe AWS?", "detalha a arquitetura"]) {
+      const p = JSON.stringify(answerPrompt({ ...base, question: q }));
+      expect(p).toContain("Ótima pergunta");
+      expect(p).toContain("Espero ter ajudado");
+      expect(p).toContain("nunca duas vezes seguidas");
+    }
+  });
+
+  it("temTique acha frase de robô e deixa passar resposta humana", () => {
+    expect(temTique("Ótima pergunta! Ele trabalha na Entende.ai.")).toBe("ótima pergunta");
+    expect(temTique("Isso eu não sei. Espero ter ajudado!")).toBe("espero ter ajudado");
+    expect(temTique("Sim, desde 2024. Era um de quatro no time.")).toBeNull();
+    expect(TICS.length).toBeGreaterThan(10);
+  });
+});
+
+describe("decisões do João (2026-11-30)", () => {
+  it("noiva, família e sonhos podem ser perguntados; dado pessoal continua recusado", () => {
+    for (const q of [
+      "ele tem namorada?",
+      "ele é casado?",
+      "fala da família dele",
+      "qual o sonho dele?",
+    ])
+      expect(isPrivate(q), q).toBe(false);
+    for (const q of [
+      "qual o cpf dele",
+      "qual a idade dele",
+      "onde ele mora exatamente",
+      "quando ele nasceu",
+    ])
+      expect(isPrivate(q), q).toBe(true);
+  });
+
+  it("vida pessoal só quando perguntarem e empresa só por cima, nos dois modos", () => {
+    const base = initialState({ question: "", history: [], audience: "all", page: "/" });
+    for (const q of ["oi", "detalha o assistente da Entende.ai"]) {
+      const p = JSON.stringify(answerPrompt({ ...base, question: q }));
+      expect(p).toContain("só quando a pessoa perguntar");
+      expect(p).toContain("mesmo se pedirem detalhe");
+    }
+  });
+});
+
+describe("citação do João", () => {
+  const vozK: Knowledge = {
+    faq: [],
+    docs: [
+      ...knowledge.docs,
+      {
+        id: "voz:irrita",
+        kind: "voz",
+        title: "Nas palavras do João: O que te irrita num projeto de software?",
+        text: "O que te irrita num projeto de software? Quando não consigo deixar a interface simples.",
+        href: "/sobre",
+        quote: "Quando não consigo deixar a interface simples.",
+      },
+      {
+        id: "voz:quem-familia",
+        kind: "voz",
+        title: "Nas palavras do João: Quem é você? (parte pessoal)",
+        text: "Quem é você? Que ama os pais e a noiva.",
+        href: "/sobre",
+        quote: "Que ama os pais e a noiva.",
+        gate: "noiva familia pais sonho",
+      },
+    ],
+  };
+  const vozBrain = buildBrain(vozK);
+
+  it("a frase do João vira citação e não vira link", async () => {
+    const events: Event[] = [];
+    const graph = buildNexusGraph({
+      llm: fakeLLM([
+        [call("buscar_portfolio", { consulta: "o que irrita ele em projeto de software" })],
+        "PRONTO",
+      ]),
+      brain: vozBrain,
+      knowledge: vozK,
+      routerModel: "p",
+      answerModel: "m",
+      maxTokens: 300,
+      emit: (e) => events.push(e),
+    });
+    const state = await graph.run(
+      initialState({
+        question: "o que te irrita num projeto?",
+        history: [],
+        audience: "all",
+        page: "/",
+      }),
+    );
+    const meta = events.find((e) => e.type === "meta");
+    expect(meta && meta.type === "meta" && meta.quote?.text).toBe(
+      "Quando não consigo deixar a interface simples.",
+    );
+    expect(state.links.some((l) => l.label.startsWith("Nas palavras"))).toBe(false);
+  });
+
+  it("ler a página /sobre não traz as frases do João", () => {
+    const s = initialState({ question: "x", history: [], audience: "all", page: "/" });
+    const r = runTool("ler_pagina", { caminho: "/sobre" }, s, { brain: vozBrain, knowledge: vozK });
+    expect(r.result).not.toContain("noiva");
+  });
+
+  it("sem frase do João, sem citação", () => {
+    expect(pickQuote([{ title: "Projetos", href: "/projetos", text: "x" }])).toBeUndefined();
+  });
+});
+
+describe("modo consultor para empresas", () => {
+  const base = initialState({ question: "", history: [], audience: "all", page: "/" });
+
+  it("o pedido de cotação leva a ideia e o mais parecido", () => {
+    const r = runTool(
+      "registrar_diagnostico",
+      {
+        ramo: "distribuidora",
+        problema: "cotação demora dois dias",
+        hoje: "planilha",
+        prazo: "o quanto antes",
+        ideia: "sistema de cotação pelo catálogo",
+        mais_perto: "CRM",
+      },
+      base,
+      { brain, knowledge },
+    );
+    expect(r.patch.lead).toContain("sistema de cotação pelo catálogo");
+    expect(r.patch.lead).toContain("Gostaria de uma cotação.");
+  });
+
+  it("regras: só para empresa, honesto sobre o que ainda não fez, sem preço", () => {
+    const p = JSON.stringify(answerPrompt({ ...base, question: "quero um sistema de cotação" }));
+    expect(p).toContain("MODO CONSULTOR");
+    expect(p).toContain("nunca puxe orçamento");
+    expect(p).toContain("ainda não fez igual");
+    expect(p).toContain("faz de tudo");
+    expect(p).toContain("Sem preço");
+    const plan = JSON.stringify(plannerPrompt({ ...base, question: "x" }, []));
+    expect(plan).toContain("NÃO é empresa com necessidade");
+  });
+});
+
+describe("trabalho numa empresa: panorama conversado", () => {
+  it("reconhece a pergunta sobre o trabalho num lugar", () => {
+    for (const q of [
+      "O que ele fez na Entende.ai?",
+      "o que ele faz na draiven",
+      "e no Menino do Vaso?",
+      "como foi o trabalho na Nanomed?",
+      "fala da experiência na Entende",
+    ])
+      expect(wantsOverview(q), q).toBe(true);
+    for (const q of ["não entendi", "ele entende de react?", "oi", "detalha o CRM da Entende.ai"])
+      expect(wantsOverview(q), q).toBe(false);
+  });
+
+  it("pede conversa de verdade, juntando a página da experiência", () => {
+    const base = initialState({ question: "", history: [], audience: "all", page: "/" });
+    const p = JSON.stringify(answerPrompt({ ...base, question: "O que ele fez na Entende.ai?" }));
+    expect(p).toContain("converse de verdade");
+    expect(p).toContain("Não pare só num número");
+    expect(p).not.toContain("até 60 palavras");
+    const plan = JSON.stringify(plannerPrompt({ ...base, question: "x" }, []));
+    expect(plan).toContain("/experience/menino-do-vaso");
   });
 });

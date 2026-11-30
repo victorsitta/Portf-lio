@@ -198,6 +198,13 @@ html[data-lens="d"] [data-audience]:not([data-audience~="d"]) {
   display: none;
 }
 
+/* Aprofundamento (2026-11-30): a home "Tudo" mostra o essencial e oferece caminhos.
+   Estas seções continuam inteiras na visão que pede por elas (Recrutador, Empresa ou Dev)
+   e nas páginas dedicadas; nada foi apagado. */
+html:not([data-lens="r"]):not([data-lens="e"]):not([data-lens="d"]) [data-deep] {
+  display: none;
+}
+
 /* Seções exclusivas de uma visão: não aparecem em "Tudo", que mostra o essencial. */
 
 html[data-lens="r"] [data-lens-only="all"],

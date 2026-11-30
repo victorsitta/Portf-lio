@@ -24,18 +24,14 @@ const menus: Record<"all" | "r" | "e" | "d", Item[]> = {
       label: "Sobre mim",
       children: [
         {
-          label: "Trajetória",
-          href: `${prefix}#trajetoria`,
-          hint: "Do vaso ao algoritmo, em 7 peças",
-        },
-        {
           label: "Experiência",
           href: `${prefix}#engenharia`,
           hint: "Onde trabalho e o que entrego",
         },
         { label: "Formação", href: `${prefix}#formacao`, hint: "Certificações, cursos e badges" },
+        // A trajetória em 7 peças saiu da home "Tudo" (2026-11-30): vive em /sobre e na visão Recrutador.
+        { label: "Trajetória", href: "/sobre", hint: "Do vaso ao algoritmo, em 7 peças" },
         { label: "Blog", href: "/blog", hint: "Diário e artigos" },
-        { label: "Sobre", href: "/sobre", hint: "Quem sou, em poucas linhas" },
       ],
     },
     {
@@ -54,16 +50,22 @@ const menus: Record<"all" | "r" | "e" | "d", Item[]> = {
     {
       label: "Para empresas",
       children: [
-        { label: "Soluções", href: `${prefix}#empresas`, hint: "O que eu construo para você" },
-        { label: "Catálogo", href: "/solucoes", hint: "27 soluções, pelo seu problema" },
+        { label: "Soluções", href: "/solucoes", hint: "O que eu construo para você" },
+        { label: "API do WhatsApp", href: "/whatsapp", hint: "Templates, disparos e webhooks" },
         {
           label: "Abrir um negócio",
           href: "/negocios",
           hint: "O sistema do seu ramo, funcionando",
         },
-        { label: "IA na AWS", href: `${prefix}#ia-aws`, hint: "Inteligência artificial na nuvem" },
+        // A seção de IA fica nas visões Empresa e Dev; em "Tudo" o caminho é o link da visão.
+        {
+          label: "IA na AWS",
+          href: "/?para=empresa#ia-aws",
+          hint: "Inteligência artificial na nuvem",
+        },
       ],
     },
+    { label: "Daqui em diante", href: `${prefix}#explorar` },
     { label: "Contato", href: `${prefix}#contato` },
   ],
   r: [
@@ -130,6 +132,7 @@ const menus: Record<"all" | "r" | "e" | "d", Item[]> = {
     },
     { label: "Cases", href: `${prefix}#engenharia` },
     { label: "Como funciona", href: `${prefix}#como-trabalhamos` },
+    { label: "Preço e suporte", href: `${prefix}#preco` },
     { label: "Orçamento", href: `${prefix}#contato` },
   ],
   d: [
@@ -214,6 +217,15 @@ const lensOptions = [
           ))
         }
       </div>
+      <!-- Link pronto desta visão (antes ficava no hero, junto de um segundo seletor). -->
+      <button
+        type="button"
+        data-lens-share
+        aria-label="Copiar link desta visão"
+        class="hidden rounded-full border border-line bg-ink-950/70 px-2.5 py-1.5 font-mono text-[10px] text-fg-subtle backdrop-blur-md transition-colors hover:border-accent-soft hover:text-fg md:data-[on]:inline-flex"
+      >
+        Copiar link
+      </button>
     </div>
 
     {
@@ -261,11 +273,11 @@ const lensOptions = [
       <button
         type="button"
         data-search-open
-        aria-label="Buscar no site (Ctrl+K)"
+        title="Buscar no site (Ctrl+K)"
         class="flex items-center gap-2 rounded-full border border-line bg-ink-950/70 px-3 py-1.5 font-mono text-[11px] text-fg-muted backdrop-blur-md transition-colors hover:border-line-strong hover:text-fg"
       >
-        <span aria-hidden="true">⌕</span><span class="hidden xl:inline">Buscar</span>
-        <kbd class="hidden rounded border border-line px-1 text-[10px] text-fg-subtle xl:inline">Ctrl K</kbd>
+        <span aria-hidden="true">⌕</span><span class="sr-only xl:hidden">Buscar</span><span class="hidden xl:inline">Buscar</span>
+        <kbd class="hidden rounded border border-line px-1 text-[10px] text-fg-muted xl:inline">Ctrl K</kbd>
       </button>
       <button
         type="button"
@@ -395,10 +407,30 @@ const lensOptions = [
 </style>
 
 <script>
-  import { bindLensControls } from "../features/audience/lens";
+  import { bindLensControls, currentLens, lenses, onLensChange } from "../features/audience/lens";
   import { bindMotionToggle } from "../features/immersive/motion-preference";
   bindMotionToggle();
   bindLensControls();
+
+  // "Copiar link": só aparece quando há uma visão escolhida, ao lado do seletor.
+  const share = document.querySelector<HTMLButtonElement>("[data-lens-share]");
+  const renderShare = () => {
+    if (!share) return;
+    share.toggleAttribute("data-on", currentLens() !== "all");
+    share.textContent = "Copiar link";
+  };
+  share?.addEventListener("click", async () => {
+    const url = new URL(window.location.pathname, window.location.origin);
+    url.searchParams.set("para", lenses[currentLens()].param);
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      share.textContent = "Copiado ✓";
+    } catch {
+      share.textContent = url.toString();
+    }
+  });
+  renderShare();
+  onLensChange(renderShare);
 
   // Submenus: clique abre/fecha; clicar fora ou Esc fecha.
   const groups = [...document.querySelectorAll<HTMLElement>("[data-menu-group]")];

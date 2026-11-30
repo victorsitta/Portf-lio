@@ -1,0 +1,82 @@
+---
+/**
+ * Contexto honesto do projeto (plano de 2026-11-30): de onde ele veio, que problema resolve,
+ * o que foi decidido (com o preço de cada decisão) e o que ele não é.
+ * Layout editorial, em linhas e divisórias. Cada bloco só aparece se houver conteúdo no YAML.
+ */
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  data: CollectionEntry<"showcases">["data"];
+}
+
+const { data } = Astro.props;
+const has = data.problem || data.decisions.length > 0 || data.limits.length > 0 || data.context;
+---
+
+{
+  has && (
+    <section id="contexto" class="mx-auto max-w-7xl scroll-mt-28 px-6 pb-24 md:px-10" aria-labelledby="contexto-title">
+      <div class="border-t border-line pt-14">
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-soft">O projeto por dentro</p>
+        <h2 id="contexto-title" class="display mt-3 text-[clamp(1.9rem,4vw,3rem)]">
+          Contexto, decisões e limites
+        </h2>
+
+        {(data.context || data.problem) && (
+          <div class="mt-10 grid gap-x-12 gap-y-8 border-t border-line pt-8 lg:grid-cols-2" data-reveal>
+            {data.problem && (
+              <div>
+                <h3 class="font-mono text-xs uppercase tracking-[0.14em] text-accent-soft">O problema</h3>
+                <p class="mt-4 text-lg leading-relaxed text-fg-muted">{data.problem}</p>
+              </div>
+            )}
+            {data.context && (
+              <div>
+                <h3 class="font-mono text-xs uppercase tracking-[0.14em] text-accent-soft">De onde veio</h3>
+                <p class="mt-4 leading-relaxed text-fg-muted">{data.context}</p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {data.decisions.length > 0 && (
+          <div class="mt-12 border-t border-line pt-8" data-reveal>
+            <h3 class="font-mono text-xs uppercase tracking-[0.14em] text-accent-soft">Decisões e o preço de cada uma</h3>
+            <div class="mt-6 divide-y divide-line border-y border-line">
+              {data.decisions.map((d) => (
+                <article class="grid gap-x-10 gap-y-3 py-6 lg:grid-cols-[1fr_1fr]">
+                  <h4 class="text-lg leading-snug">{d.choice}</h4>
+                  <div class="space-y-3 text-sm leading-relaxed">
+                    <p class="text-fg-muted">
+                      <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">Por que</span>
+                      <span class="mt-1 block">{d.why}</span>
+                    </p>
+                    <p class="text-fg-muted">
+                      <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">O que custa</span>
+                      <span class="mt-1 block">{d.tradeoff}</span>
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {data.limits.length > 0 && (
+          <div class="mt-12 border-t border-line pt-8" data-reveal>
+            <h3 class="font-mono text-xs uppercase tracking-[0.14em] text-accent-soft">O que este projeto não é</h3>
+            <ul class="mt-4 max-w-3xl space-y-3">
+              {data.limits.map((l) => (
+                <li class="flex gap-3 leading-relaxed text-fg-subtle">
+                  <span aria-hidden="true" class="mt-2.5 h-1 w-3 shrink-0 bg-line" />
+                  <span>{l}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}

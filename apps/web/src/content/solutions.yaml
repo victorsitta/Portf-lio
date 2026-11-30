@@ -4,7 +4,7 @@
 - id: crm-sob-medida
   order: 1
   name: CRM sob medida
-  category: Vendas
+  category: CRM e gestão comercial
   sectors: [Comércio e varejo, Serviços e agenda, Indústria e distribuição]
   tagline: Seu funil de vendas organizado, do primeiro contato ao fechamento.
   problem: Clientes em planilhas, conversas espalhadas e ninguém sabe em que etapa cada negócio está.
@@ -24,7 +24,7 @@
 - id: atendimento-whatsapp
   order: 2
   name: Atendimento e vendas no WhatsApp
-  category: Atendimento
+  category: CRM e gestão comercial
   sectors: [Comércio e varejo, Restaurantes e delivery, Serviços e agenda]
   tagline: Respostas rápidas, qualificação automática e nada de cliente esquecido.
   problem: Mensagens demais, respostas atrasadas e oportunidades perdidas no meio da conversa.
@@ -44,7 +44,7 @@
 - id: agente-ia
   order: 3
   name: Agente de IA para sua empresa
-  category: Inteligência artificial
+  category: IA aplicada
   sectors: [Qualquer empresa]
   tagline: Um assistente que conhece seus documentos e responde com fonte.
   problem: A equipe perde tempo procurando informação em manuais, PDFs e conversas antigas.
@@ -64,7 +64,7 @@
 - id: loja-online
   order: 4
   name: Loja online com catálogo
-  category: Presença digital
+  category: Sistemas e lojas virtuais
   sectors: [Comércio e varejo]
   tagline: Seus produtos vendendo 24 horas, bonito no celular.
   problem: Vender só pelo WhatsApp ou pela vitrine física limita quantas pessoas conhecem seus produtos.
@@ -77,14 +77,14 @@
     - Organizo seus produtos, fotos e categorias
     - Monto a loja com a identidade do seu negócio
     - Publico e ensino a manter tudo atualizado
-  proofLabel: Criei uma plataforma que monta lojas sem código; a do Menino do Vaso roda nela
+  proofLabel: Construí uma plataforma de e-commerce inteira; a loja do Menino do Vaso roda nela
   proofHref: /projetos/plataforma-de-lojas
   art: store
   status: draft
 - id: automacao-email
   order: 5
   name: E-mail que se organiza sozinho
-  category: Operação
+  category: Automação de processos
   sectors: [Indústria e distribuição, Qualquer empresa]
   tagline: Cada e-mail chega ao lugar certo, sem ninguém triar a caixa.
   problem: Pedidos, cotações e documentos chegam por e-mail e alguém precisa ler, separar e repassar.
@@ -104,7 +104,7 @@
 - id: integracoes
   order: 6
   name: Integração entre sistemas e APIs
-  category: Operação
+  category: Integração de sistemas
   sectors: [Comércio e varejo, Indústria e distribuição]
   tagline: Seus sistemas conversando, sem copiar e colar entre telas.
   problem: Os mesmos dados são digitados em dois, três sistemas, e alguém sempre erra.
@@ -124,7 +124,7 @@
 - id: paineis
   order: 7
   name: Painéis e dados em tempo real
-  category: Gestão
+  category: Integração de sistemas
   sectors: [Qualquer empresa, Indústria e distribuição]
   tagline: Os números do seu negócio numa tela só, atualizados sozinhos.
   problem: Relatórios montados à mão, sempre atrasados, que ninguém confia.
@@ -142,7 +142,7 @@
 - id: sistema-escolas-ongs
   order: 8
   name: Site e sistema para escolas e ONGs
-  category: Impacto
+  category: Sistemas e lojas virtuais
   sectors: [Educação e ONGs]
   tagline: Inscrições, turmas e transparência num lugar só.
   problem: Inscrições por formulário solto, listas em planilha e pouca visibilidade do trabalho feito.
@@ -165,7 +165,7 @@
 - id: cardapio-digital
   order: 9
   name: Cardápio digital com pedidos
-  category: Vendas
+  category: Sistemas e lojas virtuais
   sectors: [Restaurantes e delivery]
   tagline: O cliente escolhe no celular e o pedido chega pronto no seu WhatsApp ou painel.
   problem: Pedidos anotados à mão, cardápio em foto desatualizada e erro na hora de fechar a conta.
@@ -183,7 +183,7 @@
 - id: agenda-online
   order: 10
   name: Agendamento online
-  category: Atendimento
+  category: CRM e gestão comercial
   sectors: [Serviços e agenda]
   tagline: Seus clientes marcam horário sozinhos e recebem lembrete antes.
   problem: Agenda no caderno ou no WhatsApp, horários duplicados e clientes que esquecem e não aparecem.
@@ -201,7 +201,7 @@
 - id: fidelidade
   order: 11
   name: Fidelidade e cashback
-  category: Vendas
+  category: CRM e gestão comercial
   sectors: [Comércio e varejo, Restaurantes e delivery]
   tagline: Cliente que volta ganha recompensa, e você sabe quem são os melhores clientes.
   problem: Clientes compram uma vez e somem, e não há como saber quem compra mais.
@@ -219,7 +219,7 @@
 - id: cobranca-automatica
   order: 12
   name: Cobrança e lembretes automáticos
-  category: Operação
+  category: Automação de processos
   sectors: [Serviços e agenda, Educação e ONGs, Qualquer empresa]
   tagline: Mensalidades e boletos lembrados sozinhos, com Pix e baixa automática.
   problem: Alguém precisa lembrar quem pagou, quem atrasou e mandar mensagem um por um.
@@ -237,7 +237,7 @@
 - id: orcamento-automatico
   order: 13
   name: Orçamento automático
-  category: Vendas
+  category: CRM e gestão comercial
   sectors: [Indústria e distribuição, Serviços e agenda]
   tagline: O cliente preenche o pedido e recebe a proposta pronta em minutos.
   problem: Orçamentos montados à mão em planilha demoram dias e o cliente compra de outro.
@@ -255,7 +255,7 @@
 - id: estoque-pedidos
   order: 14
   name: Estoque e pedidos em um lugar só
-  category: Operação
+  category: Sistemas e lojas virtuais
   sectors: [Comércio e varejo, Indústria e distribuição]
   tagline: Estoque e pedidos sincronizados entre loja, marketplaces e ERP.
   problem: Vendeu no marketplace e o estoque da loja não baixou, e o cliente comprou o que não tinha.
@@ -275,7 +275,7 @@
 - id: assistente-whatsapp-ia
   order: 15
   name: Assistente de IA no WhatsApp 24h
-  category: Inteligência artificial
+  category: IA aplicada
   sectors: [Comércio e varejo, Restaurantes e delivery, Serviços e agenda]
   tagline: Responde dúvidas, mostra produtos e encaminha para um humano quando precisa.
   problem: Clientes perguntam a mesma coisa o dia inteiro e fora do horário ninguém responde.
@@ -295,7 +295,7 @@
 - id: instagram-automatico
   order: 16
   name: Resposta automática no Instagram
-  category: Marketing
+  category: CRM e gestão comercial
   sectors: [Comércio e varejo, Restaurantes e delivery, Serviços e agenda]
   tagline: Comentou a palavra-chave, recebeu o link no direct. Em segundos, a qualquer hora.
   problem: Posts com centenas de comentários pedindo preço e link, e ninguém dá conta de responder.
@@ -315,7 +315,7 @@
 - id: chatbot-qualificacao
   order: 17
   name: Chatbot que qualifica leads
-  category: Vendas
+  category: CRM e gestão comercial
   sectors: [Serviços e agenda, Indústria e distribuição, Qualquer empresa]
   tagline: O robô faz as perguntas certas e entrega ao vendedor só quem está pronto para comprar.
   problem: Vendedor perde horas com contatos que só queriam saber o preço.
@@ -335,7 +335,7 @@
 - id: automacao-tarefas
   order: 18
   name: Automação de tarefas repetitivas
-  category: Operação
+  category: Automação de processos
   sectors: [Qualquer empresa]
   tagline: Aquela tarefa que alguém faz todo dia na mão passa a rodar sozinha.
   problem: Planilhas atualizadas à mão, cópia entre sistemas e relatórios montados toda segunda-feira.
@@ -355,7 +355,7 @@
 - id: carrinho-abandonado
   order: 19
   name: Recuperação de carrinho abandonado
-  category: Vendas
+  category: CRM e gestão comercial
   sectors: [Comércio e varejo]
   tagline: Quem desistiu da compra recebe um lembrete gentil, e muita gente volta.
   problem: Clientes enchem o carrinho e vão embora, e a loja nunca fica sabendo quem eram.
@@ -373,7 +373,7 @@
 - id: pesquisa-satisfacao
   order: 20
   name: Pesquisa de satisfação automática
-  category: Atendimento
+  category: CRM e gestão comercial
   sectors: [Restaurantes e delivery, Serviços e agenda, Educação e ONGs]
   tagline: Depois de cada atendimento, o cliente dá a nota em um toque, e você vê tudo num painel.
   problem: Você só descobre que o cliente ficou insatisfeito quando ele já foi para o concorrente.
@@ -392,7 +392,7 @@
 - id: sistema-administrativo
   order: 21
   name: Sistema administrativo sob medida
-  category: Operação
+  category: Sistemas e lojas virtuais
   sectors: [Qualquer empresa, Serviços e agenda, Indústria e distribuição]
   tagline: Cadastros, aprovações, financeiro e relatórios num sistema com a cara do seu processo.
   problem: A empresa roda em planilhas soltas, e-mails e papel. Ninguém sabe qual é a versão certa de nada.
@@ -412,7 +412,7 @@
 - id: landing-page
   order: 22
   name: Landing page que vende
-  category: Marketing
+  category: Sistemas e lojas virtuais
   sectors: [Qualquer empresa, Serviços e agenda, Comércio e varejo]
   tagline: Uma página rápida, bonita e feita para virar contato, com tudo medido.
   problem: O anúncio leva para um site lento e confuso, e o visitante vai embora sem deixar contato.
@@ -432,7 +432,7 @@
 - id: api-sob-medida
   order: 23
   name: API para a sua empresa
-  category: Integrações
+  category: Integração de sistemas
   sectors: [Qualquer empresa, Indústria e distribuição, Comércio e varejo]
   tagline: Uma porta segura para os seus sistemas conversarem com parceiros, apps e clientes.
   problem: Parceiros pedem dados por e-mail e planilha, e cada integração nova vira um projeto do zero.
@@ -452,7 +452,7 @@
 - id: fluxo-de-caixa
   order: 24
   name: Fluxo de caixa sem planilha
-  category: Operação
+  category: Sistemas e lojas virtuais
   sectors: [Qualquer empresa, Comércio e varejo, Serviços e agenda]
   tagline: Entradas, saídas e o saldo dos próximos 30 dias, atualizados sozinhos.
   problem: O dono só descobre que o caixa vai apertar quando a conta já venceu.
@@ -470,7 +470,7 @@
 - id: ordem-de-servico
   order: 25
   name: Ordens de serviço no celular
-  category: Operação
+  category: Automação de processos
   sectors: [Serviços e agenda, Indústria e distribuição]
   tagline: O técnico recebe, executa, fotografa e o cliente assina, tudo no celular.
   problem: Ordens em papel se perdem, o técnico volta ao escritório para entregar e o cliente não sabe o status.
@@ -488,7 +488,7 @@
 - id: escala-equipe
   order: 26
   name: Escala e ponto da equipe
-  category: Operação
+  category: Automação de processos
   sectors: [Restaurantes e delivery, Comércio e varejo, Serviços e agenda]
   tagline: Escala montada em minutos, trocas pelo celular e horas somadas sozinhas.
   problem: A escala é refeita toda semana no grupo do WhatsApp, e as trocas viram confusão.
@@ -506,7 +506,7 @@
 - id: rastreio-entregas
   order: 27
   name: Rastreio de entregas
-  category: Atendimento
+  category: Automação de processos
   sectors: [Comércio e varejo, Restaurantes e delivery, Indústria e distribuição]
   tagline: O cliente acompanha a entrega por link e para de ligar perguntando onde está.
   problem: A equipe passa o dia respondendo "cadê meu pedido?" e o entregador não sabe a melhor ordem de rota.

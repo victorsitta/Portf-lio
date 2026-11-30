@@ -64,7 +64,9 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 ### Blog e reconhecimentos
 - ✅ Blog em `/blog`: diário (posts do LinkedIn adaptados, sem nomes de terceiros) e artigos de IA (rascunhos para revisão).
 - ✅ Reconhecimentos: prêmios Nota 1000 e Colega para Toda Hora (Transforme-se), convite para falar à 5ª turma, mentoria Serasa Experian, reconhecimento da Alura.
-- ⏳ Revisar os textos do blog (todos estão como rascunho).
+- ✅ Revisar os textos do blog (2026-11-30): nove lidos, duplicação com o guia desfeita, datas pela
+  metade removidas, estado `review`. As duas conferências foram respondidas (EcoS tinha chatbot e feed; AMA é a Associação Meninos do
+  Aracy). Datas: o proprietário não lembra e a referência não tem — o blog fica sem data.
 
 ### Nexus
 - ✅ Nexus explicando mais cada passo (18 passos, dicas, "Experimente", ordem da visão).
@@ -347,3 +349,198 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 - ✅ Enviado e testado no ar pelo terminal desta máquina (MCP, Entende.ai, fora do tema, injeção, CPF, orçamento).
 - ✅ Proteção contra prompt injection reforçada (pedido 2026-11-30): histórico forjado e trechos não viram regra.
 
+
+### Plano mestre de refatoração (pedido 2026-11-30)
+Documento do proprietário: `plano_refatoracao_portfolio_claude.md` (Downloads), copiado para
+`docs/referencia/plano-refatoracao-2026-11-30.md`. Pede refatorar o portfólio existente (não recriar)
+para ficar mais profissional, objetivo e editorial, com menos informação simultânea e mais evidência.
+- ✅ P0: diagnóstico e conferência do inventário (ver `docs/DIAGNOSTICO-REFATORACAO.md`).
+- Proprietário respondeu (2026-11-30): "assuma papel de sênior, RH e empresa e faça o que você
+  recomenda... precisa estar bem feito". Decisão assumida por mim, registrada aqui:
+  enxugar sem apagar nada, **manter** o 3D, a esfera e o "do vaso ao algoritmo", **manter** as
+  4 visões (só mais enxutas) e começar pela credibilidade.
+- ✅ Cases no padrão de 10 pontos (contexto, problema, minha parte × a do time, caminho da informação,
+  decisões com o que cada uma custa, dificuldades, resultado com fonte, limites e evidência) em
+  Entende.ai, Draiven, Nanomed e Menino do Vaso.
+- ✅ Hero refeito (pedido do proprietário: "menu em cima, menu em baixo"): o seletor de visão sai do
+  hero e fica só no menu do topo, junto com o "Copiar link"; os 4 contadores saem do topo e dão lugar
+  à graduação e à certificação AWS. Sobraram duas ações e uma dica de rolagem.
+- ✅ Home "Tudo" enxuta (pedido 2026-11-30): de 18 seções visíveis para 9. Nada apagado — o que saiu
+  continua inteiro na visão que pede por ele (Recrutador, Empresa, Dev) e nas páginas dedicadas, com
+  a seção "Daqui em diante" dando o caminho de cada um.
+- ✅ Hero com cara de portfólio (pedido 2026-11-30): assinatura "Do vaso ao algoritmo", retrato,
+  nome e cargo legíveis, a frase grande, onde estou hoje (com link para o case), duas ações e as
+  credenciais numa linha.
+- ✅ Até 6 destaques em projetos (os outros 13 no arquivo, com filtro).
+- ✅ Fluxo "Do formulário ao WhatsApp" que parava na Validação (pedido 2026-11-30): corrigido.
+- ✅ Hero próprio de cada visão e estrutura de cada jornada revista com olhar de RH, empresa e dev
+  (pedido 2026-11-30).
+- ✅ Páginas de projeto com problema, de onde veio, decisões com o preço de cada uma e limites
+  ("o que este projeto não é"), nos seis destaques.
+- ✅ VIDA+ (resposta do proprietário, 2026-11-30): TCC de um time de enfermagem de Carazinho (RS) que
+  procurava voluntários; ele se voluntariou e desenvolveu a plataforma inteira sozinho.
+- ✅ As 27 soluções agrupadas em 5 frentes, com o benefício de cada uma e teste que segura.
+- ✅ Medição (pedido 2026-11-30, "tudo nesta máquina"): script de auditoria local, sem instalar nada
+  e sem mandar nada para fora. Zero violações de acessibilidade nas 11 páginas e 5 fluxos críticos passando.
+- ✅ Painel do Nexus (pedido 2026-11-30): atalhos num menu de três pontinhos, sem barra de rolagem
+  na abertura, e o seletor do topo passou a acompanhar a troca de visão feita dentro do chat.
+- ✅ "Plataforma de lojas sem código" (pedido 2026-11-30): o nome dava a entender que ele não
+  programou. Virou "Plataforma de e-commerce multiempresa", com a stack real (TypeScript, React,
+  Node, Tailwind, Supabase) e o papel "Construí a plataforma inteira, sozinho".
+- ✅ **Pedido 2026-11-30:** "o sistema ao vivo tem que funcionar mesmo, animações completas em todas as
+  funcionalidades e simulações; tudo precisa parecer real, não só as telas básicas — precisa impressionar."
+  Varrido tudo: 12 páginas com cada controle clicado (0 mudos), 5 fluxos críticos no script de auditoria,
+  as 8 cenas de ramo, os 7 demos do laboratório, as 3 abas do /whatsapp e a bancada de ferramentas.
+  Corrigidos: simulador que não estava no /laboratorio, setas das recomendações que não andavam,
+  "sortear" que parecia quebrado, agenda desenhada como kanban, cena da clínica vazia e rota da
+  transportadora sem nome de parada. A auditoria repete essa varredura a cada rodada.
+
+### Nexus falando: voz, atalho global e tour narrado (pedido 2026-11-30)
+Pedido do proprietário: "queria usar a IA do GPT que estou usando (luna 6 ou terra 6.1) para fazer o Nexus
+falar; acionar tutorial guiado e ele começa a falar; perguntar em qualquer lugar apertando um atalho e ele
+fala. Uma coisa bem completa, pesquise bem como fazer isso." Complemento: "escreva também o que seria
+interessante ele fazer, até para impressionar recrutadores e mostrar aprofundamento técnico, e para empresas;
+como agente, o que é legal fazer e como funcionaria."
+- ✅ Pesquisa feita na documentação oficial da OpenAI (leitura sem janela, nada enviado para fora):
+  modelos de voz, preços, chave efêmera, WebRTC, VAD, ferramentas no canal de dados.
+- ✅ Plano completo escrito em `docs/NEXUS-VOZ.md` (arquitetura em 3 camadas, custo por conversa,
+  atalhos, segurança, o que o agente deveria fazer para recrutador/empresa/dev, fases e riscos).
+- ✅ Pesquisa do que deu certo e do que deu errado na prática (fóruns, Hacker News, postmortems): seção 8 do plano,
+  com 10 ajustes concretos que isso provocou no plano.
+- ⏳ Aguardando decisão do proprietário: quais camadas construir e se autoriza o gasto da camada ao vivo.
+  Nada implementado, nada gasto, nada publicado.
+
+### Voz fora, chat completo (decisao do proprietario 2026-11-30)
+- Proprietario: "nao vamos deixar como esta, so chat mesmo; porem veja o que mais o agente pode fazer para
+  deixar ele completo, o que ele nao tem que falta ter, ja usando a IA que temos". Depois: "o que mais seria
+  legal ele fazer" e "respostas mais humanizadas, sem parecer artificial".
+- Voz **arquivada**: `docs/NEXUS-VOZ.md` fica como plano, nada implementado, nada gasto.
+- Levantamento escrito em `docs/NEXUS-COMPLETO.md`: o que ele ja faz, 12 lacunas (A a L) com a ordem
+  recomendada, uma secao inteira sobre resposta que nao parece de robo (lista de frases proibidas, o que
+  colocar no lugar e verificacao automatica), 11 ideias novas e o que eu nao recomendo fazer.
+- Pergunta do proprietario: "o que vai ter de novo, o que vai funcionar do jeito certo, o que mais seria legal".
+  Respondido nas secoes 7 (julgamento honesto item por item: o que funciona sempre, o que depende do desenho,
+  e os 4 itens que eu mesmo cortei ou mudei do que havia escrito) e 8 (11 ideias novas) de NEXUS-COMPLETO.md.
+- Nada implementado ainda: esperando o proprietario escolher por onde comecar.
+
+### Agente que fala em nome do Joao (pedido 2026-11-30)
+- Proprietario: "quero deixar mais potente, mais humano; um agente que fala sobre mim, que responde por mim
+  enquanto estou off, que fala tudo sobre mim que queiram saber; mais inteligente e humano; que faz propaganda
+  de mim do jeito certo, sem parecer artificial; e que aprofunda mais nas coisas do site quando perguntam".
+- Escrito em `docs/NEXUS-EM-NOME-DO-JOAO.md`: diagnostico de por que ele soa artificial (nenhuma frase do
+  Nexus foi escrita pelo proprietario), tres arquivos de conteudo novos (voz, opinioes, historias),
+  recomendacao de terceira pessoa com citacao dele, 8 regras de propaganda com evidencia em vez de elogio,
+  o que mudar no motor para aprofundar (dois niveis de resposta, ler pagina antes do detalhe, 5 rodadas,
+  revisor antes de enviar) e o ciclo do recado para ele responder depois.
+- **50 perguntas para o proprietario responder** (secao 7). Sem isso o resto e maquiagem.
+- ⏳ Esperando: ele responder as perguntas (aqui no chat ou direto no arquivo) e decidir se recado fica
+  guardado no servidor (por padrao NAO fica, pela regra 1).
+
+### Mais humano, mais fundo, com pé no chão no gasto (pedidos 2026-11-30)
+- Proprietário: "pode até subir um pouquinho os limites de gasto, respostas etc., porém quero algo econômico
+  no possível, mas bom, humano, útil, com funcionalidades". Depois: "pode fazer as perguntas", "o que você
+  recomenda analisando tudo, qual seria o agente ideal" e "use agentes e skills no que precisar, porém não
+  gere notificação no Claude; tudo fica na nossa pasta".
+- ✅ Motor: dois níveis de resposta (curta / até 250 palavras quando pedem detalhe), regras de estilo contra
+  tique de robô, propaganda com fato em vez de adjetivo, 4 rodadas e 6 turnos no pesquisador. Nenhuma
+  chamada de IA nova.
+- ✅ Limites subidos com pé no chão (ver CHANGELOG). **Não enviado ao ar**: precisa de autorização.
+- ✅ Testes: 38 do Worker (eram 33) e 172 do site, `pnpm check` sem erro.
+- ✅ Recomendação do agente ideal: seção 0 de `docs/NEXUS-EM-NOME-DO-JOAO.md`.
+- ✅ Rodada 1 da entrevista respondida (10 perguntas). Original sem correção em
+  `docs/referencia/entrevista-nexus-2026-11-30.md`; organizado em `apps/web/src/content/voz.yaml`
+  (12 entradas, só ortografia e pontuação corrigidas, `status: draft`, ainda não ligado ao Nexus).
+- ⏳ Decisões pedidas ao proprietário: (1) família e noiva podem aparecer no site? hoje o Nexus recusa
+  perguntas sobre família; (2) a resposta do assistente do Hub detalha um produto da Entende.ai — pode
+  ser pública, inteira ou curta? (regra 4); (3) o que quis dizer num trecho da resposta dos dois anos (original em `docs/referencia/`).
+- ⏳ Rodada 2 da entrevista enviada.
+
+### Agente impressionante, imersivo, seguro e humano (pedido 2026-11-30)
+- Proprietário: "quero deixar o agente impressionante para quem conversa com ele, que seja imersivo, que
+  seja seguro e que seja humano".
+- Próximos passos propostos (sem depender das respostas dele): mostrar o que o Nexus está fazendo enquanto
+  pesquisa e acender no site a seção que ele está citando (imersivo); trecho da fonte na resposta (prova);
+  ligar o `voz.yaml` só com as entradas públicas, com cartão de citação e um teste que impede entrada
+  `pendente` de chegar ao site (seguro + humano).
+- Aviso dado: `apps/web/src/content/experiences.yaml` foi alterado fora desta sessão às 14:00 e está com
+  YAML quebrado nas linhas 61–62 (`pnpm check` falha). Não mexi: esperando o proprietário.
+
+### Decisões do proprietário sobre o que o Nexus pode falar (2026-11-30)
+- ✅ Entende.ai: pode dizer que ele criou o assistente do Hub e que é um dos principais produtos, por cima;
+  sem entrar em como funciona. Versão curta pública no `voz.yaml`, detalhe interno guardado com `publico: nao`.
+  Regra no prompt: sobre empresas e produtos delas, só o que está nos trechos, mesmo no modo detalhe.
+- ✅ Vida pessoal: pode falar da noiva, dos pais e do sonho **quando perguntarem**. Tirei "namorada",
+  "esposa" e "família" da recusa automática (`flow.ts` e `agent.ts`); CPF, idade, endereço e nascimento
+  continuam recusados. Regra no prompt: nunca puxar o assunto, nunca dar nome ou dado de outra pessoa.
+- ✅ Testes novos: `voz.test.ts` (6) e 2 no Worker. Total: 40 Worker + 178 site.
+- ❌ Pedido de inventar as histórias da rodada 2 (bug, quando travou, cliente): não feito, porque história
+  inventada apresentada como real é o que o Nexus é proibido de fazer. Refiz as perguntas com pistas reais.
+- ⚠️ Atenção: o `experiences.yaml` (editado fora desta sessão) diz que o assistente usa "busca nos
+  documentos (RAG) e um grafo de passos" — isso vai além do "só por cima" decidido. Não mexi no arquivo.
+
+### Respostas do proprietário (2026-11-30)
+- ✅ **Docker**: ambiente local (imagens e contêineres) nos projetos da Entende.ai, no VIDA+ e na
+  plataforma de lojas, para testar antes de produção. Entrou nas três stacks e no FAQ.
+- ✅ **Entende.ai**: ele criou o assistente do Hub, hoje um dos principais produtos da empresa.
+  Escrito **só por cima**, seguindo a decisão registrada acima: autoria e importância, sem como funciona.
+  (Eu tinha escrito "busca nos documentos (RAG) e um grafo de passos" — o aviso de outra sessão neste
+  arquivo estava certo, e eu mesmo tirei as duas linhas que eu havia editado.)
+- ✅ **Preço e suporte**: seção criada por mim, a pedido dele ("crie você isso"), sem inventar valor.
+  Faltam três definições dele: período de acompanhamento, plano de suporte mensal e se quer mostrar faixa.
+- ⏳ Continuam abertas: tamanho do time e janela do "20% → 100%", modelo de trabalho (remoto/híbrido),
+  depoimentos de clientes, nomes de quem recomendou.
+
+### "Já documentou tudo pra fazer?" (pergunta do proprietário, 2026-11-30)
+- ✅ Tudo junto num documento só: `docs/NEXUS-ESPEC.md` (regras fixas, o que já faz, os 8 próximos itens
+  com o que a pessoa vê, como funciona e como saber que ficou certo, o que não vai ter e as pendências dele).
+  Os três documentos anteriores ganharam um aviso apontando para ele; o `CLAUDE.md` também aponta.
+
+### Sua voz no chat + modo consultor + cotação pelo WhatsApp (pedidos 2026-11-30)
+- "Sim, começa" (item 1 da especificação): ✅ `voz.yaml` ligado ao Nexus. Só entradas `publico: sim`; as de
+  vida pessoal só quando perguntam. Cartão de citação com a frase dele. Conferido no site local: 13 entradas no
+  `conhecimento.json`, nenhuma privada, o detalhe interno da Entende.ai ausente e o cartão aparecendo.
+- "Além do recrutador, empresas podem pesquisar, chegar numa ideia, um produto mesmo que eu não tenha ainda;
+  convencer empresas, mas só quando a IA achar que é empresa querendo um sistema": ✅ modo consultor no prompt
+  (entende, propõe, mostra o mais parecido, diz o que ainda não fez igual, sem preço). Recrutador e dev não
+  recebem oferta de orçamento.
+- "Um sistema de fazer cotação; me envia uma mensagem no WhatsApp do que a pessoa estava querendo e aí eu vejo
+  preço e o primeiro contato": ✅ o pedido de cotação (ramo, problema, como fazem, prazo, ideia desenhada e o
+  trabalho mais parecido) vai pronto no botão de WhatsApp da seção Contato. **A pessoa envia do WhatsApp dela**:
+  é o único jeito sem pagar API do WhatsApp e sem guardar dado de visitante no servidor (regras 1 e 5).
+  Conferido no site local.
+- ⚠️ O caminho com a IA (cartão aparecendo numa resposta real e o modo consultor conversando) não foi testado
+  ao vivo: exige a chave da OpenAI e gasta. Testado com modelo falso nos testes e com conversa salva no navegador.
+
+### Teste com IA, respostas sobre as empresas e convite de 5 s (pedidos 2026-11-30)
+- "Pode testar" (com a IA de verdade): ⏳ falta a chave no Worker local. Ela só existe como segredo na
+  Cloudflare; não posso digitar nem manusear chave. O proprietário cria `.dev.vars` (já no .gitignore) e eu rodo
+  o Worker local e as perguntas. Build feito: 13 respostas dele no conhecimento, detalhe interno fora.
+- "O que faz na Entende.ai, na Draiven, no Menino do Vaso deveria falar mais; só falou 20 a 100% do CRM, cru;
+  deveria usar a informação e realmente conversar": ✅ respostas aprovadas das quatro experiências reescritas com
+  o conteúdo do próprio site (papel, o que fez, resultado). Modo panorama: pergunta sobre o trabalho num lugar
+  responde em até 120 palavras, conversado, juntando a página da experiência, e o pesquisador lê essa página.
+- "Quando entra, dá 5 segundos e aparece o chat com um balãozinho bonitinho: pergunte qualquer coisa sobre o
+  João no Nexus": ✅ o convite já existia (6 s); agora aparece aos 5 s com o texto novo, fica 15 s e, se a
+  escolha de visão estiver aberta, espera ela fechar. Conferido no site local.
+
+### Publicar para testar no ar (pedido 2026-11-30) — ⚠️ foi para a conta errada
+- Proprietário: "pode publicar, não tem problema" e "apenas neste PC".
+- Antes: testes 47 + 184, `pnpm check` e build passando. Um teste pegou uma piora no modo sem IA (a resposta da
+  Entende.ai não citava o nome da empresa e o agente local respondia com um trecho cru); corrigido antes de enviar.
+- ⚠️ O `wrangler deploy` desta máquina está logado em **outra conta da Cloudflare** ,
+  não na do site (`joaositta28`). O portfólio novo foi para um endereço dessa outra conta
+  (versão 3ecbb91a). O site de verdade **não mudou**. Na outra conta a IA está desligada (sem chave), então nada
+  gastou. Já existia um "portif-lio" lá (7 arquivos iguais já estavam enviados).
+- ⏳ Decisões do proprietário: apagar o "portif-lio" dessa outra conta? E, para publicar no site de
+  verdade, o wrangler precisa estar logado na conta dele (`joaositta28`): o login é ação dele.
+- Proprietário (2026-11-30): "não, não faz nada" e logo depois "digo, não é para notificar ninguém".
+  Entendido como: não avisar ninguém (nenhuma mensagem, e-mail, notificação ou outra sessão). Nada foi avisado.
+  Nada apagado, nada publicado de novo, login não trocado. As duas decisões acima seguem abertas.
+- Proprietário (2026-11-30): "Cloudflare só sobe no repositório que te dei" (github.com/victorsitta/Portif-lio,
+  branch main) e depois "nada sai pra fora, não muda nada". Decisão: **parar aqui**. Sem commit, sem push,
+  sem apagar a cópia dessa outra conta, sem trocar login. Publicar o site de verdade = commit + push
+  no repositório, e só quando ele pedir (regra 6). Nunca usar `wrangler deploy` desta máquina.
+- Proprietário (2026-11-30): "não quero na conta errada", "tira de lá, corre" e "não quero que use
+  Cloudflare de lá". ✅ `portif-lio` apagado da outra conta (o endereço de lá agora dá 404; o que já
+  existia lá antes também saiu). Site de verdade (`joaositta28`) conferido: no ar (200), sem mudança.
+  Regra 7 do `CLAUDE.md`: nunca usar a outra conta da Cloudflare nem `wrangler deploy` desta máquina.

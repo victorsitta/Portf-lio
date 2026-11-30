@@ -203,7 +203,7 @@ const principles = [
 ];
 ---
 
-<section data-numbered id="como-construo" data-audience="r d" class="relative z-10 bg-ink-900 [overflow-x:clip]" aria-labelledby="como-construo-title" data-practices>
+<section data-numbered id="como-construo" data-audience="r d" data-deep class="relative z-10 bg-ink-900 [overflow-x:clip]" aria-labelledby="como-construo-title" data-practices>
   <span class="bg-word" aria-hidden="true">ARQUITETURA</span>
   <div class="mx-auto max-w-7xl px-6 pt-28 md:px-10 md:pt-36">
     <p class="eyebrow"><span data-num></span> — <span data-scramble>Como eu construo</span></p>
@@ -263,12 +263,12 @@ const principles = [
             {s.before && (
               <figure class="mt-5 rounded-xl border border-fail/30 bg-fail/5 p-4">
                 <figcaption class="font-mono text-[10px] text-fail">✗ antes</figcaption>
-                <pre class="mt-2 overflow-x-auto font-mono text-[12.5px] leading-relaxed text-fg-muted line-through decoration-fail/50"><code>{s.before}</code></pre>
+                <pre tabindex="0" role="region" aria-label="Código do passo" class="mt-2 overflow-x-auto font-mono text-[12.5px] leading-relaxed text-fg-muted line-through decoration-fail/50"><code>{s.before}</code></pre>
               </figure>
             )}
             <figure class="mt-4 rounded-xl border border-ok/25 bg-ink-950 p-4">
               <figcaption class="font-mono text-[10px] text-ok">{s.before ? "✓ depois" : "código"}</figcaption>
-              <pre class="mt-2 overflow-x-auto font-mono text-[12.5px] leading-relaxed text-fg"><code>{s.code}</code></pre>
+              <pre tabindex="0" role="region" aria-label="Código do passo" class="mt-2 overflow-x-auto font-mono text-[12.5px] leading-relaxed text-fg"><code>{s.code}</code></pre>
             </figure>
           </li>
         ))

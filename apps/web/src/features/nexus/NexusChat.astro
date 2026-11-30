@@ -32,25 +32,57 @@ const roles = [
     <header class="chat-head relative flex items-center gap-3 px-4 pb-3 pt-3.5">
       <span class="nx-mark nx-mark--md" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z" /></svg><span class="chat-online"></span></span>
       <div class="min-w-0 flex-1">
-        <h2 id="chat-title" class="flex items-center gap-2 text-[15px] font-semibold leading-tight tracking-[-0.01em]">
-          Nexus
-          <span class="rounded-md border border-line-strong px-1.5 py-px font-mono text-[10px] font-normal text-fg-muted">assistente</span>
-        </h2>
+        <h2 id="chat-title" class="text-[15px] font-semibold leading-tight tracking-[-0.01em]">Nexus</h2>
         <p class="mt-0.5 flex items-center gap-1.5 text-xs text-fg-muted" data-chat-status>
           <span class="inline-block h-1.5 w-1.5 rounded-full bg-ok"></span>
           <span data-chat-status-text>Online · responde na hora</span>
         </p>
       </div>
-      {
-        tour && (
-          <button type="button" class="chat-icon-btn" aria-label="Fazer o tour guiado pela página" title="Tour guiado" data-chat-tour>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+      <!-- Tudo o que não é conversa mora neste menu: antes eram três ícones no topo e mais
+           três atalhos fixos em cima do campo de escrever, disputando espaço com a resposta. -->
+      <div class="chat-menu-wrap" data-chat-menu-wrap>
+        <button
+          type="button"
+          class="chat-icon-btn"
+          aria-label="Mais opções"
+          aria-expanded="false"
+          aria-haspopup="menu"
+          data-chat-menu-btn
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7" /><circle cx="12" cy="12" r="1.7" /><circle cx="19" cy="12" r="1.7" /></svg>
+        </button>
+        <div class="chat-menu" role="menu" hidden data-chat-menu>
+          <button type="button" class="chat-menu-item" role="menuitem" data-chat-act="lead">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6" /></svg>
+            Quero um orçamento
           </button>
-        )
-      }
-      <button type="button" class="chat-icon-btn" aria-label="Nova conversa" title="Nova conversa" data-chat-reset>
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></svg>
-      </button>
+          <button type="button" class="chat-menu-item" role="menuitem" data-chat-act="contato">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" /></svg>
+            Falar com o João
+          </button>
+          <a class="chat-menu-item" role="menuitem" href={CV_PDF} download>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+            Baixar o currículo
+          </a>
+          <span class="chat-menu-sep" aria-hidden="true"></span>
+          {
+            tour && (
+              <button type="button" class="chat-menu-item" role="menuitem" data-chat-tour>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                Tour guiado pela página
+              </button>
+            )
+          }
+          <button type="button" class="chat-menu-item" role="menuitem" data-chat-reset>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></svg>
+            Nova conversa
+          </button>
+          <a class="chat-menu-item" role="menuitem" href="/privacidade">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z" /></svg>
+            Privacidade
+          </a>
+        </div>
+      </div>
       <button type="button" class="chat-icon-btn" aria-label="Fechar o Nexus" title="Fechar" data-chat-close>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
@@ -59,13 +91,13 @@ const roles = [
     <!-- Conversa -->
     <div class="chat-scroll flex-1 overflow-y-auto overscroll-contain" data-chat-scroll>
       <!-- Boas-vindas (só antes da primeira pergunta) -->
-      <div class="chat-welcome px-4 pb-2 pt-5" data-chat-welcome>
+      <div class="chat-welcome px-4 pb-2 pt-4" data-chat-welcome>
         <div class="flex flex-col items-center text-center">
           <span class="nx-mark nx-mark--lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z" /></svg></span>
-          <p class="mt-4 text-[17px] font-semibold tracking-[-0.015em]">Como posso ajudar?</p>
+          <p class="mt-3 text-[17px] font-semibold tracking-[-0.015em]">Como posso ajudar?</p>
           <p class="mt-1 max-w-[19rem] text-sm leading-relaxed text-fg-muted" data-chat-greeting></p>
         </div>
-        <p class="mt-6 text-xs font-medium text-fg-subtle">Responder pensando em</p>
+        <p class="mt-5 text-xs font-medium text-fg-subtle">Quem é você?</p>
         <div class="chat-seg mt-2 grid grid-cols-3" role="group" aria-label="Responder pensando em">
           {
             roles.map((r) => (
@@ -76,30 +108,13 @@ const roles = [
             ))
           }
         </div>
-        <p class="mt-6 text-xs font-medium text-fg-subtle">Sugestões</p>
-        <div class="mt-2 grid gap-1.5" data-chat-quick></div>
+        <div class="mt-4 grid gap-1.5" data-chat-quick></div>
       </div>
 
       <ol class="space-y-3 px-4 py-4" aria-live="polite" data-chat-log></ol>
     </div>
 
     <div class="chat-sugs flex gap-1.5 overflow-x-auto px-4 pb-2" data-chat-suggestions></div>
-
-    <!-- Atalhos: o que mais se pede -->
-    <div class="chat-actions flex gap-1.5 overflow-x-auto px-3 pb-2" aria-label="Atalhos">
-      <button type="button" class="chat-act" data-chat-act="lead">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6" /></svg>
-        Quero um orçamento
-      </button>
-      <a class="chat-act" href={CV_PDF} download>
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
-        Currículo (PDF)
-      </a>
-      <button type="button" class="chat-act" data-chat-act="contato">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" /></svg>
-        Falar com o João
-      </button>
-    </div>
 
     <!-- Escrever -->
     <form class="px-3 pb-2" data-chat-form>
@@ -117,16 +132,14 @@ const roles = [
         </button>
       </div>
     </form>
-    <p class="px-4 pb-3 text-center text-[11px] text-fg-subtle">
-      <span class="chat-kbd-hint">Enter envia · Shift+Enter quebra linha · </span>Respostas a partir do portfólio · <a href="/privacidade" class="underline hover:text-fg">Privacidade</a>
-    </p>
+    <p class="px-4 pb-3 text-center text-[11px] text-fg-subtle">Respostas a partir do portfólio</p>
   </section>
 
   <!-- Balãozinho de convite (uma vez por visita) -->
   <div class="chat-teaser pointer-events-auto relative max-w-[16rem] rounded-2xl rounded-br-md border border-line-strong bg-ink-900 py-3 pl-4 pr-9 text-sm shadow-xl" hidden data-chat-teaser>
     <button type="button" class="block text-left" data-chat-teaser-open>
-      <span class="font-medium">Dúvidas sobre o João?</span>
-      <span class="mt-0.5 block text-fg-muted">O Nexus responde na hora sobre experiência, projetos e serviços.</span>
+      <span class="font-medium">Pergunte qualquer coisa sobre o João</span>
+      <span class="mt-0.5 block text-fg-muted">O Nexus responde na hora: trabalho, projetos e o que ele pode fazer por você.</span>
     </button>
     <button type="button" class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full text-fg-subtle hover:text-fg" aria-label="Dispensar" data-chat-teaser-close>✕</button>
   </div>
@@ -135,10 +148,10 @@ const roles = [
     type="button"
     class="chat-launch pointer-events-auto flex items-center gap-3 rounded-full border border-line-strong bg-ink-900/95 py-1.5 pl-1.5 shadow-2xl backdrop-blur-xl transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-accent-soft sm:pr-5"
     aria-expanded="false"
-    aria-label="Abrir o Nexus, o assistente do portfólio"
     data-chat-open
   >
     <span class="nx-mark nx-mark--md" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z" /></svg><span class="chat-online"></span></span>
+    <span class="sr-only sm:hidden">Pergunte ao Nexus</span>
     <span class="hidden text-left sm:block">
       <span class="block text-sm font-semibold leading-tight tracking-[-0.01em]">Pergunte ao Nexus</span>
       <span class="block text-[11px] text-fg-muted">Assistente do portfólio</span>
@@ -192,33 +205,93 @@ const roles = [
       var(--color-ink-950);
     scroll-behavior: smooth;
   }
-  @media (pointer: coarse) {
-    .chat-kbd-hint {
-      display: none;
+  /* Menu de três pontinhos: tudo o que não é conversa. */
+  .chat-menu-wrap {
+    position: relative;
+  }
+  .chat-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    z-index: 2;
+    display: grid;
+    min-width: 13.5rem;
+    padding: 0.35rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--color-line-strong);
+    background: color-mix(in oklab, var(--color-ink-900) 92%, transparent);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.8);
+    animation: chat-menu-in 0.16s ease-out;
+  }
+  @keyframes chat-menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
     }
   }
-  .chat-actions {
-    scrollbar-width: none;
+  @media (prefers-reduced-motion: reduce) {
+    .chat-menu {
+      animation: none;
+    }
   }
-  .chat-act {
-    display: inline-flex;
-    flex-shrink: 0;
+  .chat-menu-item {
+    display: flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.6rem;
+    width: 100%;
     border-radius: 0.6rem;
-    border: 1px solid var(--color-line);
-    background: var(--color-ink-900);
-    padding: 0.35rem 0.6rem;
-    font-size: 12px;
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    font-size: 13.5px;
     color: var(--color-fg-muted);
-    white-space: nowrap;
     transition:
-      color 0.2s,
-      border-color 0.2s;
+      background-color 0.15s,
+      color 0.15s;
   }
-  .chat-act:hover {
+  .chat-menu-item:hover,
+  .chat-menu-item:focus-visible {
+    background: var(--color-ink-800);
     color: var(--color-fg);
-    border-color: var(--color-line-strong);
+  }
+  .chat-menu-item svg {
+    flex-shrink: 0;
+    color: var(--color-accent-soft);
+  }
+  .chat-menu-sep {
+    display: block;
+    height: 1px;
+    margin: 0.3rem 0.4rem;
+    background: var(--color-line);
+  }
+  /* Citação do João: a frase dele, nas palavras dele. */
+  [data-chat-log] :global(.quote-card) {
+    margin-top: 0.6rem;
+    border-left: 2px solid var(--color-accent-soft);
+    border-radius: 0 0.9rem 0.9rem 0;
+    background: color-mix(in oklab, var(--color-accent) 6%, var(--color-ink-900));
+    padding: 0.65rem 0.85rem 0.7rem;
+    animation: chat-msg 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  [data-chat-log] :global(.quote-card blockquote) {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--color-fg);
+  }
+  [data-chat-log] :global(.quote-card figcaption) {
+    margin-top: 0.4rem;
+    font-size: 11.5px;
+    color: var(--color-fg-subtle);
+  }
+  [data-chat-log] :global(.quote-card figcaption b) {
+    font-weight: 500;
+    color: var(--color-fg-muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-chat-log] :global(.quote-card) {
+      animation: none;
+    }
   }
   [data-chat-log] :global(.lead-card) {
     margin-top: 0.6rem;
@@ -589,6 +662,7 @@ const roles = [
     leadClosing,
     leadSummary,
     pageHints,
+    QUOTE_STORE,
     recommend,
   } from "./lead";
 
@@ -687,6 +761,20 @@ const roles = [
     }
   }
 
+  /** A frase do João que sustenta a resposta. Texto puro (textContent), nunca HTML. */
+  function quoteCard(col: HTMLElement, q: { text: string; about: string }) {
+    const fig = document.createElement("figure");
+    fig.className = "quote-card";
+    const bq = document.createElement("blockquote");
+    bq.textContent = `“${q.text}”`;
+    const cap = document.createElement("figcaption");
+    const who = document.createElement("b");
+    who.textContent = "João, nas palavras dele";
+    cap.append(who, document.createTextNode(` · respondendo “${q.about}”`));
+    fig.append(bq, cap);
+    col.append(fig);
+  }
+
   function leadCard(col: HTMLElement, summary: string) {
     const card = document.createElement("div");
     card.className = "lead-card";
@@ -694,14 +782,22 @@ const roles = [
     p.textContent = summary;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.textContent = "Copiar e falar com o João →";
+    btn.textContent = "Mandar para o João no WhatsApp →";
     btn.addEventListener("click", async () => {
+      // O pedido vai pela própria pessoa, do WhatsApp dela: nada fica no servidor e o número
+      // continua montado só na seção Contato. Fica guardado nesta aba até ela enviar.
+      try {
+        sessionStorage.setItem(QUOTE_STORE, summary);
+      } catch {
+        // sem armazenamento: a cópia abaixo ainda funciona
+      }
       try {
         await navigator.clipboard.writeText(summary);
-        btn.textContent = "Copiado ✓ abrindo o contato…";
       } catch {
-        btn.textContent = "Abrindo o contato…";
+        // sem área de transferência: o pedido já vai no botão do WhatsApp
       }
+      btn.textContent = "Pedido pronto ✓ abrindo o WhatsApp do João…";
+      window.dispatchEvent(new Event("bc:cotacao"));
       window.setTimeout(() => go("/#contato"), 600);
     });
     card.append(p, btn);
@@ -711,6 +807,7 @@ const roles = [
   function botTurn(t: Turn): HTMLLIElement {
     const { li, col, box } = botRow();
     box.textContent = t.text;
+    if (t.quote) quoteCard(col, t.quote);
     if (t.lead) leadCard(col, t.lead);
     addSources(col, t);
     return li;
@@ -793,7 +890,7 @@ const roles = [
     for (const b of root?.querySelectorAll<HTMLElement>("[data-chat-role]") ?? []) {
       b.setAttribute("aria-pressed", String(b.dataset.chatRole === a));
     }
-    chips(quick, hints.suggestions.length ? hints.suggestions : suggestionsFor(a).slice(0, 4));
+    chips(quick, (hints.suggestions.length ? hints.suggestions : suggestionsFor(a)).slice(0, 3));
   }
 
   function render() {
@@ -866,6 +963,7 @@ const roles = [
       onMeta: (m) => {
         if (m.action === "lead") openLead = true;
         if (m.lead) answer.lead = m.lead;
+        if (m.quote?.text) answer.quote = { text: m.quote.text, about: m.quote.about ?? "" };
         answer.links = m.links as Link[];
         if (m.by) answer.by = m.by;
         navigate = m.navigate;
@@ -881,6 +979,7 @@ const roles = [
     if (!answer.text) answer.text = "Não consegui responder agora. Tente de novo ou use a seção Contato.";
     box.classList.remove("msg-streaming");
     box.textContent = answer.text;
+    if (answer.quote) quoteCard(col, answer.quote);
     if (answer.lead) leadCard(col, answer.lead);
     addSources(col, answer);
     turns.push(answer);
@@ -928,6 +1027,36 @@ const roles = [
 
   openBtn?.addEventListener("click", open);
   root?.querySelector("[data-chat-close]")?.addEventListener("click", close);
+  // Menu de três pontinhos: abre no clique, fecha no Esc, no clique fora e ao escolher algo.
+  const menuBtn = root?.querySelector<HTMLButtonElement>("[data-chat-menu-btn]");
+  const menu = root?.querySelector<HTMLElement>("[data-chat-menu]");
+  const fecharMenu = () => {
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    menuBtn?.setAttribute("aria-expanded", "false");
+  };
+  menuBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (!menu) return;
+    const abrir = menu.hidden;
+    menu.hidden = !abrir;
+    menuBtn.setAttribute("aria-expanded", String(abrir));
+    if (abrir) menu.querySelector<HTMLElement>(".chat-menu-item")?.focus();
+  });
+  for (const item of menu?.querySelectorAll(".chat-menu-item") ?? [])
+    item.addEventListener("click", fecharMenu);
+  document.addEventListener("click", (e) => {
+    if (!menu || menu.hidden) return;
+    if (!(e.target instanceof Node) || !root?.contains(e.target)) fecharMenu();
+    else if (!menu.contains(e.target) && e.target !== menuBtn) fecharMenu();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu && !menu.hidden) {
+      fecharMenu();
+      menuBtn?.focus();
+    }
+  });
+
   root?.querySelector("[data-chat-reset]")?.addEventListener("click", () => {
     if (busy) return;
     turns = [];
@@ -1001,9 +1130,20 @@ const roles = [
     } catch {
       return;
     }
-    if (reopened || !teaser || !panel?.hidden || document.documentElement.dataset.cover === "on") return;
+    if (reopened || !teaser || !panel?.hidden) return;
+    // A escolha de visão está aberta: espera ela fechar e convida 2 s depois (não cobre a escolha).
+    if (document.documentElement.dataset.cover === "on") {
+      const watch = new MutationObserver(() => {
+        if (document.documentElement.dataset.cover === "on") return;
+        watch.disconnect();
+        window.setTimeout(tease, 2_000);
+      });
+      watch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-cover"] });
+      return;
+    }
     teaser.hidden = false;
-    window.setTimeout(() => hideTeaser(false), 12_000);
+    window.setTimeout(() => hideTeaser(false), 15_000);
   };
-  window.setTimeout(tease, 6_000);
+  // Pedido do proprietário (2026-11-30): o convite aparece 5 s depois de entrar.
+  window.setTimeout(tease, 5_000);
 </script>

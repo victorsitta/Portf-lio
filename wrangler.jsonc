@@ -35,11 +35,11 @@
     "NEXUS_LLM_BASE_URL": "https://api.openai.com/v1",
     "NEXUS_ROUTER_MODEL": "gpt-6-luna",
     "NEXUS_ANSWER_MODEL": "gpt-6.1-terra",
-    "NEXUS_MAX_TOKENS": "700",
-    "NEXUS_DAILY_CAP": "400",
-    "NEXUS_PER_DAY": "80",
-    "NEXUS_PER_MINUTE": "10",
-    "NEXUS_GLOBAL_PER_MINUTE": "30"
+    "NEXUS_MAX_TOKENS": "900",
+    "NEXUS_DAILY_CAP": "600",
+    "NEXUS_PER_DAY": "120",
+    "NEXUS_PER_MINUTE": "14",
+    "NEXUS_GLOBAL_PER_MINUTE": "40"
   },
   // Logs de execução do Worker na Cloudflare (plano gratuito, 20% das requisições). O código não registra corpo.
   "observability": { "enabled": true, "head_sampling_rate": 0.2 }

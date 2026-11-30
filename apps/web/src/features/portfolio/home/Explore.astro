@@ -1,0 +1,132 @@
+---
+/**
+ * "Daqui em diante" (2026-11-30): a home "Tudo" mostra o essencial e esta seção dá o caminho
+ * para tudo o que saiu dela. Nada foi apagado — cada link leva à página dedicada ou à visão
+ * que mostra aquela seção inteira (?para=dev, ?para=recrutador).
+ */
+const groups = [
+  {
+    title: "Para desenvolvedores",
+    links: [
+      {
+        label: "Engineering Lab",
+        href: "/laboratorio",
+        note: "Simuladores de retry, backoff, cache e idempotência.",
+      },
+      {
+        label: "Kit do dev",
+        href: "/ferramentas",
+        note: "JSON, JWT, PIX, CNPJ, cliente HTTP e testador de webhook.",
+      },
+      {
+        label: "Como eu construo",
+        href: "/?para=dev#como-construo",
+        note: "Um pedido atravessando as camadas, com o código de cada etapa.",
+      },
+      {
+        label: "Guias técnicos",
+        href: "/guia",
+        note: "Agentes, LangGraph, n8n, RAG, MCP e segurança, com as fontes.",
+      },
+    ],
+  },
+  {
+    title: "Para empresas",
+    links: [
+      {
+        label: "Soluções",
+        href: "/solucoes",
+        note: "O catálogo completo, agrupado pelo problema do cliente.",
+      },
+      {
+        label: "Preço e suporte",
+        href: "/solucoes#preco",
+        note: "Como o valor é fechado e o que acontece depois da entrega.",
+      },
+      {
+        label: "Sistemas por ramo",
+        href: "/negocios",
+        note: "Oito ramos, cada um com a demonstração do sistema.",
+      },
+      {
+        label: "API do WhatsApp",
+        href: "/whatsapp",
+        note: "Template, disparo e webhooks, simulados do começo ao fim.",
+      },
+      {
+        label: "IA que ajuda o negócio",
+        href: "/?para=empresa#ia-aws",
+        note: "Onde a IA resolve e o que esperar de um projeto.",
+      },
+    ],
+  },
+  {
+    title: "Sobre mim",
+    links: [
+      {
+        label: "Trajetória completa",
+        href: "/sobre",
+        note: "As sete fases, do vaso ao algoritmo.",
+      },
+      {
+        label: "Projetos e telas",
+        href: "/projetos",
+        note: "Os 19 repositórios públicos, com filtro e demonstração.",
+      },
+      {
+        label: "Formação e credenciais",
+        href: "/certificacoes",
+        note: "Graduação, técnicos, certificações e cursos.",
+      },
+      {
+        label: "Onde usei cada tecnologia",
+        href: "/?para=recrutador#onde-usei",
+        note: "A prova de onde cada uma apareceu.",
+      },
+    ],
+  },
+];
+---
+
+<section data-numbered id="explorar" data-lens-only="all" class="relative z-10 border-t border-line bg-ink-950" aria-labelledby="explorar-title">
+  <div class="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
+    <p class="eyebrow"><span data-num></span> — <span data-scramble>Daqui em diante</span></p>
+    <div class="mt-5 flex flex-wrap items-end justify-between gap-6">
+      <h2 id="explorar-title" data-split class="display max-w-3xl text-[clamp(2.25rem,5.5vw,4rem)]">
+        O resto está <span class="accent-serif">aqui.</span>
+      </h2>
+      <p class="max-w-md text-sm leading-relaxed text-fg-subtle">
+        Esta página mostra o essencial. Ferramentas, simuladores, catálogo e a história inteira
+        continuam no site — cada um na sua página.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-3">
+      {
+        groups.map((g) => (
+          <div>
+            <h3 class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-soft">{g.title}</h3>
+            <ul class="mt-4 divide-y divide-line border-y border-line">
+              {g.links.map((l) => (
+                <li>
+                  <a
+                    href={l.href}
+                    class="group flex items-start gap-3 py-4 transition-colors hover:text-fg"
+                  >
+                    <span class="flex-1">
+                      <span class="block font-medium">{l.label}</span>
+                      <span class="mt-1 block text-sm leading-relaxed text-fg-subtle">{l.note}</span>
+                    </span>
+                    <span aria-hidden="true" class="mt-0.5 text-fg-subtle transition-transform group-hover:translate-x-1">
+                      →
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

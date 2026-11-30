@@ -3,11 +3,27 @@
 Status: `todo` · `doing` · `done` · `blocked` · `cut`
 IDs entre parênteses são do plano mestre (`referencia/MASTER_PLAN_V1_1.md`). Não renumerar.
 
+## Plano de refatoração (2026-11-30) — `docs/referencia/plano-refatoracao-2026-11-30.md`
+- [x] P0: diagnóstico e inventário conferidos (`docs/DIAGNOSTICO-REFATORACAO.md`).
+- [x] P2: cases no padrão de 10 pontos (Entende.ai, Draiven, Nanomed, Menino do Vaso).
+- [x] P1: hero com um seletor só e sem contadores.
+- [x] P1: home "Tudo" de 18 para 9 seções, com a seção "Daqui em diante" dando os caminhos.
+- [x] P1: hero com cara de portfólio (retrato, nome, onde estou hoje, duas ações).
+- [x] P2: até 6 destaques em projetos (só os com página e tela real).
+- [x] P2: páginas de projeto com problema, decisões e limites, no padrão dos cases.
+- [x] ❓ Papel no VIDA+ respondido (2026-11-30): desenvolveu tudo sozinho, como voluntário.
+- [x] P1: hero próprio por visão e ordem de cada jornada revista.
+- [x] P4: 27 soluções agrupadas em 5 frentes, com benefício e teste.
+- [x] P4: medição local (LCP/CLS/axe/fluxos) com relatório datado em docs/auditoria/.
+- [ ] Rodar a auditoria a cada rodada e comparar com a de 2026-11-30.
+- [ ] ❓ Proprietário: Docker (onde usou), tamanho do time e janela do "20% → 100%", vínculo e modelo de
+      trabalho, faixa de preço e suporte, depoimentos de clientes, nomes de quem recomendou.
+
 ## Pendências do Nexus e segurança (2026-11-30)
-- [ ] Proprietário: definir limite de gasto mensal na conta da OpenAI (proteção final contra abuso).
+- [x] Proprietário definiu limite de gasto mensal na OpenAI (2026-11-30).
 - [ ] Opcional: regra de limite de taxa no painel da Cloudflare (WAF) para `/api/nexus*`.
 - [ ] Opcional: segredo próprio `NEXUS_TOKEN_SECRET` (hoje a ficha é assinada com derivação da chave).
-- [ ] Enviar ao GitHub e testar no ar: "o que é MCP?", "o que ele fez na Entende.ai?", diagnóstico conversado.
+- [x] Enviado e testado no ar (2026-11-30).
 
 ## Fase 0 — Fundação (R$ 0)
 | ID | Tarefa | Aceite | Status |
@@ -122,3 +138,23 @@ IDs entre parênteses são do plano mestre (`referencia/MASTER_PLAN_V1_1.md`). N
 ## Fases 7–13
 Detalhar quando a Fase 6 terminar. Resumo em [`PLANO.md`](PLANO.md) §4:
 7 série ep. 2–3 + pipeline · 8 ferramentas IA locais · 9 backend gratuito · 10 Studio + Lab · 11 Nexus sem IA · 12 domínio + IA (custo) · 13 expansão.
+
+## Nexus com voz (plano em docs/NEXUS-VOZ.md, 2026-11-30)
+- V0: gerar os MP3 do tour nesta maquina e narrar o tour guiado (custo zero por visitante).
+- V0: ouvir a resposta do chat pela voz do navegador (AudioContext, nao SpeechSynthesis no iOS).
+- V1: /api/nexus/voz/ficha no Worker (chave efemera + cota de minutos) e conversa ao vivo por WebRTC com push-to-talk.
+- V2: as ferramentas na sessao de voz (ele fala e navega o site).
+- V3: "cole a vaga" em voz, painel do motor com custo ao vivo, ficha tecnica em /nexus.
+- Depende da decisao do proprietario sobre o gasto (ver secao 9 do plano).
+
+## Nexus em nome do João (plano em docs/NEXUS-EM-NOME-DO-JOAO.md)
+- [x] Dois níveis de resposta, regras de estilo, teste de tique, 4 rodadas, limites (2026-11-30).
+- [ ] Entrevista com o proprietário (50 perguntas) → voz.yaml, opinioes.yaml, historias.yaml.
+- [x] Cartão de citação do João no chat quando a resposta vem do voz.yaml (2026-11-30).
+- [x] Modo consultor para empresas e pedido de cotação pelo WhatsApp (2026-11-30).
+- [ ] Testar o caminho com a IA de verdade (cartão + consultor) quando o proprietário autorizar o gasto.
+- [ ] Trecho da fonte na tela (não só o link).
+- [ ] ler_codigo: lista fechada de arquivos do repositório publicada como JSON no build.
+- [ ] "Cole a vaga" com encaixe decidido pela prova encontrada.
+- [ ] Ciclo do recado quando ele não sabe; Ctrl+K; copiar a conversa.
+- [ ] Bateria de ~40 perguntas rodando nesta máquina.
