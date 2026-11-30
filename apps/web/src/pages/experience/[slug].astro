@@ -28,7 +28,7 @@ const logo = companyLogo(entry.id);
 <BaseLayout title={`${d.org} · João Victor Sitta`} description={d.summary}>
   <article class="relative z-10">
     <header class="mx-auto max-w-7xl px-6 pb-16 pt-32 md:px-10 md:pt-40">
-      <a href="/#engenharia" class="font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← Voltar</a>
+      <a href="/#engenharia" class="-my-2 inline-block py-2 font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← Voltar</a>
       <p class="mt-10 flex flex-wrap items-center gap-3 font-mono text-xs" data-reveal>
         <span class="text-accent-soft">{d.role}</span>
         <span class="text-fg-subtle">{d.until ? `${d.since} – ${d.until}` : `desde ${d.since}`}</span>
@@ -56,14 +56,14 @@ const logo = companyLogo(entry.id);
           <div class="mt-8 max-w-2xl rounded-2xl border border-line bg-ink-900 p-5 md:p-6" data-reveal>
             <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-soft">Sobre · {d.org}</p>
             <p class="mt-2 leading-relaxed text-fg-muted">{d.about}</p>
-            <div class="mt-3 flex flex-wrap gap-4">
+            <div class="mt-1 flex flex-wrap gap-x-4">
               {d.site && (
-                <a href={d.site} class="inline-flex items-center gap-1.5 font-mono text-xs text-fg-subtle transition-colors hover:text-fg">
+                <a href={d.site} class="inline-flex items-center gap-1.5 py-2 font-mono text-xs text-fg-subtle transition-colors hover:text-fg">
                   {new URL(d.site).host.replace("www.", "")} <span aria-hidden="true">↗</span>
                 </a>
               )}
               {d.instagram && (
-                <a href={d.instagram} class="inline-flex items-center gap-1.5 font-mono text-xs text-fg-subtle transition-colors hover:text-fg">
+                <a href={d.instagram} class="inline-flex items-center gap-1.5 py-2 font-mono text-xs text-fg-subtle transition-colors hover:text-fg">
                   <TechIcon name="Instagram" size={12} /> @{new URL(d.instagram).pathname.replaceAll("/", "")} <span aria-hidden="true">↗</span>
                 </a>
               )}

@@ -105,7 +105,7 @@ const faq = [
       <div class="hidden max-w-[14rem] md:block"><Portrait /></div>
     </div>
 
-    <ol class="mt-16 grid gap-4 md:grid-cols-2">
+    <ol class="swipe-row mt-16 grid gap-4 md:grid-cols-2">
       {
         reasons.map((r, i) => (
           <li data-reveal>
@@ -129,6 +129,7 @@ const faq = [
         ))
       }
     </ol>
+    <p class="swipe-hint" aria-hidden="true">{reasons.length} motivos · deslize →</p>
 
     {
       recognitions.length > 0 && (
@@ -136,7 +137,7 @@ const faq = [
           <h3 class="display text-[clamp(1.75rem,3.5vw,2.5rem)]" data-split>
             Reconhecimentos <span class="accent-serif">dados por outros.</span>
           </h3>
-          <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul class="swipe-row mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {recognitions.map((r) => {
               const photo = r.data.post ? blogPhotos(r.data.post)[0] : undefined;
               const Tag = r.data.post ? "a" : "div";
@@ -173,7 +174,8 @@ const faq = [
               );
             })}
           </ul>
-          <a href="/blog/01-transforme-se-premios" class="mt-6 inline-flex items-center gap-2 font-mono text-xs text-fg-muted transition-colors hover:text-fg">
+          <p class="swipe-hint" aria-hidden="true">{recognitions.length} reconhecimentos · deslize →</p>
+          <a href="/blog/01-transforme-se-premios" class="mt-4 inline-flex items-center gap-2 py-2 font-mono text-xs text-fg-muted transition-colors hover:text-fg">
             A história por trás dos prêmios <span aria-hidden="true">→</span>
           </a>
         </div>

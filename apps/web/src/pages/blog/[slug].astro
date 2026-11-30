@@ -30,7 +30,7 @@ const [cover, ...gallery] = blogPhotos(entry.id);
   <article class="relative z-10">
     <div class="pointer-events-none fixed inset-x-0 top-0 z-40 h-[3px] origin-left scale-x-0 bg-accent-soft" data-read-progress aria-hidden="true"></div>
     <header class="mx-auto max-w-3xl px-6 pb-10 pt-32 md:pt-40">
-      <a href="/blog" class="font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← Blog</a>
+      <a href="/blog" class="-my-2 inline-block py-2 font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← Blog</a>
       <p class="mt-10 flex flex-wrap items-center gap-3 font-mono text-[11px]" data-reveal>
         <span class:list={["rounded-full px-2.5 py-0.5", d.kind === "artigo" ? "bg-accent-soft/15 text-accent-soft" : "bg-ok/15 text-ok"]}>{kindLabel[d.kind]}</span>
         {d.date && <span class="text-fg-subtle">{d.date}</span>}

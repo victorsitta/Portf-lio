@@ -4,6 +4,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não publicado]
 
+### Melhorado — 2026-11-29 (décima quinta rodada, celular)
+- Seções longas deslizam para o lado no celular; listas grandes com "Ver mais"; prints ampliam ao tocar.
+- Menu do celular com "Fechar" fixo no topo; capa de entrada cabe numa tela; rótulos e áreas de toque maiores.
+- Esfera não prende o dedo nem pula com a barra do navegador.
+
+### Corrigido — 2026-11-29 (décima quinta rodada)
+- Conteúdo cortado na direita no celular em "Como eu construo", /laboratorio e /projetos.
+- Faixa do LinkedIn nas recomendações espremida palavra por palavra no celular.
+
 ### Adicionado — 2026-11-29 (décima quarta rodada)
 - Projeto "Plataforma de lojas sem código" com 17 telas, como funciona e leituras para recrutador e empresa.
 - Primeira visita pergunta a visão (Recrutador, Empresa, Dev ou Tudo) e lembra a escolha.

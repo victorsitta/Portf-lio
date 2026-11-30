@@ -199,6 +199,7 @@ html[data-lens="d"] [data-audience]:not([data-audience~="d"]) {
 }
 
 /* Seções exclusivas de uma visão: não aparecem em "Tudo", que mostra o essencial. */
+
 html[data-lens="r"] [data-lens-only="all"],
 html[data-lens="e"] [data-lens-only="all"],
 html[data-lens="d"] [data-lens-only="all"],
@@ -378,4 +379,130 @@ html.has-stage #topo {
 html,
 body {
   overflow-x: clip;
+}
+
+/* Capa de entrada: enquanto ela está na tela, o site fica escondido e parado por trás. */
+html[data-cover="on"] {
+  overflow: hidden;
+}
+html[data-cover="on"] body {
+  visibility: hidden;
+}
+html[data-cover] .lens-cover {
+  visibility: visible;
+}
+
+/* Celular: rótulos de 9–10px ficam ilegíveis numa tela pequena. Sobem para 11px,
+   menos nas ilustrações decorativas (aria-hidden), que são desenho e não texto para ler. */
+@media (max-width: 767px) {
+  :is(.text-\[9px\], .text-\[9\.5px\], .text-\[10px\]):not(
+    [aria-hidden="true"] *,
+    [aria-hidden="true"]
+  ) {
+    font-size: 11px;
+  }
+}
+
+/* Listas longas recolhidas no celular (features/immersive/mobile-more.ts). */
+[data-mobile-hidden] {
+  display: none;
+}
+
+/* Celular: listas de cartões viram uma faixa que se desliza para o lado (em vez de uma coluna enorme). */
+.swipe-hint {
+  display: none;
+}
+@media (max-width: 639px) {
+  .swipe-row {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+    scroll-padding-inline: 1.5rem;
+    scrollbar-width: none;
+  }
+  .swipe-row::-webkit-scrollbar {
+    display: none;
+  }
+  .swipe-row > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+  .swipe-hint {
+    display: block;
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-fg-subtle);
+  }
+}
+
+/* Imagem ampliada (features/immersive/zoom.ts). */
+.zoom-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 4.5rem 1rem 3rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: var(--color-ink-950);
+  color: var(--color-fg);
+}
+.zoom-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.zoom-dialog::backdrop {
+  background: transparent;
+}
+.zoom-img {
+  display: block;
+  width: 100%;
+  max-width: 80rem;
+  height: auto;
+  flex-shrink: 0;
+  margin: auto auto 0;
+  border-radius: 0.75rem;
+  cursor: zoom-in;
+}
+.zoom-dialog.is-zoomed .zoom-img {
+  width: 220%;
+  max-width: none;
+  cursor: zoom-out;
+}
+.zoom-close {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1;
+  display: inline-flex;
+  height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-ink-900);
+  padding-inline: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.zoom-hint {
+  margin: 0.75rem 0 auto;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-fg-subtle);
+}
+@media (pointer: fine) {
+  .zoom-hint {
+    display: none;
+  }
 }

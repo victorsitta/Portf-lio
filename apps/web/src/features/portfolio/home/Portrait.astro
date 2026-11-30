@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import { portraitImage as image } from "./portrait";
 
-/** Retrato (src/assets/retrato.jpg, já recortado do peito para cima). Colorido ao passar o mouse. */
+/** Retrato (src/assets/retrato.jpg, já recortado do peito para cima). Foto real, sem filtro (pedido do proprietário). */
 ---
 
 {
@@ -16,11 +16,10 @@ import { portraitImage as image } from "./portrait";
           sizes="(min-width: 1024px) 30vw, 80vw"
           loading="eager"
           fetchpriority="high"
-          class="h-full w-full object-cover object-[50%_30%] grayscale contrast-[1.05] brightness-[0.95] transition-[filter] duration-700 group-hover:grayscale-0"
+          class="h-full w-full object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-[1.02]"
           data-portrait-img
         />
-        <div class="pointer-events-none absolute inset-0 bg-accent/25 mix-blend-color" />
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink-950 via-ink-950/60 to-transparent" />
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-ink-950/80 to-transparent" />
       </div>
       <figcaption class="absolute bottom-5 left-6 font-mono text-[11px] tracking-wide text-fg-muted">
         São Carlos, SP

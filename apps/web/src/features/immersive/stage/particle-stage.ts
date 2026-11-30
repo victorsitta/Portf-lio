@@ -221,9 +221,16 @@ export function createParticleStage(
   const camera = new PerspectiveCamera(40, 1, 0.1, 50);
   camera.position.set(0, 0, 7);
 
+  let lastW = 0;
+  let lastH = 0;
   const resize = () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
+    // Celular: a barra de endereço some e aparece ao rolar e muda só a altura. Ignora esse vaivém
+    // para a esfera não dar saltos (o canvas acompanha pelo CSS).
+    if (w === lastW && lastH && Math.abs(h - lastH) < 160) return;
+    lastW = w;
+    lastH = h;
     const dpr = Math.min(window.devicePixelRatio, w < 768 ? 1.5 : 1.75);
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
@@ -338,6 +345,8 @@ export function createParticleStage(
   };
   const canDrag = () => uniforms.uFade.value > 0.5 && uniforms.uProgress.value < 0.05;
   const onDown = (e: PointerEvent) => {
+    // No celular o dedo rola a página: a esfera gira sozinha e só o mouse arrasta.
+    if (e.pointerType === "touch") return;
     if (!canDrag() || !globeHit(e.clientX, e.clientY)) return;
     if ((e.target as Element | null)?.closest("a, button, input, textarea, select, label")) return;
     spin.active = true;

@@ -248,7 +248,7 @@ const principles = [
     </div>
 
     <!-- Passos que rolam -->
-    <ol class="space-y-[22vh] lg:pt-[8vh] lg:pb-[20vh]">
+    <ol class="min-w-0 space-y-12 lg:space-y-[22vh] lg:pt-[8vh] lg:pb-[20vh]">
       {
         steps.map((s, i) => (
           <li class="step rounded-[1.75rem] border border-line bg-ink-950/60 p-6 transition-[border-color,opacity] duration-500 md:p-8" data-step={i} data-step-layer={s.layer}>
@@ -283,7 +283,7 @@ const principles = [
       <button type="button" class="gl-chip" aria-pressed="true" data-gl-tag="*">Todos</button>
       {glossaryTags.map((t) => <button type="button" class="gl-chip" aria-pressed="false" data-gl-tag={t}>{t}</button>)}
     </div>
-    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-mobile-more="6" data-mobile-more-label="conceitos">
       {
         glossary.map((g) => (
           <li data-gl-item={g.tag}>
@@ -449,6 +449,8 @@ const principles = [
   for (const c of chips) {
     c.addEventListener("click", () => {
       const tag = c.dataset.glTag ?? "*";
+      // Filtrou: no celular, abre a lista recolhida para o filtro valer para todos.
+      if (tag !== "*") root?.querySelector<HTMLButtonElement>(".mobile-more-btn:not([hidden])")?.click();
       for (const o of chips) o.setAttribute("aria-pressed", String(o === c));
       for (const li of root?.querySelectorAll<HTMLElement>("[data-gl-item]") ?? []) li.hidden = tag !== "*" && li.dataset.glItem !== tag;
     });

@@ -77,10 +77,10 @@ export function bindLensControls(): void {
 }
 
 /**
- * Mostrar a tela "Como você quer ver o site?" só na primeira visita:
- * não aparece se o link já diz a visão (?para=) nem se a pessoa já escolheu antes.
+ * Capa de entrada: aparece a cada nova visita (sessão), a menos que o link já diga a visão (?para=).
+ * A última visão escolhida fica salva para sugerir "continuar como".
  */
-export function shouldWelcome(search: string, saved: string | null): boolean {
-  if (saved) return false;
+export function shouldWelcome(search: string, seenThisSession: boolean): boolean {
+  if (seenThisSession) return false;
   return lensFromParam(new URLSearchParams(search).get("para")) === null;
 }

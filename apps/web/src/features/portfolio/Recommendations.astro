@@ -46,24 +46,39 @@ const who = [
             {items.length} recomendações no LinkedIn: {who}.
           </p>
         </div>
-        {recsUrl && (
-          <a href={recsUrl} class="inline-flex items-center gap-2 py-2 font-mono text-xs text-fg-muted transition-colors hover:text-fg">
-            <TechIcon name="LinkedIn" size={14} /> Conferir no LinkedIn <span aria-hidden="true">↗</span>
-          </a>
-        )}
       </div>
+
+      <!-- Tudo público no LinkedIn: com nome, foto e cargo de quem escreveu -->
+      {recsUrl && (
+        <a
+          href={recsUrl}
+          class="group mt-6 flex flex-wrap items-center gap-4 rounded-[1.5rem] border border-[#0a66c2]/50 bg-[#0a66c2]/10 p-5 transition-colors hover:border-[#0a66c2] md:p-6"
+        >
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0a66c2]">
+            <span class="text-xl font-bold text-white">in</span>
+          </span>
+          <span class="min-w-[12rem] flex-1">
+            <span class="block font-medium md:text-lg">As {items.length} estão públicas no meu LinkedIn</span>
+            <span class="block text-sm text-fg-muted">Lá aparecem o nome, a foto e o cargo de quem escreveu. Aqui deixei só o texto, por privacidade.</span>
+          </span>
+          <span class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-fg px-5 py-2.5 max-sm:w-full text-sm font-medium text-ink-950 transition-colors group-hover:bg-accent-soft">
+            Conferir no LinkedIn <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+      )}
 
       <!-- Quem ensinou: professores e mentor -->
       {teachers.length > 0 && (
         <>
           <p class="mt-8 font-mono text-[10px] uppercase tracking-[0.14em] text-accent-soft">Professores e mentor</p>
-          <ul class="mt-3 gap-4 md:columns-2">
+          <ul class="mt-3 gap-4 md:columns-2" data-mobile-more={limit === undefined ? undefined : "2"}
+            data-mobile-more-label="recomendações">
             {teachers.map((r) => (
               <li class="mb-4 break-inside-avoid" data-reveal>
                 <figure class="rec-card relative rounded-[1.75rem] border border-accent-soft/30 bg-accent/10 p-7">
                   <span aria-hidden="true" class="accent-serif absolute -top-4 left-7 text-7xl leading-none text-accent-soft">“</span>
                   <blockquote class="rec-text mt-4 whitespace-pre-line text-[15px] leading-relaxed text-fg md:text-base" data-rec-text>{r.data.text}</blockquote>
-                  <button type="button" hidden class="mt-2 py-1 font-mono text-xs text-accent-soft hover:underline" aria-expanded="false" data-rec-more-btn>Ler tudo ↓</button>
+                  <button type="button" hidden class="mt-1 py-2 font-mono text-xs text-accent-soft hover:underline" aria-expanded="false" data-rec-more-btn>Ler tudo ↓</button>
                   <figcaption class="mt-6 flex items-start justify-between gap-3 border-t border-line pt-4">
                     <span>
                       <span class="block text-sm font-medium">{r.data.role}</span>
@@ -94,7 +109,7 @@ const who = [
                   <figure class="rec-card relative rounded-[1.5rem] border border-line bg-ink-900 p-6">
                     <span aria-hidden="true" class="accent-serif absolute -top-3 left-6 text-5xl leading-none text-accent-soft/80">“</span>
                     <blockquote class="rec-text mt-3 whitespace-pre-line text-[15px] leading-relaxed text-fg" data-rec-text>{r.data.text}</blockquote>
-                    <button type="button" hidden class="mt-2 py-1 font-mono text-xs text-accent-soft hover:underline" aria-expanded="false" data-rec-more-btn>Ler tudo ↓</button>
+                    <button type="button" hidden class="mt-1 py-2 font-mono text-xs text-accent-soft hover:underline" aria-expanded="false" data-rec-more-btn>Ler tudo ↓</button>
                     <figcaption class="mt-5 border-t border-line pt-3">
                       <span class="block text-sm font-medium">{r.data.role}</span>
                       <span class="mt-1 block font-mono text-[11px] text-fg-muted">
@@ -146,6 +161,12 @@ const who = [
     -webkit-line-clamp: 8;
     line-clamp: 8;
     overflow: hidden;
+  }
+  @media (max-width: 767px) {
+    .rec-text {
+      -webkit-line-clamp: 6;
+      line-clamp: 6;
+    }
   }
   .rec-text.is-open {
     display: block;

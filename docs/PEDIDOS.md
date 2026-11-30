@@ -203,3 +203,27 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 - ✅ Primeira visita: tela "Como você quer ver o site?" (Recrutador, Empresa, Dev, Ver tudo). Lembra a escolha;
   não aparece em links com ?para= nem depois de escolher. Esc ou clicar fora abre em "Tudo".
 - ✅ Visão Recrutador mais enxuta: o laboratório de retries da home ficou só para Dev (o /laboratorio segue no menu).
+
+### Capa de entrada, foto real e essencial de relance (pedido 2026-11-29)
+- ✅ Capa de entrada em tela cheia (foto, "Do vaso ao algoritmo.", do que se trata o site, provas e a pergunta
+  "Como você quer ver o site?"). Ao escolher, o cartão acende, a capa sobe como cortina e o topo anima.
+  Aparece a cada nova visita; links com ?para= pulam; mostra a "última escolha".
+- ✅ Foto real, sem o filtro roxo e sem preto e branco.
+- ✅ "O essencial, de relance": as 3 frentes de hoje separadas (logo, cargo, desde quando, link para o case),
+  stack com ícones, credenciais em número grande e formação em três colunas.
+- ✅ Links internos (#secao) conferem o destino no fim da rolagem e corrigem se a página mudou de altura.
+- ✅ Recomendações: destaque "As 16 estão públicas no meu LinkedIn". Prints com nome e foto de terceiros não
+  entram sem autorização de cada pessoa.
+
+### Tudo perfeito no celular (pedido 2026-11-29)
+- ✅ Varredura automática em ~70 páginas a 375 e 768 px: texto pequeno, área de toque, corte lateral.
+- ✅ Rótulos de 9–10 px sobem para 11 px no celular; botões e links pequenos ganharam área de toque (≥ 24 px).
+- ✅ Capa de entrada cabe numa tela de celular (provas numa linha que desliza).
+- ✅ Menu do celular: "Fechar" preso no topo; o menu fica por cima dos botões flutuantes.
+- ✅ Esfera: no celular o dedo rola a página (girar só com mouse) e não pula quando a barra do navegador some.
+- ✅ Seções longas viram faixas que deslizam para o lado (experiência, "por que me contratar", reconhecimentos)
+  e listas grandes mostram os primeiros itens com "Ver mais" (conceitos, competências, recomendações).
+  Visão Recrutador no celular caiu de ~54 mil para ~41 mil px de altura.
+- ✅ Corrigido corte na direita em "Como eu construo", /laboratorio e /projetos.
+- ✅ Prints dos projetos: tocar amplia em tela cheia; tocar de novo aproxima para ler detalhes.
+- ✅ "Essencial de relance" e linha do tempo ajustados (logo menor, anos como '18, '19…).

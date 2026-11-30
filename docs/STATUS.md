@@ -21,6 +21,12 @@ Playwright e Lighthouse.
 - Acessibilidade: axe-core (WCAG 2.2 AA) nas 66 páginas; corrigidos os contrastes encontrados.
 - Testes: 107 no site + 6 no Worker.
 
+## Rodada de 2026-11-29 (celular)
+- Varredura automática a 375/768 px (texto < 11 px, toque < 24 px, corte lateral, fixos grandes) em ~70 páginas.
+- `features/immersive/mobile-more.ts` ([data-mobile-more]) e `.swipe-row` em `global.css` para encurtar o celular.
+- `features/immersive/zoom.ts` ([data-zoom]) amplia prints dos projetos. Testes: 127 no site + 9 no Worker.
+- Falta subir para o GitHub (aguarda aprovação do proprietário).
+
 > A tabela abaixo é de 2026-11-28; o histórico completo está no `CHANGELOG.md`.
 
 ## Mapa dos documentos

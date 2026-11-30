@@ -101,18 +101,22 @@ const stats = [
 
 // "Em 30 segundos": o que um recrutador precisa saber primeiro.
 const current = experiences.filter((e) => e.data.current);
-const facts = [
-  {
-    label: "Hoje",
-    value: current.map((e) => `${e.data.role.split("·")[0]?.trim()} na ${e.data.org}`).join(" · "),
-  },
-  { label: "Stack principal", value: "Node.js, TypeScript, Python, React e AWS" },
-  { label: "Formação", value: "ADS (UNINTER) + técnicos em Aviônicos (IFSP) e Mecatrônica (ETEC)" },
-  {
-    label: "Credenciais",
-    value: cred.sentence,
-  },
-];
+// "O essencial, de relance": cada coisa no seu cartão (antes era tudo numa linha só).
+const glance = {
+  current: current.map((e) => ({
+    id: e.id,
+    org: e.data.org,
+    role: e.data.role,
+    since: e.data.since,
+  })),
+  stack: ["Node.js", "TypeScript", "Python", "React", "AWS"],
+  formation: [
+    { title: "Análise e Desenvolvimento de Sistemas", where: "UNINTER · graduação" },
+    { title: "Técnico em Mecatrônica", where: "ETEC" },
+    { title: "Técnico em Manutenção de Aeronaves (aviônicos)", where: "IFSP" },
+  ],
+  credentials: { total: cred.total, sentence: cred.sentence },
+};
 ---
 
 <BaseLayout
@@ -148,7 +152,7 @@ const facts = [
   <Hero stats={stats} />
   <Origin />
   <Marquee />
-  {career.length > 0 && <Snapshot career={career} facts={facts} />}
+  {career.length > 0 && <Snapshot career={career} glance={glance} />}
   <ForRecruiters total={cred.total} sentence={cred.sentence} recognitions={recognitions} recommendations={recommendations} />
   {steps.length > 0 && <Journey steps={steps} />}
   {experiences.length > 0 && <Engineering experiences={experiences} />}
@@ -165,7 +169,7 @@ const facts = [
   <Reliability />
   <Contact />
   <NexusGuide />
-  <LensWelcome />
+  <LensWelcome years={new Date().getFullYear() - firstYear} recommendations={recommendations.length} />
 </BaseLayout>
 
 <style is:global>

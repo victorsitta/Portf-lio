@@ -32,7 +32,7 @@ const themeLabel = {
 } as const;
 ---
 
-<article class="group/feature relative grid items-center gap-10 lg:grid-cols-12 lg:gap-14" data-feature>
+<article class="group/feature relative grid items-center gap-10 lg:grid-cols-12 lg:gap-14 [&>*]:min-w-0" data-feature>
   <a
     href={`/projetos/${repo.id}`}
     class:list={["relative block lg:col-span-7", flip && "lg:order-2"]}

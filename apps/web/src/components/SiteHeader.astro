@@ -207,7 +207,7 @@ const lensOptions = [
               type="button"
               data-lens-option={o.lens}
               aria-pressed="false"
-              class="rounded-full px-2.5 py-1 font-mono text-[10px] text-fg-muted transition-colors duration-300 hover:text-fg aria-pressed:bg-accent-soft aria-pressed:text-ink-950"
+              class="rounded-full px-2.5 py-1.5 font-mono text-[10px] text-fg-muted transition-colors duration-300 hover:text-fg aria-pressed:bg-accent-soft aria-pressed:text-ink-950"
             >
               {o.title}
             </button>
@@ -289,8 +289,19 @@ const lensOptions = [
 </header>
 
 <!-- Menu do celular/tablet: tela cheia, grupos com os links. -->
-<div id="menu-mobile" hidden class="fixed inset-0 z-[55] flex flex-col justify-between overflow-y-auto bg-ink-950/95 px-6 pb-10 pt-24 backdrop-blur-xl" data-menu>
+<div id="menu-mobile" hidden class="fixed inset-0 z-[60] flex flex-col justify-between overflow-y-auto overscroll-contain bg-ink-950/95 px-6 pb-10 backdrop-blur-xl" data-menu>
   <div>
+    <!-- Fechar sempre à mão (fica preso no topo enquanto a lista rola), no lugar do botão "Menu" -->
+    <div class="sticky top-0 z-10 -mx-6 mb-4 flex justify-end bg-ink-950/90 px-4 pb-4 pt-4">
+      <button
+        type="button"
+        data-menu-close
+        aria-label="Fechar menu"
+        class="flex h-11 items-center gap-2 rounded-full border border-line-strong bg-ink-900 px-4 font-mono text-xs"
+      >
+        Fechar <span aria-hidden="true">✕</span>
+      </button>
+    </div>
     <div class="flex flex-wrap gap-1.5" role="group" aria-label="Ver o site como">
       {
         lensOptions.map((o) => (
@@ -334,11 +345,10 @@ const lensOptions = [
       ))
     }
   </div>
-  <div class="mt-10 flex items-center justify-between">
+  <div class="mt-10 flex items-center">
     <button type="button" data-motion-toggle aria-pressed="false" class="rounded-full border border-line px-4 py-2 font-mono text-xs text-fg-muted">
       <span data-motion-label>Reduzir movimento</span>
     </button>
-    <button type="button" data-menu-close class="rounded-full border border-line px-4 py-2 font-mono text-xs">Fechar ✕</button>
   </div>
 </div>
 
@@ -430,7 +440,7 @@ const lensOptions = [
     document.documentElement.style.overflow = "hidden";
     menu.querySelector<HTMLElement>("[data-lens-option]")?.focus();
   });
-  menu?.querySelector("[data-menu-close]")?.addEventListener("click", close);
+  for (const b of menu?.querySelectorAll("[data-menu-close]") ?? []) b.addEventListener("click", close);
   for (const a of menu?.querySelectorAll("[data-menu-link]") ?? []) a.addEventListener("click", close);
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;

@@ -23,7 +23,28 @@ const qa = <T extends Element = HTMLElement>(sel: string, root: ParentNode = doc
 
 const cleanups: Array<() => void> = [];
 
+/** Com a capa de entrada na tela, a animação do topo espera a capa sair ("bc:cover-done"). */
+const coverOn = () => document.documentElement.dataset.cover === "on";
+
 function hero(): void {
+  const held: gsap.core.Animation[] = [];
+  const waiting = coverOn();
+  const hold = <T extends gsap.core.Animation>(a: T): T => {
+    if (waiting) {
+      a.pause();
+      held.push(a);
+    }
+    return a;
+  };
+  if (waiting) {
+    window.addEventListener(
+      "bc:cover-done",
+      () => {
+        for (const a of held) a.play();
+      },
+      { once: true },
+    );
+  }
   const title = q("[data-hero-title]");
   if (title) {
     SplitText.create(title, {
@@ -31,52 +52,62 @@ function hero(): void {
       mask: "lines",
       autoSplit: true,
       onSplit: (self) =>
-        gsap.from(self.lines, {
-          yPercent: 115,
-          duration: 1.3,
-          ease: "expo.out",
-          stagger: 0.1,
-          delay: 0.15,
-        }),
+        hold(
+          gsap.from(self.lines, {
+            yPercent: 115,
+            duration: 1.3,
+            ease: "expo.out",
+            stagger: 0.1,
+            delay: 0.15,
+          }),
+        ),
     });
   }
-  gsap.from(qa("[data-hero-fade]"), {
-    opacity: 0,
-    y: 16,
-    duration: 1,
-    ease: "power3.out",
-    stagger: 0.12,
-    delay: 0.3,
-  });
-  gsap.from(qa("[data-hero-door]"), {
-    opacity: 0,
-    y: 20,
-    duration: 0.9,
-    ease: "power3.out",
-    stagger: 0.08,
-    delay: 0.75,
-  });
+  hold(
+    gsap.from(qa("[data-hero-fade]"), {
+      opacity: 0,
+      y: 16,
+      duration: 1,
+      ease: "power3.out",
+      stagger: 0.12,
+      delay: 0.3,
+    }),
+  );
+  hold(
+    gsap.from(qa("[data-hero-door]"), {
+      opacity: 0,
+      y: 20,
+      duration: 0.9,
+      ease: "power3.out",
+      stagger: 0.08,
+      delay: 0.75,
+    }),
+  );
   // Contadores dos números reais da capa.
   for (const el of qa("[data-count]")) {
     const target = Number(el.dataset.count ?? 0);
     const state = { v: 0 };
-    gsap.to(state, {
-      v: target,
-      duration: 1.6,
-      ease: "power3.out",
-      delay: 0.9,
-      onUpdate: () => {
-        el.textContent = String(Math.round(state.v));
-      },
-    });
+    hold(
+      gsap.to(state, {
+        v: target,
+        duration: 1.6,
+        ease: "power3.out",
+        delay: 0.9,
+        onUpdate: () => {
+          el.textContent = String(Math.round(state.v));
+        },
+      }),
+    );
   }
-  gsap.from("[data-hero-graph]", {
-    opacity: 0,
-    y: 30,
-    duration: 1.6,
-    ease: "expo.out",
-    delay: 0.25,
-  });
+  hold(
+    gsap.from("[data-hero-graph]", {
+      opacity: 0,
+      y: 30,
+      duration: 1.6,
+      ease: "expo.out",
+      delay: 0.25,
+    }),
+  );
 
   // A capa sobe e esmaece enquanto a Origem entra.
   gsap.to("#topo > div", {
@@ -506,9 +537,38 @@ export function scrollToElement(el: HTMLElement, extraPx = 0): void {
 export type MotionPage = "home" | "page";
 
 async function enable(kind: MotionPage): Promise<() => void> {
-  const lenis = new Lenis({ lerp: 0.09, anchors: true });
+  const lenis = new Lenis({ lerp: 0.09 });
   activeLenis = lenis;
   lenis.on("scroll", ScrollTrigger.update);
+  // Links internos (#secao): rola suave e, no fim, confere se o destino está mesmo no topo.
+  // Se a página mudou de altura no caminho (imagens, seções fixadas), corrige a posição.
+  const onAnchor = (e: MouseEvent) => {
+    const a = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>(
+      'a[href^="#"], a[href^="/#"]',
+    );
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+    const href = a.getAttribute("href") ?? "";
+    if (href.startsWith("/#") && location.pathname !== "/") return;
+    const id = decodeURIComponent(href.slice(href.indexOf("#") + 1));
+    const target = id ? document.getElementById(id) : null;
+    if (!target) return;
+    e.preventDefault();
+    history.pushState(history.state, "", `#${id}`);
+    lenis.scrollTo(target, {
+      duration: 1.2,
+      onComplete: () => {
+        const off = target.getBoundingClientRect().top;
+        if (Math.abs(off) > 24) lenis.scrollTo(target, { duration: 0.6 });
+      },
+    });
+  };
+  document.addEventListener("click", onAnchor);
+  cleanups.push(() => document.removeEventListener("click", onAnchor));
+  // A capa de entrada segura a rolagem até a pessoa escolher a visão.
+  if (coverOn()) {
+    lenis.stop();
+    window.addEventListener("bc:cover-done", () => lenis.start(), { once: true });
+  }
   const raf = (time: number) => lenis.raf(time * 1000);
   gsap.ticker.add(raf);
   gsap.ticker.lagSmoothing(0);

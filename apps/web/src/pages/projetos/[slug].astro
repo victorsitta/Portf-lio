@@ -51,7 +51,7 @@ const hostLabel = s.host ?? (d.demo ? new URL(d.demo).host : d.name.toLowerCase(
       >
       </div>
       <div class="mx-auto max-w-7xl px-6 pb-16 pt-32 md:px-10 md:pt-40">
-        <a href="/projetos" class="font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← Todos os projetos</a>
+        <a href="/projetos" class="-my-2 inline-block py-2 font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← Todos os projetos</a>
         <p class="mt-10 font-mono text-xs text-accent-soft" data-reveal>{themeLabel[d.theme]}</p>
         <h1 class="display mt-4 max-w-5xl text-[clamp(2.75rem,8vw,6.5rem)]" data-split>{d.name}</h1>
         {s.role && (
@@ -187,7 +187,13 @@ const hostLabel = s.host ?? (d.demo ? new URL(d.demo).host : d.name.toLowerCase(
             >
               <div class:list={[i % 2 === 1 && !phone && "lg:order-2"]}>
                 {phone ? (
-                  <div class="mx-auto max-w-[19rem] overflow-hidden rounded-[2.5rem] border-[6px] border-ink-800 bg-ink-900 shadow-2xl">
+                  <div
+                    class="mx-auto max-w-[19rem] cursor-zoom-in overflow-hidden rounded-[2.5rem] border-[6px] border-ink-800 bg-ink-900 shadow-2xl"
+                    role={image ? "button" : undefined}
+                    tabindex={image ? 0 : undefined}
+                    aria-label={image ? `Ampliar a tela: ${shot.title}` : undefined}
+                    data-zoom={image ? "" : undefined}
+                  >
                     {image ? (
                       <Image src={image} alt={`${d.name}: ${shot.title}`} widths={[320, 640]} sizes="19rem" class="h-auto w-full" />
                     ) : (
@@ -195,7 +201,13 @@ const hostLabel = s.host ?? (d.demo ? new URL(d.demo).host : d.name.toLowerCase(
                     )}
                   </div>
                 ) : (
-                  <div class="overflow-hidden rounded-[1.5rem] border border-line bg-ink-900 shadow-2xl transition-transform duration-700 hover:-translate-y-1">
+                  <div
+                    class="cursor-zoom-in overflow-hidden rounded-[1.5rem] border border-line bg-ink-900 shadow-2xl transition-transform duration-700 hover:-translate-y-1"
+                    role={image ? "button" : undefined}
+                    tabindex={image ? 0 : undefined}
+                    aria-label={image ? `Ampliar a tela: ${shot.title}` : undefined}
+                    data-zoom={image ? "" : undefined}
+                  >
                     <div class="flex items-center gap-1.5 border-b border-line px-4 py-3" aria-hidden="true">
                       <span class="h-2.5 w-2.5 rounded-full bg-line-strong" />
                       <span class="h-2.5 w-2.5 rounded-full bg-line-strong" />
@@ -203,6 +215,7 @@ const hostLabel = s.host ?? (d.demo ? new URL(d.demo).host : d.name.toLowerCase(
                       <span class="ml-3 truncate rounded-md bg-ink-950 px-3 py-0.5 font-mono text-[11px] text-fg-subtle">
                         {hostLabel}
                       </span>
+                      {image && <span class="ml-auto shrink-0 font-mono text-[11px] text-fg-subtle">ampliar ⤢</span>}
                     </div>
                     {image ? (
                       <Image

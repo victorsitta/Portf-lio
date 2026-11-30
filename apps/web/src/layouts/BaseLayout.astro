@@ -118,6 +118,17 @@ const person = {
         } catch {
           document.documentElement.dataset.lens = "all";
         }
+        // Capa de entrada (só na home): a cada nova visita, a menos que o link já diga a visão.
+        // Decidida aqui, antes de desenhar, para o site não piscar por trás da capa.
+        try {
+          const para = new URLSearchParams(location.search).get("para");
+          const known = ["tudo", "recrutador", "empresa", "dev"].includes(para || "");
+          if (location.pathname === "/" && !known && !sessionStorage.getItem("bc:cover")) {
+            document.documentElement.dataset.cover = "on";
+          }
+        } catch {
+          // sem armazenamento: sem capa
+        }
       })();
     </script>
   </head>
@@ -161,5 +172,11 @@ const person = {
         </div>
       )
     }
+    <script>
+      import { bindMobileMore } from "../features/immersive/mobile-more";
+      import { bindZoom } from "../features/immersive/zoom";
+      bindMobileMore();
+      bindZoom();
+    </script>
   </body>
 </html>

@@ -22,11 +22,11 @@ describe("lensFromParam", () => {
 });
 
 describe("shouldWelcome", () => {
-  it("só na primeira visita e sem visão no link", () => {
-    expect(shouldWelcome("", null)).toBe(true);
-    expect(shouldWelcome("?utm=linkedin", null)).toBe(true);
-    expect(shouldWelcome("?para=recrutador", null)).toBe(false);
-    expect(shouldWelcome("?para=xyz", null)).toBe(true);
-    expect(shouldWelcome("", "all")).toBe(false);
+  it("a cada nova visita, sem visão no link", () => {
+    expect(shouldWelcome("", false)).toBe(true);
+    expect(shouldWelcome("?utm=linkedin", false)).toBe(true);
+    expect(shouldWelcome("?para=recrutador", false)).toBe(false);
+    expect(shouldWelcome("?para=xyz", false)).toBe(true);
+    expect(shouldWelcome("", true)).toBe(false);
   });
 });

@@ -46,7 +46,7 @@ const mobileShots = gallery.filter((g) => g.mobile);
   <article class="relative z-10">
     <header class:list={["relative overflow-hidden", isVase && "concrete"]}>
       <div class="mx-auto max-w-7xl px-6 pb-20 pt-32 md:px-10 md:pt-40">
-        <a href="/projetos" class="font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← Projetos</a>
+        <a href="/projetos" class="-my-2 inline-block py-2 font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← Projetos</a>
         <p class="mt-10 flex flex-wrap items-center gap-3 font-mono text-xs" data-reveal>
           <span class="text-fg-subtle">{d.kind}{d.since && ` · desde ${d.since}`}</span>
           <span
@@ -105,7 +105,7 @@ const mobileShots = gallery.filter((g) => g.mobile);
               No <span class="accent-serif">ar</span>, de verdade.
             </h2>
             {d.url && (
-              <a href={d.url} class="font-mono text-sm text-fg-muted transition-colors hover:text-fg">
+              <a href={d.url} class="-my-2 inline-block py-2 font-mono text-sm text-fg-muted transition-colors hover:text-fg">
                 {d.urlLabel ?? d.url} ↗
               </a>
             )}
