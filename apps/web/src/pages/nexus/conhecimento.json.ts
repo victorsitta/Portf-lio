@@ -102,7 +102,7 @@ export const GET: APIRoute = async () => {
           "capabilities",
           "stack",
         ]),
-        extra: e.data.current ? "Trabalho atual." : "",
+        extra: e.data.current ? "Trabalho atual." : "Experiência anterior.",
       })),
     ),
     ...docsFrom(

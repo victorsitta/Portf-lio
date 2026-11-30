@@ -793,7 +793,7 @@ const roles = [
 
   function botTurn(t: Turn): HTMLLIElement {
     const { li, col, box } = botRow();
-    box.textContent = t.text;
+    renderAnswer(box, t.text);
     if (t.quote) quoteCard(col, t.quote);
     if (t.lead) leadCard(col, t.lead);
     addSources(col, t);
@@ -916,6 +916,19 @@ const roles = [
     location.href = href;
   }
 
+  function renderAnswer(box: HTMLElement, text: string) {
+    box.replaceChildren();
+    for (const part of text.split(/(\*\*[^*]+\*\*)/g)) {
+      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+        const strong = document.createElement("strong");
+        strong.textContent = part.slice(2, -2);
+        box.append(strong);
+      } else {
+        box.append(document.createTextNode(part));
+      }
+    }
+  }
+
   function setThinking(on: boolean) {
     root?.classList.toggle("is-thinking", on);
     if (statusText) statusText.textContent = on ? "digitando…" : "Online · responde na hora";
@@ -961,13 +974,13 @@ const roles = [
       onDelta: (t) => {
         if (!answer.text) box.classList.add("msg-streaming");
         answer.text += t;
-        box.textContent = answer.text;
+        renderAnswer(box, answer.text);
         toBottom();
       },
     });
     if (!answer.text) answer.text = "Não consegui responder agora. Tente de novo ou use a seção Contato.";
     box.classList.remove("msg-streaming");
-    box.textContent = answer.text;
+    renderAnswer(box, answer.text);
     if (answer.quote) quoteCard(col, answer.quote);
     if (answer.lead) leadCard(col, answer.lead);
     addSources(col, answer);

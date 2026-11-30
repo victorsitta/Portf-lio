@@ -130,6 +130,12 @@ export const TOOLS: ToolSpec[] = [
     },
   },
   {
+    name: "listar_trabalhos_atuais",
+    description:
+      "Consulta todos os vínculos profissionais marcados como atuais no conteúdo público, com função, organização e página de origem.",
+    parameters: { type: "object", properties: {} },
+  },
+  {
     name: "listar_fontes_profissionais",
     description:
       "Localiza os documentos públicos para recrutamento, incluindo currículo, formação e certificações. Use buscar_portfolio para pesquisar evidências específicas.",
@@ -198,7 +204,8 @@ export function plannerPrompt(s: NexusState, dests: Link[]): ChatMessage[] {
         "Você pesquisa para o Nexus, o assistente do portfólio do desenvolvedor João Victor Sitta.",
         "Pense no que a pessoa quer e use as ferramentas para reunir só o necessário (poucas chamadas).",
         "- Consulte o portfólio para perguntas sobre o João, produtos, serviços e guias técnicos. Se a primeira busca vier vaga, reformule ou abra a página mais específica. Para tecnologia geral sem fonte pertinente, deixe o Nexus explicar com conhecimento geral.",
-        "- Cumprimento, agradecimento ou papo casual sem pedido de informação: responda PAPO sem ferramentas.",
+        "- Cumprimento, agradecimento, pergunta sobre o que o Nexus pode fazer ou papo casual: responda PAPO sem ferramentas. Nunca busque produtos para apresentar suas próprias capacidades.",
+        "- Para onde trabalha hoje, use listar_trabalhos_atuais. Para uma empresa específica, leia a experiência correspondente. Só corrija informação anterior após consultar a fonte daquela informação. A ausência de um fato nos resultados deste turno não prova que ele estava errado.",
         "- Resolva referências como ‘e lá?’ pelo histórico relevante. Escreva uma consulta autônoma com o nome ou tema certo. Quando mudar de assunto, descarte o tema anterior.",
         "- Recrutamento: busque experiência, projetos, formação, certificações e recomendações conforme a pergunta. Para pedidos de currículo, documentos ou comprovação, use listar_fontes_profissionais; depois pesquise os fatos relevantes. Compare fontes quando a pergunta tiver várias partes.",
         "- Pergunta sobre o trabalho dele num lugar (Entende.ai, Draiven, Nanomed, Menino do Vaso): busque e LEIA a página da experiência (ler_pagina /experience/entende-ai, /experience/draiven, /experience/nanomed ou /experience/menino-do-vaso) para responder com o que ele fez de verdade.",
@@ -288,6 +295,8 @@ export function answerPrompt(s: NexusState): ChatMessage[] {
         "2. Converse em português do Brasil, com o tom e a profundidade que a mensagem pede. Responda primeiro ao ponto principal. Desenvolva quando houver detalhes úteis, mesmo que a pessoa não peça uma explicação longa.",
         "   Em perguntas sobre uma experiência, conecte papel, entregas e resultados confirmados que sejam relevantes. Em comparações ou explicações longas, use parágrafos curtos ou listas se facilitarem a leitura.",
         "   Use o histórico para entender referências e preferências. Se a pessoa mudar de assunto, acompanhe. Cumprimente ou agradeça naturalmente, sem reapresentar o portfólio a cada mensagem.",
+        "Use parágrafos curtos. Pode destacar termos com **negrito** quando ajudar a leitura, com moderação.",
+        "Corrija uma resposta anterior apenas quando uma fonte consultada contradisser explicitamente o fato. Resultados sobre uma empresa não desmentem vínculos com outras empresas.",
         "2b. Não termine toda mensagem com pergunta: só quando a pergunta seguinte for óbvia e útil, e nunca duas vezes seguidas.",
         "2c. Jeito de escrever: nunca comece com 'Ótima pergunta', 'Claro!', 'Com certeza', 'Como assistente', 'É importante notar', 'Vale ressaltar'; nunca termine com 'Espero ter ajudado' ou 'Posso ajudar com mais alguma coisa'.",
         "    Nada de adjetivo de folheto sobre o João ('robusto', 'escalável', 'apaixonado por tecnologia', 'soluções inovadoras', 'o melhor'): troque elogio por fato concreto e pare na hora — a conclusão é de quem lê.",
@@ -350,7 +359,11 @@ export function retrieve(brain: Brain, k: Knowledge, query: string, question: st
   );
   const out: NexusState["context"] = [];
   const faq = ask(query, brain.faq);
+  const employment = /\b(trabalha|trabalhando|trabalho|atua|emprego|cargo)\b/.test(
+    normalize(question),
+  );
   const hits = search(brain, qTerms, 5, (doc) => {
+    if (employment && !["experiencia", "trajetoria"].includes(doc.kind)) return false;
     if (doc.kind !== "voz") return true;
     if (doc.gate && !terms(doc.gate).some((term) => currentTerms.has(term))) return false;
     const titleTerms = terms(doc.title.replace(VOZ_TITLE, ""));
@@ -413,6 +426,24 @@ export function runTool(
         patch: { context: merged.slice(0, 8), links },
       };
     }
+    case "listar_trabalhos_atuais": {
+      const docs = k.docs.filter(
+        (doc) => doc.kind === "experiencia" && doc.text.includes("Trabalho atual."),
+      );
+      return {
+        result:
+          docs.map((doc) => `${doc.title}\n${doc.text}`).join("\n\n") ||
+          "Nenhum vínculo atual confirmado na base.",
+        patch: {
+          context: docs,
+          links: [
+            ...new Map(
+              docs.map((doc) => [doc.href, { label: doc.title, href: doc.href }]),
+            ).values(),
+          ].slice(0, 3),
+        },
+      };
+    }
     case "listar_fontes_profissionais": {
       const sources = [
         k.docs.find((doc) => doc.id === "pagina:curriculo-pdf"),
@@ -464,7 +495,10 @@ export function runTool(
           context: [...s.context, { title, href: path, text: full }].slice(-8),
           links: s.links.some((l) => l.href === path)
             ? s.links
-            : [{ label: title, href: path }, ...s.links].slice(0, 3),
+            : [{ label: title, href: path }, ...s.links.filter((link) => link.href === path)].slice(
+                0,
+                3,
+              ),
         },
       };
     }
