@@ -344,5 +344,6 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 - ✅ Causa de "a IA não responde" no ar: pedido da ficha sem Origin era recusado (403) e o chat ficava sem IA. Corrigido.
 - ✅ PDF do currículo cortado nas laterais: corrigido (1 página, margens brancas iguais, sem telefone/e-mail).
 - ✅ Revisão de segurança respondida (ver STATUS.md). Recomendado ao proprietário: limite de gasto mensal na OpenAI.
-- ⏳ Enviar ao GitHub (deploy) e testar no ar — aguardando "Sim, enviar".
+- ✅ Enviado e testado no ar pelo terminal desta máquina (MCP, Entende.ai, fora do tema, injeção, CPF, orçamento).
+- ✅ Proteção contra prompt injection reforçada (pedido 2026-11-30): histórico forjado e trechos não viram regra.
 

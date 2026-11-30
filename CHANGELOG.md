@@ -13,6 +13,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ### Melhorado — 2026-11-30 (vigésima segunda rodada)
 - Tudo pela IA: perguntas fora do tema e o diagnóstico de clientes também são conversados pela IA
   (ferramenta `registrar_diagnostico` gera o resumo e as soluções). Os botões do diagnóstico ficam só como plano B.
+- Proteção contra instruções injetadas: a conversa (que vem do navegador e pode ser forjada) e os trechos do
+  portfólio são tratados só como informação, nunca como novas regras, nos dois modelos.
 
 ### Melhorado — 2026-11-30 (vigésima primeira rodada)
 - Nexus vira agente com ferramentas: o modelo pequeno pesquisa (busca, lê página, lista soluções, abre página,
