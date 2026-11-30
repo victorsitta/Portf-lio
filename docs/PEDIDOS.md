@@ -232,3 +232,71 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 - ✅ A capa só aparecia uma vez por aba. Agora aparece sempre que alguém entra na home vindo de fora e ao
   recarregar; não aparece ao voltar para o início por dentro do site, no "voltar" do navegador, nem em link
   compartilhado com a visão (?para=).
+
+### Páginas vazias no ar (pedido 2026-11-29)
+- ✅ Certificados, projetos etc. apareciam vazios no ar: o conteúdo existe, mas fica invisível esperando a animação
+  de entrada, que em alguns celulares não dispara. Adicionada uma garantia que mostra tudo o que já está na tela.
+  ⏳ Falta enviar e o proprietário conferir no celular.
+
+### Organização e Nexus com IA (pedido 2026-11-29)
+- ⏳ "Está poluído? Como organizar melhor depois da capa?" Proposta: home curta por visão (5–6 seções) e o resto em
+  páginas internas.
+- ✅ Nexus: agente do portfólio em todas as páginas (botão "Pergunte ao Nexus"), com o tour guiado dentro dele na home.
+  Decisões do proprietário (2026-11-29): sem SDK do Claude e sem integrar com o Claude desta sessão; IA com GPT,
+  mas independente de modelo (qualquer API no formato OpenAI, modelos e chave em configuração); motor no Worker
+  gratuito da Cloudflare (sem máquina virtual).
+  - Grafo no Worker (estilo LangGraph, TypeScript puro): proteger → rotear (modelo pequeno) → buscar (RAG BM25 no
+    portfólio inteiro + respostas aprovadas) → responder (modelo maior, ao vivo). Navega só para páginas do site.
+  - Conhece tudo: história, experiência, projetos (com telas), ferramentas, formação, recomendações, soluções,
+    sistemas por ramo e blog (`/nexus/conhecimento.json`, gerado no build). Adapta para recrutador, empresa e dev.
+  - Segurança: chave só como segredo da Cloudflare; origem só do site; limites 6/min e 60/dia por pessoa e
+    400/dia no total; IP vira código que muda todo dia; não grava conversa; dado pessoal recusado sem modelo.
+  - Plano B: sem chave, no limite ou com erro, o agente local responde no navegador (mesmo conhecimento).
+  - ⏳ Falta o proprietário: colocar a chave (`wrangler secret put NEXUS_LLM_API_KEY`), escolher os dois modelos,
+    ligar `NEXUS_ENABLED` e definir limite de gasto na OpenAI. Até lá, o site usa o agente local.
+
+### Nexus com cara de agente, profissional e respostas humanas (pedido 2026-11-29)
+- ✅ Janela de chat redesenhada: marca abstrata (sem rostinho nem emojis), status online/digitando, cartão de
+  boas-vindas, seletor "Responder pensando em" (recrutador, empresa, dev), sugestões, fontes numeradas como citações,
+  nova conversa, convite discreto no botão uma vez por visita; no celular abre em tela cheia como um app.
+- ✅ Respostas curtas e humanas (1 a 3 frases; detalhes só quando pedirem), no agente local, nas respostas aprovadas
+  e nas instruções da IA. Ramos de negócio (academia, oficina, clínica...) reconhecidos como assunto próprio.
+- ⏳ Teste com a IA de verdade: falta os nomes dos dois modelos e o envio (a chave já está na Cloudflare, conta do
+  site; o wrangler desta máquina está noutra conta e não deve ser trocado).
+
+### Área Dev com mais ferramentas e Nexus para dúvidas de dev (pedido 2026-11-29)
+- ✅ Visão Dev: ferramentas primeiro (as 7 da bancada, cliente HTTP, testador de webhook, assinatura HMAC,
+  mais ferramentas e simuladores), depois arquitetura e "como eu construo", e "onde trabalho" no final.
+- ✅ Terminar o simulador de retries ("Sistemas que não caem" · Ep. 1, que estava como prévia).
+- ✅ Nexus também tira dúvidas de devs: pesquisar e montar uma base de conhecimento técnica em
+  arquivos `.md` no repositório (sem Supabase), indexada no build junto com o portfólio.
+- ✅ Demonstração "API ligada à API da Meta (WhatsApp Cloud API)": enviar templates, disparar
+  mensagens, webhooks de status. Com animação, desenho do fluxo e exemplos explicando tudo. Para recrutadores
+  (o que ele já fez em automação de WhatsApp) e para empresas (como serviço). Simulação no site, sem enviar
+  mensagem real e sem dizer que é um sistema em produção de cliente.
+- ✅ Proteger a página inteira e o agente contra abuso ("engraçadinhos" que querem gastar o limite). Explicado ao
+  proprietário: não dá para impedir que alguém abra o DevTools/aba Rede no próprio navegador; a proteção é não
+  mandar nada secreto ao navegador (a chave fica no servidor) + limites e barreiras no servidor.
+- ✅ Não falar só de IA com AWS: serviços para criar agentes (LangChain/LangGraph,
+  n8n, OpenAI, Bedrock, Gemini ADK, MCP), como criar, tutoriais curtos no nível do proprietário (sem parecer
+  artificial), baseados em artigos pesquisados. Nas visões Dev e Recrutador. Na visão Empresa: como a IA ajuda o
+  negócio (mais exemplos).
+- ✅ Proteções do agente: ficha de acesso assinada (30 min, presa ao visitante), só navegador no próprio site
+  (scripts/curl bloqueados), limites 6/min e 60/dia por pessoa, 30/min e 400/dia no total, chave só no servidor.
+  Site publicado conferido: sem mapas de código, sem chaves, sem variáveis internas.
+
+### Resultado da rodada Dev + Guia + proteções (2026-11-29)
+- Visão Dev: Kit do dev (22 ferramentas e 8 simuladores) → bancada → simulador → como eu construo → como o site
+  foi feito → projetos → guias → IA na AWS → competências → onde usei → onde trabalho (fim).
+- Simulador "Sistemas que não caem · Ep. 1" completo: 4 cenários, 5 estratégias, 5 ajustes, placar e código.
+- Guia (/guia): 11 textos com fontes oficiais (agentes, LangGraph, n8n, RAG, MCP, onde criar agentes, segurança,
+  retries, webhooks, IA para empresas e "como este site foi feito / por que o backend mora junto"). Entram no
+  conhecimento do Nexus e aparecem na home conforme a visão.
+- ✅ Demonstração da API do WhatsApp (Meta) em /whatsapp.
+
+### API do WhatsApp (pedido 2026-11-29)
+- ✅ Página /whatsapp: caminho animado da mensagem (sistema → API → Meta → cliente, webhooks na volta); simulação em
+  3 etapas: template (4 modelos, variáveis, prévia no celular e corpo do POST), disparo (opt-in, limite por segundo,
+  novas tentativas com jitter, status ao vivo) e webhooks (exemplos de status e o código do endpoint).
+  Blocos para empresas, recrutadores e devs; regras (janela de 24 h, categorias, cobrança por mensagem) com fontes.
+- Ligada ao Kit do dev, ao Guia (texto 12), à busca e ao Nexus. Nenhuma mensagem é enviada.

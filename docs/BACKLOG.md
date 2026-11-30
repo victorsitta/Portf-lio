@@ -101,6 +101,7 @@ IDs entre parênteses são do plano mestre (`referencia/MASTER_PLAN_V1_1.md`). N
 | P-07 | Testador de webhook (Worker `apps/edge` + Durable Object, 24 h) | done (testado local com `wrangler dev`) |
 | P-08 | Revisão crítica como recrutador, empresa e dev; contexto conectado | doing |
 | P-09 | Celular perfeito (varredura de 70 páginas, faixas deslizantes, ver mais, ampliar prints) | done |
+| P-10 | Nexus: agente do portfólio (grafo, RAG, GPT independente de modelo, agente local de reserva) | done (falta a chave do proprietário) |
 
 ## Fase 6 — Qualidade e lançamento (R$ 0, exige aprovação)
 | ID | Tarefa | Aceite | Status |

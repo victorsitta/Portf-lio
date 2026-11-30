@@ -8,23 +8,27 @@ interface Props {
 const { standalone = false } = Astro.props;
 ---
 
-<section data-numbered={standalone ? undefined : ""} id="laboratorio" data-audience={standalone ? undefined : "d"} class="relative overflow-hidden z-10 bg-ink-900" aria-labelledby="laboratorio-title">
+<section data-numbered={standalone ? undefined : ""} id="laboratorio" data-audience={standalone ? undefined : "d"} class="relative z-10 overflow-hidden bg-ink-900" aria-labelledby="laboratorio-title">
   <span class="bg-word" aria-hidden="true">LABORATÓRIO</span>
-  <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-40">
-    <p class="eyebrow">{!standalone && <><span data-num></span> — </>}<span data-scramble>Laboratório de resiliência</span></p>
-    <div class="mt-5 grid gap-12 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16">
+  <div class="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
+    <p class="eyebrow">{!standalone && <><span data-num></span> — </>}<span data-scramble>Sistemas que não caem · Ep. 1</span></p>
+    <div class="mt-5 grid gap-10 lg:grid-cols-[0.75fr_1.5fr] lg:gap-14 [&>*]:min-w-0">
       <div>
-        <h2
-          id="laboratorio-title"
-          data-split
-          class="display text-[clamp(2.25rem,6vw,4.5rem)]"
-        >
+        <h2 id="laboratorio-title" data-split class="display text-[clamp(2.25rem,5.5vw,4rem)]">
           O servidor voltou. Por que caiu <span class="accent-serif">de novo?</span>
         </h2>
         <p class="mt-6 max-w-sm text-lg leading-relaxed text-fg-muted" data-reveal>
-          100 clientes tentam de novo ao mesmo tempo. Troque a estratégia e veja.
+          Quando um serviço cai, todos os clientes tentam de novo. Se tentam juntos, derrubam o servidor outra vez: é a
+          "manada". Escolha um cenário, troque a estratégia e veja quem sobrevive.
         </p>
-        <p class="mt-8 font-mono text-xs text-fg-subtle">Ep. 1 · Retries e jitter (prévia)</p>
+        <ul class="mt-6 space-y-2 text-sm text-fg-muted" data-reveal>
+          <li><span class="font-mono text-accent-soft">01</span> 5 estratégias, do "tenta na hora" ao decorrelacionado da AWS</li>
+          <li><span class="font-mono text-accent-soft">02</span> Placar lado a lado no mesmo cenário</li>
+          <li><span class="font-mono text-accent-soft">03</span> O código de cada uma, pronto para copiar</li>
+        </ul>
+        <a href="/laboratorio" class="mt-8 inline-flex items-center gap-2 py-2 font-mono text-xs text-accent-soft hover:underline">
+          Mais 7 sistemas no laboratório →
+        </a>
       </div>
       <div data-reveal>
         <RetryLab />

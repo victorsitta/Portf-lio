@@ -5,11 +5,13 @@ import NexusGuide from "../features/nexus/NexusGuide.astro";
 import AwsAi from "../features/portfolio/home/AwsAi.astro";
 import Business from "../features/portfolio/home/Business.astro";
 import Contact from "../features/portfolio/home/Contact.astro";
+import DevKit from "../features/portfolio/home/DevKit.astro";
 import Education from "../features/portfolio/home/Education.astro";
 import Engineering from "../features/portfolio/home/Engineering.astro";
 import ForBusiness from "../features/portfolio/home/ForBusiness.astro";
 import ForDevs from "../features/portfolio/home/ForDevs.astro";
 import ForRecruiters from "../features/portfolio/home/ForRecruiters.astro";
+import Guides from "../features/portfolio/home/Guides.astro";
 import Hero from "../features/portfolio/home/Hero.astro";
 import Journey from "../features/portfolio/home/Journey.astro";
 import Marquee from "../features/portfolio/home/Marquee.astro";
@@ -38,6 +40,7 @@ const [
   recognitions,
   softskills,
   recommendations,
+  guides,
 ] = await Promise.all([
   visibleCollection("timeline"),
   visibleCollection("experiences"),
@@ -49,6 +52,7 @@ const [
   visibleCollection("recognitions"),
   visibleCollection("softskills"),
   visibleCollection("recommendations"),
+  visibleCollection("guia"),
 ]);
 
 // Projetos com página própria (para os links de "onde usei cada tecnologia").
@@ -150,6 +154,7 @@ const glance = {
   </div>
 
   <Hero stats={stats} />
+  <DevKit />
   <Origin />
   <Marquee />
   {career.length > 0 && <Snapshot career={career} glance={glance} />}
@@ -162,6 +167,7 @@ const glance = {
   {education.length > 0 && <Education education={education} />}
   <Practices />
   <AwsAi />
+  {guides.length > 0 && <Guides guides={guides} />}
   {skills.length > 0 && <Skills skills={skills} softskills={softskills} />}
   <TechMatrix experiences={experiences} repos={repos} withPage={withPage} />
   <ForDevs />
@@ -188,15 +194,18 @@ const glance = {
       filter: opacity(0.45);
     }
   }
-  /* Dev: ferramentas primeiro, depois projetos, bastidores, laboratório e stack. */
-  html[data-lens="d"] #bancada { order: -90; }
-  html[data-lens="d"] #codigo { order: -80; }
-  html[data-lens="d"] #como-foi-feito { order: -70; }
-  html[data-lens="d"] #como-construo { order: -65; }
-  html[data-lens="d"] #laboratorio { order: -60; }
-  html[data-lens="d"] #competencias { order: -50; }
-  html[data-lens="d"] #onde-usei { order: -45; }
-  html[data-lens="d"] #ia-aws { order: -55; }
+  /* Dev: primeiro tudo o que dá para usar (kit, bancada, simulador), depois arquitetura e projetos,
+     e onde trabalho no fim. */
+  html[data-lens="d"] #kit-dev { order: -98; }
+  html[data-lens="d"] #bancada { order: -95; }
+  html[data-lens="d"] #laboratorio { order: -90; }
+  html[data-lens="d"] #como-construo { order: -80; }
+  html[data-lens="d"] #como-foi-feito { order: -75; }
+  html[data-lens="d"] #codigo { order: -70; }
+  html[data-lens="d"] #guias { order: -65; }
+  html[data-lens="d"] #ia-aws { order: -60; }
+  html[data-lens="d"] #competencias { order: -55; }
+  html[data-lens="d"] #onde-usei { order: -50; }
   html[data-lens="d"] #engenharia { order: -40; }
   /* Recrutador: resumo, por que eu, experiência e projetos; a história do vaso vem depois. */
   html[data-lens="r"] #resumo { order: -90; }
@@ -207,11 +216,13 @@ const glance = {
   html[data-lens="r"] #formacao { order: -65; }
   html[data-lens="r"] #trajetoria { order: -60; }
   html[data-lens="r"] #origem { order: -55; }
+  html[data-lens="r"] #guias { order: -50; }
   /* Empresa: produtos primeiro, como trabalhamos e cases. */
   html[data-lens="e"] #empresas { order: -90; }
   html[data-lens="e"] #como-trabalhamos { order: -80; }
   html[data-lens="e"] #engenharia { order: -70; }
   html[data-lens="e"] #ia-aws { order: -75; }
+  html[data-lens="e"] #guias { order: -72; }
 </style>
 
 <script>

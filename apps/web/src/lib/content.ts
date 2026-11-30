@@ -16,7 +16,9 @@ type Ordered =
   | "recommendations"
   | "blog"
   | "softskills"
-  | "kits";
+  | "kits"
+  | "faq"
+  | "guia";
 
 /** Itens visíveis no ambiente atual (rascunhos só em dev), em ordem. */
 export async function visibleCollection<K extends Ordered>(key: K): Promise<CollectionEntry<K>[]> {

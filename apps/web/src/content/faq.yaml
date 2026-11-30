@@ -1,0 +1,371 @@
+# Nexus Pergunte: perguntas e respostas sobre o João (sem IA).
+# Só fatos que já estão no site. Nada de telefone, e-mail, endereço, idade ou dados das empresas além do aprovado.
+# keys: palavras que indicam a pergunta (aceitam sinônimos, plural e erro de digitação).
+# status: draft até o proprietário revisar.
+
+- id: quem
+  order: 1
+  q: Quem é o João?
+  keys: [quem, apresenta]
+  answer: "É o João Victor Sitta, dev full stack e empreendedor de São Carlos (SP). Começou fazendo vasos de cimento no ensino médio e hoje constrói sistemas, automações e agentes de IA na Entende.ai."
+  links:
+    - { label: "O essencial, de relance", href: "/#resumo" }
+    - { label: "Sobre", href: "/sobre" }
+  status: draft
+
+- id: trabalho-atual
+  order: 2
+  q: Onde ele trabalha hoje?
+  keys: [trabalho, empresa, cargo]
+  answer: "Hoje ele é Dev Full Stack Jr na Entende.ai, faz automações como freelancer na Draiven e ainda cuida do Menino do Vaso, o negócio dele desde 2018."
+  links:
+    - { label: "Experiência", href: "/#engenharia" }
+    - { label: "Entende.ai", href: "/experience/entende-ai" }
+  status: draft
+
+- id: crm
+  order: 3
+  q: O que ele fez na Entende.ai?
+  keys: [crm, entende]
+  answer: "Ele pegou o CRM da Entende.ai com uns 20% prontos e levou até 100%, em time e com usuários reais. Quer ver o case?"
+  links:
+    - { label: "Ver o case", href: "/experience/entende-ai" }
+  status: draft
+
+- id: draiven
+  order: 4
+  q: O que ele faz na Draiven?
+  keys: [draiven]
+  answer: "Lá ele monta automações de WhatsApp e Instagram, chatbots e workflows com n8n e Typebot, desde junho de 2026."
+  links:
+    - { label: "Ver a Draiven", href: "/experience/draiven" }
+  status: draft
+
+- id: nanomed
+  order: 5
+  q: O que ele fez na Nanomed?
+  keys: [nanomed]
+  answer: "Na Nanomed (mar a jun de 2026) ele integrou o e-commerce de ponta a ponta, do ERP aos marketplaces."
+  links:
+    - { label: "Ver a Nanomed", href: "/experience/nanomed" }
+  status: draft
+
+- id: experiencia
+  order: 6
+  q: Quanta experiência ele tem?
+  keys: [experiencia, senioridade, carreira]
+  answer: "Como dev, é júnior, mas com entrega real em 2026: o CRM da Entende.ai, automações na Draiven e o e-commerce da Nanomed. Antes disso, 8 anos empreendendo com o Menino do Vaso."
+  links:
+    - { label: "Linha do tempo", href: "/#resumo" }
+    - { label: "Trajetória", href: "/#trajetoria" }
+  status: draft
+
+- id: vaso
+  order: 7
+  q: O que é o Menino do Vaso?
+  keys: [vaso, empreendedor, negocio]
+  answer: "É o primeiro negócio dele, desde o ensino médio: vasos de cimento feitos à mão em São Carlos. Saiu de R$ 200 para R$ 5.000 por mês."
+  links:
+    - { label: "A história", href: "/#origem" }
+    - { label: "Menino do Vaso", href: "/experience/menino-do-vaso" }
+  status: draft
+
+- id: plataforma
+  order: 8
+  q: Ele criou uma plataforma de lojas?
+  keys: [loja, ecommerce, plataforma]
+  answer: "Sim. Em vez de fazer só a loja do Menino do Vaso, ele criou uma plataforma que monta lojas online completas sem código. Quer ver as telas?"
+  links:
+    - { label: "Ver as 17 telas", href: "/projetos/plataforma-de-lojas" }
+  status: draft
+
+- id: projetos
+  order: 9
+  q: Quais projetos ele tem?
+  keys: [projeto, portfolio, github]
+  answer: "Tem a plataforma de lojas sem código, o CRM da Entende.ai, automações de atendimento e projetos de estudo no GitHub, todos com as telas explicadas."
+  links:
+    - { label: "Projetos", href: "/projetos" }
+    - { label: "No GitHub", href: "/#codigo" }
+  status: draft
+
+- id: stack
+  order: 10
+  q: Quais tecnologias ele usa?
+  keys: [linguagem, stack, tecnologia]
+  answer: "O dia a dia dele é Node.js, TypeScript, Python, React e AWS, com SQL, Docker, n8n e IA (LangChain e RAG)."
+  links:
+    - { label: "Competências", href: "/#competencias" }
+    - { label: "Onde usou cada uma", href: "/#onde-usei" }
+  status: draft
+
+- id: frontend
+  order: 11
+  q: Ele faz front-end?
+  keys: [frontend]
+  answer: "Faz sim: React, Tailwind, Vite e Astro. Este site mesmo é Astro com Tailwind e animações em GSAP."
+  links:
+    - { label: "Competências", href: "/#competencias" }
+  status: draft
+
+- id: backend
+  order: 12
+  q: Ele faz back-end e APIs?
+  keys: [backend, api, webhook]
+  answer: "Faz: Node.js, Express, APIs REST, webhooks e Supabase Edge Functions. O testador de webhook deste site roda num Worker da Cloudflare."
+  links:
+    - { label: "Testar a API", href: "/ferramentas#api" }
+    - { label: "Como ele constrói", href: "/#como-construo" }
+  status: draft
+
+- id: banco
+  order: 13
+  q: Com quais bancos de dados ele trabalha?
+  keys: [banco]
+  answer: "PostgreSQL, MySQL, Supabase e DynamoDB."
+  links:
+    - { label: "Competências", href: "/#competencias" }
+  status: draft
+
+- id: nuvem
+  order: 14
+  q: Ele sabe AWS?
+  keys: [nuvem, aws]
+  answer: "Sabe, sim. Ele tem a AWS Cloud Practitioner e o AWS re/Start (306 horas)."
+  links:
+    - { label: "IA na AWS", href: "/#ia-aws" }
+    - { label: "Certificações", href: "/certificacoes" }
+  status: draft
+
+- id: ia
+  order: 15
+  q: Ele trabalha com inteligência artificial?
+  keys: [ia, agente, rag]
+  answer: "Sim. Ele trabalha com agentes de IA, RAG e LangChain, usando Claude, Gemini e Codex no dia a dia."
+  links:
+    - { label: "IA na AWS", href: "/#ia-aws" }
+  status: draft
+
+- id: automacao
+  order: 16
+  q: Ele faz automações e chatbots?
+  keys: [automacao, chatbot, whatsapp]
+  answer: "Faz sim: n8n, Typebot e ManyChat para WhatsApp e Instagram. É exatamente o que ele faz na Draiven."
+  links:
+    - { label: "Soluções para empresas", href: "/solucoes" }
+  status: draft
+
+- id: docker
+  order: 17
+  q: Ele usa Docker e CI/CD?
+  keys: [docker, pipeline, deploy]
+  answer: "Usa, sim: Docker, pipelines de CI/CD e Linux estão no dia a dia dele."
+  links:
+    - { label: "Competências", href: "/#competencias" }
+  status: draft
+
+- id: arquitetura
+  order: 18
+  q: Como ele organiza o código?
+  keys: [arquitetura, teste, clean]
+  answer: 'Com arquitetura limpa: a regra do negócio no centro, separada do banco, da tela e das integrações, e testes automatizados. A seção "Como eu construo" mostra isso com um exemplo real.'
+  links:
+    - { label: "Como eu construo", href: "/#como-construo" }
+    - { label: "Laboratório", href: "/laboratorio" }
+  status: draft
+
+- id: formacao
+  order: 19
+  q: Qual a formação dele?
+  keys: [formacao, faculdade, curso]
+  answer: "Ele é formado em Análise e Desenvolvimento de Sistemas (UNINTER) e tem técnico em Mecatrônica (ETEC) e em aviônica (IFSP)."
+  links:
+    - { label: "Formação", href: "/#formacao" }
+  status: draft
+
+- id: certificados
+  order: 20
+  q: Quais certificações ele tem?
+  keys: [certificado, badge]
+  answer: "AWS Cloud Practitioner, AWS re/Start, badges do Google Cloud em IA e dezenas de cursos, tudo com link para verificar."
+  links:
+    - { label: "Certificações", href: "/certificacoes" }
+  status: draft
+
+- id: aviao
+  order: 21
+  q: Ele estudou aviação?
+  keys: [aviao, mecatronica, hardware]
+  answer: "Estudou, sim: técnico em aviônica no IFSP e em Mecatrônica na ETEC. Daí vem o cuidado com detalhe."
+  links:
+    - { label: "Formação", href: "/#formacao" }
+  status: draft
+
+- id: premios
+  order: 22
+  q: Ele ganhou algum prêmio?
+  keys: [premio, reconhecimento]
+  answer: 'Ganhou dois no Transforme-se, da Serasa: "Desempenho Nota 1000" e "Colega para Toda Hora", escolhido pela turma.'
+  links:
+    - { label: "Reconhecimentos", href: "/#recrutador" }
+    - { label: "A história dos prêmios", href: "/blog/01-transforme-se-premios" }
+  status: draft
+
+- id: recomendacoes
+  order: 23
+  q: O que dizem sobre ele?
+  keys: [recomendacao, linkedin]
+  answer: "Ele tem 16 recomendações públicas no LinkedIn, de professores, mentor e colegas. Os textos estão na página Sobre."
+  links:
+    - { label: "Ler as recomendações", href: "/sobre" }
+  status: draft
+
+- id: soft
+  order: 24
+  q: Como ele é para trabalhar em equipe?
+  keys: [soft, lideranca, equipe]
+  answer: 'Bem colaborativo: foi eleito "Colega para Toda Hora" pela turma e liderou o projeto CPF Invisível.'
+  links:
+    - { label: "Soft skills, com prova", href: "/#competencias" }
+  status: draft
+
+- id: ingles
+  order: 25
+  q: Ele fala inglês?
+  keys: [ingles]
+  answer: "Português nativo e inglês profissional limitado."
+  links:
+    - { label: "Competências", href: "/#competencias" }
+  status: draft
+
+- id: local
+  order: 26
+  q: Onde ele mora? Trabalha remoto?
+  keys: [local, remoto]
+  answer: "Ele mora em São Carlos (SP). Remoto, híbrido ou presencial, ele combina na conversa."
+  links:
+    - { label: "Falar com ele", href: "/#contato" }
+  status: draft
+
+- id: contratar
+  order: 27
+  q: Como contratar o João?
+  keys: [contratar, vaga, entrevista]
+  answer: "O caminho mais rápido é a seção Contato. Se for recrutador, o resumo de uma página já está pronto para baixar."
+  links:
+    - { label: "Contato", href: "/#contato" }
+    - { label: "Resumo de 1 página", href: "/resumo" }
+  status: draft
+
+- id: curriculo
+  order: 28
+  q: Onde está o currículo?
+  keys: [curriculo]
+  answer: "Está no resumo de uma página, pronto para imprimir ou salvar em PDF."
+  links:
+    - { label: "Resumo para imprimir", href: "/resumo" }
+  status: draft
+
+- id: contato
+  order: 29
+  q: Como falar com ele?
+  keys: [contato, whatsapp, email]
+  answer: "Pela seção Contato, no fim da página inicial: WhatsApp, e-mail e LinkedIn."
+  links:
+    - { label: "Contato", href: "/#contato" }
+  status: draft
+
+- id: salario
+  order: 30
+  q: Qual a pretensão salarial?
+  keys: [salario]
+  answer: "Isso ele prefere conversar direto com você. Chama pela seção Contato?"
+  links:
+    - { label: "Contato", href: "/#contato" }
+  status: draft
+
+- id: empresa-sistema
+  order: 31
+  q: Ele faz sistema para a minha empresa?
+  keys: [sistema, solucao]
+  answer: "Faz, sim: sistemas sob medida, automações, agentes de IA e lojas online. Qual é o seu ramo?"
+  links:
+    - { label: "Sistemas por ramo", href: "/negocios" }
+    - { label: "Catálogo", href: "/solucoes" }
+  status: draft
+
+- id: preco
+  order: 32
+  q: Quanto custa um sistema?
+  keys: [preco, orcamento]
+  answer: "Depende do que o seu negócio precisa. Primeiro tem uma conversa de diagnóstico, sem compromisso, e aí você recebe escopo, prazo e valor por escrito."
+  links:
+    - { label: "Como funciona", href: "/solucoes" }
+    - { label: "Pedir um diagnóstico", href: "/#contato" }
+  status: draft
+
+- id: prazo
+  order: 33
+  q: Quanto tempo demora?
+  keys: [prazo]
+  answer: "O prazo de cada etapa vem escrito na proposta, depois da conversa de diagnóstico."
+  links:
+    - { label: "Pedir um diagnóstico", href: "/#contato" }
+  status: draft
+
+- id: suporte
+  order: 34
+  q: Tem suporte depois da entrega?
+  keys: [suporte, manutencao]
+  answer: "Sim. Ajustes, manutenção e evolução depois da entrega são combinados na proposta, antes de começar."
+  links:
+    - { label: "Falar com ele", href: "/#contato" }
+  status: draft
+
+- id: ferramentas
+  order: 35
+  q: Que ferramentas tem no site?
+  keys: [ferramenta, postman, laboratorio]
+  answer: "Tem um cliente HTTP estilo Postman, testador de webhook, verificador de assinatura, Pix, boleto, JWT e mais, além de um laboratório com rate limit, circuit breaker e cache."
+  links:
+    - { label: "Ferramentas", href: "/ferramentas" }
+    - { label: "Laboratório", href: "/laboratorio" }
+  status: draft
+
+- id: site
+  order: 36
+  q: Como este site foi feito?
+  keys: [site, nexus]
+  answer: "Astro, TypeScript e Tailwind, com GSAP, uma esfera 3D e um Worker da Cloudflare. E eu, o Nexus, respondo com base no que está no site."
+  links:
+    - { label: "Como ele constrói", href: "/#como-construo" }
+  status: draft
+
+- id: site-arquitetura
+  order: 37
+  q: O backend deste site está junto do front?
+  keys: [site, backend, arquitetura, servidor]
+  answer: "Está junto no mesmo deploy, mas não no mesmo código: o site é Astro estático e as rotas /api rodam num Worker da Cloudflare, em pastas e testes separados. Para um portfólio, um servidor à parte seria custo sem ganho."
+  links:
+    - { label: "Como este site foi feito", href: "/guia/01-como-este-site-foi-feito" }
+  status: draft
+
+- id: criar-agentes
+  order: 38
+  q: Como ele cria agentes de IA?
+  keys: [agente, ia, langgraph, langchain, n8n, mcp]
+  answer: "Depende do caso: n8n para automações de atendimento rápidas, LangGraph ou código próprio quando o produto tem regras próprias, e RAG para responder com os documentos da empresa. Tem um guia sobre cada um."
+  links:
+    - { label: "Agentes de IA", href: "/guia/02-agentes-de-ia" }
+    - { label: "Onde criar agentes", href: "/guia/07-agentes-na-nuvem" }
+  status: draft
+
+- id: whatsapp-api
+  order: 39
+  q: Ele integra com a API do WhatsApp?
+  keys: [whatsapp, meta, template, disparo, automacao]
+  answer: "Sim. Ele monta automações de WhatsApp na Draiven e tem no site uma demonstração da API oficial da Meta: template, disparo com fila e webhooks. Quer ver?"
+  links:
+    - { label: "API do WhatsApp", href: "/whatsapp" }
+    - { label: "Experiência na Draiven", href: "/experience/draiven" }
+  status: draft

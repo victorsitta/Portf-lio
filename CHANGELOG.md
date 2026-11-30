@@ -4,6 +4,26 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não publicado]
 
+### Adicionado — 2026-11-29 (décima oitava rodada)
+- /whatsapp: demonstração da API do WhatsApp (Meta) com template, disparo e webhooks, para empresas, recrutadores e devs.
+
+### Adicionado — 2026-11-29 (décima sétima rodada, dev e guia)
+- Kit do dev no começo da visão Dev; "onde trabalho" foi para o fim.
+- Simulador completo de retries (5 estratégias, cenários, placar e código).
+- Guia em /guia com 11 textos e fontes; o Nexus responde dúvidas técnicas com essa base.
+- Proteção do Nexus: ficha de acesso assinada, bloqueio de scripts e teto geral por minuto.
+- Nexus com visual de assistente profissional e respostas curtas.
+
+### Adicionado — 2026-11-29 (décima sexta rodada, Nexus)
+- Nexus, o agente do portfólio, em todas as páginas: conversa ao vivo, links para as fontes, leva até as páginas e
+  adapta a resposta para recrutador, empresa ou dev. Tour guiado dentro dele na home.
+- Motor no Worker: grafo roteador → busca no portfólio (RAG) → resposta, com qualquer API no formato OpenAI.
+  Limites de uso, origem permitida, chave como segredo e agente local como plano B.
+- Base de conhecimento gerada no build com o site inteiro (`/nexus/conhecimento.json`).
+
+### Corrigido — 2026-11-29 (décima sexta rodada)
+- Cartões invisíveis no celular quando a animação de entrada não disparava (certificados, projetos).
+
 ### Melhorado — 2026-11-29 (décima quinta rodada, celular)
 - Seções longas deslizam para o lado no celular; listas grandes com "Ver mais"; prints ampliam ao tocar.
 - Menu do celular com "Fechar" fixo no topo; capa de entrada cabe numa tela; rótulos e áreas de toque maiores.

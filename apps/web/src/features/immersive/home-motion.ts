@@ -605,6 +605,24 @@ async function enable(kind: MotionPage): Promise<() => void> {
 
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
   ScrollTrigger.refresh();
+
+  // Garantia: nada fica invisível esperando a animação de entrada. Se uma entrada "uma vez só" não
+  // disparou (alguns celulares não avisam a rolagem a tempo, ou a página mudou de altura) e o elemento
+  // já está na tela ou acima dela, ela toca agora.
+  const sweep = () => {
+    for (const st of ScrollTrigger.getAll()) {
+      const anim = st.animation;
+      const el = st.trigger as Element | undefined;
+      if (!st.vars.once || !anim || !el || anim.progress() > 0 || anim.isActive()) continue;
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
+        st.kill(false, true);
+        anim.play();
+      }
+    }
+  };
+  ScrollTrigger.addEventListener("scrollEnd", sweep);
+  const sweepTimer = window.setInterval(sweep, 1500);
+  window.addEventListener("load", sweep);
   // Altura da página mudou (imagens, "ver mais", seções que aparecem): recalcula as posições.
   let lastHeight = document.body.scrollHeight;
   let pending = 0;
@@ -618,6 +636,9 @@ async function enable(kind: MotionPage): Promise<() => void> {
   heightWatch.observe(document.body);
 
   return () => {
+    ScrollTrigger.removeEventListener("scrollEnd", sweep);
+    clearInterval(sweepTimer);
+    window.removeEventListener("load", sweep);
     heightWatch.disconnect();
     clearTimeout(pending);
     gsap.ticker.remove(raf);

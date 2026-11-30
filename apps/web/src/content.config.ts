@@ -414,7 +414,38 @@ const blog = defineCollection({
   }),
 });
 
+/** Guia: textos curtos de engenharia e IA (viram páginas em /guia e conhecimento do Nexus). */
+const guia = defineCollection({
+  loader: glob({ pattern: "*.md", base: "src/content/guia" }),
+  schema: z.object({
+    order: z.number().int(),
+    title: z.string(),
+    summary: z.string(),
+    /** Para quem é: r (recrutador), e (empresa), d (dev). */
+    audience: z.array(z.enum(["r", "e", "d"])).min(1),
+    tags: z.array(z.string()).default([]),
+    /** Fontes usadas (links oficiais). */
+    refs: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+    status,
+  }),
+});
+
+/** Nexus Pergunte: perguntas e respostas aprovadas sobre o João (sem IA). */
+const faq = defineCollection({
+  loader: file("src/content/faq.yaml"),
+  schema: z.object({
+    order: z.number().int(),
+    q: z.string(),
+    keys: z.array(z.string()).min(1),
+    answer: z.string(),
+    links: z.array(z.object({ label: z.string(), href: z.string().startsWith("/") })).default([]),
+    status,
+  }),
+});
+
 export const collections = {
+  guia,
+  faq,
   recommendations,
   kitflows,
   kits,

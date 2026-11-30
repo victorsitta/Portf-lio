@@ -1,0 +1,10 @@
+# Copie para apps/edge/.dev.vars (esse arquivo NÃO vai para o git) e preencha para testar a IA no site local.
+# Em produção, a chave é um segredo da Cloudflare:  pnpm exec wrangler secret put NEXUS_LLM_API_KEY
+NEXUS_ENABLED=true
+NEXUS_LLM_API_KEY=
+NEXUS_LLM_BASE_URL=https://api.openai.com/v1
+# Modelo pequeno e barato que decide o caminho (roteador) e modelo que escreve a resposta.
+NEXUS_ROUTER_MODEL=
+NEXUS_ANSWER_MODEL=
+# Alguns provedores usam "max_tokens" em vez de "max_completion_tokens".
+NEXUS_MAX_TOKENS_PARAM=max_completion_tokens

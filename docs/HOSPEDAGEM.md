@@ -65,3 +65,20 @@ tem efeito (o site é estático e só lê variáveis de build); pode ser apagada
 - `sitemap.xml` (65 endereços) e `robots.txt` são gerados no build.
 - Dados estruturados (Person) na home: nome, cargo, cidade e perfis.
 - Próximo passo: cadastrar o site no Google Search Console e enviar o `sitemap.xml`.
+
+## Nexus com IA (2026-11-29)
+
+O Nexus funciona sem nada configurado: o agente local responde no navegador com o conhecimento do site.
+Para ligar a IA (roteador pequeno + modelo de resposta, formato OpenAI, troca de provedor só na configuração):
+
+1. Chave da IA como **segredo** (fica criptografada na Cloudflare, nunca no código nem no GitHub).
+   Na pasta `beyond-code`, rode e cole a chave quando pedir (não cole a chave no chat):
+   `pnpm exec wrangler secret put NEXUS_LLM_API_KEY`
+2. Em `wrangler.jsonc` → `vars`: `NEXUS_ROUTER_MODEL` (modelo pequeno e barato), `NEXUS_ANSWER_MODEL`
+   (modelo da resposta) e `NEXUS_ENABLED: "true"`. Para outro provedor compatível, troque `NEXUS_LLM_BASE_URL`.
+3. No painel da OpenAI, defina um **limite de gasto mensal** (proteção extra além dos limites do site).
+
+Limites do site (em `vars`): 6 perguntas por minuto e 60 por dia por pessoa, 400 por dia no total.
+Ao passar, o site usa o agente local. Teste local sem chave: `node apps/edge/scripts/fake-llm.mjs` e
+`wrangler dev` com as variáveis de `apps/edge/.dev.vars.example` apontando para `http://127.0.0.1:8799/v1`
+(chave `teste-local`).

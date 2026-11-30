@@ -8,6 +8,8 @@
  * DELETE /api/hooks/{id}          apaga tudo da caixa
  *
  * Cada caixa é um Durable Object (SQLite) que se apaga sozinho depois de 24 horas.
+ *
+ * POST   /api/nexus               o agente Nexus (grafo: roteador, busca no portfólio, resposta)
  */
 import { DurableObject } from "cloudflare:workers";
 import {
@@ -24,8 +26,11 @@ import {
   route,
   TTL_MS,
 } from "./hooks";
+import { handleNexus, type NexusEnv, NexusGuard } from "./nexus/handler";
 
-interface Env {
+export { NexusGuard };
+
+interface Env extends NexusEnv {
   ASSETS: Fetcher;
   HOOKS: DurableObjectNamespace<HookBin>;
 }
@@ -176,8 +181,11 @@ export class HookBin extends DurableObject<Env> {
 const bin = (env: Env, id: string) => env.HOOKS.get(env.HOOKS.idFromName(id));
 
 export default {
-  async fetch(request, env): Promise<Response> {
+  async fetch(request, env, ctx): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === "/api/nexus" || url.pathname === "/api/nexus/token") {
+      return handleNexus(request, env, ctx);
+    }
     const r = route(request.method, url.pathname);
     if (r.kind === "assets") return env.ASSETS.fetch(request);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });

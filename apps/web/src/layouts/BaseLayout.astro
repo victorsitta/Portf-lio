@@ -2,6 +2,7 @@
 import BackToTop from "../components/BackToTop.astro";
 import QuickSearch from "../components/QuickSearch.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import NexusChat from "../features/nexus/NexusChat.astro";
 import { profiles } from "../lib/site";
 import "../styles/global.css";
 
@@ -155,6 +156,7 @@ const person = {
       <slot />
     </main>
     <QuickSearch />
+    <NexusChat tour={isHome} />
     <footer class="relative border-t border-line">
       <div
         class="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-10 text-sm text-fg-subtle md:flex-row md:justify-between md:px-10"

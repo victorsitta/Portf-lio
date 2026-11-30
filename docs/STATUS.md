@@ -21,6 +21,21 @@ Playwright e Lighthouse.
 - Acessibilidade: axe-core (WCAG 2.2 AA) nas 66 páginas; corrigidos os contrastes encontrados.
 - Testes: 107 no site + 6 no Worker.
 
+## Rodada de 2026-11-29 (Dev, Guia, WhatsApp, proteções)
+- Visão Dev com Kit do dev primeiro; simulador "Sistemas que não caem · Ep. 1" completo (`features/reliability`).
+- Guia em `src/content/guia/*.md` (12 textos com fontes) → /guia, home por visão e conhecimento do Nexus.
+- /whatsapp (`features/whatsapp`): simulação da Cloud API da Meta.
+- Nexus: ficha de acesso assinada (`apps/edge/src/nexus/token.ts`), bloqueio de scripts, teto geral por minuto.
+- Nada enviado ao GitHub; IA ainda desligada (faltam os nomes dos modelos).
+
+## Rodada de 2026-11-29 (Nexus)
+- `features/nexus/`: `ask.ts` (termos, sinônimos, erro de digitação), `agent.ts` (agente local), `knowledge.ts`,
+  `chat-client.ts`, `NexusChat.astro` (todas as páginas). `pages/nexus/conhecimento.json.ts` gera a base no build.
+- `apps/edge/src/nexus/`: `graph.ts` (grafo), `llm.ts` (API formato OpenAI), `flow.ts` (nós), `guard.ts`
+  (limites e validação), `handler.ts` (POST /api/nexus + Durable Object `NexusGuard`, migração v2).
+- IA desligada até o proprietário pôr a chave e os modelos (ver HOSPEDAGEM.md). Testes: 148 site + 26 Worker.
+- Nada enviado ao GitHub nesta rodada (também está pendente a correção dos cartões invisíveis).
+
 ## Rodada de 2026-11-29 (celular)
 - Varredura automática a 375/768 px (texto < 11 px, toque < 24 px, corte lateral, fixos grandes) em ~70 páginas.
 - `features/immersive/mobile-more.ts` ([data-mobile-more]) e `.swipe-row` em `global.css` para encurtar o celular.

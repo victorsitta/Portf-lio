@@ -1,0 +1,431 @@
+---
+/**
+ * Demonstração da API do WhatsApp (Cloud API da Meta): template, disparo e webhooks.
+ * Tudo simulado no navegador; nenhuma mensagem é enviada.
+ */
+import {
+  CATEGORY_INFO,
+  DEFAULT_CAMPAIGN,
+  renderTemplate,
+  statusWebhook,
+  TEMPLATES,
+  templatePayload,
+} from "./sim";
+
+const first = TEMPLATES[0];
+const initialValues = first?.vars.map((v) => v.example) ?? [];
+const chip =
+  "rounded-full border px-3.5 py-1.5 text-sm transition-colors border-line text-fg-muted hover:text-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-ink-950";
+const tab =
+  "rounded-xl px-4 py-2.5 text-left text-sm transition-colors text-fg-muted hover:text-fg aria-selected:bg-ink-800 aria-selected:text-fg";
+
+const sliders = [
+  {
+    key: "contacts",
+    label: "Contatos",
+    min: 10,
+    max: 200,
+    step: 10,
+    value: DEFAULT_CAMPAIGN.contacts,
+    unit: "",
+  },
+  {
+    key: "perSecond",
+    label: "Limite da API",
+    min: 2,
+    max: 40,
+    step: 1,
+    value: DEFAULT_CAMPAIGN.perSecond,
+    unit: "/s",
+  },
+  {
+    key: "noOptInPct",
+    label: "Sem opt-in",
+    min: 0,
+    max: 40,
+    step: 1,
+    value: DEFAULT_CAMPAIGN.noOptInPct,
+    unit: "%",
+  },
+  {
+    key: "invalidPct",
+    label: "Números inválidos",
+    min: 0,
+    max: 30,
+    step: 1,
+    value: DEFAULT_CAMPAIGN.invalidPct,
+    unit: "%",
+  },
+] as const;
+
+const handlerCode = `// GET: a Meta confirma que o endpoint é seu
+if (req.method === "GET") {
+  const ok = query["hub.verify_token"] === VERIFY_TOKEN;
+  return ok ? text(query["hub.challenge"]) : status(403);
+}
+
+// POST: confere a assinatura no corpo BRUTO
+const sig = headers["x-hub-signature-256"]; // "sha256=..."
+if (!safeEqual(sig, "sha256=" + hmacSha256(APP_SECRET, rawBody)))
+  return status(401);
+
+// Responde rápido e processa depois (fila)
+queue.push(JSON.parse(rawBody));
+return status(200);
+
+// No processamento: idempotência pelo id da mensagem
+if (await jaProcessado(status.id + status.status)) return;`;
+---
+
+<div class="overflow-hidden rounded-[1.75rem] border border-line bg-ink-900" data-wa-lab>
+  <div class="grid gap-px bg-line lg:grid-cols-[12rem_1fr] [&>*]:min-w-0">
+    <!-- Abas -->
+    <div class="flex gap-1 overflow-x-auto bg-ink-900 p-3 lg:flex-col" role="tablist" aria-label="Etapas da demonstração">
+      <button type="button" role="tab" class={tab} aria-selected="true" data-wa-tab="template"><span class="font-mono text-xs text-fg-subtle">01</span> Template</button>
+      <button type="button" role="tab" class={tab} aria-selected="false" data-wa-tab="disparo"><span class="font-mono text-xs text-fg-subtle">02</span> Disparo</button>
+      <button type="button" role="tab" class={tab} aria-selected="false" data-wa-tab="webhooks"><span class="font-mono text-xs text-fg-subtle">03</span> Webhooks</button>
+    </div>
+
+    <div class="bg-ink-950">
+      <!-- 01 Template -->
+      <div class="grid gap-6 p-5 md:p-6 xl:grid-cols-[1fr_17rem] [&>*]:min-w-0" role="tabpanel" data-wa-panel="template">
+        <div>
+          <p class="font-mono text-[11px] text-fg-subtle">Escolha o template</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            {TEMPLATES.map((t, i) => <button type="button" class={chip} aria-pressed={i === 0 ? "true" : "false"} data-wa-template={t.id}>{t.label}</button>)}
+          </div>
+          <p class="mt-4 rounded-xl border border-line bg-ink-900 px-4 py-3 text-sm text-fg-muted">
+            <span class="font-medium text-fg" data-wa-cat>{first && CATEGORY_INFO[first.category].name}</span> ·
+            <span data-wa-cat-when>{first && CATEGORY_INFO[first.category].when}</span>
+          </p>
+          <div class="mt-4 grid gap-3 sm:grid-cols-3" data-wa-vars>
+            {
+              first?.vars.map((v, i) => (
+                <label class="block text-xs text-fg-muted">
+                  {`{{${i + 1}}}`} {v.label}
+                  <input value={v.example} maxlength="40" class="mt-1 block w-full rounded-lg border border-line bg-ink-900 px-3 py-2 text-sm text-fg outline-none focus:border-accent-soft" data-wa-var={i} />
+                </label>
+              ))
+            }
+          </div>
+          <div class="mt-5 flex items-center justify-between">
+            <p class="font-mono text-[11px] text-fg-subtle">POST /{"{"}PHONE_NUMBER_ID{"}"}/messages</p>
+            <button type="button" class="rounded-full border border-line-strong px-3 py-1 font-mono text-[11px] text-fg-muted hover:text-fg" data-wa-copy="payload">copiar</button>
+          </div>
+          <pre class="mt-2 max-h-72 overflow-auto rounded-xl border border-line bg-ink-900 p-4 font-mono text-[12px] leading-relaxed text-fg"><code data-wa-payload>{first && JSON.stringify(templatePayload(first, initialValues), null, 2)}</code></pre>
+        </div>
+
+        <!-- Celular -->
+        <div class="order-first mx-auto w-full max-w-[17rem] xl:order-none">
+          <div class="wa-phone overflow-hidden rounded-[2.2rem] border-[6px] border-ink-800 shadow-2xl">
+            <div class="flex items-center gap-2.5 bg-[#1f2c34] px-3.5 py-3">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#25d366] text-xs font-bold text-[#0b141a]">LJ</span>
+              <span class="min-w-0">
+                <span class="block truncate text-sm font-medium text-white">Sua empresa</span>
+                <span class="block text-[11px] text-white/60">conta comercial</span>
+              </span>
+            </div>
+            <div class="wa-chat min-h-[17rem] px-3 py-4">
+              <div class="wa-bubble ml-auto mr-0 max-w-[92%] rounded-xl rounded-tr-sm bg-[#005c4b] px-3 py-2 text-[13px] leading-snug text-white">
+                <p data-wa-preview>{first && renderTemplate(first, initialValues)}</p>
+                <p class="mt-1 text-right text-[10px] text-white/60">10:42 <span class="text-[#53bdeb]" data-wa-ticks>✓✓</span></p>
+              </div>
+              <div class="ml-auto mt-1 grid max-w-[92%] gap-1" data-wa-buttons>
+                {first?.buttons.map((b) => <span class="rounded-lg bg-[#1f2c34] py-2 text-center text-[12px] text-[#53bdeb]">{b}</span>)}
+              </div>
+            </div>
+          </div>
+          <p class="mt-3 text-center text-xs text-fg-subtle">Prévia de como chega para o cliente</p>
+        </div>
+      </div>
+
+      <!-- 02 Disparo -->
+      <div class="p-5 md:p-6" role="tabpanel" data-wa-panel="disparo" hidden>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            sliders.map((s) => (
+              <label class="block">
+                <span class="flex justify-between text-xs text-fg-muted">
+                  {s.label}
+                  <span class="font-mono text-fg" data-wa-out={s.key}>{s.value}{s.unit}</span>
+                </span>
+                <input type="range" min={s.min} max={s.max} step={s.step} value={s.value} data-unit={s.unit} data-wa-slider={s.key} class="mt-2 w-full accent-[var(--color-accent-soft)]" />
+              </label>
+            ))
+          }
+        </div>
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <button type="button" class="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft" data-wa-fire>▶ Disparar (simulação)</button>
+          <span class="font-mono text-xs text-fg-subtle" data-wa-clock>segundo 0</span>
+        </div>
+
+        <div class="mt-5 flex h-3 overflow-hidden rounded-full bg-ink-800" aria-hidden="true" data-wa-bar></div>
+        <dl class="mt-4 grid grid-cols-3 gap-2 text-center sm:grid-cols-6" aria-live="polite">
+          <div class="rounded-xl bg-ink-900 px-2 py-2.5"><dt class="text-[11px] text-fg-subtle">Bloqueados</dt><dd class="font-mono text-lg" data-wa-n="blocked">0</dd></div>
+          <div class="rounded-xl bg-ink-900 px-2 py-2.5"><dt class="text-[11px] text-fg-subtle">Na fila</dt><dd class="font-mono text-lg" data-wa-n="queued">0</dd></div>
+          <div class="rounded-xl bg-ink-900 px-2 py-2.5"><dt class="text-[11px] text-fg-subtle">Enviadas</dt><dd class="font-mono text-lg" data-wa-n="sent">0</dd></div>
+          <div class="rounded-xl bg-ink-900 px-2 py-2.5"><dt class="text-[11px] text-fg-subtle">Entregues</dt><dd class="font-mono text-lg" data-wa-n="delivered">0</dd></div>
+          <div class="rounded-xl bg-ink-900 px-2 py-2.5"><dt class="text-[11px] text-fg-subtle">Lidas</dt><dd class="font-mono text-lg" data-wa-n="read">0</dd></div>
+          <div class="rounded-xl bg-ink-900 px-2 py-2.5"><dt class="text-[11px] text-fg-subtle">Falharam</dt><dd class="font-mono text-lg" data-wa-n="failed">0</dd></div>
+        </dl>
+        <div class="mt-4 flex flex-wrap gap-1" aria-hidden="true" data-wa-dots></div>
+        <ul class="mt-5 grid gap-2 text-sm text-fg-muted md:grid-cols-3">
+          <li class="rounded-xl border border-line px-4 py-3"><span class="font-medium text-fg">Opt-in antes de tudo.</span> Quem não autorizou nem entra na fila.</li>
+          <li class="rounded-xl border border-line px-4 py-3"><span class="font-medium text-fg">Limite da API.</span> O que passa do limite volta com espera sorteada (jitter) e tenta de novo: <span class="font-mono text-fg" data-wa-retries>0</span> novas tentativas.</li>
+          <li class="rounded-xl border border-line px-4 py-3"><span class="font-medium text-fg">Um id por mensagem.</span> Se o mesmo status chegar duas vezes, o sistema não conta dobrado.</li>
+        </ul>
+      </div>
+
+      <!-- 03 Webhooks -->
+      <div class="grid gap-6 p-5 md:p-6 xl:grid-cols-2 [&>*]:min-w-0" role="tabpanel" data-wa-panel="webhooks" hidden>
+        <div>
+          <p class="font-mono text-[11px] text-fg-subtle">O que a Meta manda para o seu endpoint</p>
+          <div class="mt-2 flex flex-wrap gap-2" role="group" aria-label="Status do webhook">
+            <button type="button" class={chip} aria-pressed="false" data-wa-status="sent">enviada</button>
+            <button type="button" class={chip} aria-pressed="true" data-wa-status="delivered">entregue</button>
+            <button type="button" class={chip} aria-pressed="false" data-wa-status="read">lida</button>
+            <button type="button" class={chip} aria-pressed="false" data-wa-status="failed">falhou</button>
+          </div>
+          <pre class="mt-3 max-h-80 overflow-auto rounded-xl border border-line bg-ink-900 p-4 font-mono text-[12px] leading-relaxed text-fg"><code data-wa-webhook>{JSON.stringify(statusWebhook("wamid.HBgN0001", "delivered"), null, 2)}</code></pre>
+        </div>
+        <div>
+          <div class="flex items-center justify-between">
+            <p class="font-mono text-[11px] text-fg-subtle">Como o seu endpoint recebe (resumo)</p>
+            <button type="button" class="rounded-full border border-line-strong px-3 py-1 font-mono text-[11px] text-fg-muted hover:text-fg" data-wa-copy="handler">copiar</button>
+          </div>
+          <pre class="mt-2 max-h-80 overflow-auto rounded-xl border border-line bg-ink-900 p-4 font-mono text-[12px] leading-relaxed text-fg"><code data-wa-handler>{handlerCode}</code></pre>
+          <a href="/ferramentas#api" class="mt-3 inline-flex items-center gap-2 py-2 font-mono text-xs text-accent-soft hover:underline">Testar um webhook de verdade e conferir a assinatura →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .wa-chat {
+    background:
+      radial-gradient(circle at 20% 20%, rgb(255 255 255 / 0.03) 0 2px, transparent 3px) 0 0 / 22px 22px,
+      #0b141a;
+  }
+  .wa-bubble {
+    animation: wa-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes wa-pop {
+    from {
+      transform: translateY(8px) scale(0.97);
+      opacity: 0;
+    }
+  }
+  [data-wa-dots] :global(span) {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    transition: background-color 0.3s;
+  }
+  :global(html[data-motion="reduced"]) .wa-bubble {
+    animation: none;
+  }
+</style>
+
+<script>
+  import {
+    CATEGORY_INFO,
+    type CampaignConfig,
+    DEFAULT_CAMPAIGN,
+    type MsgStatus,
+    renderTemplate,
+    simulateCampaign,
+    statusWebhook,
+    TEMPLATES,
+    templatePayload,
+  } from "./sim";
+
+  const COLORS: Record<MsgStatus | "blocked", string> = {
+    blocked: "#52525b",
+    queued: "#3f3f46",
+    sent: "#a1a1aa",
+    delivered: "#53bdeb",
+    read: "#25d366",
+    failed: "#f87171",
+  };
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-wa-lab]")) {
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s);
+    const $$ = <T extends Element>(s: string) => [...root.querySelectorAll<T>(s)];
+
+    /* abas */
+    for (const t of $$<HTMLElement>("[data-wa-tab]")) {
+      t.addEventListener("click", () => {
+        for (const o of $$<HTMLElement>("[data-wa-tab]")) o.setAttribute("aria-selected", String(o === t));
+        for (const p of $$<HTMLElement>("[data-wa-panel]")) p.hidden = p.dataset.waPanel !== t.dataset.waTab;
+      });
+    }
+
+    /* 01 template */
+    let tpl = TEMPLATES[0];
+    let values = tpl?.vars.map((v) => v.example) ?? [];
+    const renderTpl = () => {
+      if (!tpl) return;
+      const prev = $("[data-wa-preview]");
+      if (prev) prev.textContent = renderTemplate(tpl, values);
+      const payload = $("[data-wa-payload]");
+      if (payload) payload.textContent = JSON.stringify(templatePayload(tpl, values), null, 2);
+      const cat = $("[data-wa-cat]");
+      if (cat) cat.textContent = CATEGORY_INFO[tpl.category].name;
+      const when = $("[data-wa-cat-when]");
+      if (when) when.textContent = CATEGORY_INFO[tpl.category].when;
+      const btns = $("[data-wa-buttons]");
+      btns?.replaceChildren(
+        ...tpl.buttons.map((b) => {
+          const s = document.createElement("span");
+          s.className = "rounded-lg bg-[#1f2c34] py-2 text-center text-[12px] text-[#53bdeb]";
+          s.textContent = b;
+          return s;
+        }),
+      );
+    };
+    const buildVars = () => {
+      const box = $("[data-wa-vars]");
+      if (!box || !tpl) return;
+      box.replaceChildren(
+        ...tpl.vars.map((v, i) => {
+          const label = document.createElement("label");
+          label.className = "block text-xs text-fg-muted";
+          label.textContent = `{{${i + 1}}} ${v.label}`;
+          const input = document.createElement("input");
+          input.value = values[i] ?? "";
+          input.maxLength = 40;
+          input.className =
+            "mt-1 block w-full rounded-lg border border-line bg-ink-900 px-3 py-2 text-sm text-fg outline-none focus:border-accent-soft";
+          input.addEventListener("input", () => {
+            values[i] = input.value;
+            renderTpl();
+          });
+          label.append(input);
+          return label;
+        }),
+      );
+    };
+    for (const inp of $$<HTMLInputElement>("[data-wa-var]")) {
+      inp.addEventListener("input", () => {
+        values[Number(inp.dataset.waVar)] = inp.value;
+        renderTpl();
+      });
+    }
+    for (const b of $$<HTMLElement>("[data-wa-template]")) {
+      b.addEventListener("click", () => {
+        tpl = TEMPLATES.find((t) => t.id === b.dataset.waTemplate) ?? tpl;
+        values = tpl?.vars.map((v) => v.example) ?? [];
+        for (const o of $$<HTMLElement>("[data-wa-template]")) o.setAttribute("aria-pressed", String(o === b));
+        buildVars();
+        renderTpl();
+        const bubble = $<HTMLElement>(".wa-bubble");
+        if (bubble) {
+          bubble.style.animation = "none";
+          void bubble.offsetWidth;
+          bubble.style.animation = "";
+        }
+      });
+    }
+
+    /* 02 disparo */
+    let cfg: CampaignConfig = { ...DEFAULT_CAMPAIGN };
+    let timer = 0;
+    const order: (MsgStatus | "blocked")[] = ["blocked", "queued", "sent", "delivered", "read", "failed"];
+    const draw = (frame: Record<MsgStatus | "blocked", number>, statuses: (MsgStatus | "blocked")[], second: number) => {
+      const total = cfg.contacts || 1;
+      const bar = $("[data-wa-bar]");
+      bar?.replaceChildren(
+        ...order.map((k) => {
+          const seg = document.createElement("span");
+          seg.style.width = `${(frame[k] / total) * 100}%`;
+          seg.style.background = COLORS[k];
+          seg.style.transition = "width .35s";
+          return seg;
+        }),
+      );
+      for (const k of order) {
+        const el = $(`[data-wa-n="${k}"]`);
+        if (el) el.textContent = String(frame[k]);
+      }
+      const dots = $("[data-wa-dots]");
+      if (dots && dots.children.length !== statuses.length) {
+        dots.replaceChildren(...statuses.map(() => document.createElement("span")));
+      }
+      statuses.forEach((st, i) => {
+        const d = dots?.children[i] as HTMLElement | undefined;
+        if (d) d.style.background = COLORS[st];
+      });
+      const clock = $("[data-wa-clock]");
+      if (clock) clock.textContent = `segundo ${second}`;
+    };
+    const run = () => {
+      window.clearInterval(timer);
+      const r = simulateCampaign(cfg);
+      const retries = $("[data-wa-retries]");
+      if (retries) retries.textContent = String(r.totals.retries);
+      const reduced = document.documentElement.dataset.motion === "reduced";
+      const at = (s: number) =>
+        r.contacts.map((c) => (c.final === "blocked" ? "blocked" : (c.timeline[s] ?? "queued")) as MsgStatus | "blocked");
+      if (reduced) {
+        const last = r.seconds - 1;
+        const f = r.frames[last];
+        if (f) draw(f, at(last), last);
+        return;
+      }
+      let s = 0;
+      const step = () => {
+        const f = r.frames[s];
+        if (!f) {
+          window.clearInterval(timer);
+          return;
+        }
+        draw(f, at(s), s);
+        s++;
+      };
+      step();
+      timer = window.setInterval(step, 420);
+    };
+    for (const input of $$<HTMLInputElement>("[data-wa-slider]")) {
+      input.addEventListener("input", () => {
+        cfg = { ...cfg, [input.dataset.waSlider as string]: Number(input.value) };
+        const out = $(`[data-wa-out="${input.dataset.waSlider}"]`);
+        if (out) out.textContent = `${input.value}${input.dataset.unit ?? ""}`;
+      });
+    }
+    $("[data-wa-fire]")?.addEventListener("click", () => {
+      cfg = { ...cfg, seed: Math.floor(Math.random() * 100000) };
+      run();
+    });
+    // Estado inicial: tudo na fila.
+    const initial = simulateCampaign(cfg);
+    const f0 = initial.frames[0];
+    if (f0) draw(f0, initial.contacts.map((c) => (c.final === "blocked" ? "blocked" : "queued")), 0);
+
+    /* 03 webhooks */
+    for (const b of $$<HTMLElement>("[data-wa-status]")) {
+      b.addEventListener("click", () => {
+        const st = b.dataset.waStatus as MsgStatus;
+        const code = $("[data-wa-webhook]");
+        if (code) code.textContent = JSON.stringify(statusWebhook("wamid.HBgN0001", st), null, 2);
+        for (const o of $$<HTMLElement>("[data-wa-status]")) o.setAttribute("aria-pressed", String(o === b));
+      });
+    }
+
+    /* copiar */
+    for (const b of $$<HTMLButtonElement>("[data-wa-copy]")) {
+      b.addEventListener("click", async () => {
+        const src = $(b.dataset.waCopy === "payload" ? "[data-wa-payload]" : "[data-wa-handler]");
+        try {
+          await navigator.clipboard.writeText(src?.textContent ?? "");
+          b.textContent = "copiado ✓";
+        } catch {
+          b.textContent = "selecione e copie";
+        }
+        window.setTimeout(() => {
+          b.textContent = "copiar";
+        }, 1500);
+      });
+    }
+  }
+</script>

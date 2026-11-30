@@ -1,0 +1,150 @@
+---
+/**
+ * Kit do dev: abre a visão Dev com tudo o que dá para USAR agora (ferramentas e simuladores),
+ * antes de qualquer coisa sobre mim. Cada item leva direto à ferramenta.
+ */
+
+const groups = [
+  {
+    title: "Testar APIs",
+    desc: "Requisições, webhooks e assinaturas",
+    items: [
+      {
+        name: "Cliente HTTP",
+        what: "Estilo Postman: método, cabeçalhos, corpo e curl",
+        href: "/ferramentas#api",
+      },
+      {
+        name: "Testador de webhook",
+        what: "Cria um endereço e mostra o que chegar, ao vivo",
+        href: "/ferramentas#api",
+      },
+      {
+        name: "Assinatura HMAC",
+        what: "Confere GitHub, Stripe, Meta e Shopify",
+        href: "/ferramentas#assinatura",
+      },
+      {
+        name: "API do WhatsApp (Meta)",
+        what: "Template, disparo com fila e webhooks, simulado",
+        href: "/whatsapp",
+      },
+    ],
+  },
+  {
+    title: "Bancada",
+    desc: "As 7 do dia a dia, logo abaixo",
+    items: [
+      { name: "JSON", what: "Valida e aponta linha e coluna do erro", href: "#bancada" },
+      { name: "JWT", what: "Abre o token e avisa alg none e expiração", href: "#bancada" },
+      { name: "UUID v7", what: "Gera e lê o horário de dentro", href: "#bancada" },
+      { name: "Base64 · SHA-256", what: "Codifica, decodifica e calcula hash", href: "#bancada" },
+      { name: "PIX · CNPJ", what: "Lê o copia e cola e valida o CNPJ novo", href: "#bancada" },
+    ],
+  },
+  {
+    title: "Mais ferramentas",
+    desc: "Texto, web, tempo e documentos do Brasil",
+    items: [
+      {
+        name: "Regex · Diff · CSV ↔ JSON",
+        what: "Testar, comparar e converter",
+        href: "/ferramentas#mais-ferramentas",
+      },
+      {
+        name: "JSON → TypeScript",
+        what: "Gera os tipos a partir de um exemplo",
+        href: "/ferramentas#mais-ferramentas",
+      },
+      {
+        name: "Cron · Timestamp",
+        what: "Cron em português e datas Unix",
+        href: "/ferramentas#mais-ferramentas",
+      },
+      {
+        name: "Boleto · NF-e · CPF",
+        what: "Linha digitável, chave de 44 dígitos e massa de teste",
+        href: "/ferramentas#mais-ferramentas",
+      },
+    ],
+  },
+  {
+    title: "Simuladores",
+    desc: "Sistemas distribuídos, para mexer",
+    items: [
+      {
+        name: "Retries e jitter",
+        what: "A manada que derruba o servidor (Ep. 1)",
+        href: "#laboratorio",
+      },
+      {
+        name: "Rate limiting",
+        what: "Token bucket e janela deslizante",
+        href: "/laboratorio#limitador",
+      },
+      {
+        name: "Circuit breaker",
+        what: "Fechado, aberto e meio-aberto",
+        href: "/laboratorio#breaker",
+      },
+      {
+        name: "Idempotência",
+        what: "Webhook repetido sem cobrar duas vezes",
+        href: "/laboratorio#idempotencia",
+      },
+      {
+        name: "Cache · Hashing · RAG",
+        what: "LRU, anel de servidores e busca em documentos",
+        href: "/laboratorio#cache",
+      },
+    ],
+  },
+];
+
+/** Contagem real: 3 de API, 7 da bancada, 12 em "mais ferramentas" e 9 simuladores (com o do WhatsApp). */
+const total = { tools: 22, sims: 9 };
+---
+
+<section data-numbered id="kit-dev" data-audience="d" class="relative z-10 bg-ink-950" aria-labelledby="kit-dev-title">
+  <div class="mx-auto max-w-7xl px-6 pb-16 pt-24 md:px-10 md:pt-32">
+    <p class="eyebrow"><span data-num></span> — <span data-scramble>Kit do dev</span></p>
+    <div class="mt-5 flex flex-wrap items-end justify-between gap-6">
+      <h2 id="kit-dev-title" data-split class="display max-w-3xl text-[clamp(2.25rem,5.5vw,4rem)]">
+        {total.tools} ferramentas e {total.sims} simuladores. <span class="accent-serif">Use agora.</span>
+      </h2>
+      <p class="max-w-sm text-fg-muted" data-reveal>
+        Tudo roda no navegador, sem login e sem mandar seus dados para lugar nenhum. O testador de webhook é o único
+        que usa servidor.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      {
+        groups.map((g) => (
+          <div class="flex flex-col rounded-[1.5rem] border border-line bg-ink-900 p-5" data-reveal>
+            <p class="font-medium">{g.title}</p>
+            <p class="mt-0.5 text-xs text-fg-subtle">{g.desc}</p>
+            <ul class="mt-4 space-y-1">
+              {g.items.map((it) => (
+                <li>
+                  <a href={it.href} class="group -mx-2 flex items-start justify-between gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-ink-800">
+                    <span class="min-w-0">
+                      <span class="block text-sm font-medium">{it.name}</span>
+                      <span class="block text-xs text-fg-muted">{it.what}</span>
+                    </span>
+                    <span aria-hidden="true" class="mt-0.5 shrink-0 text-fg-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-fg">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="/ferramentas" class="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">Abrir todas as ferramentas →</a>
+      <a href="/laboratorio" class="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm transition-colors hover:border-accent-soft">Laboratório de sistemas</a>
+    </div>
+  </div>
+</section>

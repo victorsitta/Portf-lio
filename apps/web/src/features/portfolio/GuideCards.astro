@@ -1,0 +1,45 @@
+---
+/**
+ * Cartões do Guia. Cada cartão aparece só nas visões a que se destina (data-lens-only),
+ * menos na página /guia, onde todos aparecem.
+ */
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  guides: CollectionEntry<"guia">[];
+  /** Na home, filtra pela visão; em /guia, mostra todos. */
+  byLens?: boolean;
+}
+const { guides, byLens = false } = Astro.props;
+const forWho = { d: "Dev", r: "Recrutador", e: "Empresa" } as const;
+
+/** Visão em que o cartão aparece: só empresa, nunca empresa, ou todas. */
+const lensOnly = (aud: ("r" | "e" | "d")[]) => {
+  if (!byLens) return undefined;
+  if (aud.length === 1 && aud[0] === "e") return "e";
+  if (!aud.includes("e")) return "not-e";
+  return undefined;
+};
+const minutes = (body: string | undefined) =>
+  Math.max(1, Math.round((body ?? "").split(/\s+/).length / 200));
+---
+
+<ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+  {
+    guides.map((g) => (
+      <li data-lens-only={lensOnly(g.data.audience)} data-reveal>
+        <a href={`/guia/${g.id}`} class="group flex h-full flex-col rounded-[1.5rem] border border-line bg-ink-900 p-6 transition-colors hover:border-line-strong">
+          <span class="flex flex-wrap items-center gap-1.5 font-mono text-[10.5px]">
+            {g.data.audience.map((a) => (
+              <span class="rounded-full border border-line-strong px-2 py-0.5 text-fg-muted">{forWho[a]}</span>
+            ))}
+            <span class="ml-auto text-fg-subtle">{minutes(g.body)} min</span>
+          </span>
+          <span class="mt-4 block text-lg font-medium leading-snug tracking-[-0.01em]">{g.data.title}</span>
+          <span class="mt-2 block flex-1 text-sm text-fg-muted">{g.data.summary}</span>
+          <span class="mt-4 font-mono text-xs text-accent-soft transition-transform group-hover:translate-x-1">Ler o guia →</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

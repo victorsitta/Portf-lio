@@ -1,0 +1,289 @@
+---
+import PageHero from "../components/PageHero.astro";
+import WhatsAppLab from "../features/whatsapp/WhatsAppLab.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const nodes = [
+  {
+    t: "Seu sistema",
+    d: "Loja, CRM, agenda ou planilha decide quem recebe o quê",
+    icon: "M4 6h16v10H4zM8 20h8M12 16v4",
+  },
+  {
+    t: "Sua API",
+    d: "Fila, regras de opt-in, limite por segundo, novas tentativas e logs",
+    icon: "M5 7h14M5 12h14M5 17h9",
+  },
+  {
+    t: "Meta · Cloud API",
+    d: "Graph API envia o template aprovado pelo número da empresa",
+    icon: "M12 3l8 4.5v9L12 21l-8-4.5v-9z",
+  },
+  {
+    t: "WhatsApp do cliente",
+    d: "Chega como mensagem da sua empresa, com botões",
+    icon: "M7 3h10v18H7zM11 18h2",
+  },
+];
+
+const audiences = [
+  {
+    who: "Para empresas",
+    title: "Avisos e campanhas no canal que o cliente já usa",
+    items: [
+      "Pedido confirmado, saiu para entrega, chegou",
+      "Lembrete de consulta, aula ou revisão com confirmar e remarcar",
+      "Cobrança e segunda via no vencimento",
+      "Carrinho esquecido e novidades para quem pediu para receber",
+      "Respostas de atendimento com IA e passagem para uma pessoa",
+    ],
+    note: "Tudo com opt-in do cliente, templates aprovados pela Meta e custo por mensagem conforme a categoria.",
+    cta: { label: "Quero isso no meu negócio", href: "/#contato" },
+  },
+  {
+    who: "Para recrutadores",
+    title: "O que esta demonstração mostra",
+    items: [
+      "Integração com API externa de verdade (formato da Cloud API da Meta)",
+      "Fila com limite de envio e nova tentativa com espera sorteada",
+      "Webhooks assinados (HMAC) e idempotência pelo id da mensagem",
+      "Regras de negócio: opt-in, janela de 24 horas e categorias",
+      "Na Draiven, monto automações de WhatsApp e Instagram com n8n e webhooks",
+    ],
+    note: "Esta página é uma simulação construída para o portfólio: nenhuma mensagem é enviada.",
+    cta: { label: "Ver experiência na Draiven", href: "/experience/draiven" },
+  },
+  {
+    who: "Para devs",
+    title: "Os detalhes que fazem funcionar",
+    items: [
+      "POST /{PHONE_NUMBER_ID}/messages com type: template e os parâmetros do corpo",
+      "Verificação do webhook: devolva hub.challenge se o verify token bater",
+      "Assinatura X-Hub-Signature-256 sobre o corpo bruto, com o app secret",
+      "Responda 200 rápido e processe numa fila; deduplique por id + status",
+      "Fora da janela de 24 h, só template aprovado",
+    ],
+    note: "Dá para testar webhooks e conferir assinaturas na área de ferramentas.",
+    cta: { label: "Abrir o testador de webhook", href: "/ferramentas#api" },
+  },
+];
+
+const rules = [
+  {
+    t: "Janela de 24 horas",
+    d: "Quando o cliente manda mensagem, abre uma janela de 24 horas para responder livremente. Fora dela, só template aprovado.",
+  },
+  {
+    t: "Três categorias",
+    d: "Marketing, utilidade e autenticação. Cada uma tem regras e preço próprios.",
+  },
+  {
+    t: "Cobrança por mensagem",
+    d: "Desde julho de 2025 a Meta cobra por mensagem entregue, conforme categoria e país; as regras mudaram de novo em outubro de 2026. Confira a tabela atual.",
+  },
+  {
+    t: "Opt-in e qualidade",
+    d: "Só envie para quem autorizou. Muitos bloqueios derrubam a qualidade do número e o limite de envio.",
+  },
+];
+
+const sources = [
+  {
+    label: "Meta: enviar templates (Cloud API)",
+    url: "https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-message-templates",
+  },
+  {
+    label: "Meta: preços da WhatsApp Business Platform",
+    url: "https://developers.facebook.com/docs/whatsapp/pricing",
+  },
+  {
+    label: "Meta: criar o endpoint de webhook",
+    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/create-webhook-endpoint",
+  },
+];
+---
+
+<BaseLayout title="API do WhatsApp · João Victor Sitta" description="Demonstração da API do WhatsApp (Meta): templates, disparos com fila e limite, webhooks assinados. Para empresas, recrutadores e devs.">
+  <div class="relative z-10">
+    <PageHero eyebrow="API do WhatsApp · demonstração">
+      <Fragment slot="title">Do seu sistema ao <span class="accent-serif">WhatsApp do cliente.</span></Fragment>
+      Como uma empresa envia avisos e campanhas pela API oficial da Meta: o template, o disparo com fila e limite, e os webhooks que contam se a mensagem foi entregue e lida. Tudo simulado aqui, sem enviar nada.
+    </PageHero>
+
+    <!-- O caminho da mensagem -->
+    <section class="mx-auto max-w-7xl px-6 pb-16 md:px-10" aria-labelledby="wa-flow-title">
+      <h2 id="wa-flow-title" class="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">O caminho de uma mensagem</h2>
+      <ol class="wa-flow mt-6 flex flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-0">
+        {
+          nodes.map((n, i) => (
+            <>
+              <li class="flex-1 rounded-[1.25rem] border border-line bg-ink-900 p-5" data-reveal>
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-ink-800 text-accent-soft">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+                    <path d={n.icon} />
+                  </svg>
+                </span>
+                <p class="mt-3 font-medium">{n.t}</p>
+                <p class="mt-1 text-sm text-fg-muted">{n.d}</p>
+              </li>
+              {i < nodes.length - 1 && (
+                <li class="wa-link" aria-hidden="true">
+                  <span class="wa-packet" style={`animation-delay:${i * 0.6}s`} />
+                </li>
+              )}
+            </>
+          ))
+        }
+      </ol>
+      <div class="wa-back mt-3 flex items-center gap-3 rounded-[1.25rem] border border-dashed border-line-strong px-5 py-3 text-sm text-fg-muted">
+        <span class="wa-back-dot" aria-hidden="true"></span>
+        <span><span class="font-medium text-fg">Na volta, webhooks:</span> a Meta avisa a sua API quando a mensagem foi enviada, entregue, lida ou falhou, e quando o cliente responde.</span>
+      </div>
+    </section>
+
+    <!-- Demonstração -->
+    <section class="mx-auto max-w-7xl px-6 pb-20 md:px-10" aria-labelledby="wa-lab-title">
+      <h2 id="wa-lab-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>Mexa e veja <span class="accent-serif">acontecer.</span></h2>
+      <p class="mt-3 max-w-2xl text-fg-muted">Monte o template, dispare para uma lista e veja os status chegando. Nada sai do seu navegador.</p>
+      <div class="mt-8"><WhatsAppLab /></div>
+    </section>
+
+    <!-- Para cada público -->
+    <section class="mx-auto max-w-7xl px-6 pb-20 md:px-10" aria-label="Para quem é">
+      <div class="grid gap-4 lg:grid-cols-3">
+        {
+          audiences.map((a) => (
+            <div class="flex flex-col rounded-[1.5rem] border border-line bg-ink-900 p-6" data-reveal>
+              <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-accent-soft">{a.who}</p>
+              <p class="mt-2 text-lg font-medium leading-snug">{a.title}</p>
+              <ul class="mt-4 flex-1 space-y-2 text-sm text-fg-muted">
+                {a.items.map((it) => (
+                  <li class="flex gap-2">
+                    <span class="text-ok" aria-hidden="true">✓</span>
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="mt-4 text-xs text-fg-subtle">{a.note}</p>
+              <a href={a.cta.href} class="mt-4 inline-flex items-center gap-2 py-1 text-sm font-medium text-accent-soft hover:underline">{a.cta.label} →</a>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Regras -->
+    <section class="mx-auto max-w-7xl px-6 pb-28 md:px-10" aria-labelledby="wa-rules-title">
+      <h2 id="wa-rules-title" class="display text-[clamp(1.75rem,3.5vw,2.5rem)]">As regras do <span class="accent-serif">jogo.</span></h2>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+        {
+          rules.map((r) => (
+            <li class="rounded-[1.25rem] border border-line bg-ink-900 p-5" data-reveal>
+              <p class="font-medium">{r.t}</p>
+              <p class="mt-1 text-sm text-fg-muted">{r.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-6 flex flex-wrap gap-x-5 gap-y-1">
+        {sources.map((s) => <a href={s.url} rel="noopener" class="-my-1 inline-block py-1 text-xs text-fg-subtle hover:text-fg">{s.label} ↗</a>)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .wa-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.75rem;
+    min-width: 2.5rem;
+  }
+  .wa-link::before {
+    content: "";
+    position: absolute;
+    inset: 0 50%;
+    width: 2px;
+    transform: translateX(-1px);
+    background: repeating-linear-gradient(to bottom, var(--color-line-strong) 0 5px, transparent 5px 10px);
+  }
+  .wa-packet {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 9999px;
+    background: #25d366;
+    box-shadow: 0 0 12px #25d366;
+    animation: wa-down 2.4s ease-in-out infinite;
+  }
+  @keyframes wa-down {
+    from {
+      top: -4px;
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    80% {
+      opacity: 1;
+    }
+    to {
+      top: calc(100% - 6px);
+      opacity: 0;
+    }
+  }
+  @media (min-width: 1024px) {
+    .wa-link::before {
+      inset: 50% 0 auto;
+      width: auto;
+      height: 2px;
+      transform: translateY(-1px);
+      background: repeating-linear-gradient(to right, var(--color-line-strong) 0 5px, transparent 5px 10px);
+    }
+    .wa-packet {
+      top: 50%;
+      left: 0;
+      margin: -5px 0 0;
+      animation-name: wa-right;
+    }
+  }
+  @keyframes wa-right {
+    from {
+      left: -4px;
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    80% {
+      opacity: 1;
+    }
+    to {
+      left: calc(100% - 6px);
+      opacity: 0;
+    }
+  }
+  .wa-back-dot {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: #53bdeb;
+    box-shadow: 0 0 12px #53bdeb;
+    animation: wa-blink 1.6s ease-in-out infinite;
+  }
+  @keyframes wa-blink {
+    50% {
+      opacity: 0.25;
+    }
+  }
+  :global(html[data-motion="reduced"]) .wa-packet,
+  :global(html[data-motion="reduced"]) .wa-back-dot {
+    animation: none;
+  }
+</style>

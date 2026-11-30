@@ -16,3 +16,8 @@ docs/referencia/
 
 # Arquivos locais do wrangler dev
 .wrangler/
+
+# Segredos locais do Worker (chave da IA etc.): nunca no git
+.dev.vars
+.dev.vars.*
+!.dev.vars.example

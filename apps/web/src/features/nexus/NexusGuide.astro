@@ -1,7 +1,7 @@
 ---
 /**
- * Nexus em modo guia. Botão flutuante + painel com o roteiro.
- * Sem IA: texto fixo e verificado. O chat com IA entra na fase de custos (aprovação).
+ * Nexus em modo guia: o tour pela página inicial. Abre pelo botão "Tour guiado" do Nexus
+ * (NexusChat), que dispara o evento "bc:nexus-tour". Texto fixo e verificado.
  */
 ---
 
@@ -50,15 +50,6 @@
     </div>
   </section>
 
-  <button
-    type="button"
-    class="nexus-launch pointer-events-auto flex items-center gap-2.5 rounded-full border border-line-strong bg-ink-900/90 py-2 pl-2.5 pr-4 text-sm shadow-xl backdrop-blur-xl transition-colors hover:border-accent-soft"
-    data-nexus-start
-    aria-expanded="false"
-  >
-    <span class="nexus-orb" aria-hidden="true"></span>
-    <span><span class="hidden sm:inline">Conhecer com o </span>Nexus</span>
-  </button>
 </div>
 
 <style>
@@ -130,7 +121,6 @@
 
   const root = document.querySelector<HTMLElement>("[data-nexus]");
   const panel = root?.querySelector<HTMLElement>("[data-nexus-panel]");
-  const startBtn = root?.querySelector<HTMLButtonElement>("[data-nexus-start]");
   const playBtn = root?.querySelector<HTMLButtonElement>("[data-nexus-play]");
   const titleEl = root?.querySelector<HTMLElement>("[data-nexus-title]");
   const textEl = root?.querySelector<HTMLElement>("[data-nexus-text]");
@@ -259,8 +249,7 @@
       );
     }
     panel.hidden = false;
-    startBtn?.setAttribute("aria-expanded", "true");
-    if (startBtn) startBtn.hidden = true;
+    document.documentElement.classList.add("nexus-touring");
     setPlaying(true);
     go(0);
   }
@@ -272,14 +261,11 @@
     playing = false;
     for (const el of document.querySelectorAll("[data-nexus-focus]")) el.removeAttribute("data-nexus-focus");
     if (panel) panel.hidden = true;
-    if (startBtn) {
-      startBtn.hidden = false;
-      startBtn.setAttribute("aria-expanded", "false");
-      startBtn.focus();
-    }
+    document.documentElement.classList.remove("nexus-touring");
+    document.querySelector<HTMLElement>("[data-chat-open]")?.focus();
   }
 
-  startBtn?.addEventListener("click", start);
+  window.addEventListener("bc:nexus-tour", start);
   root?.querySelector("[data-nexus-stop]")?.addEventListener("click", stop);
   root?.querySelector("[data-nexus-next]")?.addEventListener("click", () => {
     if (index >= steps.length - 1) stop();

@@ -1,170 +1,341 @@
 ---
-import { defaultRetrySimConfig, simulateRetries } from "./retry-sim";
+/**
+ * "Sistemas que não caem" · Ep. 1: simulador de retries, backoff e jitter.
+ * O servidor cai; todos os clientes tentam de novo. Mude o cenário e a estratégia e veja se ele
+ * volta ou cai de novo. Placar com as cinco estratégias e o código de cada uma.
+ * Tudo roda no navegador, com semente (o mesmo cenário dá sempre o mesmo resultado).
+ */
+import { CHART, chartSvg } from "./retry-chart";
+import {
+  bestStrategy,
+  compareStrategies,
+  defaultRetrySimConfig,
+  PRESETS,
+  STRATEGIES,
+  STRATEGY_INFO,
+} from "./retry-sim";
 
-const initial = simulateRetries({ ...defaultRetrySimConfig, jitter: "none" });
-const cfg = defaultRetrySimConfig;
-const chart = { width: 640, height: 220, pad: 8 };
-const maxY = cfg.clients;
-const barW = (chart.width - chart.pad * 2) / cfg.buckets;
-const y = (v: number) => chart.height - (v / maxY) * (chart.height - 20);
-const capY = y(cfg.capacity);
+const cfg = { ...defaultRetrySimConfig, buckets: 60, strategy: "backoff" as const };
+const rows = compareStrategies(cfg);
+const current = rows.find((r) => r.strategy === cfg.strategy)?.result ?? rows[0]?.result;
+const best = bestStrategy(rows);
+
+const sliders = [
+  { key: "clients", label: "Clientes", min: 20, max: 500, step: 10, value: cfg.clients, unit: "" },
+  {
+    key: "capacity",
+    label: "Capacidade",
+    min: 5,
+    max: 100,
+    step: 1,
+    value: cfg.capacity,
+    unit: "/instante",
+  },
+  {
+    key: "outageBuckets",
+    label: "Queda",
+    min: 1,
+    max: 12,
+    step: 1,
+    value: cfg.outageBuckets,
+    unit: " instantes",
+  },
+  {
+    key: "baseDelay",
+    label: "Espera base",
+    min: 1,
+    max: 8,
+    step: 1,
+    value: cfg.baseDelay,
+    unit: "",
+  },
+  {
+    key: "maxAttempts",
+    label: "Tentativas",
+    min: 2,
+    max: 10,
+    step: 1,
+    value: cfg.maxAttempts,
+    unit: "",
+  },
+] as const;
+
+const chip =
+  "rounded-full border px-3 py-1.5 font-mono text-xs transition-colors border-line text-fg-muted hover:text-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-ink-950";
 ---
 
 <div class="overflow-hidden rounded-[1.75rem] border border-line bg-ink-900" data-retry-lab>
-  <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line px-5 py-4">
-    <div role="group" aria-label="Estratégia de retry" class="flex gap-2">
-      <button
-        type="button"
-        data-jitter="none"
-        aria-pressed="true"
-        class="rounded-md border px-3 py-1.5 font-mono text-xs transition-colors aria-pressed:border-accent aria-pressed:text-fg border-line text-fg-muted hover:text-fg"
-      >
-        Backoff sem jitter
-      </button>
-      <button
-        type="button"
-        data-jitter="full"
-        aria-pressed="false"
-        class="rounded-md border px-3 py-1.5 font-mono text-xs transition-colors aria-pressed:border-accent aria-pressed:text-fg border-line text-fg-muted hover:text-fg"
-      >
-        Backoff com jitter
-      </button>
-    </div>
-    <span class="font-mono text-[11px] text-fg-subtle">Simulação real, no seu navegador</span>
+  <!-- Cenário pronto -->
+  <div class="flex flex-wrap items-center gap-2 border-b border-line px-5 py-3.5">
+    <span class="mr-1 font-mono text-[11px] text-fg-subtle">Cenário:</span>
+    {
+      PRESETS.map((p, i) => (
+        <button type="button" class={chip} aria-pressed={i === 0 ? "true" : "false"} data-preset={p.id}>
+          {p.label}
+        </button>
+      ))
+    }
+    <button type="button" class="ml-auto rounded-full px-2 py-1.5 font-mono text-[11px] text-fg-subtle hover:text-fg" data-reseed title="Sorteia de novo (outra semente)">↻ sortear</button>
   </div>
 
-  <div class="px-5 pt-6">
-    <svg
-      viewBox={`0 0 ${chart.width} ${chart.height}`}
-      class="h-auto w-full"
-      role="img"
-      aria-labelledby="retry-chart-desc"
-      data-retry-chart
-    >
-      <desc id="retry-chart-desc" data-retry-desc>
-        Requisições por instante após uma queda de 3 instantes. Sem jitter, as tentativas chegam
-        juntas em picos acima da capacidade.
-      </desc>
-      <rect
-        x="0"
-        y="0"
-        width={chart.pad + barW * cfg.outageBuckets}
-        height={chart.height}
-        class="fill-fail/10"
-      />
-      <text x={chart.pad + 4} y="14" class="fill-fail font-mono text-[10px]">servidor fora</text>
+  <!-- Estratégia -->
+  <div class="border-b border-line px-5 py-4">
+    <p class="font-mono text-[11px] text-fg-subtle">Estratégia de retry</p>
+    <div class="mt-2 flex flex-wrap gap-2" role="group" aria-label="Estratégia de retry">
       {
-        initial.buckets.map((b, i) => (
-          <g data-bucket={i}>
-            <rect
-              data-bar="rejected"
-              x={chart.pad + i * barW + 1}
-              width={Math.max(1, barW - 2)}
-              y={y(b.sent)}
-              height={chart.height - y(b.rejected)}
-              class="fill-fail/70"
-            />
-            <rect
-              data-bar="ok"
-              x={chart.pad + i * barW + 1}
-              width={Math.max(1, barW - 2)}
-              y={y(b.ok)}
-              height={chart.height - y(b.ok)}
-              class="fill-ok/80"
-            />
-          </g>
+        STRATEGIES.map((s) => (
+          <button type="button" class={chip} aria-pressed={s === cfg.strategy ? "true" : "false"} data-strategy={s}>
+            {STRATEGY_INFO[s].name}
+          </button>
         ))
       }
-      <line
-        x1="0"
-        x2={chart.width}
-        y1={capY}
-        y2={capY}
-        class="stroke-fg-muted"
-        stroke-dasharray="4 4"
-        stroke-width="1"
-      />
-      <text x={chart.width - 4} y={capY - 6} text-anchor="end" class="fill-fg-muted font-mono text-[10px]">
-        capacidade: {cfg.capacity}/instante
-      </text>
-    </svg>
-    <div class="mt-3 flex gap-5 font-mono text-[11px] text-fg-subtle">
+    </div>
+    <p class="mt-3 text-sm text-fg-muted" data-why>{STRATEGY_INFO[cfg.strategy].why}</p>
+  </div>
+
+  <!-- Gráfico -->
+  <div class="px-5 pt-5">
+    <svg viewBox={`0 0 ${CHART.width} ${CHART.height}`} class="h-auto w-full" role="img" aria-label="Requisições por instante depois da queda: atendidas e recusadas" data-retry-chart set:html={current ? chartSvg(current, cfg) : ""} />
+    <div class="mt-2 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] text-fg-subtle">
       <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-sm bg-ok/80"></span>atendidas</span>
-      <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-sm bg-fail/70"></span>recusadas</span>
+      <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-sm bg-fail/70"></span>recusadas (desperdício)</span>
+      <span class="ml-auto">cada barra = 1 instante</span>
     </div>
   </div>
 
-  <dl class="grid grid-cols-2 gap-px border-t border-line bg-line sm:grid-cols-4" aria-live="polite">
-    <div class="bg-ink-900 px-5 py-4">
-      <dt class="text-xs text-fg-subtle">Clientes atendidos</dt>
-      <dd class="mt-1 font-mono text-xl" data-stat="succeeded">{initial.succeeded} de {cfg.clients}</dd>
+  <!-- Números -->
+  <dl class="mt-4 grid grid-cols-2 gap-px border-y border-line bg-line sm:grid-cols-4" aria-live="polite">
+    <div class="bg-ink-900 px-5 py-3.5">
+      <dt class="text-xs text-fg-subtle">Atendidos</dt>
+      <dd class="mt-1 font-mono text-lg" data-stat="succeeded">{current?.succeeded} de {cfg.clients}</dd>
     </div>
-    <div class="bg-ink-900 px-5 py-4">
+    <div class="bg-ink-900 px-5 py-3.5">
       <dt class="text-xs text-fg-subtle">Desistiram</dt>
-      <dd class="mt-1 font-mono text-xl" data-stat="gaveUp">{initial.gaveUp}</dd>
+      <dd class="mt-1 font-mono text-lg" data-stat="gaveUp">{current?.gaveUp}</dd>
     </div>
-    <div class="bg-ink-900 px-5 py-4">
-      <dt class="text-xs text-fg-subtle">Requisições desperdiçadas</dt>
-      <dd class="mt-1 font-mono text-xl" data-stat="rejected">{initial.rejected}</dd>
+    <div class="bg-ink-900 px-5 py-3.5">
+      <dt class="text-xs text-fg-subtle">Desperdiçadas</dt>
+      <dd class="mt-1 font-mono text-lg" data-stat="rejected">{current?.rejected}</dd>
     </div>
-    <div class="bg-ink-900 px-5 py-4">
-      <dt class="text-xs text-fg-subtle">Último atendimento</dt>
-      <dd class="mt-1 font-mono text-xl" data-stat="last">instante {initial.lastServedBucket ?? "—"}</dd>
+    <div class="bg-ink-900 px-5 py-3.5">
+      <dt class="text-xs text-fg-subtle">Pico</dt>
+      <dd class="mt-1 font-mono text-lg" data-stat="peak">{current?.peak}/instante</dd>
     </div>
   </dl>
+
+  <!-- Controles -->
+  <details class="group border-b border-line px-5 py-3">
+    <summary class="flex min-h-9 cursor-pointer list-none items-center justify-between font-mono text-xs text-fg">
+      Ajustar o cenário (quebre você mesmo) <span class="text-fg-subtle group-open:rotate-45">+</span>
+    </summary>
+    <div class="mt-3 grid gap-4 pb-2 sm:grid-cols-2">
+      {
+        sliders.map((s) => (
+          <label class="block">
+            <span class="flex justify-between text-xs text-fg-muted">
+              {s.label}
+              <span class="font-mono text-fg" data-out={s.key}>
+                {s.value}
+                {s.unit}
+              </span>
+            </span>
+            <input type="range" min={s.min} max={s.max} step={s.step} value={s.value} data-unit={s.unit} data-slider={s.key} class="mt-2 w-full accent-[var(--color-accent-soft)]" />
+          </label>
+        ))
+      }
+    </div>
+  </details>
+
+  <!-- Placar e código -->
+  <div class="grid gap-px bg-line lg:grid-cols-[1.25fr_1fr] [&>*]:min-w-0">
+    <div class="overflow-x-auto bg-ink-900 px-5 py-4">
+      <p class="font-mono text-[11px] text-fg-subtle">Placar no mesmo cenário · toque para ver</p>
+      <table class="mt-2 w-full min-w-[22rem] text-left text-sm">
+        <thead class="font-mono text-[11px] text-fg-subtle">
+          <tr>
+            <th class="py-1.5 font-normal">Estratégia</th>
+            <th class="py-1.5 text-right font-normal">Atendidos</th>
+            <th class="py-1.5 text-right font-normal">Desperdício</th>
+            <th class="py-1.5 text-right font-normal">Pico</th>
+          </tr>
+        </thead>
+        <tbody data-board>
+          {
+            rows.map((r) => (
+              <tr class="retry-row cursor-pointer border-t border-line" data-row={r.strategy} aria-selected={r.strategy === cfg.strategy ? "true" : "false"}>
+                <td class="py-2">
+                  {STRATEGY_INFO[r.strategy].name}
+                  {r.strategy === best && <span class="ml-1.5 rounded bg-ok/15 px-1.5 py-px font-mono text-[10px] text-ok">melhor</span>}
+                </td>
+                <td class="py-2 text-right font-mono">{r.result.succeeded}</td>
+                <td class="py-2 text-right font-mono">{r.result.rejected}</td>
+                <td class="py-2 text-right font-mono">{r.result.peak}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="bg-ink-950 px-5 py-4">
+      <div class="flex items-center justify-between">
+        <p class="font-mono text-[11px] text-fg-subtle" data-code-title>{STRATEGY_INFO[cfg.strategy].name} · em código</p>
+        <button type="button" class="rounded-full border border-line-strong px-3 py-1 font-mono text-[11px] text-fg-muted hover:text-fg" data-copy>copiar</button>
+      </div>
+      <pre class="mt-2 overflow-x-auto font-mono text-[12.5px] leading-relaxed text-fg"><code data-code>{STRATEGY_INFO[cfg.strategy].code}</code></pre>
+      <p class="mt-3 text-xs text-fg-subtle">Em produção: limite de tentativas, teto de espera e só repetir o que é seguro repetir (idempotente).</p>
+    </div>
+  </div>
 </div>
 
+<style>
+  .retry-row:hover td {
+    color: var(--color-fg);
+  }
+  .retry-row[aria-selected="true"] {
+    background: color-mix(in oklab, var(--color-accent) 12%, transparent);
+  }
+</style>
+
 <script>
-  import { gsap } from "gsap";
-  import { currentMotion } from "../immersive/motion-preference";
-  import { defaultRetrySimConfig, type JitterMode, simulateRetries } from "./retry-sim";
+  import { chartSvg } from "./retry-chart";
+  import {
+    bestStrategy,
+    compareStrategies,
+    defaultRetrySimConfig,
+    PRESETS,
+    type RetrySimConfig,
+    type RetryStrategy,
+    STRATEGIES,
+    STRATEGY_INFO,
+  } from "./retry-sim";
 
-  const root = document.querySelector<HTMLElement>("[data-retry-lab]");
-  const svg = root?.querySelector<SVGSVGElement>("[data-retry-chart]");
-  if (root && svg) {
-    const cfg = defaultRetrySimConfig;
-    const height = 220;
-    const y = (v: number) => height - (v / cfg.clients) * (height - 20);
-    const desc = root.querySelector("[data-retry-desc]");
+  for (const root of document.querySelectorAll<HTMLElement>("[data-retry-lab]")) {
+    let cfg: RetrySimConfig = { ...defaultRetrySimConfig, buckets: 60, strategy: "backoff" };
+    const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel);
+    const svg = $<SVGSVGElement>("[data-retry-chart]");
+    const setText = (sel: string, text: string) => {
+      const el = $(sel);
+      if (el) el.textContent = text;
+    };
 
-    const render = (jitter: JitterMode) => {
-      const r = simulateRetries({ ...cfg, jitter });
-      const animate = currentMotion() === "full";
-      r.buckets.forEach((b, i) => {
-        const g = svg.querySelector(`[data-bucket="${i}"]`);
-        const ok = g?.querySelector('[data-bar="ok"]');
-        const rej = g?.querySelector('[data-bar="rejected"]');
-        const okAttr = { y: y(b.ok), height: height - y(b.ok) };
-        const rejAttr = { y: y(b.sent), height: height - y(b.rejected) };
-        if (animate) {
-          gsap.to(ok ?? [], { attr: okAttr, duration: 0.6, ease: "power3.out", delay: i * 0.008 });
-          gsap.to(rej ?? [], { attr: rejAttr, duration: 0.6, ease: "power3.out", delay: i * 0.008 });
-        } else {
-          gsap.set(ok ?? [], { attr: okAttr });
-          gsap.set(rej ?? [], { attr: rejAttr });
-        }
-      });
-      const set = (key: string, value: string) => {
-        const el = root.querySelector(`[data-stat="${key}"]`);
-        if (el) el.textContent = value;
-      };
-      set("succeeded", `${r.succeeded} de ${cfg.clients}`);
-      set("gaveUp", String(r.gaveUp));
-      set("rejected", String(r.rejected));
-      set("last", `instante ${r.lastServedBucket ?? "—"}`);
-      if (desc) {
-        desc.textContent =
-          jitter === "none"
-            ? "Sem jitter, as tentativas chegam juntas em picos acima da capacidade."
-            : "Com jitter, as tentativas se espalham no tempo e o servidor atende todos mais cedo.";
+    const render = () => {
+      const strategy = cfg.strategy ?? "backoff";
+      const rows = compareStrategies(cfg);
+      const cur = rows.find((r) => r.strategy === strategy)?.result;
+      const best = bestStrategy(rows);
+      if (!cur) return;
+      if (svg) svg.innerHTML = chartSvg(cur, cfg);
+      setText('[data-stat="succeeded"]', `${cur.succeeded} de ${cfg.clients}`);
+      setText('[data-stat="gaveUp"]', String(cur.gaveUp));
+      setText('[data-stat="rejected"]', String(cur.rejected));
+      setText('[data-stat="peak"]', `${cur.peak}/instante`);
+      setText("[data-why]", STRATEGY_INFO[strategy].why);
+      setText("[data-code]", STRATEGY_INFO[strategy].code);
+      setText("[data-code-title]", `${STRATEGY_INFO[strategy].name} · em código`);
+      for (const b of root.querySelectorAll<HTMLElement>("[data-strategy]")) {
+        b.setAttribute("aria-pressed", String(b.dataset.strategy === strategy));
       }
-      for (const btn of root.querySelectorAll<HTMLButtonElement>("[data-jitter]")) {
-        btn.setAttribute("aria-pressed", String(btn.dataset.jitter === jitter));
+      const board = $("[data-board]");
+      if (board) {
+        board.replaceChildren(
+          ...rows.map((r) => {
+            const tr = document.createElement("tr");
+            tr.className = "retry-row cursor-pointer border-t border-line";
+            tr.dataset.row = r.strategy;
+            tr.setAttribute("aria-selected", String(r.strategy === strategy));
+            const name = document.createElement("td");
+            name.className = "py-2";
+            name.textContent = STRATEGY_INFO[r.strategy].name;
+            if (r.strategy === best) {
+              const tag = document.createElement("span");
+              tag.className = "ml-1.5 rounded bg-ok/15 px-1.5 py-px font-mono text-[10px] text-ok";
+              tag.textContent = "melhor";
+              name.append(tag);
+            }
+            const cell = (v: number) => {
+              const td = document.createElement("td");
+              td.className = "py-2 text-right font-mono";
+              td.textContent = String(v);
+              return td;
+            };
+            tr.append(name, cell(r.result.succeeded), cell(r.result.rejected), cell(r.result.peak));
+            tr.addEventListener("click", () => setStrategy(r.strategy));
+            return tr;
+          }),
+        );
       }
     };
 
-    for (const btn of root.querySelectorAll<HTMLButtonElement>("[data-jitter]")) {
-      btn.addEventListener("click", () => render(btn.dataset.jitter === "full" ? "full" : "none"));
+    const setStrategy = (s: RetryStrategy) => {
+      cfg = { ...cfg, strategy: s };
+      render();
+    };
+
+    for (const b of root.querySelectorAll<HTMLElement>("[data-strategy]")) {
+      b.addEventListener("click", () => {
+        const s = b.dataset.strategy as RetryStrategy;
+        if (STRATEGIES.includes(s)) setStrategy(s);
+      });
+    }
+
+    const syncSliders = () => {
+      for (const input of root.querySelectorAll<HTMLInputElement>("[data-slider]")) {
+        const key = input.dataset.slider as keyof RetrySimConfig;
+        const value = cfg[key];
+        if (typeof value === "number") input.value = String(value);
+        const out = $(`[data-out="${key}"]`);
+        if (out) out.textContent = `${input.value}${input.dataset.unit ?? ""}`;
+      }
+    };
+
+    for (const input of root.querySelectorAll<HTMLInputElement>("[data-slider]")) {
+      input.addEventListener("input", () => {
+        cfg = { ...cfg, [input.dataset.slider as string]: Number(input.value) };
+        for (const b of root.querySelectorAll<HTMLElement>("[data-preset]")) b.setAttribute("aria-pressed", "false");
+        syncSliders();
+        render();
+      });
+    }
+
+    for (const b of root.querySelectorAll<HTMLElement>("[data-preset]")) {
+      b.addEventListener("click", () => {
+        const p = PRESETS.find((x) => x.id === b.dataset.preset);
+        if (!p) return;
+        cfg = {
+          ...defaultRetrySimConfig,
+          buckets: 60,
+          strategy: cfg.strategy ?? "backoff",
+          ...p.config,
+        };
+        for (const o of root.querySelectorAll<HTMLElement>("[data-preset]")) {
+          o.setAttribute("aria-pressed", String(o === b));
+        }
+        syncSliders();
+        render();
+      });
+    }
+
+    $("[data-reseed]")?.addEventListener("click", () => {
+      cfg = { ...cfg, seed: Math.floor(Math.random() * 1_000_000) };
+      render();
+    });
+
+    $("[data-copy]")?.addEventListener("click", async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      try {
+        await navigator.clipboard.writeText(STRATEGY_INFO[cfg.strategy ?? "backoff"].code);
+        btn.textContent = "copiado ✓";
+      } catch {
+        btn.textContent = "selecione e copie";
+      }
+      window.setTimeout(() => {
+        btn.textContent = "copiar";
+      }, 1500);
+    });
+
+    // Linhas do placar renderizadas no servidor também respondem ao clique.
+    for (const tr of root.querySelectorAll<HTMLElement>("[data-row]")) {
+      tr.addEventListener("click", () => setStrategy(tr.dataset.row as RetryStrategy));
     }
   }
 </script>

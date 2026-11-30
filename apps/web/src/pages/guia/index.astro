@@ -1,0 +1,20 @@
+---
+import PageHero from "../../components/PageHero.astro";
+import GuideCards from "../../features/portfolio/GuideCards.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { visibleCollection } from "../../lib/content";
+
+const guides = await visibleCollection("guia");
+---
+
+<BaseLayout title="Guia · João Victor Sitta" description="Textos curtos sobre agentes de IA, RAG, MCP, segurança, webhooks, resiliência e como a IA ajuda empresas.">
+  <div class="relative z-10">
+    <PageHero eyebrow="Guia">
+      <Fragment slot="title">Do jeito que eu <span class="accent-serif">explicaria.</span></Fragment>
+      Agentes de IA, RAG, MCP, segurança, webhooks e resiliência, em textos curtos e com as fontes oficiais. E um para empresas: onde a IA ajuda de verdade.
+    </PageHero>
+    <div class="mx-auto max-w-7xl px-6 pb-28 md:px-10">
+      <GuideCards guides={guides} />
+    </div>
+  </div>
+</BaseLayout>

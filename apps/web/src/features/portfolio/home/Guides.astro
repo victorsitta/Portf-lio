@@ -1,0 +1,30 @@
+---
+/** Guias na home: cada visão vê os textos para ela (dev e recrutador: agentes e engenharia; empresa: IA no negócio). */
+import type { CollectionEntry } from "astro:content";
+import GuideCards from "../GuideCards.astro";
+
+interface Props {
+  guides: CollectionEntry<"guia">[];
+}
+const { guides } = Astro.props;
+---
+
+<section data-numbered id="guias" class="relative z-10 bg-ink-950" aria-labelledby="guias-title">
+  <div class="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
+    <p class="eyebrow"><span data-num></span> — <span data-scramble>Guia</span></p>
+    <div class="mt-5 flex flex-wrap items-end justify-between gap-6">
+      <h2 id="guias-title" data-split class="display max-w-3xl text-[clamp(2.25rem,5.5vw,4rem)]">
+        <span data-lens-only="not-e">Agentes, RAG e o que está <span class="accent-serif">por trás.</span></span>
+        <span data-lens-only="e">Onde a IA ajuda o seu <span class="accent-serif">negócio.</span></span>
+      </h2>
+      <a href="/guia" class="inline-flex items-center gap-2 py-2 font-mono text-xs text-accent-soft hover:underline">Ver todos os guias →</a>
+    </div>
+    <p class="mt-5 max-w-2xl text-fg-muted" data-reveal>
+      <span data-lens-only="not-e">Não é só IA na AWS: como criar agentes com LangGraph, n8n, OpenAI, Google e Bedrock, RAG, MCP e segurança. Textos curtos, com as fontes oficiais.</span>
+      <span data-lens-only="e">Atendimento, triagem, documentos e vendas: exemplos práticos do que a IA resolve, e do que esperar de um projeto bem feito.</span>
+    </p>
+    <div class="mt-10">
+      <GuideCards guides={guides} byLens />
+    </div>
+  </div>
+</section>

@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { backoffDelay, createRandom, defaultRetrySimConfig, simulateRetries } from "./retry-sim";
+import {
+  backoffDelay,
+  bestStrategy,
+  compareStrategies,
+  createRandom,
+  defaultRetrySimConfig,
+  retryDelay,
+  STRATEGIES,
+  simulateRetries,
+} from "./retry-sim";
 
 describe("backoffDelay", () => {
   it("sem jitter dobra a cada tentativa", () => {
@@ -60,5 +69,40 @@ describe("simulateRetries", () => {
 
   it("rejeita configuração inválida", () => {
     expect(() => simulateRetries({ ...defaultRetrySimConfig, buckets: 0 })).toThrow(RangeError);
+  });
+});
+
+describe("estratégias completas (ep. 1)", () => {
+  it("cada estratégia respeita mínimo de 1 e o teto", () => {
+    const r = createRandom(3);
+    for (const s of STRATEGIES) {
+      for (let attempt = 1; attempt <= 6; attempt++) {
+        const d = retryDelay(s, attempt, 3, 40, 9, r);
+        expect(d).toBeGreaterThanOrEqual(1);
+        expect(d).toBeLessThanOrEqual(40);
+      }
+    }
+    expect(retryDelay("immediate", 5, 3, 40, 9, r)).toBe(1);
+    expect(retryDelay("backoff", 3, 3, 40, 9, r)).toBe(12);
+  });
+
+  it("a prévia continua igual (jitter none/full = backoff/jitter total)", () => {
+    const old = simulateRetries({ ...defaultRetrySimConfig, jitter: "full" });
+    const now = simulateRetries({ ...defaultRetrySimConfig, strategy: "full" });
+    expect(now).toEqual(old);
+  });
+
+  it("sem espera desperdiça mais que jitter e jitter atende mais que backoff puro", () => {
+    const rows = compareStrategies({ ...defaultRetrySimConfig, buckets: 60 });
+    const by = Object.fromEntries(rows.map((r) => [r.strategy, r.result]));
+    expect(by.immediate?.rejected).toBeGreaterThan(by.full?.rejected ?? 0);
+    expect(by.full?.succeeded).toBeGreaterThanOrEqual(by.backoff?.succeeded ?? 0);
+    expect(bestStrategy(rows)).not.toBe("immediate");
+  });
+
+  it("todo cliente termina atendido ou desiste, em todas as estratégias", () => {
+    for (const { result } of compareStrategies({ ...defaultRetrySimConfig, buckets: 400 })) {
+      expect(result.succeeded + result.gaveUp).toBe(defaultRetrySimConfig.clients);
+    }
   });
 });
