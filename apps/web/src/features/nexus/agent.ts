@@ -160,12 +160,13 @@ export function search(
   brain: Brain,
   qTerms: string[],
   limit = 5,
+  include: (doc: KnowledgeDoc) => boolean = () => true,
 ): { doc: KnowledgeDoc; score: number }[] {
   const N = brain.docs.length;
   const k1 = 1.4;
   const b = 0.7;
   return brain.docs
-    .filter((d) => !d.gate || qTerms.some((t) => d.gate?.has(t)))
+    .filter((d) => include(d.doc) && (!d.gate || qTerms.some((t) => d.gate?.has(t))))
     .map((d) => {
       let score = 0;
       for (const t of qTerms) {
@@ -469,7 +470,7 @@ export class NexusAgent {
       isFollow ? `${question} ${this.topic.join(" ")}` : question,
       this.brain.faq,
     );
-    const hits = search(this.brain, qTerms, 6);
+    const hits = search(this.brain, qTerms, 6, (doc) => doc.kind !== "voz");
 
     // Na continuação ("e quais tecnologias usa lá?"), a resposta pronta só vale se for do mesmo assunto.
     const topicNames = isFollow

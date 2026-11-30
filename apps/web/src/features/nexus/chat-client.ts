@@ -7,6 +7,7 @@
 
 import { type Audience, buildBrain, type Knowledge, NexusAgent, type Reply } from "./agent";
 import { isLeadIntent } from "./lead";
+import { MAX_TURN, MAX_TURNS } from "./limits";
 
 export interface Link {
   label: string;
@@ -178,7 +179,9 @@ export async function askNexus(
         headers: { "content-type": "application/json", "x-nexus-token": t },
         body: JSON.stringify({
           question,
-          history: history.slice(-8).map((x) => ({ role: x.role, text: x.text })),
+          history: history
+            .slice(-MAX_TURNS)
+            .map((x) => ({ role: x.role, text: x.text.slice(0, MAX_TURN) })),
           audience,
           page: location.pathname,
         }),

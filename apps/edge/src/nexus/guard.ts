@@ -7,12 +7,10 @@
  */
 
 import type { Audience } from "../../../web/src/features/nexus/agent";
+import { MAX_QUESTION, MAX_TURN, MAX_TURNS } from "../../../web/src/features/nexus/limits";
 import type { Turn } from "./flow";
 
-export const MAX_BODY = 16_000;
-export const MAX_QUESTION = 500;
-export const MAX_TURN = 1_200;
-export const MAX_TURNS = 8;
+export const MAX_BODY = 128_000;
 
 export interface Limits {
   perMinute: number;

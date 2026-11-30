@@ -11,3 +11,8 @@ export const profiles = [
 
 /** PDF do currículo (gerado nesta máquina com `pnpm cv` a partir de /resumo). */
 export const CV_PDF = "/curriculo-joao-victor-sitta.pdf";
+
+/** WhatsApp público para contato profissional. */
+export function whatsappLink(message: string): string {
+  return `https://wa.me/5516988695696?text=${encodeURIComponent(message)}`;
+}

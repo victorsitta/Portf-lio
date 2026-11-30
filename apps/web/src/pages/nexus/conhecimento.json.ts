@@ -1,6 +1,8 @@
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 /**
  * Conhecimento do Nexus, gerado no build com o portfólio inteiro. Só é baixado quando alguém abre o
- * Nexus; as perguntas são respondidas no navegador (nada é enviado para fora).
+ * Nexus ou quando o Worker consulta a base para responder.
  * Respeita rascunhos: o que não aparece no site também não entra aqui.
  */
 
@@ -15,6 +17,7 @@ import {
 } from "../../features/nexus/knowledge";
 import { visibleCollection } from "../../lib/content";
 import { currentVisibility, isVisible } from "../../lib/publication";
+import { CV_PDF } from "../../lib/site";
 import { sitePages } from "../../lib/site-map";
 
 /** Só alguns campos de cada item (sem dados de demonstração, números ilustrativos nem ids). */
@@ -60,9 +63,23 @@ export const GET: APIRoute = async () => {
     getCollection("voz"),
   ]);
 
+  const certificateHref = (certificate?: string) =>
+    certificate &&
+    /^\/certificados\/[\w-]+\.pdf$/.test(certificate) &&
+    existsSync(resolve("public", `.${certificate}`))
+      ? certificate
+      : "/certificacoes";
+
   const projectPage = (id: string) => showcases.some((s) => s.id === id);
 
   const docs: KnowledgeDoc[] = [
+    {
+      id: "pagina:curriculo-pdf",
+      kind: "pagina",
+      title: "Currículo de João Victor Sitta (PDF)",
+      href: CV_PDF,
+      text: "Currículo profissional de João Victor Sitta, desenvolvedor full stack com atuação em IA e automações. O PDF é gerado a partir da versão pública em /resumo. As experiências, os projetos, as competências e a formação do currículo também estão indexados em documentos próprios.",
+    },
     // As palavras do João: só o que ele liberou (publico: sim), respeitando o rascunho como o resto.
     ...vozDocs(voz.filter((v) => isVisible(v.data.status, currentVisibility))),
     ...docsFrom(
@@ -153,7 +170,7 @@ export const GET: APIRoute = async () => {
       education.map((e) => ({
         id: e.id,
         title: e.data.title,
-        href: "/certificacoes",
+        href: certificateHref(e.data.certificate),
         data: pick(e.data, ["kind", "title", "institution", "detail", "date", "state"]),
       })),
     ),

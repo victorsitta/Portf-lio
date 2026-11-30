@@ -5,6 +5,7 @@
  * (o mesmo conhecimento, no navegador). Na página inicial também abre o tour guiado.
  */
 import { CV_PDF } from "../../lib/site";
+import { MAX_QUESTION } from "./limits";
 
 interface Props {
   /** Mostra o botão do tour guiado (só na home, onde ele existe). */
@@ -123,7 +124,7 @@ const roles = [
         <textarea
           id="chat-input"
           rows="1"
-          maxlength="500"
+          maxlength={MAX_QUESTION}
           class="max-h-28 min-h-9 flex-1 resize-none bg-transparent py-2 text-[15px] text-fg placeholder:text-fg-subtle focus:outline-none"
           placeholder="Pergunte sobre o João…"
           data-chat-input></textarea>
@@ -305,7 +306,7 @@ const roles = [
     line-height: 1.5;
     color: var(--color-fg);
   }
-  [data-chat-log] :global(.lead-card button) {
+  [data-chat-log] :global(.lead-card a) {
     margin-top: 0.6rem;
     display: inline-flex;
     align-items: center;
@@ -653,6 +654,8 @@ const roles = [
 </style>
 
 <script>
+  import { whatsappLink } from "../../lib/site";
+  import { MAX_QUESTION } from "./limits";
   import { currentLens, setLens } from "../audience/lens";
   import { type Audience, greeting, suggestionsFor } from "./agent";
   import { askNexus, type Link, loadTurns, resetConversation, saveTurns, type Turn } from "./chat-client";
@@ -662,7 +665,6 @@ const roles = [
     leadClosing,
     leadSummary,
     pageHints,
-    QUOTE_STORE,
     recommend,
   } from "./lead";
 
@@ -756,7 +758,7 @@ const roles = [
     if (t.by === "ia" || t.by === "local") {
       const by = document.createElement("p");
       by.className = "msg-by";
-      by.textContent = t.by === "ia" ? "Gerado por IA a partir do portfólio" : "Respondido a partir do portfólio";
+      by.textContent = t.by === "ia" ? "Respondido pelo Nexus com IA" : "Modo offline · busca no portfólio";
       col.append(by);
     }
   }
@@ -780,27 +782,12 @@ const roles = [
     card.className = "lead-card";
     const p = document.createElement("p");
     p.textContent = summary;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.textContent = "Mandar para o João no WhatsApp →";
-    btn.addEventListener("click", async () => {
-      // O pedido vai pela própria pessoa, do WhatsApp dela: nada fica no servidor e o número
-      // continua montado só na seção Contato. Fica guardado nesta aba até ela enviar.
-      try {
-        sessionStorage.setItem(QUOTE_STORE, summary);
-      } catch {
-        // sem armazenamento: a cópia abaixo ainda funciona
-      }
-      try {
-        await navigator.clipboard.writeText(summary);
-      } catch {
-        // sem área de transferência: o pedido já vai no botão do WhatsApp
-      }
-      btn.textContent = "Pedido pronto ✓ abrindo o WhatsApp do João…";
-      window.dispatchEvent(new Event("bc:cotacao"));
-      window.setTimeout(() => go("/#contato"), 600);
-    });
-    card.append(p, btn);
+    const link = document.createElement("a");
+    link.href = whatsappLink(summary);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Abrir pedido no WhatsApp →";
+    card.append(p, link);
     col.append(card);
   }
 
@@ -935,7 +922,7 @@ const roles = [
   }
 
   async function send(raw: string) {
-    const question = raw.trim().slice(0, 500);
+    const question = raw.trim().slice(0, MAX_QUESTION);
     if (!question || busy || !log) return;
     // Diagnóstico em andamento: a mensagem é a resposta da etapa.
     if (lead) {
@@ -963,7 +950,9 @@ const roles = [
       onMeta: (m) => {
         if (m.action === "lead") openLead = true;
         if (m.lead) answer.lead = m.lead;
+        else delete answer.lead;
         if (m.quote?.text) answer.quote = { text: m.quote.text, about: m.quote.about ?? "" };
+        else delete answer.quote;
         answer.links = m.links as Link[];
         if (m.by) answer.by = m.by;
         navigate = m.navigate;
