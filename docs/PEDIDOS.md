@@ -311,3 +311,7 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
   Contato, no menu e no Nexus.
 - ✅ Esfera virando vaso na visão Recrutador (a Origem fica depois da Trajetória; cálculo corrigido).
 - ⏳ Nome de quem recomendou: só com a decisão do proprietário (são terceiros; hoje mostra cargo, contexto e data).
+
+### Modelos do Nexus (decisão do proprietário, 2026-11-30)
+- ✅ Roteador: `gpt-6-luna` (GPT-6 Luna). Resposta: `gpt-6.1-terra` (GPT-6.1 Terra). IA ligada (`NEXUS_ENABLED=true`).
+  Chave como segredo `NEXUS_LLM_API_KEY` na Cloudflare (colocada pelo proprietário). Testar no ar depois do envio.

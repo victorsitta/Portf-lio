@@ -31,10 +31,10 @@
   //   wrangler secret put NEXUS_LLM_API_KEY
   // Os modelos são configuráveis (qualquer API no formato OpenAI). Sem eles, o site usa o agente local.
   "vars": {
-    "NEXUS_ENABLED": "false",
+    "NEXUS_ENABLED": "true",
     "NEXUS_LLM_BASE_URL": "https://api.openai.com/v1",
-    "NEXUS_ROUTER_MODEL": "",
-    "NEXUS_ANSWER_MODEL": "",
+    "NEXUS_ROUTER_MODEL": "gpt-6-luna",
+    "NEXUS_ANSWER_MODEL": "gpt-6.1-terra",
     "NEXUS_MAX_TOKENS": "700",
     "NEXUS_DAILY_CAP": "400",
     "NEXUS_PER_DAY": "60",
