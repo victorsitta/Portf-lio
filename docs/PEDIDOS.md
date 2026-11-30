@@ -6,6 +6,8 @@ e-mail ou notificação). Navegador só para `http://localhost:4321`, no painel 
 
 Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depende do proprietário)
 
+- ✅ 2026-11-30 · Corrigir a rolagem da tela de escolha de perfil no celular. Correção local, aguardando publicação.
+
 ## Sessão de 2026-11-28 (noite e madrugada)
 
 ### Capa e home
@@ -551,3 +553,4 @@ como agente, o que é legal fazer e como funcionaria."
   `main` (repositório renomeado para github.com/victorsitta/Portf-lio; endereço local atualizado). A Cloudflare
   publicou sozinha em ~2 min: o site no ar já tem as 13 respostas dele e a IA ligada. As perguntas de teste ficam
   com o proprietário.
+- ✅ Apagados os 5 arquivos que o app do Claude salvou fora da pasta (4 fotos do site local e 1 trecho de texto). Memória do Claude vazia.

@@ -9,6 +9,8 @@ Docker, contexto do CRM, modelo de trabalho), liga `PUBLIC_ALLOW_INDEX=true` e r
 mais demos no `/laboratorio`, catálogo agrupado por problema, páginas de projeto com problema/papel/decisões,
 Playwright e Lighthouse.
 
+- A capa de escolha de perfil agora usa rolagem nativa mesmo com o Lenis pausado. Correção local, aguardando publicação.
+
 ## Rodada de 2026-11-30 (plano do Nexus com voz)
 - Pedido: o Nexus falar, narrar o tour e responder por atalho em qualquer página; econômico e acertivo.
 - Pesquisa feita (documentação oficial da OpenAI + relatos reais na internet, leitura sem janela):

@@ -3,6 +3,8 @@
 Status: `todo` · `doing` · `done` · `blocked` · `cut`
 IDs entre parênteses são do plano mestre (`referencia/MASTER_PLAN_V1_1.md`). Não renumerar.
 
+- [x] Corrigir a rolagem da capa de escolha de perfil no celular.
+
 ## Plano de refatoração (2026-11-30) — `docs/referencia/plano-refatoracao-2026-11-30.md`
 - [x] P0: diagnóstico e inventário conferidos (`docs/DIAGNOSTICO-REFATORACAO.md`).
 - [x] P2: cases no padrão de 10 pontos (Entende.ai, Draiven, Nanomed, Menino do Vaso).

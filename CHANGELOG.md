@@ -2,6 +2,9 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Nada foi publicado ainda.
 
+### Corrigido — 2026-11-30
+- A capa de escolha de perfil permite rolar até a última opção em telas pequenas.
+
 ### Melhorado — 2026-11-30 (Nexus conversa sobre as empresas e convida aos 5 s)
 - Respostas sobre Entende.ai, Draiven, Nanomed e Menino do Vaso: panorama conversado (papel, o que fez,
   resultado), em vez de um número solto. O pesquisador lê a página da experiência antes de responder.
