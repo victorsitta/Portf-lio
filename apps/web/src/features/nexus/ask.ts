@@ -31,8 +31,8 @@ export interface AskResult {
 /** Palavras que não ajudam a achar o assunto. */
 const STOP = new Set(
   `a o as os um uma uns umas de do da dos das no na nos nas em por para pra pro com sem e ou que qual quais
-  quem como quando onde ele ela eles voce vc vcs eu me meu minha seu sua isso isto esse essa este esta
-  ja tem ter teve sabe domina fez faz fazer criou construiu desenvolveu hoje tempo depois sobre ao aos se nao sim mais muito muita bem tambem so ai la aqui entao porque pq sao
+   como quando onde ele ela eles voce vc vcs eu me meu minha seu sua isso isto esse essa este esta
+  joao victor sitta ja tem ter teve sabe domina fez faz fazer criou construiu desenvolveu hoje tempo depois sobre ao aos se nao sim mais muito muita bem tambem so ai la aqui entao porque pq sao
   foi era ser estar esta estao eh e ha the is do does what how`.split(/\s+/),
 );
 
@@ -269,7 +269,8 @@ const GROUPS: Record<string, string[]> = {
     "fluxo",
     "robo",
   ],
-  crm: ["crm", "entende", "entendeai"],
+  crm: ["crm"],
+  entende: ["entende", "entendeai"],
   draiven: ["draiven"],
   nanomed: ["nanomed"],
   recomendacao: [
@@ -342,7 +343,7 @@ const GROUPS: Record<string, string[]> = {
   ],
   prazo: ["prazo", "demora", "dias", "semanas", "entrega", "rapido"],
   suporte: ["suporte", "manutencao", "garantia", "atualizacao"],
-  quem: ["quem", "joao", "victor", "sitta", "apresenta", "apresentacao", "sobre"],
+  quem: ["quem", "apresenta", "apresentacao", "sobre"],
   salario: ["salario", "pretensao", "remuneracao", "ganha", "clt", "pj", "beneficio"],
   ferramenta: [
     "ferramenta",
@@ -381,6 +382,7 @@ const VOCAB = [...CANON.keys()];
 /** Termos que são nomes próprios do portfólio (empresas e negócios), e não assuntos genéricos. */
 const PROPER = new Set([
   "crm",
+  "entende",
   "draiven",
   "nanomed",
   "vaso",

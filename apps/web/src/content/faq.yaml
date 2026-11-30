@@ -26,7 +26,7 @@
 - id: crm
   order: 3
   q: O que ele fez na Entende.ai?
-  keys: [crm, entende]
+  keys: [entende, crm]
   answer: "Ele pegou o CRM da Entende.ai com uns 20% prontos e levou até 100%, em time e com usuários reais. Quer ver o case?"
   links:
     - { label: "Ver o case", href: "/experience/entende-ai" }

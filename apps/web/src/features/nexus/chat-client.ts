@@ -17,6 +17,8 @@ export interface Turn {
   text: string;
   links?: Link[];
   by?: "ia" | "local" | "regra";
+  /** Resumo do diagnóstico (cartão com "Copiar e falar com o João"). */
+  lead?: string;
 }
 
 export interface Handlers {

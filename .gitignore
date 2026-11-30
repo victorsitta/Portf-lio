@@ -21,3 +21,6 @@ docs/referencia/
 .dev.vars
 .dev.vars.*
 !.dev.vars.example
+
+# Configuração local do app (painel de visualização): não vai para o GitHub
+.claude/

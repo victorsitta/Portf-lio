@@ -15,6 +15,9 @@ Arquitetura: `docs/ARQUITETURA.md`. Imersão: `docs/IMERSAO.md`. Contrato origin
    **só nesta máquina (Windows)**. Nunca usar o Chrome conectado de outra máquina (há um "Browser 1"
    em macOS: não usar). Para dados externos (LinkedIn, Credly, GitHub), usar o que o proprietário
    enviar (PDF, prints, arquivos) ou leitura sem janela, e avisar antes.
+   **Sempre e só nesta máquina e nesta pasta** (reforçado pelo proprietário em 2026-11-30): testes, PDFs e
+   geração de arquivos rodam aqui; teste do site no ar só por leitura no terminal desta máquina; nunca abrir
+   navegador em outra máquina; não guardar nada no Claude (memória) nem fora de `beyond-code/`.
 3. **Dados pessoais nunca vão para o site:** endereço, telefone, CPF, RG, histórico escolar,
    contratos, status "buscando emprego". E-mail público só com decisão explícita.
    Decisão do proprietário (2026-11-29): WhatsApp e e-mail pessoal entram **só na seção Contato**,

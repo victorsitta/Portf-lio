@@ -4,6 +4,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não publicado]
 
+### Adicionado — 2026-11-30 (vigésima rodada)
+- IA do Nexus ligada (gpt-6-luna e gpt-6.1-terra) e testada no ar.
+- Diagnóstico de clientes no Nexus, atalhos (orçamento, currículo, contato) e sugestões por página.
+
+### Corrigido — 2026-11-30
+- Busca do Nexus: "Entende" não é mais sinônimo de "CRM"; o nome do João não puxa a resposta errada.
+
 ### Melhorado — 2026-11-29 (décima nona rodada)
 - Recomendações e "Onde usei" bem mais compactos; currículo novo com PDF de 1 página e botões de baixar.
 

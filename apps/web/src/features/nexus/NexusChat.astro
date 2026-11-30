@@ -4,6 +4,8 @@
  * Conversa com a IA do servidor quando ela está ligada e, sem ela, com o agente local
  * (o mesmo conhecimento, no navegador). Na página inicial também abre o tour guiado.
  */
+import { CV_PDF } from "../../lib/site";
+
 interface Props {
   /** Mostra o botão do tour guiado (só na home, onde ele existe). */
   tour?: boolean;
@@ -82,6 +84,22 @@ const roles = [
     </div>
 
     <div class="chat-sugs flex gap-1.5 overflow-x-auto px-4 pb-2" data-chat-suggestions></div>
+
+    <!-- Atalhos: o que mais se pede -->
+    <div class="chat-actions flex gap-1.5 overflow-x-auto px-3 pb-2" aria-label="Atalhos">
+      <button type="button" class="chat-act" data-chat-act="lead">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6" /></svg>
+        Quero um orçamento
+      </button>
+      <a class="chat-act" href={CV_PDF} download>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+        Currículo (PDF)
+      </a>
+      <button type="button" class="chat-act" data-chat-act="contato">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" /></svg>
+        Falar com o João
+      </button>
+    </div>
 
     <!-- Escrever -->
     <form class="px-3 pb-2" data-chat-form>
@@ -178,6 +196,53 @@ const roles = [
     .chat-kbd-hint {
       display: none;
     }
+  }
+  .chat-actions {
+    scrollbar-width: none;
+  }
+  .chat-act {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-ink-900);
+    padding: 0.35rem 0.6rem;
+    font-size: 12px;
+    color: var(--color-fg-muted);
+    white-space: nowrap;
+    transition:
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .chat-act:hover {
+    color: var(--color-fg);
+    border-color: var(--color-line-strong);
+  }
+  [data-chat-log] :global(.lead-card) {
+    margin-top: 0.6rem;
+    border-radius: 0.9rem;
+    border: 1px solid color-mix(in oklab, var(--color-accent-soft) 40%, transparent);
+    background: color-mix(in oklab, var(--color-accent) 10%, var(--color-ink-900));
+    padding: 0.75rem 0.85rem;
+  }
+  [data-chat-log] :global(.lead-card p) {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-fg);
+  }
+  [data-chat-log] :global(.lead-card button) {
+    margin-top: 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 9999px;
+    background: var(--color-fg);
+    padding: 0.4rem 0.85rem;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--color-ink-950);
   }
   .chat-sugs {
     scrollbar-width: none;
@@ -518,6 +583,15 @@ const roles = [
   import { currentLens, setLens } from "../audience/lens";
   import { type Audience, greeting, suggestionsFor } from "./agent";
   import { askNexus, type Link, loadTurns, resetConversation, saveTurns, type Turn } from "./chat-client";
+  import {
+    isLeadIntent,
+    LEAD_STEPS,
+    type LeadAnswers,
+    leadClosing,
+    leadSummary,
+    pageHints,
+    recommend,
+  } from "./lead";
 
   const root = document.querySelector<HTMLElement>("[data-chat]");
   const panel = root?.querySelector<HTMLElement>("[data-chat-panel]");
@@ -538,6 +612,9 @@ const roles = [
 
   let turns: Turn[] = loadTurns();
   let busy = false;
+  /** Diagnóstico em andamento (etapa atual e respostas). */
+  let lead: { step: number; answers: LeadAnswers } | null = null;
+  const hints = pageHints(location.pathname);
 
   const audience = (): Audience => {
     const l = currentLens();
@@ -611,11 +688,88 @@ const roles = [
     }
   }
 
+  function leadCard(col: HTMLElement, summary: string) {
+    const card = document.createElement("div");
+    card.className = "lead-card";
+    const p = document.createElement("p");
+    p.textContent = summary;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "Copiar e falar com o João →";
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(summary);
+        btn.textContent = "Copiado ✓ abrindo o contato…";
+      } catch {
+        btn.textContent = "Abrindo o contato…";
+      }
+      window.setTimeout(() => go("/#contato"), 600);
+    });
+    card.append(p, btn);
+    col.append(card);
+  }
+
   function botTurn(t: Turn): HTMLLIElement {
     const { li, col, box } = botRow();
     box.textContent = t.text;
+    if (t.lead) leadCard(col, t.lead);
     addSources(col, t);
     return li;
+  }
+
+  /** Nexus fala sem chamar IA (diagnóstico). */
+  function say(text: string, extra: Partial<Turn> = {}) {
+    const t: Turn = { role: "assistant", text, ...extra };
+    turns.push(t);
+    saveTurns(turns);
+    log?.append(botTurn(t));
+    toBottom();
+  }
+
+  function askStep() {
+    if (!lead) return;
+    const step = LEAD_STEPS[lead.step];
+    if (!step) return;
+    say(step.question);
+    chips(sugBox, step.options);
+  }
+
+  function startLead() {
+    if (welcome) welcome.hidden = true;
+    lead = { step: 0, answers: {} };
+    // Numa página de ramo (ex.: /negocios/oficina-mecanica), o ramo já é conhecido.
+    if (hints.ramo) {
+      lead.answers.ramo = hints.ramo;
+      lead.step = 1;
+      say(`Vamos montar um diagnóstico rápido para ${hints.ramo}. São só 3 perguntas.`);
+    }
+    askStep();
+  }
+
+  function answerLead(text: string) {
+    if (!lead || !log) return;
+    const step = LEAD_STEPS[lead.step];
+    if (!step) return;
+    turns.push({ role: "user", text });
+    log.append(userRow(text));
+    lead.answers[step.key] = text;
+    lead.step++;
+    if (lead.step < LEAD_STEPS.length) {
+      askStep();
+      return;
+    }
+    const answers = lead.answers;
+    lead = null;
+    say(leadClosing(answers), {
+      lead: leadSummary(answers),
+      links: recommend(answers),
+      by: "local",
+    });
+    chips(sugBox, [
+      "Quanto custa um sistema?",
+      "Como funciona trabalhar com ele?",
+      "Tem suporte depois da entrega?",
+    ]);
   }
 
   function chips(box: HTMLElement | null | undefined, list: string[]) {
@@ -625,7 +779,7 @@ const roles = [
         const b = document.createElement("button");
         b.type = "button";
         b.textContent = q;
-        b.addEventListener("click", () => void send(q));
+        b.addEventListener("click", () => (lead ? answerLead(q) : void send(q)));
         return b;
       }),
     );
@@ -633,11 +787,14 @@ const roles = [
 
   function renderWelcome() {
     const a = audience();
-    if (greetingEl) greetingEl.textContent = greeting(a).replace("Oi! Eu sou o Nexus e conheço", "Conheço");
+    if (greetingEl) {
+      greetingEl.textContent =
+        hints.greeting ?? greeting(a).replace("Oi! Eu sou o Nexus e conheço", "Conheço");
+    }
     for (const b of root?.querySelectorAll<HTMLElement>("[data-chat-role]") ?? []) {
       b.setAttribute("aria-pressed", String(b.dataset.chatRole === a));
     }
-    chips(quick, suggestionsFor(a).slice(0, 4));
+    chips(quick, hints.suggestions.length ? hints.suggestions : suggestionsFor(a).slice(0, 4));
   }
 
   function render() {
@@ -684,6 +841,19 @@ const roles = [
   async function send(raw: string) {
     const question = raw.trim().slice(0, 500);
     if (!question || busy || !log) return;
+    // Diagnóstico em andamento: a mensagem é a resposta da etapa.
+    if (lead) {
+      answerLead(question);
+      return;
+    }
+    // Quer orçamento ou um sistema: começa o diagnóstico (sem IA).
+    if (isLeadIntent(question)) {
+      if (welcome) welcome.hidden = true;
+      turns.push({ role: "user", text: question });
+      log.append(userRow(question));
+      startLead();
+      return;
+    }
     busy = true;
     if (sendBtn) sendBtn.disabled = true;
     if (welcome) welcome.hidden = true;
@@ -764,6 +934,7 @@ const roles = [
   root?.querySelector("[data-chat-reset]")?.addEventListener("click", () => {
     if (busy) return;
     turns = [];
+    lead = null;
     resetConversation();
     render();
     input?.focus();
@@ -780,6 +951,11 @@ const roles = [
     });
   }
   root?.querySelector("[data-chat-teaser-open]")?.addEventListener("click", open);
+  root?.querySelector('[data-chat-act="lead"]')?.addEventListener("click", () => {
+    if (busy || lead) return;
+    startLead();
+  });
+  root?.querySelector('[data-chat-act="contato"]')?.addEventListener("click", () => go("/#contato"));
   root?.querySelector("[data-chat-teaser-close]")?.addEventListener("click", () => hideTeaser(true));
 
   form?.addEventListener("submit", (e) => {

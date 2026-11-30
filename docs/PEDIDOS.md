@@ -315,3 +315,16 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 ### Modelos do Nexus (decisão do proprietário, 2026-11-30)
 - ✅ Roteador: `gpt-6-luna` (GPT-6 Luna). Resposta: `gpt-6.1-terra` (GPT-6.1 Terra). IA ligada (`NEXUS_ENABLED=true`).
   Chave como segredo `NEXUS_LLM_API_KEY` na Cloudflare (colocada pelo proprietário). Testar no ar depois do envio.
+
+### IA do Nexus no ar e assistente completo (pedido 2026-11-30)
+- ✅ IA ligada no ar e testada (pergunta real: caminho proteger → rotear → buscar → responder). Corrigida a busca
+  ("Entende" não é mais sinônimo de "CRM"; o nome do João não puxa a resposta "Quem é").
+- ✅ Assistente completo: conquistar clientes (diagnóstico guiado: ramo, problema, o que usa hoje, prazo → resumo
+  e indicação da solução → levar ao contato), responder e pesquisar no portfólio, atalhos (orçamento, currículo,
+  falar com o João), saudação conforme a página. Sem número de WhatsApp dentro do chat (regra: só na seção Contato).
+- ✅ Diagnóstico de clientes no Nexus (sem IA, sem custo): 4 perguntas com botões (3 numa página de ramo),
+  indicação do sistema do ramo e das soluções, cartão de resumo com "Copiar e falar com o João" (vai ao Contato).
+  Atalhos fixos: Quero um orçamento, Currículo (PDF), Falar com o João. Sugestões e saudação conforme a página.
+  A IA convida para o diagnóstico quando a pessoa tem um negócio.
+- ✅ Nada do Claude fora da pasta: a configuração do painel foi para `beyond-code/.claude/` (fora do GitHub);
+  a memória do Claude está vazia.

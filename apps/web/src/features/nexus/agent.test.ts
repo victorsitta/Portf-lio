@@ -115,6 +115,7 @@ describe.skipIf(!existsSync(built))("perguntas reais (conhecimento do build)", (
     ["quem é o joão?", /São Carlos/],
     ["onde ele trabalha?", /Entende\.ai/],
     ["o que ele fez na entende?", /CRM/],
+    ["o que o joão fez na entende.ai?", /CRM/],
     ["ele faz automação de whatsapp?", /n8n|WhatsApp/],
     ["tem sistema pra academia?", /academia|Academia/],
     ["quais certificaçoes?", /Cloud Practitioner/],
