@@ -254,7 +254,7 @@
   answer: "O caminho mais rápido é a seção Contato. Se for recrutador, o resumo de uma página já está pronto para baixar."
   links:
     - { label: "Contato", href: "/#contato" }
-    - { label: "Resumo de 1 página", href: "/resumo" }
+    - { label: "Baixar currículo (PDF)", href: "/curriculo-joao-victor-sitta.pdf" }
   status: draft
 
 - id: curriculo
@@ -263,7 +263,8 @@
   keys: [curriculo]
   answer: "Está no resumo de uma página, pronto para imprimir ou salvar em PDF."
   links:
-    - { label: "Resumo para imprimir", href: "/resumo" }
+    - { label: "Baixar currículo (PDF)", href: "/curriculo-joao-victor-sitta.pdf" }
+    - { label: "Ver online", href: "/resumo" }
   status: draft
 
 - id: contato

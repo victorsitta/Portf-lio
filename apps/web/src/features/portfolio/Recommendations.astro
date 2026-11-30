@@ -1,37 +1,30 @@
 ---
 /**
- * Recomendações do LinkedIn, redesenhadas no estilo do site (sem print, sem foto, sem nome de terceiros).
- * Quem ensinou (mentor e professores) fica em destaque; colegas num mural em colunas.
- * Com `limit`, o mural mostra só alguns e um botão revela o resto.
- * O link leva à lista de recomendações no perfil, onde dá para conferir quem escreveu.
+ * Recomendações do LinkedIn numa faixa compacta que desliza para o lado (todas as telas).
+ * Filtro por quem escreveu (professores e mentor, colegas), setas, data e "Ler tudo".
+ * Sem foto e sem nome de terceiros; o link leva ao LinkedIn, onde dá para conferir quem escreveu.
  */
 import type { CollectionEntry } from "astro:content";
 import { profiles } from "../../lib/site";
-import TechIcon from "./TechIcon.astro";
 
 interface Props {
   items: CollectionEntry<"recommendations">[];
   /** h2 quando a seção é parte da página (/sobre); h3 dentro de outra seção. */
   heading?: "h2" | "h3";
-  /** Quantos colegas aparecem antes do "ver mais" (sem limite: todos). */
+  /** Mantido por compatibilidade (a faixa mostra todas). */
   limit?: number;
 }
-const { items, heading = "h3", limit } = Astro.props;
+const { items, heading = "h3" } = Astro.props;
 const Heading = heading;
 const linkedin = profiles.find((p) => p.label === "LinkedIn")?.href;
 const recsUrl = linkedin ? `${linkedin.replace(/\/$/, "")}/details/recommendations/` : undefined;
-const teachers = items.filter((r) => r.data.kind !== "colega");
-const peers = items.filter((r) => r.data.kind === "colega");
-const professors = teachers.filter((r) => r.data.kind === "professor").length;
-const mentors = teachers.filter((r) => r.data.kind === "mentor").length;
-const hiddenCount = limit === undefined ? 0 : Math.max(0, peers.length - limit);
-const who = [
-  professors && `${professors} ${professors === 1 ? "professor" : "professores"}`,
-  mentors && `${mentors} ${mentors === 1 ? "mentor" : "mentores"}`,
-  peers.length && `${peers.length} colegas`,
-]
-  .filter(Boolean)
-  .join(", ");
+// Quem ensinou primeiro, depois os colegas.
+const sorted = [...items].sort(
+  (a, b) => Number(a.data.kind === "colega") - Number(b.data.kind === "colega"),
+);
+const teachers = items.filter((r) => r.data.kind !== "colega").length;
+const peers = items.length - teachers;
+const kindLabel = { mentor: "mentor", professor: "professor", colega: "colega" } as const;
 ---
 
 {
@@ -42,171 +35,164 @@ const who = [
           <Heading id="recs-title" class="display text-[clamp(1.75rem,3.5vw,2.5rem)]" data-split>
             Recomendado por <span class="accent-serif">quem me viu de perto.</span>
           </Heading>
-          <p class="mt-2 font-mono text-xs text-fg-muted">
-            {items.length} recomendações no LinkedIn: {who}.
+          <p class="mt-2 text-sm text-fg-muted">
+            {items.length} recomendações públicas no LinkedIn · {teachers} de professores e mentor · {peers} de colegas
           </p>
+        </div>
+        {recsUrl && (
+          <a href={recsUrl} class="inline-flex items-center gap-2 rounded-full border border-[#0a66c2]/60 bg-[#0a66c2]/10 px-4 py-2 text-sm transition-colors hover:border-[#0a66c2]">
+            <span class="flex h-5 w-5 items-center justify-center rounded bg-[#0a66c2] text-[11px] font-bold text-white">in</span>
+            Conferir no LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar recomendações">
+          <button type="button" class="rec-chip" aria-pressed="true" data-rec-filter="*">Todas · {items.length}</button>
+          <button type="button" class="rec-chip" aria-pressed="false" data-rec-filter="ensinou">Professores e mentor · {teachers}</button>
+          <button type="button" class="rec-chip" aria-pressed="false" data-rec-filter="colega">Colegas · {peers}</button>
+        </div>
+        <div class="hidden gap-2 md:flex">
+          <button type="button" class="rec-arrow" aria-label="Recomendações anteriores" data-rec-prev>←</button>
+          <button type="button" class="rec-arrow" aria-label="Próximas recomendações" data-rec-next>→</button>
         </div>
       </div>
 
-      <!-- Tudo público no LinkedIn: com nome, foto e cargo de quem escreveu -->
-      {recsUrl && (
-        <a
-          href={recsUrl}
-          class="group mt-6 flex flex-wrap items-center gap-4 rounded-[1.5rem] border border-[#0a66c2]/50 bg-[#0a66c2]/10 p-5 transition-colors hover:border-[#0a66c2] md:p-6"
-        >
-          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0a66c2]">
-            <span class="text-xl font-bold text-white">in</span>
-          </span>
-          <span class="min-w-[12rem] flex-1">
-            <span class="block font-medium md:text-lg">As {items.length} estão públicas no meu LinkedIn</span>
-            <span class="block text-sm text-fg-muted">Lá aparecem o nome, a foto e o cargo de quem escreveu. Aqui deixei só o texto, por privacidade.</span>
-          </span>
-          <span class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-fg px-5 py-2.5 max-sm:w-full text-sm font-medium text-ink-950 transition-colors group-hover:bg-accent-soft">
-            Conferir no LinkedIn <span aria-hidden="true">↗</span>
-          </span>
-        </a>
-      )}
-
-      <!-- Quem ensinou: professores e mentor -->
-      {teachers.length > 0 && (
-        <>
-          <p class="mt-8 font-mono text-[10px] uppercase tracking-[0.14em] text-accent-soft">Professores e mentor</p>
-          <ul class="mt-3 gap-4 md:columns-2" data-mobile-more={limit === undefined ? undefined : "2"}
-            data-mobile-more-label="recomendações">
-            {teachers.map((r) => (
-              <li class="mb-4 break-inside-avoid" data-reveal>
-                <figure class="rec-card relative rounded-[1.75rem] border border-accent-soft/30 bg-accent/10 p-7">
-                  <span aria-hidden="true" class="accent-serif absolute -top-4 left-7 text-7xl leading-none text-accent-soft">“</span>
-                  <blockquote class="rec-text mt-4 whitespace-pre-line text-[15px] leading-relaxed text-fg md:text-base" data-rec-text>{r.data.text}</blockquote>
-                  <button type="button" hidden class="mt-1 py-2 font-mono text-xs text-accent-soft hover:underline" aria-expanded="false" data-rec-more-btn>Ler tudo ↓</button>
-                  <figcaption class="mt-6 flex items-start justify-between gap-3 border-t border-line pt-4">
-                    <span>
-                      <span class="block text-sm font-medium">{r.data.role}</span>
-                      <span class="mt-1 block font-mono text-[11px] text-accent-soft">
-                        {r.data.context} · {r.data.date}
-                      </span>
-                    </span>
-                    <span class="shrink-0 rounded-full border border-accent-soft/40 px-2.5 py-0.5 font-mono text-[10px] text-accent-soft">
-                      {r.data.kind === "mentor" ? "mentor" : "professor"}
-                    </span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-
-      <!-- Colegas de turma e de projeto -->
-      {peers.length > 0 && (
-        <>
-          <p class="mt-6 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">Colegas de turma e de projeto</p>
-          <ul class="mt-3 gap-4 md:columns-2 lg:columns-3">
-            {peers.map((r, i) => {
-              const extra = limit !== undefined && i >= limit;
-              return (
-                <li class="mb-4 break-inside-avoid" data-reveal hidden={extra} data-recs-more={extra ? "" : undefined}>
-                  <figure class="rec-card relative rounded-[1.5rem] border border-line bg-ink-900 p-6">
-                    <span aria-hidden="true" class="accent-serif absolute -top-3 left-6 text-5xl leading-none text-accent-soft/80">“</span>
-                    <blockquote class="rec-text mt-3 whitespace-pre-line text-[15px] leading-relaxed text-fg" data-rec-text>{r.data.text}</blockquote>
-                    <button type="button" hidden class="mt-1 py-2 font-mono text-xs text-accent-soft hover:underline" aria-expanded="false" data-rec-more-btn>Ler tudo ↓</button>
-                    <figcaption class="mt-5 border-t border-line pt-3">
-                      <span class="block text-sm font-medium">{r.data.role}</span>
-                      <span class="mt-1 block font-mono text-[11px] text-fg-muted">
-                        {r.data.context} · {r.data.date}
-                      </span>
-                    </figcaption>
-                  </figure>
-                </li>
-              );
-            })}
-          </ul>
-        </>
-      )}
-
-      {hiddenCount > 0 && (
-        <button
-          type="button"
-          class="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 font-mono text-xs text-fg transition-colors hover:border-accent-soft"
-          aria-expanded="false"
-          data-recs-toggle
-        >
-          Ver mais {hiddenCount} recomendações <span aria-hidden="true">↓</span>
-        </button>
-      )}
-      <p class="mt-4 flex items-center gap-1.5 font-mono text-[10px] text-fg-subtle">
-        <TechIcon name="LinkedIn" size={11} /> Textos das recomendações públicas, como foram escritos; sem nomes, a pedido de privacidade.
-      </p>
+      <ul class="rec-track mt-5" data-rec-track>
+        {sorted.map((r) => (
+          <li class="rec-slide" data-rec-kind={r.data.kind === "colega" ? "colega" : "ensinou"}>
+            <figure class:list={["rec-card flex h-full flex-col rounded-[1.5rem] border p-6", r.data.kind === "colega" ? "border-line bg-ink-900" : "border-accent-soft/30 bg-accent/10"]}>
+              <span aria-hidden="true" class="accent-serif -mb-2 block text-5xl leading-none text-accent-soft/80">“</span>
+              <blockquote class="rec-text whitespace-pre-line text-[15px] leading-relaxed text-fg" data-rec-text>{r.data.text}</blockquote>
+              <button type="button" hidden class="mt-1 self-start py-1.5 font-mono text-xs text-accent-soft hover:underline" aria-expanded="false" data-rec-more-btn>Ler tudo ↓</button>
+              <figcaption class="mt-auto flex items-start justify-between gap-3 border-t border-line pt-4">
+                <span class="min-w-0">
+                  <span class="block text-sm font-medium leading-snug">{r.data.role}</span>
+                  <span class="mt-1 block text-xs text-fg-muted">{r.data.context}</span>
+                </span>
+                <span class="shrink-0 text-right">
+                  <span class="block rounded-full border border-line-strong px-2 py-0.5 font-mono text-[10.5px] text-fg-muted">{kindLabel[r.data.kind]}</span>
+                  <span class="mt-1.5 block font-mono text-[11px] text-fg-subtle">{r.data.date}</span>
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-3 font-mono text-[11px] text-fg-subtle md:hidden" aria-hidden="true">deslize para o lado →</p>
     </div>
   )
 }
 
 <style>
-  .rec-card {
-    transition:
-      border-color 0.35s,
-      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  .rec-track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: 0.5rem;
+    scrollbar-width: thin;
   }
-  .rec-card:hover {
-    border-color: color-mix(in oklab, var(--color-accent-soft) 55%, transparent);
-    transform: translateY(-4px);
+  .rec-slide {
+    flex: 0 0 min(23rem, 86%);
+    scroll-snap-align: start;
   }
-  :global(html[data-motion="reduced"]) .rec-card:hover {
-    transform: none;
+  .rec-slide[hidden] {
+    display: none;
   }
-  /* Textos longos: as primeiras linhas e um "Ler tudo". */
   .rec-text {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 8;
-    line-clamp: 8;
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
     overflow: hidden;
-  }
-  @media (max-width: 767px) {
-    .rec-text {
-      -webkit-line-clamp: 6;
-      line-clamp: 6;
-    }
   }
   .rec-text.is-open {
     display: block;
     -webkit-line-clamp: unset;
     line-clamp: none;
   }
+  .rec-chip {
+    min-height: 2.25rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-line-strong);
+    padding: 0.35rem 0.9rem;
+    font-size: 13px;
+    color: var(--color-fg-muted);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .rec-chip[aria-pressed="true"] {
+    background: var(--color-fg);
+    color: var(--color-ink-950);
+    border-color: var(--color-fg);
+  }
+  .rec-arrow {
+    display: flex;
+    height: 2.5rem;
+    width: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid var(--color-line-strong);
+    transition: border-color 0.2s;
+  }
+  .rec-arrow:hover {
+    border-color: var(--color-accent-soft);
+  }
+  .rec-card {
+    transition: border-color 0.35s;
+  }
+  .rec-card:hover {
+    border-color: color-mix(in oklab, var(--color-accent-soft) 55%, transparent);
+  }
 </style>
 
 <script>
-  // "Ler tudo": só aparece quando o texto foi cortado.
-  const fit = () => {
-    for (const t of document.querySelectorAll<HTMLElement>("[data-rec-text]:not(.is-open)")) {
-      const btn = t.nextElementSibling as HTMLButtonElement | null;
-      if (btn?.matches("[data-rec-more-btn]")) btn.hidden = t.scrollHeight <= t.clientHeight + 2;
-    }
-  };
-  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-rec-more-btn]")) {
-    btn.addEventListener("click", () => {
-      const t = btn.previousElementSibling as HTMLElement | null;
-      const open = !t?.classList.contains("is-open");
-      t?.classList.toggle("is-open", open);
-      btn.setAttribute("aria-expanded", String(open));
-      btn.textContent = open ? "Mostrar menos ↑" : "Ler tudo ↓";
-    });
-  }
-  fit();
-  window.addEventListener("resize", fit);
-
-  // "Ver mais": revela o resto do mural (e não esconde de novo, para não pular a página).
   for (const root of document.querySelectorAll<HTMLElement>("[data-recs]")) {
-    const btn = root.querySelector<HTMLButtonElement>("[data-recs-toggle]");
-    btn?.addEventListener("click", () => {
-      for (const li of root.querySelectorAll<HTMLElement>("[data-recs-more]")) {
-        li.hidden = false;
-        li.style.opacity = "1";
-        li.style.transform = "none";
+    const track = root.querySelector<HTMLElement>("[data-rec-track]");
+    const slides = [...root.querySelectorAll<HTMLElement>(".rec-slide")];
+
+    // "Ler tudo": só aparece quando o texto foi cortado.
+    const fit = () => {
+      for (const t of root.querySelectorAll<HTMLElement>("[data-rec-text]:not(.is-open)")) {
+        const btn = t.nextElementSibling as HTMLButtonElement | null;
+        if (btn?.matches("[data-rec-more-btn]")) btn.hidden = t.scrollHeight <= t.clientHeight + 2;
       }
-      btn.setAttribute("aria-expanded", "true");
-      btn.remove();
-      fit();
-    });
+    };
+    for (const btn of root.querySelectorAll<HTMLButtonElement>("[data-rec-more-btn]")) {
+      btn.addEventListener("click", () => {
+        const t = btn.previousElementSibling as HTMLElement | null;
+        const open = !t?.classList.contains("is-open");
+        t?.classList.toggle("is-open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        btn.textContent = open ? "Mostrar menos ↑" : "Ler tudo ↓";
+      });
+    }
+
+    // Filtro
+    for (const chip of root.querySelectorAll<HTMLButtonElement>("[data-rec-filter]")) {
+      chip.addEventListener("click", () => {
+        const f = chip.dataset.recFilter;
+        for (const c of root.querySelectorAll<HTMLElement>("[data-rec-filter]")) {
+          c.setAttribute("aria-pressed", String(c === chip));
+        }
+        for (const s of slides) s.hidden = f !== "*" && s.dataset.recKind !== f;
+        track?.scrollTo({ left: 0 });
+        requestAnimationFrame(fit);
+      });
+    }
+
+    // Setas: anda um cartão por vez.
+    const step = () => (slides.find((s) => !s.hidden)?.offsetWidth ?? 320) + 16;
+    root.querySelector("[data-rec-prev]")?.addEventListener("click", () => track?.scrollBy({ left: -step() }));
+    root.querySelector("[data-rec-next]")?.addEventListener("click", () => track?.scrollBy({ left: step() }));
+
+    fit();
+    window.addEventListener("resize", fit);
   }
 </script>

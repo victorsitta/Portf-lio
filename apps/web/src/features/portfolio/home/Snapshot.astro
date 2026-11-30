@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
-import { profiles } from "../../../lib/site";
+import { CV_PDF, profiles } from "../../../lib/site";
 import { barGeometry, currentYm, formatSpan, yearsBetween } from "../career";
 import { companyLogo } from "../companyLogo";
 import TechIcon from "../TechIcon.astro";
@@ -46,10 +46,11 @@ const yearLeft = (y: number) => barGeometry({ start: `${y}-01`, end: `${y}-01` }
       </div>
       <div class="flex flex-wrap gap-2">
         <a
-          href="/resumo"
+          href={CV_PDF}
+          download
           data-magnetic
           class="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft"
-          >Resumo para imprimir <span aria-hidden="true">↓</span></a
+          >Baixar currículo (PDF) <span aria-hidden="true">↓</span></a
         >
         {
           profiles.slice(0, 2).map((p) => (

@@ -1,4 +1,5 @@
 ---
+import { CV_PDF } from "../../../lib/site";
 import LiveSystem from "../../immersive/LiveSystem.astro";
 
 interface Props {
@@ -49,7 +50,7 @@ const options = [
         </p>
         <!-- O próximo passo de cada visão, logo no topo -->
         <div class="mt-6 flex flex-wrap gap-2" data-hero-fade>
-          <a data-lens-only="r" href="/resumo" class="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">Ver currículo</a>
+          <a data-lens-only="r" href={CV_PDF} download class="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">Baixar currículo (PDF) ↓</a>
           <a data-lens-only="r" href="#contato" class="rounded-full border border-line-strong px-5 py-2.5 text-sm text-fg transition-colors hover:border-accent-soft">Falar comigo</a>
           <a data-lens-only="e" href="#contato" class="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">Falar no WhatsApp</a>
           <a data-lens-only="e" href="/solucoes" class="rounded-full border border-line-strong px-5 py-2.5 text-sm text-fg transition-colors hover:border-accent-soft">Ver soluções</a>

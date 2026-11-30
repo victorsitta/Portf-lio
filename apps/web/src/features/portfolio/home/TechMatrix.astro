@@ -37,7 +37,7 @@ const sources: Source[] = [
 const usage = techUsage(sources);
 const max = Math.max(...usage.map((u) => u.places.length), 1);
 const atWork = usage.filter((u) => u.work > 0).length;
-const FIRST = 16;
+const FIRST = 20;
 ---
 
 <section
@@ -49,11 +49,11 @@ const FIRST = 16;
   data-tech-matrix
 >
   <span class="bg-word" aria-hidden="true">PROVA</span>
-  <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-36">
+  <div class="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
         <p class="eyebrow"><span data-num></span> — <span data-scramble>Onde usei cada tecnologia</span></p>
-        <h2 id="onde-usei-title" data-split class="display mt-5 max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)]">
+        <h2 id="onde-usei-title" data-split class="display mt-5 max-w-4xl text-[clamp(2rem,5vw,3.75rem)]">
           Não é lista de curso. <span class="accent-serif">É onde usei.</span>
         </h2>
       </div>
@@ -99,33 +99,57 @@ const FIRST = 16;
       </div>
     </div>
 
-    <ul class="mt-8 grid gap-2 md:grid-cols-2">
+    <!-- Blocos pequenos: toque para ver onde usei -->
+    <ul class="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5" role="list">
       {
         usage.map((u, i) => (
           <li
-            class="tm-row rounded-2xl border border-line bg-ink-900 px-4 py-3"
+            class="tm-row"
             data-tm-name={u.name.toLowerCase()}
             data-tm-kinds={[...new Set(u.places.map((p) => p.kind))].join(" ")}
             data-tm-extra={i >= FIRST ? "" : undefined}
             hidden={i >= FIRST}
           >
-            <div class="flex items-center gap-3">
+            <button
+              type="button"
+              class="tm-tile flex w-full items-center gap-2.5 rounded-xl border border-line bg-ink-900 px-3 py-2.5 text-left transition-colors hover:border-line-strong aria-pressed:border-accent-soft aria-pressed:bg-accent/10"
+              aria-pressed={i === 0 ? "true" : "false"}
+              aria-controls="tm-detail"
+              data-tm-pick={i}
+            >
               <TechIcon name={u.name} size={18} fallback />
-              <span class="font-medium">{u.name}</span>
-              <span class="ml-auto font-mono text-[11px] text-fg-subtle">
-                {u.places.length} {u.places.length === 1 ? "lugar" : "lugares"}
+              <span class="min-w-0 flex-1">
+                <span class="block truncate text-sm font-medium">{u.name}</span>
+                <span class="mt-1 block h-1 overflow-hidden rounded-full bg-line">
+                  <span class="block h-full rounded-full bg-accent-soft/80" style={`width:${Math.round((u.places.length / max) * 100)}%`} />
+                </span>
               </span>
-            </div>
-            <span class="mt-2 block h-1 overflow-hidden rounded-full bg-line">
-              <span class="block h-full rounded-full bg-accent-soft/80" style={`width:${Math.round((u.places.length / max) * 100)}%`} />
-            </span>
-            <ul class="mt-2.5 flex flex-wrap gap-1.5">
+              <span class="shrink-0 font-mono text-[11px] text-fg-subtle">
+                {u.work > 0 && <span class="text-ok">●</span>} {u.places.length}
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Detalhe da tecnologia escolhida -->
+    <div id="tm-detail" class="mt-4 rounded-2xl border border-line bg-ink-900 p-4 md:p-5" aria-live="polite">
+      {
+        usage.map((u, i) => (
+          <div data-tm-detail={i} hidden={i !== 0}>
+            <p class="flex items-center gap-2 text-sm">
+              <TechIcon name={u.name} size={16} fallback />
+              <span class="font-medium">{u.name}</span>
+              <span class="text-fg-subtle">· usei em {u.places.length} {u.places.length === 1 ? "lugar" : "lugares"}</span>
+            </p>
+            <ul class="mt-3 flex flex-wrap gap-1.5">
               {u.places.map((p) => (
                 <li>
                   <a
                     href={p.href}
                     class:list={[
-                      "inline-flex min-h-7 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors",
+                      "inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors",
                       p.kind === "trabalho"
                         ? "border-ok/40 bg-ok/10 text-ok hover:bg-ok/20"
                         : "border-line-strong text-fg-muted hover:text-fg",
@@ -136,10 +160,10 @@ const FIRST = 16;
                 </li>
               ))}
             </ul>
-          </li>
+          </div>
         ))
       }
-    </ul>
+    </div>
     <p class="mt-6 hidden text-sm text-fg-muted" data-tm-empty>Nada encontrado. Tente outro nome.</p>
 
     <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
@@ -194,7 +218,16 @@ const FIRST = 16;
         render();
       });
     }
-    more?.addEventListener("click", () => {
+    // Tocar num bloco mostra onde a tecnologia foi usada.
+    for (const b of root.querySelectorAll<HTMLButtonElement>("[data-tm-pick]")) {
+      b.addEventListener("click", () => {
+        for (const o of root.querySelectorAll("[data-tm-pick]")) o.setAttribute("aria-pressed", String(o === b));
+        for (const d of root.querySelectorAll<HTMLElement>("[data-tm-detail]")) {
+          d.hidden = d.dataset.tmDetail !== b.dataset.tmPick;
+        }
+      });
+    }
+        more?.addEventListener("click", () => {
       expanded = true;
       render();
     });

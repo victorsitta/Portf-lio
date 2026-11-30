@@ -154,6 +154,9 @@ function origin(stage: StageHandle | null): void {
       start: () => (hidden() ? 1e7 : top(section) - vh() * 0.7),
       end: () => (hidden() ? 1e7 + 1 : top(section) + vh() * 1.1),
       invalidateOnRefresh: true,
+      // Na visão Recrutador a Origem vem depois da Trajetória (que fica presa na tela). Estes cálculos
+      // precisam rodar depois do espaço que ela ocupa, senão a esfera não vira vaso.
+      refreshPriority: -10,
       onUpdate: (self) => toP(self.progress),
       onRefresh: (self) => toP(self.progress),
     });
@@ -167,13 +170,20 @@ function origin(stage: StageHandle | null): void {
         return top(base) + (base as HTMLElement).offsetHeight - vh() * (hidden() ? 0.35 : 0.55);
       },
       invalidateOnRefresh: true,
+      refreshPriority: -10,
       onUpdate: (self) => stage.setFade(1 - self.progress),
       onRefresh: (self) => stage.setFade(1 - self.progress),
     });
   }
 
   const tl = gsap.timeline({
-    scrollTrigger: { trigger: section, start: "top -60%", end: "top -150%", scrub: 0.6 },
+    scrollTrigger: {
+      trigger: section,
+      start: "top -60%",
+      end: "top -150%",
+      scrub: 0.6,
+      refreshPriority: -10,
+    },
   });
   tl.to(copy.slice(0, 1), { opacity: 1, y: 0, duration: 0.3 });
   if (split)

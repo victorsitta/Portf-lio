@@ -4,7 +4,7 @@
  * Número e e-mail não ficam escritos inteiros no HTML: são montados no navegador,
  * para dificultar a coleta por robôs de spam. A mensagem do WhatsApp muda com a visão.
  */
-import { profiles } from "../../../lib/site";
+import { CV_PDF, profiles } from "../../../lib/site";
 import TechIcon from "../TechIcon.astro";
 
 const linkedin = profiles.find((p) => p.label === "LinkedIn");
@@ -95,8 +95,8 @@ const others = profiles.filter((p) => p.label !== "LinkedIn");
         ))
       }
       <li>
-        <a href="/resumo" class="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm text-fg-muted transition-colors hover:border-accent-soft hover:text-fg">
-          Currículo em PDF <span aria-hidden="true">↓</span>
+        <a href={CV_PDF} download class="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm text-fg-muted transition-colors hover:border-accent-soft hover:text-fg">
+          Baixar currículo (PDF) <span aria-hidden="true">↓</span>
         </a>
       </li>
     </ul>

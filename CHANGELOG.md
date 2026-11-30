@@ -4,6 +4,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não publicado]
 
+### Melhorado — 2026-11-29 (décima nona rodada)
+- Recomendações e "Onde usei" bem mais compactos; currículo novo com PDF de 1 página e botões de baixar.
+
+### Corrigido — 2026-11-29 (décima nona rodada)
+- Esfera não virava vaso na visão Recrutador.
+
 ### Adicionado — 2026-11-29 (décima oitava rodada)
 - /whatsapp: demonstração da API do WhatsApp (Meta) com template, disparo e webhooks, para empresas, recrutadores e devs.
 

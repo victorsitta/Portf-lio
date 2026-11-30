@@ -300,3 +300,14 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
   novas tentativas com jitter, status ao vivo) e webhooks (exemplos de status e o código do endpoint).
   Blocos para empresas, recrutadores e devs; regras (janela de 24 h, categorias, cobrança por mensagem) com fontes.
 - Ligada ao Kit do dev, ao Guia (texto 12), à busca e ao Nexus. Nenhuma mensagem é enviada.
+
+### Recomendações, "Onde usei", currículo e Origem (pedido 2026-11-29)
+- ✅ Recomendações numa faixa compacta que desliza (filtro professores/colegas, setas, data): de ~3.900 px para ~550 px.
+- ✅ "Onde usei cada tecnologia" em blocos pequenos com um painel de detalhe: de ~3.000 px para ~970 px.
+- ✅ "Como eu trabalho" (repetia outras seções) virou o bloco do currículo (miniatura, Baixar PDF, Ver online, LinkedIn).
+- ✅ Currículo redesenhado (folha A4, foto, duas colunas, sem telefone/e-mail/endereço) e PDF de 1 página gerado
+  nesta máquina com o Edge (`pnpm --filter @beyond/web cv` depois do build) em public/curriculo-joao-victor-sitta.pdf.
+- ✅ "Baixar currículo (PDF)" no topo (visão Recrutador), no Essencial de relance, no bloco do recrutador, no
+  Contato, no menu e no Nexus.
+- ✅ Esfera virando vaso na visão Recrutador (a Origem fica depois da Trajetória; cálculo corrigido).
+- ⏳ Nome de quem recomendou: só com a decisão do proprietário (são terceiros; hoje mostra cargo, contexto e data).

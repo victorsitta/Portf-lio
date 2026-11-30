@@ -8,3 +8,6 @@ export const profiles = [
   { label: "GitHub", href: `https://github.com/${githubUser}` },
   { label: "Credly", href: "https://www.credly.com/users/joao-sitta.f56f3ec0" },
 ] as const;
+
+/** PDF do currículo (gerado nesta máquina com `pnpm cv` a partir de /resumo). */
+export const CV_PDF = "/curriculo-joao-victor-sitta.pdf";

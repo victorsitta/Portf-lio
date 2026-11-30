@@ -5,7 +5,7 @@ import { Image } from "astro:assets";
  * Sem status de "buscando emprego" nem dados pessoais (regra do proprietário).
  */
 import type { CollectionEntry } from "astro:content";
-import { profiles } from "../../../lib/site";
+import { CV_PDF, profiles } from "../../../lib/site";
 import { blogPhotos } from "../blogPhotos";
 import Recommendations from "../Recommendations.astro";
 import Portrait from "./Portrait.astro";
@@ -49,15 +49,6 @@ const reasons = [
     href: "/products/menino-do-vaso",
     cta: "Ver o negócio",
   },
-];
-
-const habits = [
-  "Documento o que faço",
-  "Escrevo testes",
-  "Pergunto antes de supor",
-  "Entrego em partes pequenas",
-  "Explico sem jargão",
-  "Cuido de acessibilidade",
 ];
 
 const linkedin = profiles.find((p) => p.label === "LinkedIn");
@@ -209,23 +200,38 @@ const faq = [
       </div>
     </div>
 
-    <div class="mt-16 grid gap-10 rounded-[2rem] border border-line bg-ink-900 p-7 md:grid-cols-[1.2fr_1fr] md:items-center md:p-10" data-reveal>
+    <!-- Currículo: o próximo passo do recrutador -->
+    <div class="mt-16 grid items-center gap-8 overflow-hidden rounded-[2rem] border border-line bg-ink-900 p-6 md:grid-cols-[auto_1fr_auto] md:p-8" data-reveal>
+      <a href="/resumo" class="cv-thumb mx-auto hidden w-36 shrink-0 rotate-[-3deg] rounded-lg bg-white p-3 shadow-2xl transition-transform hover:rotate-0 md:block" aria-label="Ver o currículo online">
+        <span class="block h-2.5 w-20 rounded bg-[#15151a]"></span>
+        <span class="mt-1.5 block h-1.5 w-16 rounded bg-[#5b3fd1]"></span>
+        <span class="mt-2 block h-px w-full bg-[#5b3fd1]"></span>
+        <span class="mt-2 grid grid-cols-[1fr_2.2rem] gap-2">
+          <span class="space-y-1">
+            {Array.from({ length: 9 }, (_, i) => <span class="block h-1 rounded bg-[#d4d4dc]" style={`width:${70 + ((i * 13) % 30)}%`} />)}
+          </span>
+          <span class="space-y-1 border-l border-[#e4e4ea] pl-1.5">
+            {Array.from({ length: 7 }, () => <span class="block h-1 rounded bg-[#e4e4ea]" />)}
+          </span>
+        </span>
+      </a>
       <div>
-        <h3 class="text-xl font-medium tracking-[-0.02em]">Como eu trabalho</h3>
-        <ul class="mt-5 flex flex-wrap gap-2" data-chips>
-          {habits.map((h) => <li class="rounded-full border border-line-strong px-3.5 py-1.5 text-sm text-fg-muted">{h}</li>)}
-        </ul>
+        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-accent-soft">Currículo · 1 página · PDF</p>
+        <h3 class="mt-2 text-[clamp(1.4rem,2.6vw,1.9rem)] font-medium leading-tight tracking-[-0.02em]">Tudo isso numa folha, pronto para o seu processo.</h3>
+        <p class="mt-2 text-sm text-fg-muted">Experiência, projetos, formação, certificações e destaques. Sem telefone nem endereço: o contato é pelo site.</p>
       </div>
-      <div class="flex flex-wrap gap-2 md:justify-end">
+      <div class="flex flex-wrap gap-2 md:flex-col md:items-stretch">
         <a
-          href="/resumo"
+          href={CV_PDF}
+          download
           data-magnetic
-          class="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft"
-          >Currículo em 1 página <span aria-hidden="true">→</span></a
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft"
+          >Baixar PDF <span aria-hidden="true">↓</span></a
         >
+        <a href="/resumo" class="inline-flex items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-3 text-sm transition-colors hover:border-accent-soft">Ver online</a>
         {
           linkedin && (
-            <a href={linkedin.href} class="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-3 text-sm transition-colors hover:border-accent-soft">
+            <a href={linkedin.href} class="inline-flex items-center justify-center gap-2 rounded-full border border-line-strong px-5 py-3 text-sm transition-colors hover:border-accent-soft">
               LinkedIn <span aria-hidden="true">↗</span>
             </a>
           )

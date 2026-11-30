@@ -1,181 +1,398 @@
 ---
+/**
+ * Currículo: folha A4 com visual de documento profissional (na tela e no PDF).
+ * O PDF para baixar é gerado nesta máquina a partir desta página (pnpm cv) e fica em
+ * public/curriculo-joao-victor-sitta.pdf. Sem telefone, e-mail ou endereço (regra do proprietário).
+ */
+import { Image } from "astro:assets";
 import { formatSpan } from "../features/portfolio/career";
+import { portraitImage } from "../features/portfolio/home/portrait";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { visibleCollection } from "../lib/content";
-import { profiles } from "../lib/site";
+import { CV_PDF, profiles } from "../lib/site";
 
-/** Currículo de uma página, pronto para imprimir ou salvar em PDF (Ctrl+P). */
-const [experiences, career, education, skills, repos] = await Promise.all([
-  visibleCollection("experiences"),
-  visibleCollection("career"),
-  visibleCollection("education"),
-  visibleCollection("skills"),
-  visibleCollection("repos"),
-]);
-// Projetos com demonstração no ar (os primeiros da ordem do proprietário).
-const projects = repos.filter((r) => r.data.demo).slice(0, 4);
+const [experiences, career, education, skills, repos, recognitions, recommendations] =
+  await Promise.all([
+    visibleCollection("experiences"),
+    visibleCollection("career"),
+    visibleCollection("education"),
+    visibleCollection("skills"),
+    visibleCollection("repos"),
+    visibleCollection("recognitions"),
+    visibleCollection("recommendations"),
+  ]);
 const site = Astro.site?.href.replace(/\/$/, "") ?? "";
+const host = site.replace("https://", "");
 const periodOf = (id: string) => {
   const c = career.find((x) => x.id === id);
   return c ? formatSpan(c.data) : "";
 };
+const projects = repos.filter((r) => r.data.demo || r.data.featured).slice(0, 4);
 const formation = education.filter((e) => e.data.kind === "graduacao" || e.data.kind === "tecnico");
 const certs = education.filter(
-  (e) =>
-    (e.data.kind === "certificacao" || e.data.kind === "badge") && e.data.state === "conquistada",
+  (e) => e.data.kind === "certificacao" && e.data.state === "conquistada",
 );
+const badges = education.filter(
+  (e) => e.data.kind === "badge" && e.data.state === "conquistada",
+).length;
+const courses = education.filter((e) => e.data.kind === "curso").length;
 const mainSkills = skills.filter((s) =>
   ["linguagens", "front", "back", "dados", "cloud", "ia"].includes(s.id),
 );
+const awards = recognitions.filter((r) => r.data.kind === "premio");
+const shortTitle = (t: string) =>
+  t.replace("Ensino médio integrado ao ", "").replace("Tecnólogo em ", "");
 ---
 
-<BaseLayout title="Resumo · João Victor Sitta" description="Resumo profissional de João Victor Sitta, desenvolvedor full stack.">
-  <div class="relative z-10 mx-auto max-w-4xl px-6 pb-24 pt-28 print:max-w-none print:px-0 print:pt-0 md:px-10">
-    <div class="mb-10 flex flex-wrap items-center justify-between gap-4 print:hidden">
+<BaseLayout title="Currículo · João Victor Sitta" description="Currículo de João Victor Sitta, desenvolvedor full stack. Pronto para baixar em PDF.">
+  <div class="relative z-10 mx-auto max-w-[56rem] px-4 pb-24 pt-28 md:px-6 print:max-w-none print:p-0" data-cv-page>
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
       <a href="/" class="-my-2 inline-block py-2 font-mono text-xs text-fg-subtle hover:text-fg">← Início</a>
-      <button
-        type="button"
-        onclick="window.print()"
-        class="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft"
-      >
-        Imprimir ou salvar em PDF
-      </button>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="window.print()" class="rounded-full border border-line-strong px-5 py-2.5 text-sm transition-colors hover:border-accent-soft">Imprimir</button>
+        <a href={CV_PDF} download class="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">
+          Baixar PDF <span aria-hidden="true">↓</span>
+        </a>
+      </div>
     </div>
 
-    <article class="resume rounded-[1.75rem] border border-line bg-ink-900 p-8 md:p-12 print:rounded-none print:border-0 print:p-0">
-      <header class="border-b border-line pb-6">
-        <h1 class="text-4xl font-medium tracking-[-0.03em] md:text-5xl">João Victor Sitta</h1>
-        <p class="mt-2 text-lg text-accent-soft">Desenvolvedor Full Stack · Node.js · Python · Docker · AWS</p>
-        <p class="mt-1 text-sm text-fg-muted">São Carlos, SP</p>
-        <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-          {site && <li><a href={`${site}/#contato`} class="text-fg underline-offset-4 hover:underline">Contato: {site.replace("https://", "")}/#contato</a></li>}
-          {profiles.map((p) => <li><a href={p.href} class="inline-block py-1 text-fg-muted underline-offset-4 hover:underline">{p.href.replace("https://", "")}</a></li>)}
+    <article class="cv">
+      <header class="cv-head">
+        {portraitImage && <Image src={portraitImage} alt="" widths={[160]} sizes="72px" class="cv-photo" loading="eager" />}
+        <div class="min-w-0 flex-1">
+          <h1 class="cv-name">João Victor Sitta</h1>
+          <p class="cv-role">Desenvolvedor Full Stack · IA e automações</p>
+          <p class="cv-meta">São Carlos, SP · Node.js · TypeScript · Python · React · AWS</p>
+        </div>
+        <ul class="cv-links">
+          {site && <li><a href={site}>{host}</a></li>}
+          {profiles.map((p) => <li><a href={p.href}>{p.href.replace("https://", "").replace("www.", "")}</a></li>)}
+          {site && <li><a href={`${site}/#contato`}>Contato: {host}/#contato</a></li>}
         </ul>
       </header>
 
-      <section class="mt-6">
-        <h2 class="resume-h">Resumo</h2>
-        <p class="text-fg-muted">
-          Desenvolvedor com formação em Análise e Desenvolvimento de Sistemas e experiência prática com Node.js,
-          serviços AWS, containers (Docker) e pipelines CI/CD. Construo CRMs, integrações, automações e agentes
-          de IA em produção. Empreendedor desde 2018, com o negócio próprio Menino do Vaso.
-        </p>
-      </section>
-
-      <section class="mt-6">
-        <h2 class="resume-h">Experiência</h2>
-        <ul class="space-y-4">
-          {
-            experiences.map((e) => (
-              <li class="break-inside-avoid">
-                <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <p class="font-medium">
-                    {e.data.role} · <span class="text-accent-soft">{e.data.org}</span>
-                  </p>
-                  <p class="font-mono text-xs text-fg-subtle">{periodOf(e.id)}</p>
-                </div>
-                <p class="mt-1 text-sm text-fg-muted">{e.data.summary}</p>
-                <p class="mt-1 text-sm text-fg-muted">{e.data.capabilities.map((c) => c.title).join(" · ")}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-
-      {
-        projects.length > 0 && (
-          <section class="mt-6">
-            <h2 class="resume-h">Projetos no ar</h2>
-            <ul class="space-y-2">
-              {projects.map((p) => (
-                <li class="break-inside-avoid text-sm">
-                  <span class="font-medium">{p.data.name}</span>
-                  {p.data.description && <span class="text-fg-muted"> · {p.data.description}</span>}
-                  {p.data.demo && (
-                    <a href={p.data.demo} class="ml-1 font-mono text-xs text-accent-soft underline-offset-4 hover:underline">
-                      {p.data.demo.replace("https://", "")}
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <p class="mt-2 text-sm text-fg-muted">
-              Mais em {site.replace("https://", "")}/projetos e demonstrações de engenharia em {site.replace("https://", "")}/laboratorio.
+      <div class="cv-body">
+        <main class="cv-main">
+          <section>
+            <h2 class="cv-h">Resumo</h2>
+            <p class="cv-text">
+              Desenvolvedor full stack com formação em Análise e Desenvolvimento de Sistemas. Levei o CRM da Entende.ai de
+              cerca de 20% a 100% em time e construo integrações, automações e agentes de IA (RAG, LangChain) com Node.js,
+              TypeScript e serviços AWS. Empreendedor desde 2018 com o Menino do Vaso, onde também criei uma plataforma
+              que monta lojas online sem código.
             </p>
           </section>
-        )
-      }
 
-      <section class="mt-6">
-        <h2 class="resume-h">Formação</h2>
-        <ul class="space-y-1.5 text-sm">
+          <section>
+            <h2 class="cv-h">Experiência</h2>
+            <ul class="cv-list">
+              {
+                experiences.map((e) => (
+                  <li class="cv-item">
+                    <div class="cv-item-head">
+                      <p class="cv-item-title">
+                        {e.data.role.split("·")[0]?.trim()} · <span class="cv-accent">{e.data.org}</span>
+                      </p>
+                      <p class="cv-date">{periodOf(e.id)}</p>
+                    </div>
+                    <p class="cv-text">{e.data.summary}</p>
+                    {e.data.capabilities.length > 0 && (
+                      <p class="cv-small">{e.data.capabilities.map((c) => c.title).join(" · ")}</p>
+                    )}
+                    {e.data.stack.length > 0 && <p class="cv-stack">{e.data.stack.slice(0, 8).join(" · ")}</p>}
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+
           {
-            formation.map((f) => (
-              <li class="flex flex-wrap justify-between gap-2">
-                <span>{f.data.title} · <span class="text-fg-muted">{f.data.institution}</span></span>
-                <span class="font-mono text-xs text-fg-subtle">{f.data.date}</span>
-              </li>
-            ))
+            projects.length > 0 && (
+              <section>
+                <h2 class="cv-h">Projetos</h2>
+                <ul class="cv-list">
+                  {projects.map((p) => (
+                    <li class="cv-item">
+                      <p class="cv-item-title">{p.data.name}</p>
+                      {p.data.description && <p class="cv-text">{p.data.description}</p>}
+                    </li>
+                  ))}
+                </ul>
+                <p class="cv-small">Telas explicadas, ferramentas e laboratório em {host}.</p>
+              </section>
+            )
           }
-        </ul>
-      </section>
+        </main>
 
-      <section class="mt-6">
-        <h2 class="resume-h">Certificações</h2>
-        <p class="text-sm text-fg-muted">{certs.map((c) => c.data.title).join(" · ")}</p>
-      </section>
+        <aside class="cv-side">
+          <section>
+            <h2 class="cv-h">Competências</h2>
+            {
+              mainSkills.map((s) => (
+                <div class="cv-skill">
+                  <p class="cv-skill-title">{s.data.group}</p>
+                  <p class="cv-small">{s.data.items.slice(0, 7).join(", ")}</p>
+                </div>
+              ))
+            }
+          </section>
 
-      <section class="mt-6">
-        <h2 class="resume-h">Competências</h2>
-        <ul class="space-y-1 text-sm">
-          {
-            mainSkills.map((s) => (
-              <li>
-                <span class="font-medium">{s.data.group}:</span> <span class="text-fg-muted">{s.data.items.join(", ")}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
+          <section>
+            <h2 class="cv-h">Formação</h2>
+            <ul class="cv-list-tight">
+              {
+                formation.map((f) => (
+                  <li>
+                    <p class="cv-skill-title">{shortTitle(f.data.title)}</p>
+                    <p class="cv-small">{f.data.institution} · {f.data.date}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
 
-      <section class="mt-6">
-        <h2 class="resume-h">Idiomas</h2>
-        <p class="text-sm text-fg-muted">Português (nativo) · Inglês (profissional limitado)</p>
-      </section>
+          <section>
+            <h2 class="cv-h">Certificações</h2>
+            <ul class="cv-list-tight">
+              {certs.map((c) => <li class="cv-small"><span class="cv-strong">{c.data.title}</span></li>)}
+              <li class="cv-small">{badges} badges do Google Cloud e {courses} cursos concluídos</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="cv-h">Destaques</h2>
+            <ul class="cv-list-tight">
+              {awards.map((a) => <li class="cv-small"><span class="cv-strong">{a.data.title}</span> · {a.data.by}</li>)}
+              <li class="cv-small"><span class="cv-strong">{recommendations.length} recomendações</span> no LinkedIn</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="cv-h">Idiomas</h2>
+            <p class="cv-small">Português (nativo) · Inglês (profissional limitado)</p>
+          </section>
+        </aside>
+      </div>
     </article>
   </div>
 </BaseLayout>
 
 <style>
-  .resume-h {
-    margin-bottom: 0.6rem;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+  .cv {
+    --ink: #15151a;
+    --muted: #4a4a55;
+    --subtle: #7a7a86;
+    --line: #e4e4ea;
+    --accent: #5b3fd1;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 1.25rem;
+    padding: 2.25rem 2.25rem 2rem;
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.6);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .cv a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .cv-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.1rem;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 1.1rem;
+  }
+  .cv-photo {
+    width: 72px;
+    height: 72px;
+    border-radius: 9999px;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+  .cv-name {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .cv-role {
+    margin-top: 0.2rem;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .cv-meta {
+    margin-top: 0.15rem;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .cv-links {
+    display: grid;
+    gap: 0.15rem;
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: right;
+  }
+  .cv-body {
+    display: grid;
+    grid-template-columns: 1fr 15.5rem;
+    gap: 1.75rem;
+    margin-top: 1.25rem;
+  }
+  .cv-body > * {
+    min-width: 0;
+  }
+  .cv section + section {
+    margin-top: 1.1rem;
+  }
+  .cv-h {
+    margin-bottom: 0.5rem;
+    font-size: 10.5px;
+    font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-accent-soft);
+    color: var(--accent);
+  }
+  .cv-text {
+    color: var(--muted);
+  }
+  .cv-small {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .cv-strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .cv-stack {
+    margin-top: 0.2rem;
+    font-size: 11px;
+    color: var(--subtle);
+  }
+  .cv-list > * + * {
+    margin-top: 0.75rem;
+  }
+  .cv-list-tight > * + * {
+    margin-top: 0.4rem;
+  }
+  .cv-item {
+    break-inside: avoid;
+  }
+  .cv-item-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+  .cv-item-title {
+    font-weight: 600;
+  }
+  .cv-accent {
+    color: var(--accent);
+  }
+  .cv-date {
+    font-size: 11px;
+    color: var(--subtle);
+    white-space: nowrap;
+  }
+  .cv-side {
+    border-left: 1px solid var(--line);
+    padding-left: 1.25rem;
+  }
+  .cv-skill + .cv-skill {
+    margin-top: 0.45rem;
+  }
+  .cv-skill-title {
+    font-size: 12px;
+    font-weight: 600;
+  }
+  @media (max-width: 640px) {
+    .cv {
+      padding: 1.25rem;
+      border-radius: 1rem;
+    }
+    .cv-links {
+      text-align: left;
+    }
+    .cv-body {
+      grid-template-columns: 1fr;
+    }
+    .cv-side {
+      border-left: 0;
+      padding-left: 0;
+      border-top: 1px solid var(--line);
+      padding-top: 1rem;
+    }
   }
   @media print {
     :global(html),
     :global(body) {
       background: #fff !important;
-      color: #111 !important;
     }
-    :global(header[data-header]),
-    :global(footer),
+    :global(body > *:not(main)),
     :global(.grain),
     :global(.cursor-dot) {
       display: none !important;
     }
-    .resume :global(*) {
-      color: #111 !important;
-      border-color: #ddd !important;
+    .cv {
+      border-radius: 0;
+      box-shadow: none;
+      padding: 0;
+      font-size: 8.6pt;
+      line-height: 1.38;
     }
-    .resume-h {
-      color: #4b2bbf !important;
+    .cv-name {
+      font-size: 20pt;
+    }
+    .cv-role {
+      font-size: 11pt;
+    }
+    .cv-meta,
+    .cv-links,
+    .cv-small,
+    .cv-date,
+    .cv-skill-title {
+      font-size: 8pt;
+    }
+    .cv-stack {
+      font-size: 7.6pt;
+    }
+    .cv-photo {
+      width: 58px;
+      height: 58px;
+    }
+    .cv-head {
+      padding-bottom: 0.7rem;
+    }
+    .cv-body {
+      margin-top: 0.8rem;
+      gap: 1.2rem;
+    }
+    .cv section + section {
+      margin-top: 0.7rem;
+    }
+    .cv-list > * + * {
+      margin-top: 0.5rem;
+    }
+    .cv-h {
+      margin-bottom: 0.3rem;
+      font-size: 7.6pt;
+    }
+    .cv-body {
+      grid-template-columns: 1fr 15rem;
+    }
+    .cv-side {
+      border-left: 1px solid var(--line);
+      padding-left: 1.1rem;
+      border-top: 0;
+      padding-top: 0;
     }
     @page {
-      margin: 14mm;
+      size: A4;
+      margin: 10mm 12mm;
     }
   }
 </style>
