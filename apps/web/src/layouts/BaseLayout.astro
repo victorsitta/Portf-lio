@@ -118,16 +118,26 @@ const person = {
         } catch {
           document.documentElement.dataset.lens = "all";
         }
-        // Capa de entrada (só na home): a cada nova visita, a menos que o link já diga a visão.
-        // Decidida aqui, antes de desenhar, para o site não piscar por trás da capa.
+        // Capa de entrada (só na home): sempre que alguém chega de fora (link, endereço digitado) e ao
+        // recarregar. Não aparece ao voltar para o início por dentro do site, no "voltar" do navegador
+        // nem quando um link compartilhado já diz a visão (?para=). Decidida aqui para não piscar.
         try {
           const para = new URLSearchParams(location.search).get("para");
           const known = ["tudo", "recrutador", "empresa", "dev"].includes(para || "");
-          if (location.pathname === "/" && !known && !sessionStorage.getItem("bc:cover")) {
+          let inside = false;
+          try {
+            inside = Boolean(document.referrer) && new URL(document.referrer).origin === location.origin;
+          } catch {
+            inside = false;
+          }
+          const nav = performance.getEntriesByType?.("navigation")[0];
+          if (nav && nav.type === "back_forward") inside = true;
+          const reload = nav?.type === "reload";
+          if (location.pathname === "/" && (reload || (!known && !inside))) {
             document.documentElement.dataset.cover = "on";
           }
         } catch {
-          // sem armazenamento: sem capa
+          // navegador antigo: sem capa
         }
       })();
     </script>

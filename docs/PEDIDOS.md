@@ -227,3 +227,8 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 - ✅ Corrigido corte na direita em "Como eu construo", /laboratorio e /projetos.
 - ✅ Prints dos projetos: tocar amplia em tela cheia; tocar de novo aproxima para ler detalhes.
 - ✅ "Essencial de relance" e linha do tempo ajustados (logo menor, anos como '18, '19…).
+
+### Cadê a capa (pedido 2026-11-29)
+- ✅ A capa só aparecia uma vez por aba. Agora aparece sempre que alguém entra na home vindo de fora e ao
+  recarregar; não aparece ao voltar para o início por dentro do site, no "voltar" do navegador, nem em link
+  compartilhado com a visão (?para=).

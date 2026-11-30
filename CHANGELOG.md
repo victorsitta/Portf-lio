@@ -10,6 +10,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Esfera não prende o dedo nem pula com a barra do navegador.
 
 ### Corrigido — 2026-11-29 (décima quinta rodada)
+- Capa de entrada aparece em toda chegada de fora e ao recarregar (antes, uma vez por aba).
 - Conteúdo cortado na direita no celular em "Como eu construo", /laboratorio e /projetos.
 - Faixa do LinkedIn nas recomendações espremida palavra por palavra no celular.
 

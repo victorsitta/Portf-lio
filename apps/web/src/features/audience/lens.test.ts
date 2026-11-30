@@ -22,7 +22,7 @@ describe("lensFromParam", () => {
 });
 
 describe("shouldWelcome", () => {
-  it("a cada nova visita, sem visão no link", () => {
+  it("a cada chegada de fora, sem visão no link", () => {
     expect(shouldWelcome("", false)).toBe(true);
     expect(shouldWelcome("?utm=linkedin", false)).toBe(true);
     expect(shouldWelcome("?para=recrutador", false)).toBe(false);

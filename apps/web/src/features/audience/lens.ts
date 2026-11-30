@@ -77,10 +77,11 @@ export function bindLensControls(): void {
 }
 
 /**
- * Capa de entrada: aparece a cada nova visita (sessão), a menos que o link já diga a visão (?para=).
+ * Capa de entrada: aparece a cada chegada de fora do site, a menos que o link já diga a visão (?para=).
+ * Quem navega por dentro (voltou para o início) não vê a capa de novo.
  * A última visão escolhida fica salva para sugerir "continuar como".
  */
-export function shouldWelcome(search: string, seenThisSession: boolean): boolean {
-  if (seenThisSession) return false;
+export function shouldWelcome(search: string, cameFromInside: boolean): boolean {
+  if (cameFromInside) return false;
   return lensFromParam(new URLSearchParams(search).get("para")) === null;
 }
