@@ -544,3 +544,10 @@ como agente, o que é legal fazer e como funcionaria."
   Cloudflare de lá". ✅ `portif-lio` apagado da outra conta (o endereço de lá agora dá 404; o que já
   existia lá antes também saiu). Site de verdade (`joaositta28`) conferido: no ar (200), sem mudança.
   Regra 7 do `CLAUDE.md`: nunca usar a outra conta da Cloudflare nem `wrangler deploy` desta máquina.
+- Proprietário (2026-11-30): "tudo no repositório"; "só quero commit e push para a Cloudflare atualizar sozinha
+  pelo GitHub"; "eu faço as perguntas". ✅ Antes do envio, tirado do que é público: o detalhe interno do
+  assistente da Entende.ai (foi para `docs/referencia/voz-privado.yaml`, fora do GitHub), o nome da outra conta
+  da Cloudflare e um trecho cru de resposta dele. Testes 47 + 184, check e build passando. Commit `c0110b1` em
+  `main` (repositório renomeado para github.com/victorsitta/Portf-lio; endereço local atualizado). A Cloudflare
+  publicou sozinha em ~2 min: o site no ar já tem as 13 respostas dele e a IA ligada. As perguntas de teste ficam
+  com o proprietário.

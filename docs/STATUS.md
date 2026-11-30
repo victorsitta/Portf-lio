@@ -24,6 +24,12 @@ Playwright e Lighthouse.
   e 11 ideias novas. Minha ordem: estilo primeiro, depois `ler_codigo`, depois inglês + atalho + levar a
   conversa, depois "cole a vaga". Esperando o proprietário escolher.
 
+## No ar desde 2026-11-30 (commit c0110b1)
+- Publicação: commit + push em `main` (github.com/victorsitta/Portf-lio) e a Cloudflare publica sozinha.
+  Nunca `wrangler deploy` desta máquina (regra 7 do CLAUDE.md).
+- No ar: Nexus com a voz do João, modo consultor, cotação pelo WhatsApp, panorama das empresas, convite aos 5 s.
+- O proprietário vai fazer as perguntas de teste ele mesmo.
+
 ## Rodada de 2026-11-30 (voz do João, modo consultor, cotação)
 - `voz.yaml` ligado (só público; pessoal só quando perguntam), cartão de citação, modo consultor para empresas,
   pedido de cotação pronto no WhatsApp da seção Contato. 45 + 184 testes, `pnpm check` limpo. **Não está no ar.**

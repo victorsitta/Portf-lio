@@ -4,7 +4,7 @@
 > `NEXUS-VOZ.md` (voz, arquivada), `NEXUS-COMPLETO.md` (levantamento de lacunas) e
 > `NEXUS-EM-NOME-DO-JOAO.md` (o porquê de cada decisão). Se algo divergir, vale este.
 >
-> Legenda: ✅ pronto no código (testado, **ainda não no ar**) · ⬜ a fazer · 🟡 depende do João
+> Legenda: ✅ pronto e **no ar desde 2026-11-30** (commit c0110b1) · ⬜ a fazer · 🟡 depende do João
 
 ## Em uma frase
 
