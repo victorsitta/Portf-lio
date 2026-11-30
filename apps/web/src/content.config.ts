@@ -267,6 +267,12 @@ const kits = defineCollection({
       .optional(),
     /** Texto do alerta quando um item fica abaixo do mínimo. */
     lowAlert: z.string().optional(),
+    /** Do problema à solução: a dor, o que o sistema faz, a automação e o ganho (sem números inventados). */
+    story: z
+      .array(
+        z.object({ pain: z.string(), solution: z.string(), auto: z.string(), gain: z.string() }),
+      )
+      .default([]),
     pains: z.array(z.string()).min(3),
     modules: z.array(z.object({ name: z.string(), text: z.string() })).min(3),
     kpis: z

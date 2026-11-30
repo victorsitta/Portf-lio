@@ -12,7 +12,9 @@ import {
   lruAccess,
   moved,
   nodeFor,
+  processDeliveries,
   rank,
+  simulateDeliveries,
   slidingWindow,
   tokenBucket,
 } from "./systems";
@@ -441,6 +443,66 @@ function mountShortener(root: HTMLElement) {
   });
 }
 
+function mountIdempotency(root: HTMLElement) {
+  const loss = root.querySelector<HTMLInputElement>("[data-idem-loss]");
+  const lossLabel = root.querySelector<HTMLElement>("[data-idem-loss-label]");
+  const log = root.querySelector<HTMLElement>("[data-idem-log]");
+  const msg = root.querySelector<HTMLElement>("[data-idem-msg]");
+  const box = root.querySelector<HTMLElement>("[data-idem-box]");
+  const set = (sel: string, v: number) => {
+    const e = root.querySelector<HTMLElement>(sel);
+    if (e) e.textContent = String(v);
+  };
+  const modes = [...root.querySelectorAll<HTMLButtonElement>("[data-idem-mode]")];
+  let idempotent = true;
+  let last: ReturnType<typeof simulateDeliveries> = [];
+  const render = () => {
+    if (!last.length || !log) return;
+    const r = processDeliveries(last, idempotent);
+    log.replaceChildren(
+      ...r.results.map((d) => {
+        const repeated = d.attempt > 1;
+        const li = el(
+          "li",
+          `rounded-md px-1.5 py-1 font-mono text-[10px] ${d.action === "ignorou" ? "bg-line text-fg-muted" : repeated ? "bg-fail/20 text-fail" : "bg-ok/20 text-ok"}`,
+          `#${d.order}${repeated ? ` ↻${d.attempt}` : ""}`,
+        );
+        li.title =
+          d.action === "ignorou" ? "repetição ignorada" : repeated ? "cobrou de novo!" : "cobrou";
+        return li;
+      }),
+    );
+    const orders = new Set(last.map((d) => d.order)).size;
+    set("[data-idem-orders]", orders);
+    set("[data-idem-deliveries]", last.length);
+    set("[data-idem-charges]", r.charges);
+    if (box)
+      box.className = `rounded-xl border px-2 py-3 ${r.doubled > 0 ? "border-fail/60 bg-fail/10" : "border-ok/50 bg-ok/10"}`;
+    if (msg)
+      msg.textContent =
+        r.doubled > 0
+          ? `${r.doubled} cobrança(s) a mais: cliente pagando em dobro. Ligue a chave de idempotência.`
+          : last.length > orders
+            ? `${last.length - orders} repetição(ões) ignorada(s). Cada cliente pagou uma vez só.`
+            : "Nenhuma confirmação se perdeu desta vez. Aumente a rede instável.";
+  };
+  loss?.addEventListener("input", () => {
+    if (lossLabel) lossLabel.textContent = `${loss.value}% perdidas`;
+  });
+  for (const m of modes) {
+    m.addEventListener("click", () => {
+      idempotent = m.dataset.idemMode === "on";
+      for (const o of modes) o.setAttribute("aria-pressed", String(o === m));
+      render();
+    });
+  }
+  root.querySelector("[data-idem-run]")?.addEventListener("click", () => {
+    const p = Number(loss?.value ?? 30) / 100;
+    last = simulateDeliveries(12, () => Math.random() < p);
+    render();
+  });
+}
+
 export function mountLab(doc: Document) {
   const get = (id: string) => doc.querySelector<HTMLElement>(`[data-demo="${id}"]`);
   const map: [string, (r: HTMLElement) => void][] = [
@@ -450,6 +512,7 @@ export function mountLab(doc: Document) {
     ["hash", mountHash],
     ["rag", mountRag],
     ["encurtador", mountShortener],
+    ["idempotencia", mountIdempotency],
   ];
   for (const [id, fn] of map) {
     const r = get(id);

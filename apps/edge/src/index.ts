@@ -13,9 +13,12 @@ import { DurableObject } from "cloudflare:workers";
 import {
   CREATE_PER_MINUTE,
   captureEvent,
+  DEFAULT_RESPONSE,
   type HookEvent,
   MAX_EVENTS,
   newHookId,
+  parseResponseConfig,
+  type ResponseConfig,
   rateLimit,
   readCapped,
   route,
@@ -91,7 +94,7 @@ export class HookBin extends DurableObject<Env> {
     url: string;
     headers: [string, string][];
     body: Uint8Array;
-  }): Promise<{ status: number; seq?: number }> {
+  }): Promise<{ status: number; seq?: number; respond?: ResponseConfig }> {
     if (!(await this.expires())) return { status: 404 };
     const now = Date.now();
     const rl = rateLimit(this.recent, now);
@@ -100,7 +103,11 @@ export class HookBin extends DurableObject<Env> {
 
     const seq = ((await this.ctx.storage.get<number>("seq")) ?? 0) + 1;
     await this.ctx.storage.put("seq", seq);
-    const event = captureEvent({ ...input, url: new URL(input.url), seq, at: now });
+    const respond = (await this.ctx.storage.get<ResponseConfig>("respond")) ?? DEFAULT_RESPONSE;
+    const event = {
+      ...captureEvent({ ...input, url: new URL(input.url), seq, at: now }),
+      answered: respond.status,
+    };
     const sql = this.ctx.storage.sql;
     sql.exec("INSERT INTO events (seq, data) VALUES (?, ?)", seq, JSON.stringify(event));
     sql.exec("DELETE FROM events WHERE seq <= ?", seq - MAX_EVENTS);
@@ -113,16 +120,25 @@ export class HookBin extends DurableObject<Env> {
         // conexão já fechada
       }
     }
-    return { status: 200, seq };
+    return { status: 200, seq, respond };
   }
 
-  async list(after: number): Promise<{ expires: number; events: HookEvent[] } | undefined> {
+  async setResponse(cfg: ResponseConfig): Promise<boolean> {
+    if (!(await this.expires())) return false;
+    await this.ctx.storage.put("respond", cfg);
+    return true;
+  }
+
+  async list(
+    after: number,
+  ): Promise<{ expires: number; events: HookEvent[]; respond: ResponseConfig } | undefined> {
     const expires = await this.expires();
     if (!expires) return undefined;
     const rows = this.ctx.storage.sql
       .exec<{ data: string }>("SELECT data FROM events WHERE seq > ? ORDER BY seq DESC", after)
       .toArray();
-    return { expires, events: rows.map((r) => JSON.parse(r.data) as HookEvent) };
+    const respond = (await this.ctx.storage.get<ResponseConfig>("respond")) ?? DEFAULT_RESPONSE;
+    return { expires, events: rows.map((r) => JSON.parse(r.data) as HookEvent), respond };
   }
 
   async clear(): Promise<boolean> {
@@ -190,12 +206,26 @@ export default {
         });
         if (res.status === 404) return gone();
         if (res.status === 429) return json({ erro: "Muitas requisições. Espere um minuto." }, 429);
-        if (request.method === "HEAD") return new Response(null, { status: 200, headers: cors });
-        return json({
-          ok: true,
-          recebido: res.seq,
-          mensagem: "Recebido. Veja no testador de webhook.",
-        });
+        // Responde como foi configurado: atraso e status escolhidos para testar o retry de quem envia.
+        const cfg = res.respond ?? DEFAULT_RESPONSE;
+        if (cfg.delayMs > 0) await new Promise((r) => setTimeout(r, cfg.delayMs));
+        if (request.method === "HEAD" || cfg.status === 204)
+          return new Response(null, { status: cfg.status, headers: cors });
+        if (cfg.body)
+          return new Response(cfg.body, {
+            status: cfg.status,
+            headers: {
+              "content-type": "text/plain; charset=utf-8",
+              "x-content-type-options": "nosniff",
+              ...cors,
+            },
+          });
+        return json(
+          cfg.status < 300
+            ? { ok: true, recebido: res.seq, mensagem: "Recebido. Veja no testador de webhook." }
+            : { ok: false, recebido: res.seq, erro: `Resposta simulada: ${cfg.status}` },
+          cfg.status,
+        );
       }
       case "events": {
         const after = Number(url.searchParams.get("after") ?? 0) || 0;
@@ -204,6 +234,11 @@ export default {
       }
       case "live":
         return bin(env, r.id).fetch(request);
+      case "config": {
+        const cfg = parseResponseConfig(await request.json().catch(() => null));
+        if (!cfg) return json({ erro: "Configuração inválida." }, 400);
+        return (await bin(env, r.id).setResponse(cfg)) ? json({ ok: true, respond: cfg }) : gone();
+      }
       case "clear":
         return (await bin(env, r.id).clear()) ? json({ ok: true }) : gone();
     }

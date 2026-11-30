@@ -5,6 +5,7 @@ import {
   isHookId,
   MAX_BODY,
   newHookId,
+  parseResponseConfig,
   RATE_PER_MINUTE,
   rateLimit,
   readCapped,
@@ -142,5 +143,20 @@ describe("corte em UTF-8", () => {
     expect(e.binary).toBe(false);
     expect(e.truncated).toBe(true);
     expect(e.body.endsWith("a")).toBe(true);
+  });
+});
+
+describe("resposta configurável", () => {
+  it("aceita status e atraso dentro do permitido e recusa o resto", () => {
+    expect(parseResponseConfig({ status: 503, delayMs: 2000 })).toEqual({
+      status: 503,
+      delayMs: 2000,
+      body: "",
+    });
+    expect(parseResponseConfig({ status: 418 })).toBeNull();
+    expect(parseResponseConfig({ status: 200, delayMs: 20_000 })).toBeNull();
+    expect(parseResponseConfig({ status: 200, body: "x".repeat(3000) })).toBeNull();
+    expect(parseResponseConfig(null)).toBeNull();
+    expect(route("PUT", `/api/hooks/${ID}/response`)).toEqual({ kind: "config", id: ID });
   });
 });

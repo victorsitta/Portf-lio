@@ -19,7 +19,12 @@ const pages: SearchItem[] = [
     d: "AWS, Google Cloud, cursos e badges",
     h: "/certificacoes",
   },
-  { g: "Páginas", t: "Catálogo para empresas", d: "Produtos por setor", h: "/solucoes" },
+  {
+    g: "Páginas",
+    t: "Catálogo para empresas",
+    d: "Soluções pelo seu problema e por setor",
+    h: "/solucoes",
+  },
   { g: "Páginas", t: "Abrir um negócio", d: "O sistema do seu ramo, funcionando", h: "/negocios" },
   { g: "Páginas", t: "Blog", d: "Diário e artigos de IA", h: "/blog" },
   { g: "Páginas", t: "Área do desenvolvedor", d: "Ferramentas no navegador", h: "/ferramentas" },
@@ -105,6 +110,12 @@ const pages: SearchItem[] = [
     h: "/laboratorio#hash",
   },
   { g: "Laboratório", t: "RAG", d: "IA que responde com seus documentos", h: "/laboratorio#rag" },
+  {
+    g: "Laboratório",
+    t: "Idempotência",
+    d: "Webhook repetido sem cobrar duas vezes",
+    h: "/laboratorio#idempotencia",
+  },
   {
     g: "Laboratório",
     t: "System design: encurtador de links",

@@ -23,7 +23,7 @@ absoluto", ver se tudo se conecta e se nada sai do contexto. Status: ✅ corrigi
 - ✅ Visão Empresa: soluções devem vir logo depois do topo (trajetória e jargão depois).
 - ❓ "Quanto custa?": faixa de preço, forma de cobrança e custos de terceiros (API do WhatsApp, servidor).
 - ✅ Depoimentos: 16 recomendações do LinkedIn (professores, mentor e colegas). ❓ Ainda faltam depoimentos de clientes.
-- 🔄 Catálogo com 27 itens parecidos; agrupar por problema.
+- ✅ Catálogo agrupado por 6 problemas do cliente ("Perco clientes no WhatsApp", "Controlo tudo na planilha"…).
 - ✅ Números das páginas de produto pareciam resultados reais → selo "Metas ilustrativas" em destaque.
 - ✅ `/negocios` sem botão de contato depois da demo; "Quero isso" não leva o nome do produto ao WhatsApp.
 - ❓ Suporte depois da entrega: prazo de ajustes, mensalidade, tempo de resposta.
@@ -43,8 +43,8 @@ absoluto", ver se tudo se conecta e se nada sai do contexto. Status: ✅ corrigi
 - ✅ PIX: ler também o subcampo 25 (URL do Pix dinâmico) e o campo 01.
 - ✅ Worker: teto de 1 MB confia no content-length (chunked passa); criação de caixas sem limite; corte em 64 KB pode partir UTF-8.
 - ✅ "CPF de teste sem dono conhecido" é falso → "pode coincidir com um real".
-- Ideias aceitas para o Laboratório: resposta configurável do webhook (status/atraso), verificador de assinatura
-  HMAC, reenviar evento, episódio de idempotência, CI público com selo.
+- ✅ Ideias do dev feitas: resposta configurável do webhook, verificador de assinatura HMAC, reenviar evento,
+  episódio de idempotência, CI público.
 
 ## Pedido do proprietário depois da revisão
 - 🔄 Celular perfeito em tudo: menus, projetos, certificados, efeitos, informação.

@@ -1,0 +1,590 @@
+---
+/**
+ * Cena animada de cada ramo (/negocios): o problema do dia a dia resolvido pelo sistema, em loop.
+ * À esquerda, o mundo do negócio (carro no elevador, geladeira, caminhão no mapa…);
+ * à direita, o celular com as mensagens que o sistema manda sozinho.
+ * Com "reduzir movimento", tudo aparece parado no estado final.
+ */
+interface Props {
+  kit: string;
+  label: string;
+}
+const { kit, label } = Astro.props;
+
+type Msg = { side: "in" | "out" | "sys"; lines: [string, string?] };
+const phone: Record<string, { app: string; msgs: Msg[] }> = {
+  "oficina-mecanica": {
+    app: "Oficina · WhatsApp",
+    msgs: [
+      { side: "out", lines: ["📷 Pastilha gasta", "Orçamento R$ 420"] },
+      { side: "in", lines: ["Aprovar ✓"] },
+      { side: "sys", lines: ["OS-312 em serviço"] },
+      { side: "out", lines: ["Seu carro está", "pronto! 🚗"] },
+    ],
+  },
+  "deposito-bebidas": {
+    app: "Depósito · WhatsApp",
+    msgs: [
+      { side: "in", lines: ["2 engradados", "+ gelo 🧊"] },
+      { side: "sys", lines: ["Pix ✓ R$ 96"] },
+      { side: "out", lines: ["Saiu para entrega", "🛵 chega em 15 min"] },
+      { side: "out", lines: ["Devolver 2", "vasilhames 🔁"] },
+    ],
+  },
+  logistica: {
+    app: "Rastreio",
+    msgs: [
+      { side: "in", lines: ["Coleta hoje", "às 14h?"] },
+      { side: "out", lines: ["Agendada ✓", "veículo 03"] },
+      { side: "out", lines: ["Sua carga saiu", "do CD 🚚"] },
+      { side: "sys", lines: ["Entregue · foto e", "assinatura ✓"] },
+    ],
+  },
+  academia: {
+    app: "Academia",
+    msgs: [
+      { side: "sys", lines: ["Check-in ✓ 07:02"] },
+      { side: "out", lines: ["Mensalidade vence", "amanhã · Pix"] },
+      { side: "out", lines: ["Sentimos sua falta", "💪 volta amanhã?"] },
+      { side: "out", lines: ["Vaga liberada:", "spinning 19h"] },
+    ],
+  },
+  "pet-shop": {
+    app: "Pet shop",
+    msgs: [
+      { side: "sys", lines: ["Banho e tosa", "10h confirmado"] },
+      { side: "out", lines: ["📷 O Thor ficou", "pronto! 🐶"] },
+      { side: "out", lines: ["Vacina V10", "em 7 dias 💉"] },
+      { side: "out", lines: ["Ração acabando?", "pedido pronto 🛒"] },
+    ],
+  },
+  lanchonete: {
+    app: "Lanchonete",
+    msgs: [
+      { side: "in", lines: ["X-bacon + batata", "ponto: médio"] },
+      { side: "sys", lines: ["Pix ✓ sem taxa", "de aplicativo"] },
+      { side: "out", lines: ["Em preparo 🍔", "pronto em 12 min"] },
+      { side: "out", lines: ["10% para pedir", "direto aqui 🎁"] },
+    ],
+  },
+  "loja-roupas": {
+    app: "Loja · Instagram",
+    msgs: [
+      { side: "in", lines: ["Tem a blusa", "no M? 💬"] },
+      { side: "out", lines: ["Tem 1! Link", "de pagamento ↗"] },
+      { side: "sys", lines: ["Pago ✓", "etiqueta gerada"] },
+      { side: "out", lines: ["Chegou coleção", "no seu tamanho ✨"] },
+    ],
+  },
+  clinica: {
+    app: "Clínica",
+    msgs: [
+      { side: "out", lines: ["Confirma amanhã", "9h? 1-Sim 2-Não"] },
+      { side: "in", lines: ["2"] },
+      { side: "sys", lines: ["Horário liberado", "→ lista de espera"] },
+      { side: "out", lines: ["Vaga às 9h ✓", "para outra paciente"] },
+    ],
+  },
+};
+const ph = phone[kit] ?? phone["oficina-mecanica"];
+const msgs = ph?.msgs ?? [];
+---
+
+<figure class="kit-scene" data-kit-scene={kit}>
+  <svg viewBox="0 0 640 400" role="img" aria-label={`Animação: ${label} com o sistema funcionando`} class="block h-auto w-full">
+    <rect x="0" y="0" width="640" height="400" rx="24" class="f-ink2" />
+
+    {
+      kit === "oficina-mecanica" && (
+        <g>
+          <line x1="20" y1="336" x2="430" y2="336" class="s-line" stroke-width="2" />
+          <rect x="66" y="110" width="14" height="226" rx="3" class="f-ink s-line" />
+          <rect x="360" y="110" width="14" height="226" rx="3" class="f-ink s-line" />
+          <g class="of-lift">
+            <rect x="56" y="318" width="328" height="10" rx="3" class="f-kit" />
+            <path d="M108 318 L118 284 Q128 254 166 250 L270 250 Q300 252 322 278 L350 286 Q366 290 367 306 L367 318 Z" class="f-ink s-kit" stroke-width="2.5" />
+            <path d="M150 278 L170 258 L216 258 L216 278 Z" class="f-glass" />
+            <path d="M224 258 L268 258 L292 278 L224 278 Z" class="f-glass" />
+            <circle cx="160" cy="318" r="18" class="f-ink2 s-line" stroke-width="5" />
+            <circle cx="160" cy="318" r="6" class="f-muted" />
+            <circle cx="318" cy="318" r="18" class="f-ink2 s-line" stroke-width="5" />
+            <circle cx="318" cy="318" r="6" class="f-muted" />
+          </g>
+          <g class="of-wrench" transform="translate(238 300)">
+            <path d="M-26 -4 L14 -4 L14 4 L-26 4 Z M14 -10 A10 10 0 1 1 14 10 L20 4 L20 -4 Z" class="f-kit" />
+          </g>
+          <g class="of-part">
+            <rect x="24" y="40" width="168" height="44" rx="10" class="f-ink s-line" />
+            <circle cx="42" cy="62" r="5" class="of-dot" />
+            <text x="54" y="58" class="t-fg">Pastilha · 2 jogos</text>
+            <text x="54" y="74" class="t-muted of-order">pedido ao fornecedor ✓</text>
+          </g>
+          {["aberta", "em serviço", "pronta"].map((s, i) => (
+            <g class={`of-s of-s${i + 1}`}>
+              <rect x={30 + i * 132} y="352" width="120" height="30" rx="15" class="s-line" />
+              <text x={90 + i * 132} y="371" text-anchor="middle" class="t-fg">{s}</text>
+            </g>
+          ))}
+        </g>
+      )
+    }
+
+    {
+      kit === "deposito-bebidas" && (
+        <g>
+          <rect x="30" y="56" width="150" height="262" rx="12" class="f-ink s-line" stroke-width="2" />
+          <rect x="42" y="70" width="126" height="234" rx="6" class="f-cold" />
+          {[0, 1, 2, 3].map((r) => (
+            <g class={`dp-row dp-row${r}`}>
+              {[0, 1, 2, 3].map((c) => (
+                <path
+                  d={`M${54 + c * 28} ${130 + r * 50} v-20 q0 -6 4 -9 v-9 h6 v9 q4 3 4 9 v20 z`}
+                  class="f-kit"
+                />
+              ))}
+              <line x1="46" y1={132 + r * 50} x2="164" y2={132 + r * 50} class="s-line" />
+            </g>
+          ))}
+          <text x="105" y="94" text-anchor="middle" class="t-fg dp-snow">❄ geladas</text>
+          <rect x="192" y="70" width="12" height="234" rx="6" class="f-ink s-line" />
+          <rect x="192" y="70" width="12" height="234" rx="6" class="dp-level" />
+          <text x="210" y="92" class="t-muted dp-alert">repor!</text>
+          {[0, 1, 2].map((i) => (
+            <g>
+              <rect x={230} y={268 - i * 34} width="84" height="30" rx="4" class="f-ink s-kit" />
+              <line x1={258} y1={268 - i * 34} x2={258} y2={298 - i * 34} class="s-kit" />
+              <line x1={286} y1={268 - i * 34} x2={286} y2={298 - i * 34} class="s-kit" />
+            </g>
+          ))}
+          <line x1="20" y1="350" x2="430" y2="350" class="s-line" stroke-width="2" stroke-dasharray="10 8" />
+          <path d="M372 344 v-40 l26 -22 l26 22 v40 z" class="f-ink s-line" stroke-width="2" />
+          <rect x="390" y="318" width="16" height="26" class="f-kit" />
+          <g class="dp-moto">
+            <circle cx="40" cy="340" r="10" class="f-ink2 s-fg" stroke-width="3.5" />
+            <circle cx="86" cy="340" r="10" class="f-ink2 s-fg" stroke-width="3.5" />
+            <path d="M40 340 L58 320 L82 320 L86 340" class="s-kit" stroke-width="4" fill="none" stroke-linejoin="round" />
+            <rect x="34" y="300" width="24" height="20" rx="3" class="f-kit" />
+            <circle cx="70" cy="300" r="8" class="f-fg" />
+            <path d="M64 308 L74 324" class="s-fg" stroke-width="5" stroke-linecap="round" />
+          </g>
+        </g>
+      )
+    }
+
+    {
+      kit === "logistica" && (
+        <g>
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <line x1={30 + i * 64} y1="40" x2={30 + i * 64} y2="360" class="s-faint" />
+          ))}
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <line x1="20" y1={50 + i * 60} x2="430" y2={50 + i * 60} class="s-faint" />
+          ))}
+          <path d="M70 310 C 120 210, 150 150, 180 120 S 270 230, 300 250 S 370 140, 400 90" class="s-line" stroke-width="10" fill="none" stroke-linecap="round" />
+          <path d="M70 310 C 120 210, 150 150, 180 120 S 270 230, 300 250 S 370 140, 400 90" class="lg-route s-kit" stroke-width="4" fill="none" stroke-dasharray="12 10" />
+          <rect x="44" y="292" width="52" height="40" rx="6" class="f-kit" />
+          <text x="70" y="317" text-anchor="middle" class="t-ink">CD</text>
+          {[
+            [180, 120, 1],
+            [300, 250, 2],
+            [400, 90, 3],
+          ].map(([x, y, n]) => (
+            <g>
+              <circle cx={x} cy={y} r="16" class="f-ink s-kit" stroke-width="3" />
+              <text x={x} y={(y ?? 0) + 4} text-anchor="middle" class={`t-fg lg-p${n}`}>✓</text>
+            </g>
+          ))}
+          <g class="lg-truck">
+            <rect x="-22" y="-12" width="28" height="22" rx="3" class="f-fg" />
+            <path d="M6 -6 h10 l8 8 v8 h-18 z" class="f-kit" />
+            <circle cx="-14" cy="12" r="5" class="f-ink2 s-fg" stroke-width="2" />
+            <circle cx="14" cy="12" r="5" class="f-ink2 s-fg" stroke-width="2" />
+          </g>
+          <g class="lg-pod">
+            <rect x="268" y="40" width="150" height="40" rx="10" class="f-ink s-ok" />
+            <text x="343" y="65" text-anchor="middle" class="t-fg">📷 assinatura ✓ fatura ✓</text>
+          </g>
+        </g>
+      )
+    }
+
+    {
+      kit === "academia" && (
+        <g>
+          <polyline points="20,90 90,90 104,60 118,122 132,76 146,90 230,90 244,62 258,118 272,80 286,90 430,90" class="ac-heart s-kit" stroke-width="3" fill="none" />
+          <text x="24" y="60" class="t-muted">♥ 128 bpm</text>
+          <rect x="70" y="170" width="10" height="150" rx="3" class="f-ink s-line" />
+          <rect x="350" y="170" width="10" height="150" rx="3" class="f-ink s-line" />
+          <g class="ac-bar">
+            <rect x="60" y="226" width="310" height="8" rx="4" class="f-fg" />
+            <rect x="74" y="196" width="18" height="68" rx="4" class="f-kit" />
+            <rect x="96" y="206" width="12" height="48" rx="3" class="f-kit" />
+            <rect x="322" y="206" width="12" height="48" rx="3" class="f-kit" />
+            <rect x="338" y="196" width="18" height="68" rx="4" class="f-kit" />
+          </g>
+          <line x1="20" y1="320" x2="430" y2="320" class="s-line" stroke-width="2" />
+          <text x="30" y="346" class="t-fg">Spinning 19h</text>
+          <rect x="30" y="356" width="260" height="14" rx="7" class="f-ink s-line" />
+          <rect x="30" y="356" width="260" height="14" rx="7" class="ac-cap" />
+          <text x="30" y="390" class="t-muted ac-full">lotada · 3 na lista de espera ✓</text>
+          <g class="ac-qr">
+            <rect x="372" y="150" width="44" height="44" rx="6" class="f-fg" />
+            <path d="M378 156 h12 v12 h-12z M398 156 h12 v12 h-12z M378 176 h12 v12 h-12z M398 178 h4 v4 h-4z M404 184 h6 v6 h-6z" class="f-ink2" />
+          </g>
+          <text x="394" y="212" text-anchor="middle" class="t-muted">check-in</text>
+        </g>
+      )
+    }
+
+    {
+      kit === "pet-shop" && (
+        <g>
+          <path d="M170 60 h70 v14 h-70 z" class="f-ink s-line" />
+          <path d="M205 74 v18" class="s-line" stroke-width="4" />
+          {[0, 1, 2, 3, 4].map((i) => (
+            <line x1={170 + i * 16} y1="100" x2={170 + i * 16} y2="112" class="pt-drop s-kit" stroke-width="3" stroke-linecap="round" style={`--i:${i}`} />
+          ))}
+          <ellipse cx="205" cy="250" rx="70" ry="34" class="f-concrete" />
+          <g class="pt-dog">
+            <ellipse cx="174" cy="186" rx="14" ry="30" transform="rotate(-25 174 186)" class="f-dog2" />
+            <ellipse cx="236" cy="186" rx="14" ry="30" transform="rotate(25 236 186)" class="f-dog2" />
+            <circle cx="205" cy="200" r="38" class="f-dog" />
+            <circle cx="191" cy="194" r="5" class="f-ink2" />
+            <circle cx="219" cy="194" r="5" class="f-ink2" />
+            <ellipse cx="205" cy="212" rx="9" ry="6" class="f-ink2" />
+            <path d="M196 224 q9 8 18 0" class="s-ink" stroke-width="3" fill="none" />
+            <path d="M190 160 l15 9 l15 -9 l-3 16 l-12 -6 l-12 6 z" class="pt-bow f-kit" />
+          </g>
+          <path d="M90 236 h230 q-6 84 -60 84 h-110 q-54 0 -60 -84 z" class="f-ink s-kit" stroke-width="3" />
+          <rect x="120" y="318" width="10" height="16" rx="3" class="f-muted" />
+          <rect x="280" y="318" width="10" height="16" rx="3" class="f-muted" />
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <circle cx={120 + i * 34} cy="232" r={6 + (i % 3) * 3} class="pt-bubble s-fg" fill="none" stroke-width="2" style={`--i:${i}`} />
+          ))}
+          <g class="pt-van">
+            <rect x="330" y="300" width="92" height="40" rx="8" class="f-kit" />
+            <rect x="398" y="306" width="18" height="14" rx="3" class="f-ink2" />
+            <circle cx="350" cy="342" r="8" class="f-ink2 s-fg" stroke-width="2" />
+            <circle cx="404" cy="342" r="8" class="f-ink2 s-fg" stroke-width="2" />
+            <text x="364" y="326" text-anchor="middle" class="t-ink">leva e traz</text>
+          </g>
+        </g>
+      )
+    }
+
+    {
+      kit === "lanchonete" && (
+        <g>
+          <rect x="60" y="322" width="250" height="12" rx="6" class="f-ink s-line" />
+          <path d="M100 322 h170 q0 -26 -20 -26 h-130 q-20 0 -20 26 z" class="ln-l ln-l1 f-bun" />
+          <rect x="94" y="276" width="182" height="22" rx="10" class="ln-l ln-l2 f-patty" />
+          <path d="M96 276 h178 l-12 12 l-14 -12 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12 l-14 -12 l-14 12 z" class="ln-l ln-l3 f-cheese" />
+          <path d="M92 266 q16 -12 30 0 q16 -12 30 0 q16 -12 30 0 q16 -12 30 0 q16 -12 30 0 q16 -12 30 0 v8 h-180 z" class="ln-l ln-l4 f-ok" />
+          <path d="M100 262 q0 -66 85 -66 q85 0 85 66 z" class="ln-l ln-l5 f-bun" />
+          {[0, 1, 2].map((i) => (
+            <path d={`M${150 + i * 34} 184 q-8 -12 0 -24 q8 -12 0 -24`} class="ln-steam s-muted" fill="none" stroke-width="3" stroke-linecap="round" style={`--i:${i}`} />
+          ))}
+          <rect x="318" y="40" width="104" height="16" rx="4" class="f-ink s-line" />
+          <g class="ln-ticket">
+            <rect x="326" y="56" width="88" height="112" class="f-fg" />
+            <text x="334" y="76" class="t-ink">#214 X-bacon</text>
+            <text x="334" y="94" class="t-ink">+ batata</text>
+            <text x="334" y="112" class="t-ink">ponto: médio</text>
+            <line x1="334" y1="122" x2="406" y2="122" class="s-ink" stroke-dasharray="3 3" />
+            <text x="334" y="142" class="t-kit">⏱ 06:12</text>
+            <text x="334" y="158" class="t-ink">mesa: entrega</text>
+          </g>
+        </g>
+      )
+    }
+
+    {
+      kit === "loja-roupas" && (
+        <g>
+          <line x1="40" y1="80" x2="330" y2="80" class="s-fg" stroke-width="5" stroke-linecap="round" />
+          <line x1="56" y1="80" x2="56" y2="330" class="s-line" stroke-width="4" />
+          <line x1="314" y1="80" x2="314" y2="330" class="s-line" stroke-width="4" />
+          {[0, 1, 2, 3].map((i) => (
+            <g class="lj-hanger" style={`--i:${i}; transform-origin: ${100 + i * 64}px 80px`}>
+              <path d={`M${100 + i * 64} 80 v8 l-22 14 h44 z`} class="s-fg" fill="none" stroke-width="2" />
+              <path
+                d={`M${78 + i * 64} 102 l-14 10 l8 14 l8 -4 v64 h40 v-64 l8 4 l8 -14 l-14 -10 q-8 8 -22 8 q-14 0 -22 -8 z`}
+                class={i % 2 ? "f-kit" : "f-muted"}
+              />
+            </g>
+          ))}
+          {[
+            ["P", "6", false],
+            ["M", "1", true],
+            ["G", "4", false],
+          ].map(([s, n, low], i) => (
+            <g class={low ? "lj-low" : ""}>
+              <rect x={70 + i * 76} y="226" width="64" height="30" rx="8" class={low ? "f-ink s-fail" : "f-ink s-line"} />
+              <text x={102 + i * 76} y="246" text-anchor="middle" class={low ? "t-fail" : "t-fg"}>{s} · {n}</text>
+            </g>
+          ))}
+          <text x="70" y="282" class="t-muted">grade da blusa: M acabando → repor</text>
+          <g class="lj-box">
+            <path d="M330 300 l46 -18 l46 18 v50 l-46 18 l-46 -18 z" class="f-concrete" />
+            <path d="M330 300 l46 18 l46 -18 M376 318 v50" class="s-ink" stroke-width="2" fill="none" />
+            <rect x="386" y="326" width="28" height="18" rx="2" class="f-fg" transform="rotate(-20 400 335)" />
+          </g>
+          <text x="376" y="270" text-anchor="middle" class="t-kit lj-heart">♥ Instagram</text>
+        </g>
+      )
+    }
+
+    {
+      kit === "clinica" && (
+        <g>
+          <rect x="30" y="40" width="390" height="320" rx="16" class="f-ink s-line" stroke-width="2" />
+          <text x="50" y="72" class="t-fg">Agenda · amanhã</text>
+          <path d="M394 56 v14 m-7 -7 h14" class="s-kit" stroke-width="4" stroke-linecap="round" />
+          {["8h", "9h", "10h", "11h"].map((h, r) => (
+            <text x="50" y={118 + r * 62} class="t-muted">{h}</text>
+          ))}
+          {[0, 1, 2, 3].map((r) =>
+            [0, 1, 2, 3].map((c) => {
+              const miss = r === 1 && c === 1;
+              return (
+                <rect
+                  x={100 + c * 76}
+                  y={92 + r * 62}
+                  width="66"
+                  height="48"
+                  rx="8"
+                  class={miss ? "cl-slot cl-miss" : "cl-slot"}
+                  style={`--i:${r * 4 + c}`}
+                />
+              );
+            }),
+          )}
+          <text x="209" y="183" text-anchor="middle" class="t-fg cl-miss-t">✓ espera</text>
+        </g>
+      )
+    }
+
+    <!-- Celular com as mensagens automáticas -->
+    <g>
+      <rect x="450" y="34" width="172" height="332" rx="24" class="f-ink s-line" stroke-width="2" />
+      <rect x="450" y="34" width="172" height="40" rx="24" class="f-kit-soft" />
+      <text x="536" y="59" text-anchor="middle" class="t-fg">{ph?.app}</text>
+      {
+        msgs.map((m, i) => {
+          const y = 88 + i * 66;
+          const two = Boolean(m.lines[1]);
+          const w = 150;
+          const x = m.side === "in" ? 460 : m.side === "out" ? 462 : 461;
+          return (
+            <g class={`kb kb${i + 1}`}>
+              <rect x={x} y={y} width={w} height={two ? 46 : 30} rx="10" class={m.side === "in" ? "f-ink2 s-line" : m.side === "out" ? "f-kit-soft" : "f-ok-soft"} />
+              <text x={x + 10} y={y + 19} class="t-fg">{m.lines[0]}</text>
+              {two && <text x={x + 10} y={y + 35} class="t-fg">{m.lines[1]}</text>}
+            </g>
+          );
+        })
+      }
+    </g>
+  </svg>
+</figure>
+
+<style>
+  .kit-scene {
+    --loop: 10s;
+  }
+  .kit-scene text {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11px;
+  }
+  .f-ink { fill: var(--color-ink-850); }
+  .f-ink2 { fill: var(--color-ink-950); }
+  .f-fg { fill: var(--color-fg); }
+  .f-muted { fill: var(--color-fg-muted); }
+  .f-kit { fill: var(--kit); }
+  .f-ok { fill: var(--color-ok); }
+  .f-concrete { fill: var(--color-concrete); }
+  .f-glass { fill: color-mix(in oklab, var(--kit) 30%, transparent); }
+  .f-cold { fill: color-mix(in oklab, #7dd3fc 14%, transparent); }
+  .f-kit-soft { fill: color-mix(in oklab, var(--kit) 22%, var(--color-ink-900)); }
+  .f-ok-soft { fill: color-mix(in oklab, var(--color-ok) 20%, var(--color-ink-900)); }
+  .f-dog { fill: #d9a066; }
+  .f-dog2 { fill: #a86b3c; }
+  .f-bun { fill: #e2a65a; }
+  .f-patty { fill: #6b3b22; }
+  .f-cheese { fill: #f5c542; }
+  .s-line { stroke: var(--color-line-strong); }
+  .s-faint { stroke: var(--color-line); }
+  .s-kit { stroke: var(--kit); }
+  .s-fg { stroke: var(--color-fg); }
+  .s-ok { stroke: var(--color-ok); }
+  .s-fail { stroke: var(--color-fail); }
+  .s-ink { stroke: var(--color-ink-950); }
+  .s-muted { stroke: var(--color-fg-muted); }
+  .t-fg { fill: var(--color-fg); }
+  .t-muted { fill: var(--color-fg-muted); }
+  .t-ink { fill: var(--color-ink-950); font-weight: 600; }
+  .t-kit { fill: var(--kit); font-weight: 600; }
+  .ln-ticket text { font-size: 9.5px; }
+  .t-fail { fill: var(--color-fail); font-weight: 600; }
+  /* Só as peças que giram ou crescem usam a própria caixa como referência
+     (aplicar em tudo desloca as rotações desenhadas no SVG, como as orelhas do cachorro). */
+  .of-wrench,
+  .dp-level,
+  .ac-cap,
+  .pt-bow,
+  .pt-dog,
+  .lj-heart,
+  .lj-box,
+  .kb {
+    transform-box: fill-box;
+  }
+  .pt-dog { transform-origin: 50% 100%; }
+  .pt-bow,
+  .lj-heart { transform-origin: center; }
+
+  /* Mensagens do celular: aparecem em sequência e somem no fim do ciclo */
+  .kb1 { animation: kb1 var(--loop) infinite; }
+  .kb2 { animation: kb2 var(--loop) infinite; }
+  .kb3 { animation: kb3 var(--loop) infinite; }
+  .kb4 { animation: kb4 var(--loop) infinite; }
+  @keyframes kb1 { 0%, 6% { opacity: 0; transform: translateY(8px); } 10%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes kb2 { 0%, 28% { opacity: 0; transform: translateY(8px); } 32%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes kb3 { 0%, 50% { opacity: 0; transform: translateY(8px); } 54%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes kb4 { 0%, 72% { opacity: 0; transform: translateY(8px); } 76%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+  /* Oficina: o elevador sobe, a chave gira, a OS anda e o carro desce pronto */
+  .of-lift { animation: of-lift var(--loop) ease-in-out infinite; }
+  @keyframes of-lift { 0%, 12% { transform: none; } 24%, 70% { transform: translateY(-80px); } 82%, 100% { transform: none; } }
+  .of-wrench { animation: of-wrench var(--loop) infinite; transform-origin: center; }
+  @keyframes of-wrench {
+    0%, 26% { opacity: 0; transform: translate(238px, 300px) rotate(0deg); }
+    30%, 66% { opacity: 1; }
+    48% { transform: translate(238px, 300px) rotate(220deg); }
+    66% { transform: translate(238px, 300px) rotate(440deg); }
+    70%, 100% { opacity: 0; transform: translate(238px, 300px) rotate(440deg); }
+  }
+  .of-dot { fill: var(--color-fail); animation: of-dot var(--loop) infinite; }
+  @keyframes of-dot { 0%, 34% { fill: var(--color-fail); } 40%, 100% { fill: var(--color-ok); } }
+  .of-order { animation: of-order var(--loop) infinite; }
+  @keyframes of-order { 0%, 36% { opacity: 0; } 42%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  .of-s rect { fill: transparent; }
+  .of-s1 rect { animation: of-s1 var(--loop) infinite; }
+  .of-s2 rect { animation: of-s2 var(--loop) infinite; }
+  .of-s3 rect { animation: of-s3 var(--loop) infinite; }
+  @keyframes of-s1 { 0%, 30% { fill: color-mix(in oklab, var(--kit) 40%, transparent); } 32%, 100% { fill: transparent; } }
+  @keyframes of-s2 { 0%, 30% { fill: transparent; } 32%, 72% { fill: color-mix(in oklab, var(--kit) 40%, transparent); } 74%, 100% { fill: transparent; } }
+  @keyframes of-s3 { 0%, 72% { fill: transparent; } 74%, 100% { fill: color-mix(in oklab, var(--color-ok) 40%, transparent); } }
+
+  /* Depósito: a geladeira esvazia, o sistema avisa, repõe; o motoboy sai */
+  .dp-level { fill: #7dd3fc; transform-origin: bottom; animation: dp-level var(--loop) infinite; }
+  @keyframes dp-level { 0%, 10% { transform: scaleY(1); fill: #7dd3fc; } 40% { transform: scaleY(0.3); fill: var(--color-fail); } 50%, 100% { transform: scaleY(1); fill: #7dd3fc; } }
+  .dp-alert { animation: dp-alert var(--loop) infinite; }
+  @keyframes dp-alert { 0%, 30% { opacity: 0; } 34%, 46% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  .dp-row0 { animation: dp-row0 var(--loop) infinite; }
+  .dp-row1 { animation: dp-row1 var(--loop) infinite; }
+  @keyframes dp-row0 { 0%, 18% { opacity: 1; } 22%, 44% { opacity: 0.12; } 50%, 100% { opacity: 1; } }
+  @keyframes dp-row1 { 0%, 28% { opacity: 1; } 32%, 44% { opacity: 0.12; } 50%, 100% { opacity: 1; } }
+  .dp-snow { animation: dp-snow 2.4s ease-in-out infinite; }
+  @keyframes dp-snow { 50% { opacity: 0.5; } }
+  .dp-moto { animation: dp-moto var(--loop) ease-in-out infinite; }
+  @keyframes dp-moto { 0%, 52% { transform: none; } 82%, 92% { transform: translateX(270px); } 100% { transform: translateX(270px); opacity: 0; } }
+
+  /* Transportadora: a rota se desenha, o caminhão percorre e confirma cada entrega */
+  .lg-route { animation: lg-route 1.2s linear infinite; }
+  @keyframes lg-route { to { stroke-dashoffset: -22; } }
+  .lg-truck {
+    offset-path: path("M70 310 C 120 210, 150 150, 180 120 S 270 230, 300 250 S 370 140, 400 90");
+    offset-rotate: auto;
+    scale: 1.5;
+    animation: lg-truck var(--loop) ease-in-out infinite;
+  }
+  @keyframes lg-truck { 0%, 10% { offset-distance: 0%; } 85%, 100% { offset-distance: 100%; } }
+  .lg-p1, .lg-p2, .lg-p3 { opacity: 0; }
+  .lg-p1 { animation: lg-p1 var(--loop) infinite; }
+  .lg-p2 { animation: lg-p2 var(--loop) infinite; }
+  .lg-p3 { animation: lg-p3 var(--loop) infinite; }
+  @keyframes lg-p1 { 0%, 34% { opacity: 0; } 38%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes lg-p2 { 0%, 60% { opacity: 0; } 64%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes lg-p3 { 0%, 84% { opacity: 0; } 88%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  .lg-pod { animation: lg-pod var(--loop) infinite; }
+  @keyframes lg-pod { 0%, 86% { opacity: 0; transform: translateY(6px); } 90%, 97% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+  /* Academia: repetições, batimento, check-in e aula que lota */
+  .ac-bar { animation: ac-bar 1.8s ease-in-out infinite; }
+  @keyframes ac-bar { 0%, 100% { transform: none; } 50% { transform: translateY(-46px); } }
+  .ac-heart { stroke-dasharray: 520; animation: ac-heart 2.2s linear infinite; }
+  @keyframes ac-heart { from { stroke-dashoffset: 520; } to { stroke-dashoffset: 0; } }
+  .ac-cap { fill: var(--kit); transform-origin: left; animation: ac-cap var(--loop) infinite; }
+  @keyframes ac-cap { 0% { transform: scaleX(0.3); } 60%, 100% { transform: scaleX(1); } }
+  .ac-full { animation: ac-full var(--loop) infinite; }
+  @keyframes ac-full { 0%, 58% { opacity: 0; } 62%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  .ac-qr { animation: ac-qr 2.4s ease-in-out infinite; }
+  @keyframes ac-qr { 50% { opacity: 0.55; } }
+
+  /* Pet shop: banho com espuma, laço no fim e a van do leva e traz */
+  .pt-bubble { animation: pt-bubble 2.6s ease-in infinite; animation-delay: calc(var(--i) * 0.4s); }
+  @keyframes pt-bubble { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-90px); } }
+  .pt-drop { animation: pt-drop 0.9s linear infinite; animation-delay: calc(var(--i) * 0.15s); }
+  @keyframes pt-drop { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(70px); } }
+  .pt-dog { animation: pt-dog 3s ease-in-out infinite; }
+  @keyframes pt-dog { 50% { transform: rotate(-3deg); } }
+  .pt-bow { animation: pt-bow var(--loop) infinite; }
+  @keyframes pt-bow { 0%, 46% { opacity: 0; transform: scale(0.4); } 52%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .pt-van { animation: pt-van var(--loop) ease-in-out infinite; }
+  @keyframes pt-van { 0%, 62% { transform: translateX(140px); opacity: 0; } 72%, 94% { transform: none; opacity: 1; } 100% { transform: translateX(-60px); opacity: 0; } }
+
+  /* Lanchonete: o lanche se monta camada por camada e a comanda sai com cronômetro */
+  .ln-l { animation: var(--loop) cubic-bezier(0.3, 1.4, 0.6, 1) infinite; }
+  .ln-l1 { animation-name: ln-l1; }
+  .ln-l2 { animation-name: ln-l2; }
+  .ln-l3 { animation-name: ln-l3; }
+  .ln-l4 { animation-name: ln-l4; }
+  .ln-l5 { animation-name: ln-l5; }
+  @keyframes ln-l1 { 0%, 4% { opacity: 0; transform: translateY(-160px); } 12%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes ln-l2 { 0%, 14% { opacity: 0; transform: translateY(-160px); } 22%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes ln-l3 { 0%, 24% { opacity: 0; transform: translateY(-160px); } 32%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes ln-l4 { 0%, 34% { opacity: 0; transform: translateY(-160px); } 42%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes ln-l5 { 0%, 44% { opacity: 0; transform: translateY(-160px); } 52%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .ln-steam { animation: ln-steam 2s ease-in-out infinite; animation-delay: calc(var(--i) * 0.35s); }
+  @keyframes ln-steam { 0% { opacity: 0; transform: translateY(10px); } 50% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-14px); } }
+  .ln-ticket { animation: ln-ticket var(--loop) ease-out infinite; }
+  @keyframes ln-ticket { 0%, 2% { transform: translateY(-110px); opacity: 0; } 14%, 94% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+
+  /* Loja: peças balançando, tamanho acabando e etiqueta de envio */
+  .lj-hanger { animation: lj-hanger 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.6s); transform-box: view-box; }
+  @keyframes lj-hanger { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  .lj-low { animation: lj-low 1.2s ease-in-out infinite; }
+  @keyframes lj-low { 50% { opacity: 0.45; } }
+  .lj-box { animation: lj-box var(--loop) ease-out infinite; }
+  @keyframes lj-box { 0%, 50% { opacity: 0; transform: translateY(30px); } 58%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .lj-heart { animation: lj-heart var(--loop) infinite; }
+  @keyframes lj-heart { 0%, 4% { opacity: 0; transform: scale(0.6); } 10%, 40% { opacity: 1; transform: none; } 48%, 100% { opacity: 0; } }
+
+  /* Clínica: a agenda se preenche; quem desmarca dá a vaga para a lista de espera */
+  .cl-slot { fill: var(--color-ink-950); stroke: var(--color-line-strong); animation: cl-slot var(--loop) infinite; animation-delay: calc(var(--i) * 0.08s); }
+  @keyframes cl-slot { 0%, 4% { fill: var(--color-ink-950); } 12%, 94% { fill: color-mix(in oklab, var(--kit) 45%, var(--color-ink-900)); } 100% { fill: var(--color-ink-950); } }
+  .cl-miss { animation: cl-miss var(--loop) infinite; }
+  @keyframes cl-miss {
+    0%, 4% { fill: var(--color-ink-950); }
+    12%, 48% { fill: color-mix(in oklab, var(--kit) 45%, var(--color-ink-900)); }
+    52%, 64% { fill: color-mix(in oklab, var(--color-fail) 55%, var(--color-ink-900)); }
+    70%, 94% { fill: color-mix(in oklab, var(--color-ok) 70%, var(--color-ink-900)); }
+    100% { fill: var(--color-ink-950); }
+  }
+  .cl-miss-t { opacity: 0; animation: cl-miss-t var(--loop) infinite; }
+  @keyframes cl-miss-t { 0%, 68% { opacity: 0; } 72%, 94% { opacity: 1; } 100% { opacity: 0; } }
+
+  /* Movimento reduzido: tudo parado, no estado final */
+  :global(html[data-motion="reduced"]) .kit-scene * {
+    animation: none;
+  }
+  :global(html[data-motion="reduced"]) .kit-scene .lg-p1,
+  :global(html[data-motion="reduced"]) .kit-scene .lg-p2,
+  :global(html[data-motion="reduced"]) .kit-scene .lg-p3,
+  :global(html[data-motion="reduced"]) .kit-scene .cl-miss-t {
+    opacity: 1;
+  }
+  :global(html[data-motion="reduced"]) .kit-scene .lg-truck {
+    offset-distance: 100%;
+  }
+</style>

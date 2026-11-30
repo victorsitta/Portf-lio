@@ -184,3 +184,43 @@ export const rank = (chunks: string[], question: string, k = 3): Scored[] => {
     .sort((a, b) => b.score - a.score)
     .slice(0, k);
 };
+
+// ---------- Idempotência ----------
+
+export type Delivery = { order: number; attempt: number };
+export type DeliveryResult = Delivery & { action: "cobrou" | "ignorou" };
+
+/**
+ * O provedor manda "pagamento aprovado" e espera a confirmação. Se a confirmação se perde
+ * (rede, timeout), ele manda de novo. `lostAck(order, attempt)` diz se aquela confirmação se perdeu.
+ */
+export const simulateDeliveries = (
+  orders: number,
+  lostAck: (order: number, attempt: number) => boolean,
+  maxAttempts = 4,
+): Delivery[] => {
+  const out: Delivery[] = [];
+  for (let order = 1; order <= orders; order++) {
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      out.push({ order, attempt });
+      if (!lostAck(order, attempt)) break;
+    }
+  }
+  return out;
+};
+
+/** Processa as entregas. Com chave de idempotência, a mesma ordem só é cobrada uma vez. */
+export const processDeliveries = (
+  deliveries: Delivery[],
+  idempotent: boolean,
+): { results: DeliveryResult[]; charges: number; doubled: number } => {
+  const seen = new Set<number>();
+  const results = deliveries.map((d) => {
+    if (idempotent && seen.has(d.order)) return { ...d, action: "ignorou" as const };
+    seen.add(d.order);
+    return { ...d, action: "cobrou" as const };
+  });
+  const charges = results.filter((r) => r.action === "cobrou").length;
+  const orders = new Set(deliveries.map((d) => d.order)).size;
+  return { results, charges, doubled: charges - orders };
+};

@@ -7,7 +7,9 @@ import {
   lruAccess,
   moved,
   nodeFor,
+  processDeliveries,
   rank,
+  simulateDeliveries,
   slidingWindow,
   tokenBucket,
 } from "./systems";
@@ -107,5 +109,21 @@ describe("RAG com TF-IDF", () => {
     expect(top?.terms).toContain("entrega");
     expect(rank(parts, "frete gratis")[0]?.text).toContain("frete grátis");
     expect(rank(parts, "xyz inexistente")).toEqual([]);
+  });
+});
+
+describe("idempotência", () => {
+  // Pedido 2 perde a confirmação 2 vezes; pedido 4 perde 1 vez.
+  const lost = (o: number, a: number) => (o === 2 && a <= 2) || (o === 4 && a === 1);
+  const deliveries = simulateDeliveries(5, lost);
+  it("o provedor reenvia quando a confirmação se perde", () => {
+    expect(deliveries).toHaveLength(8);
+    expect(deliveries.filter((d) => d.order === 2)).toHaveLength(3);
+  });
+  it("sem chave cobra em dobro; com chave cobra uma vez por pedido", () => {
+    expect(processDeliveries(deliveries, false)).toMatchObject({ charges: 8, doubled: 3 });
+    const ok = processDeliveries(deliveries, true);
+    expect(ok).toMatchObject({ charges: 5, doubled: 0 });
+    expect(ok.results.filter((r) => r.action === "ignorou")).toHaveLength(3);
   });
 });

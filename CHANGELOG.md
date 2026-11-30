@@ -4,6 +4,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não publicado]
 
+### Adicionado — 2026-11-29 (décima terceira rodada)
+- /negocios: cena animada própria para cada um dos 8 ramos e "Do problema à solução" com automações e ganhos.
+
+### Adicionado — 2026-11-29 (décima segunda rodada)
+- Webhook com resposta configurável (status e atraso) e "reenviar pelo cliente".
+- Verificador de assinatura HMAC (GitHub, Meta, Stripe, Shopify).
+- Laboratório: idempotência. Catálogo para empresas agrupado por problema.
+- Site indexado no Google por padrão (PUBLIC_ALLOW_INDEX=false esconde).
+
 ### Adicionado — 2026-11-29 (décima primeira rodada)
 - 16 recomendações do LinkedIn (professores, mentor e colegas) redesenhadas, sem nomes de terceiros.
 - Selo do AWS re/Start Graduate.

@@ -1,7 +1,7 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
-import CapabilityArt from "../../features/portfolio/art/CapabilityArt.astro";
 import KitDemo from "../../features/portfolio/KitDemo.astro";
+import KitScene from "../../features/portfolio/KitScene.astro";
 import KitStory from "../../features/portfolio/KitStory.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { visibleCollection } from "../../lib/content";
@@ -26,55 +26,81 @@ const accent = flow?.data.accent ?? "#b4a2fb";
 ---
 
 <BaseLayout title={`Sistema para ${d.name.toLowerCase()} · João Victor Sitta`} description={d.tagline}>
+  <style>
+    .story-arrow {
+      animation: story-arrow 1.8s ease-in-out infinite;
+    }
+    @keyframes story-arrow {
+      50% {
+        transform: translateX(5px);
+      }
+    }
+    @media (max-width: 1023px) {
+      .story-arrow {
+        transform: rotate(90deg);
+        animation: none;
+      }
+    }
+    :global(html[data-motion="reduced"]) .story-arrow {
+      animation: none;
+    }
+  </style>
   <article class="relative z-10" style={`--kit:${accent}`}>
     <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[70vh]" style="background: radial-gradient(50% 60% at 80% 20%, color-mix(in oklab, var(--kit) 18%, transparent), transparent 70%)"></div>
-    <header class="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-14 pt-32 md:px-10 md:pt-40 lg:grid-cols-[1.2fr_1fr]">
+    <header class="mx-auto grid max-w-7xl items-center gap-10 px-6 pb-14 pt-32 md:px-10 md:pt-40 lg:grid-cols-[1fr_1.15fr]">
       <div>
         <a href="/negocios" class="font-mono text-xs text-fg-subtle transition-colors hover:text-fg">← Todos os negócios</a>
         <p class="mt-10 flex flex-wrap items-center gap-3 font-mono text-xs" data-reveal>
-          <span style="color: var(--kit)">Sistema para</span>
+          <span style="color: color-mix(in oklab, var(--kit) 72%, white)">Sistema para</span>
           <span class="rounded-full border border-line-strong px-2.5 py-0.5 text-fg-muted">feito sob medida</span>
         </p>
         <h1 class="display mt-4 text-[clamp(3rem,8vw,6rem)]">{d.name}</h1>
         <p class="mt-6 max-w-xl text-xl leading-relaxed text-fg-muted" data-reveal>{d.tagline}</p>
       </div>
-      <div class="rounded-[2rem] border border-line bg-ink-900 p-5 md:p-8" data-reveal>
-        <CapabilityArt art={d.art} label={d.name} />
+      <div class="overflow-hidden rounded-[2rem] border border-line bg-ink-900 p-2 shadow-[0_40px_120px_-50px_var(--kit)] md:p-3" data-reveal>
+        <KitScene kit={entry.id} label={d.name} />
       </div>
     </header>
 
     <div class="mx-auto max-w-7xl space-y-6 px-6 pb-24 md:px-10">
-      <!-- Sem x com -->
-      <section class="grid gap-4 md:grid-cols-2" aria-label="Sem e com o sistema">
-        <div class="rounded-[2rem] border border-fail/25 bg-fail/5 p-7 md:p-9" data-reveal>
-          <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-fail">Sem sistema</h2>
-          <ul class="mt-5 space-y-3">
-            {
-              d.pains.map((p) => (
-                <li class="flex gap-3 text-lg">
-                  <span aria-hidden="true" class="text-fail">✗</span>
-                  {p}
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-        <div class="rounded-[2rem] border border-ok/25 bg-ok/5 p-7 md:p-9" data-reveal>
-          <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ok">Com o sistema</h2>
-          <ul class="mt-5 space-y-4">
-            {
-              d.modules.map((m) => (
-                <li class="flex gap-3">
-                  <span aria-hidden="true" class="text-ok">✓</span>
-                  <span>
-                    <span class="block text-lg font-medium">{m.name}</span>
-                    <span class="block text-fg-muted">{m.text}</span>
-                  </span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
+      <!-- Do problema à solução: cada dor do ramo, o que o sistema faz, a automação e o ganho -->
+      <section aria-labelledby="story-title">
+        <h2 id="story-title" class="display text-[clamp(2rem,4.5vw,3.25rem)]" data-split>
+          Do problema <span class="accent-serif">à solução.</span>
+        </h2>
+        <p class="mt-3 max-w-2xl text-fg-muted">O que trava o dia a dia de {d.name.toLowerCase()}, como o sistema resolve e o que ele faz sozinho, sem ninguém lembrar.</p>
+        <ol class="mt-10 space-y-4">
+          {
+            (d.story.length > 0
+              ? d.story
+              : d.pains.map((p, i) => ({ pain: p, solution: d.modules[i]?.text ?? "", auto: "", gain: "" }))
+            ).map((s, i) => (
+              <li class="story-row grid gap-3 rounded-[2rem] border border-line bg-ink-900 p-4 md:p-5 lg:grid-cols-[1fr_auto_1.25fr_auto_1fr] lg:items-stretch" data-reveal>
+                <div class="rounded-2xl border border-fail/25 bg-fail/5 p-5">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-fail">{String(i + 1).padStart(2, "0")} · O problema</p>
+                  <p class="mt-2 text-lg leading-snug">{s.pain}</p>
+                </div>
+                <span aria-hidden="true" class="story-arrow flex items-center justify-center text-2xl" style="color: color-mix(in oklab, var(--kit) 72%, white)">→</span>
+                <div class="rounded-2xl border p-5" style="border-color: color-mix(in oklab, var(--kit) 40%, transparent); background: color-mix(in oklab, var(--kit) 7%, transparent)">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.14em]" style="color: color-mix(in oklab, var(--kit) 72%, white)">Como o sistema resolve</p>
+                  <p class="mt-2 text-lg leading-snug">{s.solution}</p>
+                  {s.auto && (
+                    <p class="mt-3 rounded-xl bg-ink-950/70 px-3 py-2 font-mono text-xs leading-relaxed text-fg-muted">
+                      <span style="color: color-mix(in oklab, var(--kit) 72%, white)">⚡ faz sozinho ·</span> {s.auto}
+                    </p>
+                  )}
+                </div>
+                {s.gain && <span aria-hidden="true" class="story-arrow flex items-center justify-center text-2xl text-ok">→</span>}
+                {s.gain && (
+                  <div class="rounded-2xl border border-ok/25 bg-ok/5 p-5">
+                    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-ok">O ganho</p>
+                    <p class="mt-2 text-lg leading-snug">{s.gain}</p>
+                  </div>
+                )}
+              </li>
+            ))
+          }
+        </ol>
       </section>
 
       <!-- Demonstração ao vivo -->
@@ -98,7 +124,7 @@ const accent = flow?.data.accent ?? "#b4a2fb";
       )}
 
       <section class="mt-24 grid gap-6 rounded-[2rem] border border-line bg-ink-900 p-7 md:grid-cols-[14rem_1fr] md:p-10" data-reveal>
-        <h2 class="font-mono text-xs uppercase tracking-[0.14em]" style="color: var(--kit)">Como fazemos</h2>
+        <h2 class="font-mono text-xs uppercase tracking-[0.14em]" style="color: color-mix(in oklab, var(--kit) 72%, white)">Como fazemos</h2>
         <ol class="grid gap-6 md:grid-cols-3">
           {
             ["Conversamos sobre como o seu negócio vai funcionar", "Monto o sistema com as suas regras, em partes", "Coloco no ar, treino a equipe e acompanho"].map((s, i) => (

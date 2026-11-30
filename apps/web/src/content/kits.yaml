@@ -8,6 +8,19 @@
   tagline: Pedido pelo WhatsApp, estoque gelado e quente, entrega por motoboy e caixa fechado no fim da noite.
   art: stock
   sectors: [Comércio e varejo, Restaurantes e delivery]
+  story:
+    - pain: "Pedido anotado no papel, entregue errado ou esquecido."
+      solution: "O cliente pede pelo WhatsApp num cardápio com fotos; o pedido entra na tela com endereço e pagamento."
+      auto: "Quando o pedido chega, o sistema separa por bairro e já imprime a comanda."
+      gain: "Nenhum pedido esquecido e menos troca errada."
+    - pain: "Não sabe quanto tem de cerveja gelada nem de vasilhame."
+      solution: "Estoque separado em gelada e quente, e controle de vasilhame por cliente."
+      auto: "Quando a gelada baixa do mínimo, avisa para repor a geladeira antes do pico de sexta."
+      gain: "Não falta cerveja gelada na hora que mais vende."
+    - pain: "Motoboy sai sem rota e o cliente liga perguntando."
+      solution: "Rota por bairro no celular do motoboy e link de acompanhamento para o cliente."
+      auto: 'Quando o motoboy sai, o cliente recebe "saiu para entrega" com a previsão.'
+      gain: "O telefone para de tocar e cabem mais entregas por saída."
   pains:
     - Pedido anotado no papel, entregue errado ou esquecido.
     - Não sabe quanto tem de cerveja gelada nem de vasilhame.
@@ -59,6 +72,19 @@
   labels: { orders: Coletas, stock: Frota, deliveries: Rotas, chat: Rastreio }
   statuses: { novo: solicitada, separando: coletada, saiu: em rota, entregue: entregue }
   lowAlert: frota abaixo do mínimo · alerta enviado
+  story:
+    - pain: "Coletas combinadas por telefone e anotadas em planilha."
+      solution: "O cliente pede a coleta pelo portal ou pelo WhatsApp; tudo cai na agenda da frota."
+      auto: "Coleta nova vai para o veículo com espaço e rota mais perto."
+      gain: "Menos quilômetro rodado e nenhuma coleta esquecida."
+    - pain: "Cliente liga o dia todo perguntando onde está a carga."
+      solution: "Rastreio por link com cada etapa, do CD até a porta."
+      auto: "A cada mudança de etapa, o cliente é avisado sem precisar pedir."
+      gain: "O atendimento fica livre para vender."
+    - pain: "Comprovante em papel que some antes do faturamento."
+      solution: "Comprovante digital: foto e assinatura no celular do motorista."
+      auto: "Entrega confirmada gera a fatura no mesmo minuto."
+      gain: "A fatura sai no dia, e não no fim do mês."
   pains:
     - Coletas combinadas por telefone e anotadas em planilha.
     - Cliente liga o dia todo perguntando onde está a carga.
@@ -110,6 +136,19 @@
   sectors: [Serviços e agenda]
   labels: { orders: Ordens de serviço, stock: Peças, deliveries: Agenda, chat: WhatsApp }
   statuses: { novo: aberta, separando: em serviço, saiu: em teste, entregue: pronta }
+  story:
+    - pain: "Orçamento por telefone, sem registro do que foi aprovado."
+      solution: "Orçamento com fotos do problema, aprovado pelo cliente com um toque."
+      auto: 'Quando o cliente aprova, a OS vira "em serviço" e o mecânico é avisado.'
+      gain: "Tudo aprovado por escrito e menos discussão na retirada."
+    - pain: "Peça que falta só é descoberta com o carro aberto."
+      solution: "Ao montar o orçamento, o sistema confere se a peça está no estoque."
+      auto: "Peça abaixo do mínimo vira pedido ao fornecedor com um clique."
+      gain: "O carro não fica parado esperando peça."
+    - pain: "Cliente liga o dia inteiro perguntando se o carro está pronto."
+      solution: "Status do carro por link e aviso no WhatsApp."
+      auto: 'OS pronta manda "seu carro está pronto" e, meses depois, lembra a revisão pelo km.'
+      gain: "Menos ligações e cliente que volta para a próxima revisão."
   pains:
     - Orçamento por telefone, sem registro do que foi aprovado.
     - Peça que falta só é descoberta com o carro aberto.
@@ -172,6 +211,19 @@
   labels: { orders: Alunos, stock: Aulas, deliveries: Agenda, chat: WhatsApp }
   statuses: { novo: novo aluno, separando: em avaliação, saiu: treinando, entregue: ativo }
   lowAlert: turma cheia · lista de espera avisada
+  story:
+    - pain: "Mensalidade cobrada no boca a boca e anotada no caderno."
+      solution: "Cobrança recorrente por Pix ou cartão, com recibo."
+      auto: "No vencimento vai o lembrete com link; pagou, dá baixa sozinho."
+      gain: "Inadimplência à vista, cobrada sem constrangimento."
+    - pain: "Aula lotada ou vazia sem ninguém saber antes."
+      solution: "Reserva de vaga pelo WhatsApp ou pelo app, com limite por turma."
+      auto: "Vaga cancelada é oferecida para quem está na lista de espera."
+      gain: "Turma cheia e sem fila na porta."
+    - pain: "Aluno some e ninguém percebe até cancelar."
+      solution: "O check-in na entrada mostra quem parou de vir."
+      auto: "Dez dias sem treinar: mensagem do professor convidando a voltar."
+      gain: "Menos cancelamento, com contato no momento certo."
   pains:
     - Mensalidade cobrada no boca a boca e anotada no caderno.
     - Aula lotada ou vazia sem ninguém saber antes.
@@ -215,6 +267,19 @@
   sectors: [Serviços e agenda, Comércio e varejo]
   labels: { orders: Agendamentos, stock: Produtos, deliveries: Leva e traz, chat: WhatsApp }
   statuses: { novo: agendado, separando: no banho, saiu: leva e traz, entregue: pronto }
+  story:
+    - pain: "Agenda de banho no papel e horário duplicado."
+      solution: "Agenda online por porte e serviço, sem encaixe duplicado."
+      auto: "Confirma na véspera; se o tutor cancelar, o horário é liberado."
+      gain: "Agenda cheia e sem dois pets no mesmo horário."
+    - pain: "Tutor esquece a vacina e o pet atrasa."
+      solution: "Ficha de cada pet com vacinas, datas e observações."
+      auto: "Sete dias antes da vacina, o tutor recebe o lembrete para agendar."
+      gain: "Pet em dia e mais um atendimento na agenda."
+    - pain: "Ração acaba e o cliente compra em outro lugar."
+      solution: "Recompra programada pela ração que cada pet usa."
+      auto: "Pelo tamanho do pacote, o sistema avisa quando está acabando, com o pedido pronto."
+      gain: "O cliente compra de você, e não do mercado."
   pains:
     - Agenda de banho no papel e horário duplicado.
     - Tutor esquece a vacina e o pet atrasa.
@@ -263,6 +328,19 @@
   art: menu
   sectors: [Restaurantes e delivery]
   labels: { orders: Pedidos, stock: Insumos, deliveries: Delivery, chat: WhatsApp }
+  story:
+    - pain: "Pedido no papel e a cozinha erra o ponto da carne."
+      solution: "Pedido digital com observações, direto na tela da cozinha."
+      auto: "O pedido entra na tela com o ponto da carne e o tempo correndo."
+      gain: "Menos erro e menos lanche devolvido."
+    - pain: "Taxa alta de aplicativo de entrega."
+      solution: "Cardápio próprio com pedido pelo WhatsApp e pagamento por Pix."
+      auto: "Quem pediu pelo aplicativo recebe um cupom para pedir direto da próxima vez."
+      gain: "Mais pedidos sem pagar comissão."
+    - pain: "Insumo acaba no meio do sábado."
+      solution: "Ficha técnica: cada lanche vendido baixa o pão, a carne e o queijo."
+      auto: "Pela venda das últimas semanas, o sistema sugere a compra na quinta."
+      gain: "Não falta pão no horário de pico."
   pains:
     - Pedido no papel e a cozinha erra o ponto da carne.
     - Taxa alta de aplicativo de entrega.
@@ -320,6 +398,19 @@
   labels: { orders: Vendas, stock: Grade, deliveries: Envios, chat: Instagram }
   statuses: { novo: nova, separando: separando, saiu: enviada, entregue: entregue }
   lowAlert: grade abaixo do mínimo · reposição sugerida
+  story:
+    - pain: "Não sabe se tem o M da blusa sem ir até o estoque."
+      solution: "Estoque por grade (cor e tamanho) no celular de cada vendedora."
+      auto: "Tamanho acabando fica em vermelho e entra na lista de reposição."
+      gain: "Resposta na hora para o cliente, no balcão ou no direct."
+    - pain: "Vendas do Instagram anotadas no celular de cada vendedora."
+      solution: "Vendas do Instagram e da loja no mesmo lugar, com link de pagamento."
+      auto: "Pagou pelo link, o estoque baixa e a etiqueta de envio é gerada."
+      gain: "Nenhuma venda perdida no meio da conversa."
+    - pain: "Cliente fiel some e ninguém percebe."
+      solution: "Histórico de compras e tamanho de cada cliente."
+      auto: "Chegou coleção no tamanho dela: mensagem com as peças certas."
+      gain: "A cliente volta pela novidade certa."
   pains:
     - Não sabe se tem o M da blusa sem ir até o estoque.
     - Vendas do Instagram anotadas no celular de cada vendedora.
@@ -370,6 +461,19 @@
   labels: { orders: Consultas, stock: Salas, deliveries: Agenda, chat: WhatsApp }
   statuses: { novo: agendada, separando: confirmada, saiu: em atendimento, entregue: concluída }
   lowAlert: agenda cheia · lista de espera avisada
+  story:
+    - pain: "Paciente falta e o horário fica vazio."
+      solution: "Confirmação automática e lista de espera por horário."
+      auto: "Na véspera, pergunta se o paciente confirma; se desmarcar, oferece o horário à lista de espera."
+      gain: "Agenda cheia mesmo com desistência."
+    - pain: "Recepção passa a manhã confirmando consulta por telefone."
+      solution: "Confirmação e remarcação pelo WhatsApp."
+      auto: "O paciente responde 1 para confirmar ou 2 para remarcar e escolhe outro horário."
+      gain: "Recepção livre para atender quem está na sala."
+    - pain: "Ficha em papel difícil de achar."
+      solution: "Prontuário digital com histórico e anexos."
+      auto: "Ao abrir a consulta, a ficha aparece com a última evolução."
+      gain: "Atendimento mais rápido e mais seguro."
   pains:
     - Paciente falta e o horário fica vazio.
     - Recepção passa a manhã confirmando consulta por telefone.

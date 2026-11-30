@@ -80,6 +80,8 @@ export type HookEvent = {
   size: number;
   truncated: boolean;
   binary: boolean;
+  /** Status com que o endereço respondeu (o configurado na hora). */
+  answered?: number;
 };
 
 /** Texto legível? (UTF-8 válido e sem bytes de controle além de \t \n \r). */
@@ -140,8 +142,32 @@ export const rateLimit = (recent: number[], now: number): { ok: boolean; recent:
   return { ok: true, recent: [...kept, now] };
 };
 
+/** Como o endereço responde: dá para simular falhas e lentidão para testar o retry de quem envia. */
+export type ResponseConfig = { status: number; delayMs: number; body: string };
+export const DEFAULT_RESPONSE: ResponseConfig = { status: 200, delayMs: 0, body: "" };
+/** Status que fazem sentido para testar webhooks (sucesso, erro do cliente, erro do servidor). */
+export const ALLOWED_STATUS = [
+  200, 201, 202, 204, 400, 401, 403, 404, 409, 410, 422, 429, 500, 502, 503, 504,
+];
+export const MAX_DELAY_MS = 10_000;
+export const MAX_RESPONSE_BODY = 2048;
+
+/** Valida a configuração vinda do navegador; null se algo estiver fora do permitido. */
+export const parseResponseConfig = (input: unknown): ResponseConfig | null => {
+  if (!input || typeof input !== "object") return null;
+  const o = input as Record<string, unknown>;
+  const status = Number(o.status ?? 200);
+  const delayMs = Math.round(Number(o.delayMs ?? 0));
+  const body = typeof o.body === "string" ? o.body : "";
+  if (!ALLOWED_STATUS.includes(status)) return null;
+  if (!Number.isFinite(delayMs) || delayMs < 0 || delayMs > MAX_DELAY_MS) return null;
+  if (new TextEncoder().encode(body).length > MAX_RESPONSE_BODY) return null;
+  return { status, delayMs, body };
+};
+
 export type Route =
   | { kind: "create" }
+  | { kind: "config"; id: string }
   | { kind: "events"; id: string }
   | { kind: "live"; id: string }
   | { kind: "clear"; id: string }
@@ -161,5 +187,6 @@ export const route = (method: string, pathname: string): Route => {
   if (parts.length === 3 && method === "DELETE") return { kind: "clear", id };
   if (parts[3] === "events" && method === "GET") return { kind: "events", id };
   if (parts[3] === "live" && method === "GET") return { kind: "live", id };
+  if (parts[3] === "response" && method === "PUT") return { kind: "config", id };
   return { kind: "not-found" };
 };

@@ -20,8 +20,9 @@ interface Props {
 
 const { title, description, image = "/og.png", type = "website", connect = "'self'" } = Astro.props;
 const isDev = import.meta.env.DEV;
-// Indexação no Google só quando o proprietário liga PUBLIC_ALLOW_INDEX=true na hospedagem.
-const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX === "true";
+// Decisão do proprietário (2026-11-29): o site aparece no Google. Para esconder de novo,
+// basta a variável de build PUBLIC_ALLOW_INDEX=false.
+const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX !== "false";
 const site = Astro.site;
 const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
 const ogImage = site ? new URL(image, site).href : image;

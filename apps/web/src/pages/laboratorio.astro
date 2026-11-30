@@ -74,6 +74,18 @@ const demos = [
     interview:
       "Eu separo leitura de escrita, coloco cache na frente do banco para os links quentes e uso um contador distribuído (ou faixas de IDs por servidor) para não ter colisão. Os números abaixo dizem quanto de cada coisa preciso.",
   },
+  {
+    id: "idempotencia",
+    n: "07",
+    title: "Idempotência: cobrar uma vez só",
+    problem:
+      'O banco avisa "pagamento aprovado" pelo webhook. A sua confirmação se perde na rede, ele manda de novo, e o cliente leva duas cobranças.',
+    concept:
+      "Idempotente é a operação que pode ser repetida sem mudar o resultado. Cada aviso traz uma chave única (o id do evento); o sistema guarda as chaves já processadas e ignora a repetição, mas responde 200 do mesmo jeito.",
+    real: 'Webhooks de pagamento (Pix, Stripe), do WhatsApp e de qualquer fila garantem "pelo menos uma entrega": repetição é normal, não exceção. O testador de webhook deste site mostra isso: configure 503 com atraso e veja quem envia tentar de novo.',
+    interview:
+      "Eu assumo que todo webhook pode chegar duas vezes, ou fora de ordem. Guardo a chave com restrição única no banco (INSERT … ON CONFLICT DO NOTHING) na mesma transação do efeito, respondo rápido e processo o pesado numa fila. E nunca confio só na memória do servidor: ela some no próximo deploy.",
+  },
 ];
 ---
 
@@ -84,7 +96,7 @@ const demos = [
   <div class="relative z-10">
     <PageHero eyebrow="Laboratório">
       <Fragment slot="title">Conceitos que <span class="accent-serif">dá para tocar.</span></Fragment>
-      Seis problemas reais de engenharia, cada um com o conceito explicado e uma simulação que você controla.
+      Sete problemas reais de engenharia, cada um com o conceito explicado e uma simulação que você controla.
       Construídas por mim neste site, rodando no seu navegador.
     </PageHero>
 
@@ -216,6 +228,32 @@ const demos = [
                       <summary class="flex min-h-8 cursor-pointer items-center font-mono text-xs text-fg-muted">ver o prompt que iria para a IA</summary>
                       <pre class="mt-2 whitespace-pre-wrap font-mono text-[11px] text-fg-muted" data-rag-prompt />
                     </details>
+                  </div>
+                )}
+                {d.id === "idempotencia" && (
+                  <div class="mt-4">
+                    <label class="flex items-center gap-3 text-sm text-fg-muted">
+                      Rede instável
+                      <input type="range" min="0" max="60" value="30" class="h-7 flex-1 accent-[#b4a2fb]" data-idem-loss />
+                      <span class="w-28 font-mono text-xs" data-idem-loss-label>30% perdidas</span>
+                    </label>
+                    <div class="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Como o sistema processa">
+                      <button type="button" class="lab-chip" aria-pressed="false" data-idem-mode="off">sem chave</button>
+                      <button type="button" class="lab-chip" aria-pressed="true" data-idem-mode="on">com chave de idempotência</button>
+                    </div>
+                    <button type="button" class="lab-btn mt-3" data-idem-run>simular 12 pagamentos</button>
+                    <ol class="mt-4 flex min-h-8 flex-wrap gap-1" aria-label="Avisos recebidos" data-idem-log />
+                    <dl class="mt-4 grid grid-cols-3 gap-2 text-center" data-idem-stats>
+                      <div class="rounded-xl border border-line px-2 py-3"><dt class="font-mono text-[10px] text-fg-subtle">pagamentos</dt><dd class="text-2xl font-medium" data-idem-orders>0</dd></div>
+                      <div class="rounded-xl border border-line px-2 py-3"><dt class="font-mono text-[10px] text-fg-subtle">avisos recebidos</dt><dd class="text-2xl font-medium" data-idem-deliveries>0</dd></div>
+                      <div class="rounded-xl border px-2 py-3" data-idem-box><dt class="font-mono text-[10px] text-fg-subtle">cobranças feitas</dt><dd class="text-2xl font-medium" data-idem-charges>0</dd></div>
+                    </dl>
+                    <p class="mt-3 font-mono text-xs text-fg" aria-live="polite" data-idem-msg>Clique em simular.</p>
+                    <pre class="mt-3 overflow-x-auto rounded-xl bg-ink-950/60 p-3 font-mono text-[11px] text-fg-muted">{`-- a chave do evento é única: a repetição não entra
+INSERT INTO pagamentos_processados (evento_id, pedido_id)
+VALUES ($1, $2)
+ON CONFLICT (evento_id) DO NOTHING
+RETURNING pedido_id;  -- vazio = já processado, só responda 200`}</pre>
                   </div>
                 )}
                 {d.id === "encurtador" && (

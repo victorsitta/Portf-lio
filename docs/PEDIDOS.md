@@ -130,7 +130,7 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 ### Aparecer no Google e no WhatsApp (2026-11-29)
 - ✅ Imagem de prévia, favicon, metadados de compartilhamento, sitemap, robots e dados estruturados.
 - ✅ Endereço do site informado: https://portif-lio.joaositta28.workers.dev (2026-11-29). Fica como padrão no código.
-- ⏳ Proprietário: colocar `PUBLIC_ALLOW_INDEX=true` nas variáveis de build (o site no ar ainda sai com `noindex`).
+- ✅ Indexação no Google ligada por padrão no código (2026-11-29). A variável que o proprietário criou ficou em "tempo de execução", onde o build não lê; pode ser apagada.
 
 ### Rodada "faça o que falta" (pedido 2026-11-29)
 - ✅ Fazer o que falta do plano: cabeçalhos de segurança, privacidade, acessibilidade/contraste, boleto, NF-e, Ctrl+K, backlog atualizado, CI no GitHub Actions.
@@ -170,3 +170,20 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
 - ✅ "Às vezes buga": a esfera com os balões ficava por cima do "Tudo começou com uma forma". A transição
   gravava o ponto de partida a cada recálculo (fontes, resize, troca de visão) e podia travar. Agora lê a rolagem
   direto; as posições são recalculadas quando a altura da página muda; os balões somem junto com a esfera.
+
+### Continuação: webhook, assinatura, idempotência e catálogo (2026-11-29)
+- ✅ Webhook com resposta configurável (status e atraso de até 10 s) para testar o retry de quem envia; a lista
+  mostra com que status cada requisição foi respondida.
+- ✅ "Reenviar pelo cliente": a requisição recebida volta para o cliente HTTP (método, rota, cabeçalhos e corpo).
+- ✅ Verificador de assinatura HMAC (GitHub, Meta/WhatsApp, Stripe com timestamp, Shopify, genérico): confere,
+  gera e assina a requisição do cliente; testado com o exemplo oficial do GitHub.
+- ✅ Laboratório 07: idempotência (avisos de pagamento repetidos, com e sem chave).
+- ✅ Catálogo para empresas agrupado por problema do cliente (6 problemas), com filtro de setor.
+
+### Sistemas por ramo com cara própria (pedido 2026-11-29)
+- ✅ Cada um dos 8 sistemas de /negocios tem uma cena animada própria (oficina: carro no elevador e OS andando;
+  depósito: geladeira esvaziando e motoboy; transportadora: caminhão na rota; academia: barra, batimento e aula
+  lotando; pet shop: banho com espuma e van; lanchonete: hambúrguer montando e comanda; loja: arara e grade;
+  clínica: agenda e lista de espera), com o celular mostrando as mensagens automáticas.
+- ✅ "Do problema à solução": 3 histórias por ramo (problema → como resolve → o que faz sozinho → ganho),
+  ganhos sem números inventados.

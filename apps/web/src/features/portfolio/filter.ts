@@ -1,6 +1,7 @@
 /**
  * Filtro simples: botões [data-filter] mostram itens [data-filter-item].
  * Um item pode ter vários valores separados por "|". O valor escolhido pode vir do link (?param=).
+ * Seções [data-filter-section] que ficam sem itens visíveis são escondidas.
  */
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -21,6 +22,10 @@ export function bindFilter(root: ParentNode = document, param?: string): void {
         item.style.opacity = "1";
         item.style.transform = "none";
       }
+    }
+    // Seções com itens (ex.: problemas do catálogo) somem quando ficam vazias.
+    for (const sec of root.querySelectorAll<HTMLElement>("[data-filter-section]")) {
+      sec.hidden = !sec.querySelector("[data-filter-item]:not([hidden])");
     }
     if (param && updateUrl) {
       const url = new URL(window.location.href);

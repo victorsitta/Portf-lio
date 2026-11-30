@@ -4,7 +4,13 @@
  * crie um endereço de teste, mande uma requisição daqui e veja chegar ali, na hora.
  * O cliente roda no navegador; o webhook usa o Worker do site (apps/edge), que apaga tudo em 24 h.
  */
-import { EXAMPLES, METHODS } from "../tools/http-client";
+import { PRESETS } from "../tools/hmac";
+import { EXAMPLES, METHODS, statusText } from "../tools/http-client";
+
+/** Mesmos status aceitos pelo Worker (apps/edge/src/hooks.ts). */
+const RESPOND_STATUS = [
+  200, 201, 202, 204, 400, 401, 403, 404, 409, 410, 422, 429, 500, 502, 503, 504,
+];
 
 const field =
   "w-full rounded-xl border border-line bg-ink-950/60 px-3 py-2 font-mono text-sm text-fg outline-none transition-colors focus:border-accent-soft";
@@ -150,6 +156,24 @@ const btn =
           <pre class="mt-2 overflow-x-auto font-mono text-[11px] text-fg-muted" data-hook-curl></pre>
         </details>
 
+        <div class="mt-3 rounded-xl border border-line p-3" data-hook-respond>
+          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">Como este endereço responde</p>
+          <div class="mt-2 grid gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+            <label class="block text-xs text-fg-muted">
+              Status
+              <select class:list={[field, "mt-1"]} data-respond-status>
+                {RESPOND_STATUS.map((st) => <option value={st}>{st} · {statusText[st] ?? ""}</option>)}
+              </select>
+            </label>
+            <label class="block text-xs text-fg-muted">
+              Atraso: <span data-respond-delay-label>na hora</span>
+              <input type="range" min="0" max="10000" step="500" value="0" class="mt-1 h-7 w-full accent-[#b4a2fb]" data-respond-delay />
+            </label>
+            <button type="button" class={btn} data-respond-apply>aplicar</button>
+          </div>
+          <p class="mt-2 font-mono text-[11px] text-fg-subtle" data-respond-now>respondendo 200, na hora</p>
+        </div>
+
         <ul class="mt-4 max-h-64 space-y-1 overflow-auto" aria-label="Requisições recebidas" data-hook-list></ul>
         <p class="mt-4 rounded-xl border border-dashed border-line-strong px-4 py-6 text-center font-mono text-xs text-fg-subtle" data-hook-waiting>
           <span class="api-wait">esperando alguém mandar…</span>
@@ -158,9 +182,54 @@ const btn =
       </div>
     </div>
   </div>
+  <div class="mt-4 rounded-[1.75rem] border border-line bg-ink-900 p-4 md:p-6" id="assinatura" data-hmac>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h3 class="text-lg font-medium">Conferir assinatura do webhook (HMAC)</h3>
+      <span class="font-mono text-[11px] text-fg-subtle">o segredo não sai do seu navegador</span>
+    </div>
+    <p class="mt-1 max-w-3xl text-sm text-fg-muted">
+      Prova que a mensagem veio mesmo de quem diz ter mandado. Escolha o provedor, informe o segredo, o corpo e o cabeçalho
+      de assinatura. Dá para assinar uma requisição no cliente acima, mandar para o seu webhook e conferir aqui.
+    </p>
+    <div class="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Provedor">
+      {Object.entries(PRESETS).map(([id, pr], i) => (
+        <button type="button" class="api-chip" aria-pressed={i === 0 ? "true" : "false"} data-hmac-preset={id}>{pr.label}</button>
+      ))}
+    </div>
+    <p class="mt-2 font-mono text-[11px] text-fg-subtle" data-hmac-how></p>
+    <div class="mt-4 grid gap-3 md:grid-cols-2">
+      <div class="space-y-2">
+        <input class={field} placeholder="segredo (ex.: whsec_teste)" autocomplete="off" spellcheck="false" aria-label="Segredo" value="segredo-de-teste" data-hmac-secret />
+        <textarea rows="6" class:list={[field, "resize-y"]} spellcheck="false" aria-label="Corpo recebido" data-hmac-body>{'{"pedido": 42, "status": "pago"}'}</textarea>
+      </div>
+      <div class="space-y-2">
+        <input class={field} spellcheck="false" autocomplete="off" aria-label="Cabeçalho de assinatura recebido" placeholder="valor do cabeçalho de assinatura" data-hmac-header />
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class={btn} data-hmac-verify>conferir</button>
+          <button type="button" class={btn} data-hmac-sign>gerar para este corpo</button>
+          <button type="button" class={btn} data-hmac-to-client>assinar a requisição do cliente</button>
+        </div>
+        <div class="rounded-xl border border-line bg-ink-950/60 p-3 font-mono text-xs" aria-live="polite" data-hmac-out>
+          <span class="text-fg-subtle">Cole a assinatura recebida e clique em conferir.</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <style>
+  .api-chip {
+    border-radius: 9999px;
+    border: 1px solid var(--color-line-strong);
+    padding: 0.35rem 0.85rem;
+    font-size: 0.78rem;
+    color: var(--color-fg-muted);
+  }
+  .api-chip[aria-pressed="true"] {
+    border-color: var(--color-accent-soft);
+    background: var(--color-accent-soft);
+    color: var(--color-ink-950);
+  }
   .api-tab[aria-selected="true"] {
     background: var(--color-accent-soft);
     color: var(--color-ink-950);
@@ -191,6 +260,7 @@ const btn =
 
 <script>
   import {
+    METHODS,
     EXAMPLES,
     emptyRequest,
     finalBody,
@@ -209,6 +279,7 @@ const btn =
     toCurl,
     toFetch,
   } from "../tools/http-client";
+  import { PRESETS, sign, verify, type Preset } from "../tools/hmac";
 
   type HookEvent = {
     seq: number;
@@ -221,6 +292,7 @@ const btn =
     size: number;
     truncated: boolean;
     binary: boolean;
+    answered?: number;
   };
 
   const root = document.querySelector<HTMLElement>("[data-api-lab]");
@@ -493,6 +565,34 @@ const btn =
       const ctype = ev.headers.find(([k]) => k === "content-type")?.[1] ?? null;
       pre.textContent = ev.body ? prettyBody(ev.body, ctype).text : "(vazio)";
       detail.append(t, pre);
+      const actions = document.createElement("div");
+      actions.className = "mt-3 flex flex-wrap gap-1.5";
+      const mk = (label: string, fn: () => void) => {
+        const b = Object.assign(document.createElement("button"), { type: "button", textContent: label });
+        b.className = "rounded-full border border-line-strong px-3.5 py-1.5 font-mono text-xs text-fg-muted transition-colors hover:border-accent-soft hover:text-fg";
+        b.addEventListener("click", fn);
+        actions.append(b);
+      };
+      mk("reenviar pelo cliente", () => replay(ev));
+      if (!ev.binary) mk("conferir a assinatura", () => checkSignature(ev));
+      detail.append(actions);
+    };
+
+    // Cabeçalhos que o navegador ou a rede colocam sozinhos: não fazem sentido no reenvio.
+    const SKIP = /^(host|content-length|accept-encoding|connection|origin|referer|user-agent|accept-language|priority|cdn-loop|cf-|x-forwarded-|x-real-ip|sec-)/;
+    const replay = (ev: HookEvent) => {
+      if (!hook) return;
+      const ctype = ev.headers.find(([k]) => k === "content-type")?.[1] ?? "";
+      const method = (METHODS as readonly string[]).includes(ev.method) ? (ev.method as Method) : "POST";
+      load({
+        method,
+        url: `${hook.url}${ev.path === "/" ? "" : ev.path}`,
+        params: ev.query.map(([key, value]) => ({ key, value, on: true })),
+        headers: ev.headers.filter(([k]) => !SKIP.test(k)).map(([key, value]) => ({ key, value, on: true })),
+        bodyKind: !ev.body || ev.binary ? "none" : ctype.includes("json") ? "json" : "text",
+        body: ev.binary ? "" : ev.body,
+      });
+      root.querySelector("[data-client]")?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
     };
 
     const renderList = (fresh?: number) => {
@@ -510,6 +610,11 @@ const btn =
         const s = Object.assign(document.createElement("span"), { textContent: `${time(ev.at)} · ${formatBytes(ev.size)}` });
         s.className = `shrink-0 ${ev.seq === selected ? "text-fg-muted" : "text-fg-subtle"}`;
         b.append(m, p, s);
+        if (ev.answered) {
+          const a = Object.assign(document.createElement("span"), { textContent: `→ ${ev.answered}` });
+          a.className = `shrink-0 ${ev.answered >= 400 ? "text-fail" : "text-ok"}`;
+          b.append(a);
+        }
         b.addEventListener("click", () => { selected = ev.seq; renderList(); renderDetail(); });
         li.append(b);
         list.append(li);
@@ -533,10 +638,94 @@ const btn =
         expire();
         return false;
       }
-      const data = (await res.json()) as { expires: number; events: HookEvent[] };
+      const data = (await res.json()) as { expires: number; events: HookEvent[]; respond?: { status: number; delayMs: number } };
       for (const ev of [...data.events].reverse()) add(ev);
+      if (data.respond) showRespond(data.respond);
       return true;
     };
+
+    // ---------- Como o endereço responde ----------
+    const rStatus = $<HTMLSelectElement>("[data-respond-status]");
+    const rDelay = $<HTMLInputElement>("[data-respond-delay]");
+    const rDelayLabel = $("[data-respond-delay-label]");
+    const rNow = $("[data-respond-now]");
+    const secs = (ms: number) => (ms ? `${(ms / 1000).toLocaleString("pt-BR")} s` : "na hora");
+    const showRespond = (c: { status: number; delayMs: number }) => {
+      rStatus.value = String(c.status);
+      rDelay.value = String(c.delayMs);
+      rDelayLabel.textContent = secs(c.delayMs);
+      rNow.textContent = `respondendo ${c.status}${c.delayMs ? `, depois de ${secs(c.delayMs)}` : ", na hora"}${c.status >= 400 || c.delayMs >= 5000 ? " · bom para testar o retry de quem envia" : ""}`;
+    };
+    rDelay.addEventListener("input", () => { rDelayLabel.textContent = secs(Number(rDelay.value)); });
+    $("[data-respond-apply]").addEventListener("click", async () => {
+      if (!hook) return;
+      const cfg = { status: Number(rStatus.value), delayMs: Number(rDelay.value) };
+      const res = await fetch(`${API}/api/hooks/${hook.id}/response`, {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(cfg),
+      }).catch(() => null);
+      if (res?.ok) showRespond(cfg);
+      else rNow.textContent = "Não consegui aplicar agora. Tente de novo.";
+    });
+
+    // ---------- Assinatura (HMAC) ----------
+    let preset: Preset = "github";
+    const hSecret = $<HTMLInputElement>("[data-hmac-secret]");
+    const hBody = $<HTMLTextAreaElement>("[data-hmac-body]");
+    const hHeader = $<HTMLInputElement>("[data-hmac-header]");
+    const hOut = $("[data-hmac-out]");
+    const hHow = $("[data-hmac-how]");
+    const presetChips = [...root.querySelectorAll<HTMLButtonElement>("[data-hmac-preset]")];
+    const setPreset = (p: Preset) => {
+      preset = p;
+      for (const c of presetChips) c.setAttribute("aria-pressed", String(c.dataset.hmacPreset === p));
+      hHow.textContent = `Cabeçalho ${PRESETS[p].header}: ${PRESETS[p].how}`;
+      hHeader.placeholder = `valor do cabeçalho ${PRESETS[p].header}`;
+    };
+    for (const c of presetChips) c.addEventListener("click", () => setPreset(c.dataset.hmacPreset as Preset));
+    const say = (ok: boolean | null, text: string, extra = "") => {
+      hOut.replaceChildren();
+      const line = Object.assign(document.createElement("p"), { textContent: `${ok === null ? "" : ok ? "✓ " : "✗ "}${text}` });
+      line.className = ok === null ? "text-fg" : ok ? "text-ok" : "text-fail";
+      hOut.append(line);
+      if (extra) {
+        const e = Object.assign(document.createElement("p"), { textContent: extra });
+        e.className = "mt-2 break-all text-fg-muted";
+        hOut.append(e);
+      }
+    };
+    $("[data-hmac-verify]").addEventListener("click", async () => {
+      const r = await verify(preset, hSecret.value, hBody.value, hHeader.value);
+      say(r.ok, r.message, r.ok || !r.expected ? "" : `esperado: ${r.expected}`);
+    });
+    $("[data-hmac-sign]").addEventListener("click", async () => {
+      hHeader.value = await sign(preset, hSecret.value, hBody.value);
+      say(null, `Assinatura gerada para ${PRESETS[preset].header}.`, hHeader.value);
+    });
+    $("[data-hmac-to-client]").addEventListener("click", async () => {
+      const body = finalBody(state) ?? "";
+      const value = await sign(preset, hSecret.value, body);
+      const name = PRESETS[preset].header;
+      state.headers = [...state.headers.filter((h) => h.key.toLowerCase() !== name.toLowerCase()), { key: name, value, on: true }];
+      renderPairs("headers");
+      sync();
+      hBody.value = body;
+      hHeader.value = value;
+      say(null, `Cabeçalho ${name} adicionado à requisição do cliente. Envie e confira no webhook.`);
+      root.querySelector<HTMLButtonElement>('[data-tab="headers"]')?.click();
+    });
+    const checkSignature = (ev: HookEvent) => {
+      const find = (name: string) => ev.headers.find(([k]) => k === name.toLowerCase())?.[1];
+      const guess: [Preset, string][] = [["stripe", "stripe-signature"], ["shopify", "x-shopify-hmac-sha256"], ["github", "x-hub-signature-256"], ["hex", "x-signature"]];
+      const hit = guess.find(([, h]) => find(h));
+      if (hit) setPreset(hit[0]);
+      hBody.value = ev.body;
+      hHeader.value = hit ? (find(hit[1]) ?? "") : "";
+      say(null, hit ? "Corpo e assinatura copiados da requisição. Informe o segredo e confira." : "Corpo copiado. Esta requisição não trouxe cabeçalho de assinatura conhecido.");
+      $("[data-hmac]").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+    };
+    setPreset("github");
 
     const stopLive = () => {
       socket?.close();

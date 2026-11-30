@@ -27,7 +27,7 @@ chegam ao build, e por isso o primeiro deploy saiu com só 9 páginas.
 | `NODE_VERSION` | `22.23.5` | O Astro 7 exige Node 22.23.4 ou mais novo (o log já detectou certo pelo `.nvmrc`) |
 | `PUBLIC_INCLUDE_DRAFTS` | `true` | **Todo o conteúdo ainda está como rascunho.** Sem ela: 9 páginas. Com ela: 66 páginas. |
 | `SITE_URL` | endereço do site, ex.: `https://portif-lio.SEU-USUARIO.workers.dev` | Links canônicos, `sitemap.xml` e imagem de prévia com endereço completo (o WhatsApp e o LinkedIn exigem) |
-| `PUBLIC_ALLOW_INDEX` | `true` | Libera o Google (`robots.txt` e meta `robots`). Sem ela, o site pede para não ser indexado. |
+| `PUBLIC_ALLOW_INDEX` | (não precisa) | Desde 2026-11-29 o site é indexado por padrão. Só use `false` (variável de **build**) para esconder do Google. |
 
 Para esconder os rascunhos de novo: apague `PUBLIC_INCLUDE_DRAFTS` e faça um novo deploy. O ideal,
 com o tempo, é revisar cada texto e trocar `status: draft` por `status: published` nos arquivos de
@@ -49,7 +49,8 @@ O `wrangler.jsonc` agora tem `main: apps/edge/src/index.ts`. Só `/api/*` e `/h/
 
 ## Endereço
 Site: https://portif-lio.joaositta28.workers.dev (padrão no `astro.config.mjs`; `SITE_URL` só para domínio próprio).
-Falta no painel: `PUBLIC_ALLOW_INDEX=true` (sem ela o site sai com `noindex`).
+Indexação ligada por padrão no código (2026-11-29). A variável criada em "tempo de execução" no painel não
+tem efeito (o site é estático e só lê variáveis de build); pode ser apagada.
 
 ## O que NÃO vai para o GitHub
 - `docs/referencia/` (contrato e materiais com dados pessoais): fica só nesta máquina (`.gitignore`).
@@ -63,4 +64,4 @@ Falta no painel: `PUBLIC_ALLOW_INDEX=true` (sem ela o site sai com `noindex`).
 - Ícone da aba: `favicon.svg`; ícone de celular: `apple-touch-icon.png`.
 - `sitemap.xml` (65 endereços) e `robots.txt` são gerados no build.
 - Dados estruturados (Person) na home: nome, cargo, cidade e perfis.
-- Depois de publicar com `SITE_URL` e `PUBLIC_ALLOW_INDEX`, cadastre o site no Google Search Console e envie o `sitemap.xml`.
+- Próximo passo: cadastrar o site no Google Search Console e enviar o `sitemap.xml`.

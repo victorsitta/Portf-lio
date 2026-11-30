@@ -1,8 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 import PageHero from "../../components/PageHero.astro";
-import CapabilityArt from "../../features/portfolio/art/CapabilityArt.astro";
 import KitDemo from "../../features/portfolio/KitDemo.astro";
+import KitScene from "../../features/portfolio/KitScene.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { visibleCollection } from "../../lib/content";
 
@@ -34,8 +34,8 @@ const flowOf = (id: string) => flows.find((f) => f.id === id);
                 data-spotlight
                 data-tilt
               >
-                <div class="rounded-2xl bg-ink-950/60 p-3">
-                  <CapabilityArt art={k.data.art} label={k.data.name} />
+                <div class="overflow-hidden rounded-2xl">
+                  <KitScene kit={k.id} label={k.data.name} />
                 </div>
                 <h2 class="mt-5 flex items-center gap-2.5 text-xl font-medium tracking-[-0.015em]">
                   <span class="h-2.5 w-2.5 rounded-full" style="background: var(--kit)" />
