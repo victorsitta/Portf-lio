@@ -5,12 +5,48 @@
  * A chave fica só no servidor; nunca vai para o navegador.
  */
 
-export interface ChatMessage {
-  role: "system" | "user" | "assistant";
+export interface ToolCall {
+  id: string;
+  name: string;
+  /** Argumentos já lidos do JSON (objeto vazio se vierem quebrados). */
+  args: Record<string, unknown>;
+}
+
+export type ChatMessage =
+  | { role: "system" | "user"; content: string }
+  | { role: "assistant"; content: string | null; tool_calls?: WireToolCall[] }
+  | { role: "tool"; tool_call_id: string; content: string };
+
+/** Como a chamada de ferramenta viaja no formato OpenAI. */
+export interface WireToolCall {
+  id: string;
+  type: "function";
+  function: { name: string; arguments: string };
+}
+
+/** Ferramenta oferecida ao modelo (JSON Schema dos argumentos). */
+export interface ToolSpec {
+  name: string;
+  description: string;
+  parameters: Record<string, unknown>;
+}
+
+export interface ToolTurn {
+  /** Texto do modelo (quando ele responde sem chamar ferramenta). */
   content: string;
+  calls: ToolCall[];
+  /** A mensagem do modelo, para devolver na próxima rodada junto com os resultados. */
+  message: ChatMessage;
 }
 
 export interface LLM {
+  /** Uma rodada com ferramentas: o modelo raciocina e pede as consultas que precisa. */
+  tools(
+    model: string,
+    messages: ChatMessage[],
+    tools: ToolSpec[],
+    maxTokens: number,
+  ): Promise<ToolTurn>;
   /** Resposta em JSON (para o roteador decidir o caminho). */
   json(model: string, messages: ChatMessage[], maxTokens: number): Promise<unknown>;
   /** Resposta em texto, chegando aos pedaços. Devolve o texto completo no fim. */
@@ -101,6 +137,40 @@ export function openAICompatible(opts: OpenAICompatibleOptions): LLM {
   };
 
   return {
+    async tools(model, messages, tools, maxTokens) {
+      const res = await call({
+        model,
+        messages,
+        [limitField]: maxTokens,
+        tools: tools.map((t) => ({ type: "function", function: t })),
+        tool_choice: "auto",
+      });
+      const data = (await res.json()) as {
+        choices?: { message?: { content?: string | null; tool_calls?: WireToolCall[] } }[];
+      };
+      const msg = data.choices?.[0]?.message ?? {};
+      const wire = (msg.tool_calls ?? []).filter((c) => c?.function?.name);
+      const calls: ToolCall[] = wire.map((c) => {
+        let args: Record<string, unknown> = {};
+        try {
+          const parsed = JSON.parse(c.function.arguments || "{}");
+          if (parsed && typeof parsed === "object") args = parsed as Record<string, unknown>;
+        } catch {
+          args = {};
+        }
+        return { id: c.id, name: c.function.name, args };
+      });
+      return {
+        content: msg.content ?? "",
+        calls,
+        message: {
+          role: "assistant",
+          content: msg.content ?? null,
+          ...(wire.length ? { tool_calls: wire } : {}),
+        },
+      };
+    },
+
     async json(model, messages, maxTokens) {
       const res = await call({
         model,

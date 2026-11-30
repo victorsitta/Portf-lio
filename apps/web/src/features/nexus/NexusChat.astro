@@ -584,7 +584,6 @@ const roles = [
   import { type Audience, greeting, suggestionsFor } from "./agent";
   import { askNexus, type Link, loadTurns, resetConversation, saveTurns, type Turn } from "./chat-client";
   import {
-    isLeadIntent,
     LEAD_STEPS,
     type LeadAnswers,
     leadClosing,
@@ -846,14 +845,6 @@ const roles = [
       answerLead(question);
       return;
     }
-    // Quer orçamento ou um sistema: começa o diagnóstico (sem IA).
-    if (isLeadIntent(question)) {
-      if (welcome) welcome.hidden = true;
-      turns.push({ role: "user", text: question });
-      log.append(userRow(question));
-      startLead();
-      return;
-    }
     busy = true;
     if (sendBtn) sendBtn.disabled = true;
     if (welcome) welcome.hidden = true;
@@ -870,8 +861,11 @@ const roles = [
 
     const answer: Turn = { role: "assistant", text: "", links: [] };
     let navigate: string | undefined;
+    let openLead = false;
     await askNexus(question, history, audience(), {
       onMeta: (m) => {
+        if (m.action === "lead") openLead = true;
+        if (m.lead) answer.lead = m.lead;
         answer.links = m.links as Link[];
         if (m.by) answer.by = m.by;
         navigate = m.navigate;
@@ -887,6 +881,7 @@ const roles = [
     if (!answer.text) answer.text = "Não consegui responder agora. Tente de novo ou use a seção Contato.";
     box.classList.remove("msg-streaming");
     box.textContent = answer.text;
+    if (answer.lead) leadCard(col, answer.lead);
     addSources(col, answer);
     turns.push(answer);
     saveTurns(turns);
@@ -896,6 +891,8 @@ const roles = [
     busy = false;
     if (sendBtn) sendBtn.disabled = false;
     if (navigate) window.setTimeout(() => go(navigate as string), 700);
+    // A IA decidiu: a pessoa quer um sistema. Abre o diagnóstico logo depois da resposta.
+    else if (openLead && !lead) window.setTimeout(startLead, 500);
   }
 
   function open() {
@@ -951,9 +948,10 @@ const roles = [
     });
   }
   root?.querySelector("[data-chat-teaser-open]")?.addEventListener("click", open);
+  // "Quero um orçamento": a IA conduz o diagnóstico (sem IA, entram os botões).
   root?.querySelector('[data-chat-act="lead"]')?.addEventListener("click", () => {
     if (busy || lead) return;
-    startLead();
+    void send("Quero um orçamento");
   });
   root?.querySelector('[data-chat-act="contato"]')?.addEventListener("click", () => go("/#contato"));
   root?.querySelector("[data-chat-teaser-close]")?.addEventListener("click", () => hideTeaser(true));

@@ -213,7 +213,14 @@ export function humanAnswer(doc: KnowledgeDoc, qTerms: string[]): string {
   const sentences = doc.text
     .split(/(?<=[.!?])\s+|\s·\s/)
     .map((s) => s.trim())
-    .filter((s) => s.length > 20 && normalize(s) !== normalize(name));
+    // Frase de verdade: pelo menos 5 palavras e não uma lista de etiquetas ("ia, mcp, integracoes").
+    .filter(
+      (s) =>
+        s.length > 20 &&
+        s.split(/\s+/).length >= 5 &&
+        !/^[\p{L}\d-]+(, [\p{L}\d-]+)+\.?$/u.test(s) &&
+        normalize(s) !== normalize(name),
+    );
   const q = new Set(qTerms);
   const best =
     [...sentences].sort(

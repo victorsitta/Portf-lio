@@ -20,6 +20,27 @@ const server = createServer(async (req, res) => {
   const body = JSON.parse(raw);
   const last = body.messages.at(-1)?.content ?? "";
 
+  if (body.tools) {
+    const usedTool = body.messages.some((m) => m.role === "tool");
+    const q = (last.split("Mensagem: ")[1] ?? last).trim();
+    const message = usedTool
+      ? { role: "assistant", content: "PRONTO" }
+      : {
+          role: "assistant",
+          content: null,
+          tool_calls: [
+            {
+              id: "call_1",
+              type: "function",
+              function: { name: "buscar_portfolio", arguments: JSON.stringify({ consulta: q }) },
+            },
+          ],
+        };
+    res.writeHead(200, { "content-type": "application/json" });
+    res.end(JSON.stringify({ choices: [{ message }] }));
+    return;
+  }
+
   if (body.response_format) {
     const q = last.toLowerCase();
     const route = /leva|abre|mostra/.test(q)

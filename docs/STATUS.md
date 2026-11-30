@@ -2,12 +2,22 @@
 
 > Leia este arquivo no começo de cada sessão. Atualize no fim.
 
-**Última atualização:** 2026-11-29
+**Última atualização:** 2026-11-30
 **Fase atual:** site no ar (https://portif-lio.joaositta28.workers.dev), 67 páginas com rascunhos, Worker com testador de webhook
 **Próxima ação:** proprietário responde as perguntas abertas de `REVISAO-CRITICA.md` (preço, suporte, depoimentos,
 Docker, contexto do CRM, modelo de trabalho), liga `PUBLIC_ALLOW_INDEX=true` e revisa os textos. Do meu lado:
 mais demos no `/laboratorio`, catálogo agrupado por problema, páginas de projeto com problema/papel/decisões,
 Playwright e Lighthouse.
+
+## Rodada de 2026-11-30 (tudo pela IA, PDF, segurança)
+- Nexus: agente com ferramentas (`gpt-6-luna` pesquisa, `gpt-6.1-terra` responde); fora do tema e diagnóstico
+  também pela IA (`registrar_diagnostico` → resumo + soluções no cartão). Plano B local só se a IA estiver fora.
+- Corrigido no ar: ficha de acesso recusada sem Origin (`requestOrigin` em `guard.ts`).
+- Currículo: `@page` sem margem e respiro em `.cv` (PDF não sai mais cortado/escuro); `<main>` duplicado removido.
+- Segurança conferida: chave só no Worker (segredo), ficha assinada 30 min presa ao visitante, só navegador e
+  só o próprio site, limites 10/min e 80/dia por pessoa, 30/min e 400/dia no total, CSP + cabeçalhos, sem source
+  maps nem segredos no build, nada de conversa guardado. Falta do lado do proprietário: limite de gasto na OpenAI.
+- Testes: 169 site + 33 Worker, 0 erros de tipo. Não enviado ao GitHub ainda.
 
 ## Rodada de 2026-11-29 (qualidade e ferramentas)
 - Segurança: `public/_headers` (frame-ancestors, nosniff, HSTS, Referrer/Permissions-Policy, COOP) e CSP por página

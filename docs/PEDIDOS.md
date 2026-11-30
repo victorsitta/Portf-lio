@@ -328,3 +328,21 @@ Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado (depend
   A IA convida para o diagnóstico quando a pessoa tem um negócio.
 - ✅ Nada do Claude fora da pasta: a configuração do painel foi para `beyond-code/.claude/` (fora do GitHub);
   a memória do Claude está vazia.
+
+### IA respondendo de verdade e agente com ferramentas (pedido 2026-11-30)
+- Problema visto no ar: às vezes vinha resposta pronta (ex.: "o que é MCP?" caía em "Eu só falo do portfólio").
+- ✅ Agente com ferramentas: `gpt-6-luna` raciocina e chama ferramentas (buscar_portfolio, ler_pagina,
+  listar_solucoes, abrir_pagina, iniciar_diagnostico; até 3 rodadas, resultados curtos para poupar tokens);
+  `gpt-6.1-terra` responde só com o que foi consultado. "Fora do tema" só depois de pesquisar.
+- ✅ Diagnóstico de botões só com "Quero um orçamento" (o resto a IA responde e convida); a IA também pode abrir.
+- ✅ Limites 10/min e 80/dia por pessoa; navegadores antigos aceitos (scripts continuam bloqueados);
+  a IA usa os fatos aprovados com as próprias palavras.
+
+### Tudo pela IA, PDF cortado e segurança (pedidos 2026-11-30)
+- ✅ "A IA deve responder tudo que der": fora do tema e diagnóstico de clientes agora pela IA
+  (`registrar_diagnostico`); botões só se a IA estiver fora. Só a recusa de dados pessoais segue como regra fixa.
+- ✅ Causa de "a IA não responde" no ar: pedido da ficha sem Origin era recusado (403) e o chat ficava sem IA. Corrigido.
+- ✅ PDF do currículo cortado nas laterais: corrigido (1 página, margens brancas iguais, sem telefone/e-mail).
+- ✅ Revisão de segurança respondida (ver STATUS.md). Recomendado ao proprietário: limite de gasto mensal na OpenAI.
+- ⏳ Enviar ao GitHub (deploy) e testar no ar — aguardando "Sim, enviar".
+

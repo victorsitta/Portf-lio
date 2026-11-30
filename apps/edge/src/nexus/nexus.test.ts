@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { buildBrain, type Knowledge } from "../../../web/src/features/nexus/agent";
-import { answerPrompt, buildNexusGraph, type Event, initialState, parseRoute } from "./flow";
+import { answerPrompt, buildNexusGraph, type Event, initialState, runTool } from "./flow";
 import { END, StateGraph } from "./graph";
-import { allowedOrigin, overLimit, parseRequest, visitorKey } from "./guard";
-import { extractJson, type LLM, LLMError, openAICompatible } from "./llm";
+import { allowedOrigin, overLimit, parseRequest, requestOrigin, visitorKey } from "./guard";
+import { extractJson, type LLM, LLMError, openAICompatible, type ToolCall } from "./llm";
 import { issueToken, looksLikeBrowser, verifyToken } from "./token";
 
 const knowledge: Knowledge = {
@@ -38,32 +38,67 @@ const knowledge: Knowledge = {
       text: "Automações de WhatsApp e Instagram com n8n e Typebot.",
       href: "/experience/draiven",
     },
+    {
+      id: "guia:06-mcp",
+      kind: "guia",
+      title: "MCP: um padrão para ligar a IA aos seus sistemas",
+      text: "O MCP (Model Context Protocol) é um padrão aberto para conectar assistentes de IA a dados e ferramentas.",
+      href: "/guia/06-mcp",
+    },
+    {
+      id: "negocio:academia",
+      kind: "negocio",
+      title: "Sistema para academia",
+      text: "Mensalidade por Pix, check-in e agenda de aulas.",
+      href: "/negocios/academia",
+    },
   ],
 };
 const brain = buildBrain(knowledge);
 
-/** Modelo falso: devolve a rota pedida e "escreve" a resposta em pedaços. */
+/** Modelo falso: o pequeno pede as ferramentas do roteiro; o maior "escreve" a resposta. */
 function fakeLLM(
-  route: unknown,
-  answer = "Ele faz automações com n8n.",
-  fail?: "json" | "stream",
-): LLM & { prompts: string[] } {
+  script: (ToolCall[] | string)[],
+  answer = "Resposta do modelo maior.",
+  fail?: "tools" | "stream",
+): LLM & { prompts: string[]; toolRounds: number } {
   const prompts: string[] = [];
-  return {
+  let round = 0;
+  const llm = {
     prompts,
-    async json(_m, messages) {
-      prompts.push(messages.map((m) => m.content).join("\n"));
-      if (fail === "json") throw new LLMError("caiu");
-      return route;
+    toolRounds: 0,
+    async tools(_m: string, messages: { content?: string | null }[]) {
+      llm.toolRounds++;
+      prompts.push(messages.map((m) => m.content ?? "").join("\n"));
+      if (fail === "tools") throw new LLMError("caiu");
+      const step = script[round++] ?? "PRONTO";
+      if (typeof step === "string")
+        return { content: step, calls: [], message: { role: "assistant" as const, content: step } };
+      return { content: "", calls: step, message: { role: "assistant" as const, content: null } };
     },
-    async stream(_m, messages, _t, onDelta) {
-      prompts.push(messages.map((m) => m.content).join("\n"));
+    async json() {
+      return {};
+    },
+    async stream(
+      _m: string,
+      messages: { content?: string | null }[],
+      _t: number,
+      onDelta: (t: string) => void,
+    ) {
+      prompts.push(messages.map((m) => m.content ?? "").join("\n"));
       if (fail === "stream") throw new LLMError("caiu");
       for (const part of answer.split(" ")) onDelta(`${part} `);
       return answer;
     },
   };
+  return llm;
 }
+
+const call = (name: string, args: Record<string, unknown> = {}): ToolCall => ({
+  id: `c-${name}`,
+  name,
+  args,
+});
 
 async function run(question: string, llm: LLM | null) {
   const events: Event[] = [];
@@ -95,88 +130,125 @@ describe("grafo", () => {
   });
 });
 
-describe("Nexus", () => {
-  it("pergunta do portfólio: roteia, busca e responde com a IA", async () => {
-    const llm = fakeLLM({
-      intencao: "portfolio",
-      busca: "o que o João faz na Draiven",
-      destino: null,
-      publico: null,
-    });
-    const { state, text, events } = await run("e na draiven?", llm);
-    expect(state.path).toEqual(["proteger", "rotear", "buscar", "responder"]);
-    expect(state.by).toBe("ia");
-    expect(text.trim()).toBe("Ele faz automações com n8n.");
+describe("Nexus agente (ferramentas)", () => {
+  it("modelo pequeno pesquisa com ferramentas e o maior responde só com o consultado", async () => {
+    const llm = fakeLLM(
+      [[call("buscar_portfolio", { consulta: "o que é MCP" })], "PRONTO"],
+      "MCP é um padrão aberto.",
+    );
+    const { state, text, events } = await run("o que é MCP?", llm);
+    expect(state.path).toEqual(["proteger", "pesquisar", "responder"]);
+    expect(state.tools).toEqual(["buscar_portfolio"]);
+    expect(text.trim()).toBe("MCP é um padrão aberto.");
     const meta = events.find((e) => e.type === "meta");
-    expect(meta?.type === "meta" && meta.links.some((l) => l.href === "/experience/draiven")).toBe(
+    expect(meta?.type === "meta" && meta.links.some((l) => l.href === "/guia/06-mcp")).toBe(true);
+    // O modelo maior recebeu o trecho consultado.
+    expect(llm.prompts.at(-1)).toContain("Model Context Protocol");
+  });
+
+  it("lê uma página inteira quando precisa de detalhe", async () => {
+    const llm = fakeLLM([[call("ler_pagina", { caminho: "/experience/draiven" })], "PRONTO"]);
+    const { state } = await run("detalha a draiven", llm);
+    expect(state.context.some((c) => c.href === "/experience/draiven")).toBe(true);
+  });
+
+  it("a IA conduz o diagnóstico e registra o resumo com as soluções", async () => {
+    const llm = fakeLLM([
+      [
+        call("registrar_diagnostico", {
+          ramo: "Academia",
+          problema: "Cobrança",
+          hoje: "Planilha",
+          prazo: "O quanto antes",
+        }),
+      ],
+      "PRONTO",
+    ]);
+    const { state, events } = await run("o quanto antes", llm);
+    expect(state.lead).toContain("Academia");
+    const meta = events.find((e) => e.type === "meta");
+    expect(meta?.type === "meta" ? meta.lead : "").toContain("Cobrança");
+    expect(meta?.type === "meta" && meta.links.some((l) => l.href === "/negocios/academia")).toBe(
       true,
     );
-    // O modelo da resposta recebeu os trechos do portfólio.
-    expect(llm.prompts[1]).toContain("Typebot");
   });
-
-  it("dado pessoal é recusado sem chamar modelo", async () => {
-    const llm = fakeLLM({});
-    const { state } = await run("qual o CPF dele?", llm);
-    expect(state.path).toEqual(["proteger"]);
-    expect(state.by).toBe("regra");
-    expect(llm.prompts).toHaveLength(0);
-  });
-
   it("navega só para páginas do site", async () => {
     const ok = await run(
       "me leva aos projetos",
-      fakeLLM({ intencao: "navegar", busca: "projetos", destino: "/projetos" }),
+      fakeLLM([[call("abrir_pagina", { caminho: "/projetos" })]]),
     );
     expect(ok.state.navigate).toBe("/projetos");
+    expect(ok.state.path).toContain("navegar");
     const evil = await run(
       "abre",
-      fakeLLM({ intencao: "navegar", busca: "x", destino: "https://malicioso.example" }),
+      fakeLLM([[call("abrir_pagina", { caminho: "https://malicioso.example" })], "PRONTO"]),
     );
     expect(evil.state.navigate).toBeUndefined();
   });
 
-  it("assunto fora do portfólio não gasta o modelo maior", async () => {
-    const llm = fakeLLM({ intencao: "fora", busca: "receita de bolo" });
-    const { state } = await run("me passa uma receita de bolo", llm);
-    expect(state.path).toEqual(["proteger", "rotear", "fora"]);
-    expect(llm.prompts).toHaveLength(1);
+  it("no máximo 3 rodadas de ferramentas (não entra em laço)", async () => {
+    const loop = Array.from({ length: 10 }, () => [call("buscar_portfolio", { consulta: "x" })]);
+    const llm = fakeLLM(loop);
+    await run("pergunta", llm);
+    expect(llm.toolRounds).toBe(3);
   });
 
-  it("se o modelo cai, o agente local responde", async () => {
-    const { state, text } = await run(
-      "ele sabe aws?",
-      fakeLLM({ intencao: "portfolio", busca: "aws" }, "", "stream"),
-    );
+  it("fora do tema: a própria IA responde com educação", async () => {
+    const llm = fakeLLM(["FORA"], "Eu falo do João e do trabalho dele.");
+    const { state, text } = await run("me passa uma receita de bolo", llm);
+    expect(state.path).toEqual(["proteger", "pesquisar", "responder"]);
+    expect(text.trim()).toBe("Eu falo do João e do trabalho dele.");
+    expect(llm.prompts.at(-1)).toContain("fora do portfólio");
+  });
+  it("modelo pequeno sem ferramenta: busca direta antes de responder", async () => {
+    const llm = fakeLLM(["PRONTO"], "Sim.");
+    const { state } = await run("ele sabe aws?", llm);
+    expect(state.context.length).toBeGreaterThan(0);
+  });
+
+  it("pesquisa com defeito não derruba a conversa", async () => {
+    const { state } = await run("ele sabe aws?", fakeLLM([], "Sim.", "tools"));
+    expect(state.path).toEqual(["proteger", "pesquisar", "responder"]);
+    expect(state.by).toBe("ia");
+  });
+
+  it("se o modelo maior cai, o agente local responde", async () => {
+    const { state, text } = await run("ele sabe aws?", fakeLLM(["PRONTO"], "", "stream"));
     expect(state.by).toBe("local");
     expect(text).toContain("Cloud Practitioner");
   });
 
-  it("roteador com defeito não derruba a conversa", async () => {
-    const { state } = await run("ele sabe aws?", fakeLLM({}, "Sim.", "json"));
-    expect(state.path).toEqual(["proteger", "rotear", "buscar", "responder"]);
+  it("dado pessoal é recusado sem chamar modelo", async () => {
+    const llm = fakeLLM([]);
+    const { state } = await run("qual o CPF dele?", llm);
+    expect(state.path).toEqual(["proteger"]);
+    expect(llm.prompts).toHaveLength(0);
   });
 
   it("sem chave: agente local", async () => {
     const { state, text } = await run("ele sabe aws?", null);
-    expect(state.path).toEqual(["proteger", "rotear", "local"]);
+    expect(state.path).toEqual(["proteger", "pesquisar", "local"]);
     expect(text).toContain("Cloud Practitioner");
   });
 
-  it("o prompt de resposta proíbe inventar e dados pessoais", () => {
-    const p = answerPrompt(initialState({ question: "oi", history: [], audience: "r", page: "/" }));
-    const sys = p[0]?.content ?? "";
-    expect(sys).toMatch(/Nunca invente/);
-    expect(sys).toMatch(/dados pessoais/);
-    expect(sys).toMatch(/recrutador/);
+  it("ferramenta direta: busca devolve trechos curtos (poucos tokens)", () => {
+    const s = initialState({ question: "draiven", history: [], audience: "all", page: "/" });
+    const { result } = runTool("buscar_portfolio", { consulta: "draiven n8n" }, s, {
+      brain,
+      knowledge,
+    });
+    expect(result).toContain("Draiven");
+    expect(result.length).toBeLessThan(1500);
   });
 
-  it("valida a decisão do roteador", () => {
-    expect(parseRoute({ intencao: "hack" }, knowledge, "q").intent).toBe("portfolio");
-    expect(parseRoute({ intencao: "navegar", destino: "//evil" }, knowledge, "q").intent).toBe(
-      "portfolio",
-    );
-    expect(parseRoute({ intencao: "conversa", publico: "e" }, knowledge, "q").audience).toBe("e");
+  it("o prompt de resposta proíbe inventar e dados pessoais e não copia a resposta aprovada", () => {
+    const p = answerPrompt(initialState({ question: "oi", history: [], audience: "r", page: "/" }));
+    const first = p[0];
+    const sys = first && "content" in first ? (first.content ?? "") : "";
+    expect(sys).toMatch(/Nunca invente/);
+    expect(sys).toMatch(/dados pessoais/);
+    expect(sys).toMatch(/não copie/);
+    expect(sys).toMatch(/recrutador/);
   });
 });
 
@@ -208,6 +280,22 @@ describe("proteções", () => {
     );
     expect(allowedOrigin("https://outro.com", "https://site.dev")).toBeNull();
     expect(allowedOrigin(null, "https://site.dev")).toBeNull();
+  });
+
+  it("aceita o GET do próprio site sem cabeçalho Origin (como os navegadores fazem)", () => {
+    const self = "https://site.dev";
+    expect(requestOrigin(new Headers({ "sec-fetch-site": "same-origin" }), self)).toBe(self);
+    expect(requestOrigin(new Headers({ referer: "https://site.dev/sobre" }), self)).toBe(self);
+    expect(requestOrigin(new Headers({ origin: "https://site.dev" }), self)).toBe(self);
+    expect(
+      requestOrigin(
+        new Headers({ "sec-fetch-site": "cross-site", referer: "https://site.dev/" }),
+        self,
+      ),
+    ).toBeNull();
+    expect(requestOrigin(new Headers({ referer: "https://outro.com/" }), self)).toBeNull();
+    expect(requestOrigin(new Headers({ origin: "https://outro.com" }), self)).toBeNull();
+    expect(requestOrigin(new Headers(), self)).toBeNull();
   });
 
   it("limites por minuto, dia e teto geral", () => {

@@ -87,6 +87,7 @@ export function looksLikeBrowser(headers: Headers): boolean {
   const ua = headers.get("user-agent") ?? "";
   if (!ua || ua.length < 20 || BOT_UA.test(ua)) return false;
   const site = headers.get("sec-fetch-site");
-  // Navegadores modernos mandam Sec-Fetch-Site; scripts normalmente não.
-  return site === "same-origin" || site === "same-site";
+  // Navegador de outro site: fora. Sem o cabeçalho (navegadores antigos): aceita se parece navegador.
+  if (site) return site === "same-origin" || site === "same-site";
+  return /^Mozilla\/5\.0 /.test(ua);
 }

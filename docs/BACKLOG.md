@@ -3,6 +3,12 @@
 Status: `todo` · `doing` · `done` · `blocked` · `cut`
 IDs entre parênteses são do plano mestre (`referencia/MASTER_PLAN_V1_1.md`). Não renumerar.
 
+## Pendências do Nexus e segurança (2026-11-30)
+- [ ] Proprietário: definir limite de gasto mensal na conta da OpenAI (proteção final contra abuso).
+- [ ] Opcional: regra de limite de taxa no painel da Cloudflare (WAF) para `/api/nexus*`.
+- [ ] Opcional: segredo próprio `NEXUS_TOKEN_SECRET` (hoje a ficha é assinada com derivação da chave).
+- [ ] Enviar ao GitHub e testar no ar: "o que é MCP?", "o que ele fez na Entende.ai?", diagnóstico conversado.
+
 ## Fase 0 — Fundação (R$ 0)
 | ID | Tarefa | Aceite | Status |
 |---|---|---|---|

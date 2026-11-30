@@ -37,8 +37,8 @@
     "NEXUS_ANSWER_MODEL": "gpt-6.1-terra",
     "NEXUS_MAX_TOKENS": "700",
     "NEXUS_DAILY_CAP": "400",
-    "NEXUS_PER_DAY": "60",
-    "NEXUS_PER_MINUTE": "6",
+    "NEXUS_PER_DAY": "80",
+    "NEXUS_PER_MINUTE": "10",
     "NEXUS_GLOBAL_PER_MINUTE": "30"
   },
   // Logs de execução do Worker na Cloudflare (plano gratuito, 20% das requisições). O código não registra corpo.

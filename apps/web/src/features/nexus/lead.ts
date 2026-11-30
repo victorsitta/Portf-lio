@@ -58,16 +58,8 @@ export const LEAD_STEPS: LeadStep[] = [
 /** A pessoa quer contratar ou pedir orçamento? (abre o diagnóstico) */
 export function isLeadIntent(text: string): boolean {
   const q = normalize(text);
-  return (
-    /\b(orcamento|diagnostico|contratar voce|quero (um|uma) (sistema|app|aplicativo|automacao|site|loja|agente|chatbot))\b/.test(
-      q,
-    ) ||
-    /\b(preciso|quero|gostaria) de (um|uma) (sistema|app|aplicativo|automacao|site|loja|agente|chatbot)\b/.test(
-      q,
-    ) ||
-    /\b(minha empresa|meu negocio|minha loja)\b.*\b(sistema|automatizar|automacao|whatsapp|organizar)\b/.test(
-      q,
-    )
+  return /\b(quero (um |uma )?(orcamento|diagnostico)|fazer (um |o )?(orcamento|diagnostico)|pedir (um )?orcamento)\b/.test(
+    q,
   );
 }
 

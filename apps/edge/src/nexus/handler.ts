@@ -12,7 +12,6 @@ import { DurableObject } from "cloudflare:workers";
 import { type Brain, buildBrain, type Knowledge } from "../../../web/src/features/nexus/agent";
 import { buildNexusGraph, type Event, initialState } from "./flow";
 import {
-  allowedOrigin,
   LIMIT_TEXT,
   type LimitHit,
   type Limits,
@@ -20,6 +19,7 @@ import {
   MAX_BODY,
   overLimit,
   parseRequest,
+  requestOrigin,
   visitorKey,
 } from "./guard";
 import { openAICompatible } from "./llm";
@@ -146,11 +146,8 @@ export async function handleNexus(
   ctx: ExecutionContext,
 ): Promise<Response> {
   const url = new URL(request.url);
-  const origin = allowedOrigin(
-    request.headers.get("origin"),
-    url.origin,
-    env.NEXUS_ALLOWED_ORIGINS,
-  );
+  // Navegadores não mandam Origin em GET dentro do próprio site: requestOrigin cobre esse caso.
+  const origin = requestOrigin(request.headers, url.origin, env.NEXUS_ALLOWED_ORIGINS);
   if (request.method === "OPTIONS")
     return new Response(null, { status: origin ? 204 : 403, headers: baseHeaders(origin) });
   if (!origin) return reply({ erro: "Origem não permitida." }, 403, null);

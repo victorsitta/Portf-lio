@@ -6,6 +6,7 @@
  */
 
 import { type Audience, buildBrain, type Knowledge, NexusAgent, type Reply } from "./agent";
+import { isLeadIntent } from "./lead";
 
 export interface Link {
   label: string;
@@ -22,7 +23,14 @@ export interface Turn {
 }
 
 export interface Handlers {
-  onMeta: (m: { links: Link[]; navigate?: string; audience?: Audience; by: Turn["by"] }) => void;
+  onMeta: (m: {
+    links: Link[];
+    navigate?: string;
+    action?: "lead";
+    lead?: string;
+    audience?: Audience;
+    by: Turn["by"];
+  }) => void;
   onDelta: (text: string) => void;
 }
 
@@ -48,8 +56,9 @@ export function saveTurns(turns: Turn[]): void {
 
 /** No site local o Worker roda em outra porta (wrangler dev). */
 export function apiBase(loc: Location = location): string {
-  // localhost (e não 127.0.0.1): mesmo "site" que a página, como acontece no ar.
-  return loc.port === "4321" ? `http://${loc.hostname}:8787` : "";
+  // Só no servidor de desenvolvimento do Astro a API roda à parte (wrangler na 8787).
+  // No ar (e no site completo servido pelo wrangler) é o mesmo endereço da página.
+  return import.meta.env.DEV ? `http://${loc.hostname}:8787` : "";
 }
 
 /** Lê "data: {...}" de uma resposta SSE. */
@@ -90,7 +99,7 @@ async function getToken(force = false): Promise<string | null> {
   if (!force && token && token.exp - Date.now() > 60_000) return token.value;
   const res = await fetch(`${apiBase()}/api/nexus/token`, { credentials: "omit" });
   if (!res.ok) {
-    if (res.status === 503 || res.status === 403) aiOff = true;
+    if (res.status === 503) aiOff = true;
     return null;
   }
   const data = (await res.json()) as { token?: string; exp?: number };
@@ -123,6 +132,12 @@ async function askLocal(
   audience: Audience,
   h: Handlers,
 ): Promise<void> {
+  // Plano B sem IA: pedido de orçamento abre o diagnóstico de botões.
+  if (isLeadIntent(question)) {
+    h.onMeta({ links: [], action: "lead", by: "local" });
+    h.onDelta("Vamos montar um diagnóstico rápido.");
+    return;
+  }
   if (!localAgent) {
     localAgent = new NexusAgent(buildBrain(await loadKnowledge()), audience);
     // Retoma o assunto da conversa anterior.
@@ -170,7 +185,7 @@ export async function askNexus(
     let res = await call(false);
     // Ficha vencida ou de outra rede (trocou de Wi-Fi): pede outra uma vez.
     if (res.status === 401) res = await call(true);
-    if (res.status === 503 || res.status === 403) aiOff = true;
+    if (res.status === 503) aiOff = true;
     if (!res.ok || !res.body) throw new Error(String(res.status));
     await readEvents(res.body, (e) => {
       if (e.type === "meta") h.onMeta(e as unknown as Parameters<Handlers["onMeta"]>[0]);

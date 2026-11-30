@@ -72,7 +72,7 @@ const shortTitle = (t: string) =>
       </header>
 
       <div class="cv-body">
-        <main class="cv-main">
+        <div class="cv-main">
           <section>
             <h2 class="cv-h">Resumo</h2>
             <p class="cv-text">
@@ -122,7 +122,7 @@ const shortTitle = (t: string) =>
               </section>
             )
           }
-        </main>
+        </div>
 
         <aside class="cv-side">
           <section>
@@ -331,16 +331,24 @@ const shortTitle = (t: string) =>
     :global(html),
     :global(body) {
       background: #fff !important;
+      color-scheme: light;
+    }
+    :global(#conteudo > *:not([data-cv-page])) {
+      display: none !important;
     }
     :global(body > *:not(main)),
     :global(.grain),
     :global(.cursor-dot) {
       display: none !important;
     }
+    /* A página não tem margem (a margem do navegador saía escura): o respiro fica no próprio currículo. */
     .cv {
+      box-sizing: border-box;
+      width: 210mm;
+      min-height: 296mm;
       border-radius: 0;
       box-shadow: none;
-      padding: 0;
+      padding: 11mm 13mm 9mm;
       font-size: 8.6pt;
       line-height: 1.38;
     }
@@ -390,9 +398,13 @@ const shortTitle = (t: string) =>
       border-top: 0;
       padding-top: 0;
     }
+    .cv-links {
+      max-width: 62mm;
+      overflow-wrap: anywhere;
+    }
     @page {
       size: A4;
-      margin: 10mm 12mm;
+      margin: 0;
     }
   }
 </style>

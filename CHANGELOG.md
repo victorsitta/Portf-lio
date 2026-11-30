@@ -4,6 +4,20 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não publicado]
 
+### Corrigido — 2026-11-30 (vigésima segunda rodada)
+- IA "não respondia" no ar: o navegador não manda Origin no GET da ficha de acesso; agora vale Sec-Fetch-Site/Referer.
+  O chat só cai no modo sem IA se a IA estiver desligada (503).
+- PDF do currículo cortado nas laterais: página sem margem do navegador (saía escura) e respiro no próprio currículo.
+  Também corrigido um `<main>` duplicado em /resumo.
+
+### Melhorado — 2026-11-30 (vigésima segunda rodada)
+- Tudo pela IA: perguntas fora do tema e o diagnóstico de clientes também são conversados pela IA
+  (ferramenta `registrar_diagnostico` gera o resumo e as soluções). Os botões do diagnóstico ficam só como plano B.
+
+### Melhorado — 2026-11-30 (vigésima primeira rodada)
+- Nexus vira agente com ferramentas: o modelo pequeno pesquisa (busca, lê página, lista soluções, abre página,
+  inicia diagnóstico) e o maior responde só com o consultado. Menos respostas prontas e menos tokens.
+
 ### Adicionado — 2026-11-30 (vigésima rodada)
 - IA do Nexus ligada (gpt-6-luna e gpt-6.1-terra) e testada no ar.
 - Diagnóstico de clientes no Nexus, atalhos (orçamento, currículo, contato) e sugestões por página.

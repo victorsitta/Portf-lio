@@ -4,8 +4,9 @@ import { isLeadIntent, LEAD_STEPS, leadSummary, pageHints, recommend } from "./l
 describe("diagnóstico de clientes", () => {
   it("reconhece quem quer contratar", () => {
     expect(isLeadIntent("Quero um orçamento")).toBe(true);
-    expect(isLeadIntent("preciso de um sistema para minha oficina")).toBe(true);
-    expect(isLeadIntent("minha empresa precisa organizar o whatsapp")).toBe(true);
+    expect(isLeadIntent("quero fazer um diagnóstico")).toBe(true);
+    // Perguntas abertas vão para a IA, que convida para o diagnóstico.
+    expect(isLeadIntent("preciso de um sistema para minha oficina")).toBe(false);
     expect(isLeadIntent("ele sabe aws?")).toBe(false);
   });
 

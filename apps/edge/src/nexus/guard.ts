@@ -23,8 +23,8 @@ export interface Limits {
 }
 
 export const DEFAULT_LIMITS: Limits = {
-  perMinute: 6,
-  perDay: 60,
+  perMinute: 10,
+  perDay: 80,
   globalPerDay: 400,
   globalPerMinute: 30,
 };
@@ -92,6 +92,26 @@ export function allowedOrigin(origin: string | null, self: string, extra = ""): 
       .filter(Boolean),
   ];
   return list.includes(origin) ? origin : null;
+}
+
+/**
+ * Origem do pedido, mesmo quando o navegador não manda o cabeçalho Origin
+ * (pedidos GET dentro do próprio site não trazem Origin). Nesse caso vale o que o próprio
+ * navegador informa: Sec-Fetch-Site "same-origin" ou a página de onde veio (Referer).
+ */
+export function requestOrigin(headers: Headers, self: string, extra = ""): string | null {
+  const origin = headers.get("origin");
+  if (origin) return allowedOrigin(origin, self, extra);
+  const site = headers.get("sec-fetch-site");
+  if (site === "same-origin") return self;
+  if (site && site !== "same-site") return null;
+  const referer = headers.get("referer");
+  if (!referer) return null;
+  try {
+    return allowedOrigin(new URL(referer).origin, self, extra);
+  } catch {
+    return null;
+  }
 }
 
 /** Qual limite estourou (ou null se pode seguir). */
