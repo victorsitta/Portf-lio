@@ -131,8 +131,21 @@ const menus: Record<"all" | "r" | "e" | "d", Item[]> = {
       ],
     },
     { label: "Cases", href: `${prefix}#engenharia` },
-    { label: "Como funciona", href: `${prefix}#como-trabalhamos` },
-    { label: "Preço e suporte", href: `${prefix}#preco` },
+    {
+      label: "Como funciona",
+      children: [
+        {
+          label: "Etapas do projeto",
+          href: `${prefix}#como-trabalhamos`,
+          hint: "Da primeira conversa à entrega",
+        },
+        {
+          label: "Preço e suporte",
+          href: `${prefix}#preco`,
+          hint: "Orçamento, manutenção e acompanhamento",
+        },
+      ],
+    },
     { label: "Orçamento", href: `${prefix}#contato` },
   ],
   d: [
@@ -196,7 +209,7 @@ const lensOptions = [
 ---
 
 <header class="fixed inset-x-0 top-0 z-50" data-header>
-  <nav aria-label="Principal" class="mx-auto mt-3 flex h-12 max-w-7xl items-center justify-between gap-3 px-4 md:px-10">
+  <nav aria-label="Principal" class="mx-auto mt-3 flex h-12 max-w-[90rem] items-center justify-between gap-3 px-4 md:px-10">
     <div class="flex items-center gap-2">
       <a
         href={isHome ? "#topo" : "/"}
@@ -230,7 +243,7 @@ const lensOptions = [
 
     {
       Object.entries(menus).map(([lens, items]) => (
-        <ul data-menu-lens={lens} class="hidden items-center gap-0.5 rounded-full border border-line bg-ink-950/70 p-1 text-[13px] text-fg-muted backdrop-blur-md lg:flex">
+        <ul data-menu-lens={lens} class="hidden items-center gap-0.5 rounded-full border border-line bg-ink-950/70 p-1 text-[13px] text-fg-muted backdrop-blur-md xl:flex">
           {items.map((it) =>
             it.children ? (
               <li class="menu-group relative" data-menu-group>
@@ -292,7 +305,7 @@ const lensOptions = [
         data-menu-open
         aria-expanded="false"
         aria-controls="menu-mobile"
-        class="rounded-full border border-line bg-ink-950/70 px-3.5 py-1.5 font-mono text-[11px] text-fg backdrop-blur-md lg:hidden"
+        class="rounded-full border border-line bg-ink-950/70 px-3.5 py-1.5 font-mono text-[11px] text-fg backdrop-blur-md xl:hidden"
         >Menu</button
       >
     </div>
@@ -365,6 +378,12 @@ const lensOptions = [
 </div>
 
 <style>
+  nav > div, nav > ul {
+    flex-shrink: 0;
+  }
+  nav button, nav > ul a {
+    white-space: nowrap;
+  }
   /* Só o menu da visão atual aparece. */
   :global(html:not([data-lens="r"]):not([data-lens="e"]):not([data-lens="d"])) [data-menu-lens]:not([data-menu-lens="all"]),
   :global(html[data-lens="r"]) [data-menu-lens]:not([data-menu-lens="r"]),
