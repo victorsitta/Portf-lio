@@ -110,18 +110,18 @@ const { art, label } = Astro.props;
       <g>
         <path id="agent-loop" d="M 160 22 C 260 22, 290 95, 270 130 C 245 172, 75 172, 50 130 C 30 95, 60 22, 160 22 Z" fill="none" class="stroke-line-strong" />
         {[
-          { x: 160, y: 22, t: "Pergunta" },
-          { x: 270, y: 130, t: "Busca (RAG)" },
-          { x: 160, y: 162, t: "Gemini" },
-          { x: 50, y: 130, t: "Resposta" },
+          { x: 160, y: 22, t: "Dúvida" },
+          { x: 270, y: 130, t: "Assistente" },
+          { x: 160, y: 162, t: "Resposta" },
+          { x: 50, y: 130, t: "Quem usa" },
         ].map((n) => (
           <g>
             <circle cx={n.x} cy={n.y} r="8" class="fill-ink-950 stroke-accent-soft" stroke-width="1.5" />
             <text x={n.x} y={n.y + (n.y < 50 ? -14 : 24)} text-anchor="middle" class="fill-fg-muted font-mono text-[10px]">{n.t}</text>
           </g>
         ))}
-        <text x="160" y="92" text-anchor="middle" class="fill-fg-subtle font-mono text-[10px]">aprende com</text>
-        <text x="160" y="106" text-anchor="middle" class="learn fill-accent-soft font-mono text-[10px]">cada erro</text>
+        <text x="160" y="92" text-anchor="middle" class="fill-fg-subtle font-mono text-[10px]">dentro do Hub</text>
+        <text x="160" y="106" text-anchor="middle" class="learn fill-accent-soft font-mono text-[10px]">em produção</text>
         <circle r="5" class="fill-accent-soft">
           <animateMotion dur="4.5s" repeatCount="indefinite" begin="indefinite" class="smil">
             <mpath href="#agent-loop" />

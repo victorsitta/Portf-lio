@@ -97,9 +97,14 @@ const menus: Record<"all" | "r" | "e" | "d", Item[]> = {
         },
         { label: "Projetos", href: `${prefix}#codigo`, hint: "Projetos com telas explicadas" },
         {
+          label: "Qualidade medida",
+          href: `${prefix}#qualidade`,
+          hint: "Testes, acessibilidade e velocidade",
+        },
+        {
           label: "Como eu construo",
-          href: `${prefix}#como-construo`,
-          hint: "Arquitetura e clean code",
+          href: "/?para=dev#como-construo",
+          hint: "Arquitetura e clean code, em código",
         },
         {
           label: "Laboratório",

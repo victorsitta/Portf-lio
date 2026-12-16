@@ -52,6 +52,22 @@ const logo = companyLogo(entry.id);
       <p class="mt-8 max-w-2xl text-xl leading-relaxed text-fg-muted md:text-2xl" data-reveal>
         {d.summary}
       </p>
+      {d.case && (
+        <div class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3" aria-label="Resumo do case" data-reveal>
+          <div class="bg-ink-900 p-5">
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-soft">Minha contribuição</p>
+            <p class="mt-2 text-sm leading-relaxed text-fg-muted">{d.case.mine[0] ?? d.summary}</p>
+          </div>
+          <div class="bg-ink-900 p-5">
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-soft">Resultado</p>
+            <p class="mt-2 text-sm leading-relaxed text-fg-muted">{d.case.results[0]?.title ?? "Sem número público: volume e resultado são da empresa. O que entreguei está em “A minha parte”."}</p>
+          </div>
+          <div class="bg-ink-900 p-5">
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-soft">Fonte e limites</p>
+            <p class="mt-2 text-sm leading-relaxed text-fg-muted">{d.case.results[0]?.source ?? d.case.evidence[0]?.note ?? "Veja as fontes e limites no case."}</p>
+          </div>
+        </div>
+      )}
       {
         d.about && (
           <div class="mt-8 max-w-2xl rounded-2xl border border-line bg-ink-900 p-5 md:p-6" data-reveal>
@@ -157,6 +173,12 @@ const logo = companyLogo(entry.id);
           Ilustrações conceituais com dados fictícios. Nenhuma tela, código ou dado da empresa é exibido.
         </p>
       </div>
+    </div>
+
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-6 pb-24 md:px-10">
+      <p class="mr-auto text-sm text-fg-muted">Quer avaliar minha experiência completa?</p>
+      <a href="/resumo" class="rounded-full border border-line-strong px-5 py-2.5 text-sm transition-colors hover:border-accent-soft">Ver currículo</a>
+      <a href="/#contato" class="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">Falar comigo</a>
     </div>
 
     {

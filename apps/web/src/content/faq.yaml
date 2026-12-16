@@ -27,7 +27,7 @@
   order: 3
   q: O que ele fez na Entende.ai?
   keys: [entende, crm]
-  answer: "Na Entende.ai ele é dev full stack júnior, numa plataforma de inteligência comercial. Pegou o CRM com uns 20% pronto e levou até 100% junto com o time: pipelines, regras de negócio, automações e a importação de contatos até por foto de cartão. Também trabalhou no módulo aéreo, criou o assistente de IA do Hub, que hoje é um dos principais produtos da empresa, e cuida de partes do back-end e do deploy. Quer ver o case?"
+  answer: "Na Entende.ai ele é dev full stack júnior, numa plataforma de inteligência comercial. Ficou responsável pelo desenvolvimento do CRM e o levou de cerca de 20% a 100% em um mês: pipelines, regras de negócio, automações e importação de contatos até por foto de cartão. Também trabalhou no módulo aéreo — cotações, localizadores, fechamento por evento, bilhetes, faturamento e ordens de pagamento —, criou o assistente de IA do Hub, hoje um dos principais produtos da empresa, e cuida de partes do back-end e do deploy. Quer ver o case?"
   links:
     - { label: "Ver o case", href: "/experience/entende-ai" }
   status: draft
@@ -115,7 +115,7 @@
   answer: "Faz: Node.js, Express, APIs REST, webhooks e Supabase Edge Functions. O testador de webhook deste site roda num Worker da Cloudflare."
   links:
     - { label: "Testar a API", href: "/ferramentas#api" }
-    - { label: "Como ele constrói", href: "/#como-construo" }
+    - { label: "Como ele constrói", href: "/?para=dev#como-construo" }
   status: draft
 
 - id: banco
@@ -170,7 +170,7 @@
   keys: [arquitetura, teste, clean]
   answer: 'Com arquitetura limpa: a regra do negócio no centro, separada do banco, da tela e das integrações, e testes automatizados. A seção "Como eu construo" mostra isso com um exemplo real.'
   links:
-    - { label: "Como eu construo", href: "/#como-construo" }
+    - { label: "Como eu construo", href: "/?para=dev#como-construo" }
     - { label: "Laboratório", href: "/laboratorio" }
   status: draft
 
@@ -233,7 +233,7 @@
   order: 25
   q: Ele fala inglês?
   keys: [ingles]
-  answer: "Português nativo e inglês profissional limitado."
+  answer: "Português nativo e inglês básico."
   links:
     - { label: "Competências", href: "/#competencias" }
   status: draft
@@ -339,7 +339,7 @@
   keys: [site, nexus]
   answer: "Astro, TypeScript e Tailwind, com GSAP, uma esfera 3D e um Worker da Cloudflare. E eu, o Nexus, respondo com base no que está no site."
   links:
-    - { label: "Como ele constrói", href: "/#como-construo" }
+    - { label: "Como ele constrói", href: "/?para=dev#como-construo" }
   status: draft
 
 - id: site-arquitetura

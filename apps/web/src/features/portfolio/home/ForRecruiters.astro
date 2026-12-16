@@ -5,42 +5,130 @@ import { Image } from "astro:assets";
  * Sem status de "buscando emprego" nem dados pessoais (regra do proprietário).
  */
 import type { CollectionEntry } from "astro:content";
-import { CV_PDF, profiles } from "../../../lib/site";
+import { CV_PDF, githubUser, profiles } from "../../../lib/site";
 import { blogPhotos } from "../blogPhotos";
 import Recommendations from "../Recommendations.astro";
+import { type Source, techUsage } from "../tech-usage";
 import Portrait from "./Portrait.astro";
 
 interface Props {
-  total: number;
-  sentence: string;
   recognitions: CollectionEntry<"recognitions">[];
   recommendations: CollectionEntry<"recommendations">[];
+  education?: CollectionEntry<"education">[];
+  experiences?: CollectionEntry<"experiences">[];
+  repos?: CollectionEntry<"repos">[];
+  /** Projetos que têm página própria (para o link de cada tecnologia). */
+  withPage?: Set<string>;
 }
 
-const { total, sentence, recognitions, recommendations } = Astro.props;
+const {
+  recognitions,
+  recommendations,
+  education = [],
+  experiences = [],
+  repos = [],
+  withPage = new Set<string>(),
+} = Astro.props;
+
+/** IA aplicada: o que roda em produção e o que é protótipo público, sem misturar. */
+const aiProtos = [
+  {
+    id: "cloudscale-saas",
+    what: "RAG com FAISS, respostas com fonte, demonstração e código públicos.",
+  },
+  {
+    id: "agente-rag-n8n",
+    what: "Agentes no n8n com base vetorial, MySQL e Telegram, feitos numa imersão.",
+  },
+].map((p) => ({ ...p, name: repos.find((r) => r.id === p.id)?.data.name.split(" · ")[0] ?? p.id }));
+
+/** O que cada credencial comprova (e o que não comprova), conforme o escopo oficial de cada uma. */
+const certProof: Record<string, string> = {
+  "aws-ccp":
+    "Entendo o básico da nuvem: serviços principais, segurança, custos e responsabilidade compartilhada.",
+  "aws-aip":
+    "Conheço IA generativa, modelos de base, Bedrock e os cuidados de IA responsável e governança.",
+  "aws-restart":
+    "Passei por Linux, redes, Python, bancos de dados, segurança e CloudFormation, com laboratórios.",
+  "aws-connect-fundamentals":
+    "Fiz o treinamento de fundamentos do Amazon Connect (badge de curso, sem prova).",
+};
+const certs = Object.keys(certProof).flatMap((id) => {
+  const e = education.find((x) => x.id === id);
+  return e ? [{ id, title: e.data.title, verifyUrl: e.data.verifyUrl, proof: certProof[id] }] : [];
+});
+
+/** Stack principal com contexto: cada tecnologia aponta para onde foi usada (calculado, não digitado). */
+const sources: Source[] = [
+  ...experiences.map((e) => ({
+    label: e.data.org,
+    href: `/experience/${e.id}`,
+    kind: "trabalho" as const,
+    stack: e.data.stack,
+  })),
+  ...repos.map((r) => ({
+    label: r.data.name.split(" · ")[0] ?? r.data.name,
+    href: withPage.has(r.id)
+      ? `/projetos/${r.id}`
+      : r.data.repo
+        ? `https://github.com/${githubUser}/${r.data.repo}`
+        : "/projetos",
+    kind: "projeto" as const,
+    stack: r.data.stack,
+  })),
+];
+const mainTech = ["TypeScript", "Node.js", "Python", "React", "AWS", "Docker"];
+const usage = techUsage(sources);
+const stackProof = mainTech.flatMap((name) => {
+  const u = usage.find((x) => x.name.toLowerCase() === name.toLowerCase());
+  if (!u) return [];
+  // Trabalho primeiro; no máximo 4 lugares por tecnologia, o resto está em "Onde usei cada tecnologia".
+  const places = [...u.places].sort(
+    (a, b) => Number(b.kind === "trabalho") - Number(a.kind === "trabalho"),
+  );
+  return [{ name: u.name, places: places.slice(0, 4), more: Math.max(0, places.length - 4) }];
+});
+/**
+ * Números medidos neste site em 2026-12-16 (`pnpm test`, `pnpm --filter @beyond/web auditoria` e `links`;
+ * relatório em docs/auditoria/2026-12-16.md). Atualizar a cada rodada: não são calculados no build.
+ */
+const quality = [
+  { n: "236", label: "testes automáticos", note: "52 no servidor e 184 no site, todos passando." },
+  {
+    n: "0",
+    label: "violações de acessibilidade detectadas",
+    note: "WCAG 2.2 AA, com axe-core em 11 páginas. A ferramenta não cobre tudo.",
+  },
+  { n: "0", label: "links internos quebrados", note: "9.733 links conferidos em 83 páginas." },
+  {
+    n: "< 1 s",
+    label: "para mostrar o conteúdo",
+    note: "LCP de laboratório de 0,19 a 0,94 s nas 11 páginas; a meta do Google é 2,5 s.",
+  },
+];
 const kindIcon = { premio: "🏆", convite: "🎤", mentoria: "🧭", reconhecimento: "✦" } as const;
 
 const reasons = [
   {
     n: "20% → 100%",
     title: "Entrego em produção",
-    body: "Peguei o CRM da Entende.ai com cerca de 20% pronto e levei até 100%, em time, com usuários reais.",
+    body: "Assumi o desenvolvimento do CRM da Entende.ai e o levei de cerca de 20% a 100% em um mês.",
     href: "/experience/entende-ai",
     cta: "Ver o case",
   },
   {
     n: "4 camadas",
     title: "Full stack de verdade",
-    body: "Interface, API, banco e nuvem. E agentes de IA com RAG em produção, não só em tutorial.",
+    body: "Interface, API, banco e nuvem. E um assistente de IA em produção na Entende.ai, não só exercício de curso.",
     href: "#competencias",
     cta: "Ver a stack",
   },
   {
-    n: `${total}`,
-    title: "Aprendo rápido e provo",
-    body: `${sentence}, cada um com link para verificar.`,
-    href: "/certificacoes",
-    cta: "Ver certificados",
+    n: "Projetos",
+    title: "Mostro o que construí",
+    body: "Projetos com demonstrações, tecnologias usadas e telas explicadas para você avaliar meu trabalho.",
+    href: "/projetos",
+    cta: "Ver projetos",
   },
   {
     n: "desde 2018",
@@ -61,16 +149,16 @@ const faq = [
   },
   {
     q: "Já colocou IA em produção?",
-    a: "Sim. Na Entende.ai, um agente com RAG, Gemini e LangChain orquestrando um grafo, que aprende com os próprios erros.",
+    a: "Sim. Criei o assistente de IA do Hub da Entende.ai, hoje um dos principais produtos da empresa. Como ele funciona por dentro é da empresa e não entra aqui. Meus protótipos públicos de IA estão separados, no bloco acima.",
   },
   {
     q: "Trabalha bem em time?",
-    a: "O CRM da Entende.ai foi de cerca de 20% a 100% em time, e a minha turma do Transforme-se me deu o prêmio Colega para Toda Hora.",
+    a: "Trabalhei com outros profissionais na Entende.ai. Fui responsável pelo desenvolvimento do CRM; minha turma do Transforme-se também me deu o prêmio Colega para Toda Hora.",
   },
-  { q: "Qual é o seu nível de inglês?", a: "Profissional limitado." },
+  { q: "Qual é o seu nível de inglês?", a: "Básico." },
   {
     q: "Onde vejo o seu código?",
-    a: "No GitHub (victorsitta) e na seção de projetos, com telas explicadas de cada um.",
+    a: "Os projetos públicos têm link para o GitHub. Alguns também têm demonstração e página com contexto, decisões e telas explicadas; o código das empresas não é público.",
   },
   {
     q: "Tem currículo para baixar?",
@@ -121,6 +209,124 @@ const faq = [
       }
     </ol>
     <p class="swipe-hint" aria-hidden="true">{reasons.length} motivos · deslize →</p>
+
+    <!-- IA aplicada: produção × protótipo -->
+    <div class="mt-16">
+      <h3 class="display text-[clamp(1.75rem,3.5vw,2.5rem)]" data-split>
+        IA aplicada, <span class="accent-serif">sem misturar.</span>
+      </h3>
+      <p class="mt-3 max-w-2xl text-fg-muted">O que roda numa empresa e o que é protótipo meu ficam em colunas separadas, para você avaliar cada um pelo que é.</p>
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        <div class="rounded-[1.75rem] border border-ok/40 bg-ok/5 p-6 md:p-7" data-reveal>
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ok">Em produção</p>
+          <h4 class="mt-3 text-xl font-medium tracking-[-0.01em]">Assistente de IA do Hub · Entende.ai</h4>
+          <p class="mt-2 text-fg-muted">Criei o assistente, hoje um dos principais produtos da empresa. Código, telas e dados são da empresa; aqui só há a descrição.</p>
+          <a href="/experience/entende-ai" class="mt-4 inline-flex min-h-8 items-center gap-2 py-1 font-mono text-xs text-fg transition-colors hover:text-accent-soft">Ver o case <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="rounded-[1.75rem] border border-line bg-ink-900 p-6 md:p-7" data-reveal>
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-accent-soft">Protótipos e estudo</p>
+          <ul class="mt-3 space-y-4">
+            {
+              aiProtos.map((p) => (
+                <li>
+                  <a href={`/projetos/${p.id}`} class="group block">
+                    <span class="block text-lg font-medium tracking-[-0.01em] transition-colors group-hover:text-accent-soft">{p.name} <span aria-hidden="true">→</span></span>
+                    <span class="mt-1 block text-sm text-fg-muted">{p.what}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-4 text-xs text-fg-subtle">Nenhum dos dois roda em empresa nem tem usuário real.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- O que cada credencial comprova -->
+    {
+      certs.length > 0 && (
+        <div class="mt-16">
+          <h3 class="display text-[clamp(1.75rem,3.5vw,2.5rem)]" data-split>
+            O que cada credencial <span class="accent-serif">comprova.</span>
+          </h3>
+          <ul class="swipe-row mt-8 grid gap-3 sm:grid-cols-2">
+            {certs.map((c) => (
+              <li class="flex h-full flex-col rounded-2xl border border-line bg-ink-900 p-5" data-reveal>
+                <p class="font-medium">{c.title}</p>
+                <p class="mt-2 flex-1 text-sm text-fg-muted">{c.proof}</p>
+                {c.verifyUrl && (
+                  <a href={c.verifyUrl} class="mt-3 inline-flex min-h-8 items-center gap-1.5 py-1 font-mono text-[11px] text-accent-soft transition-colors hover:text-fg">
+                    Verificar no Credly <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p class="swipe-hint" aria-hidden="true">{certs.length} credenciais · deslize →</p>
+          <p class="mt-4 max-w-2xl text-sm text-fg-subtle">Credencial mostra o que estudei e fui avaliado. A experiência de entrega está nos cases e nos projetos, não nelas.</p>
+        </div>
+      )
+    }
+
+    <!-- Stack principal, com contexto -->
+    {
+      stackProof.length > 0 && (
+        <div class="mt-16">
+          <h3 class="display text-[clamp(1.75rem,3.5vw,2.5rem)]" data-split>
+            A stack, <span class="accent-serif">com contexto.</span>
+          </h3>
+          <dl class="mt-8 grid gap-3 md:grid-cols-2" data-mobile-more="3" data-mobile-more-label="tecnologias">
+            {stackProof.map((s) => (
+              <div class="rounded-2xl border border-line bg-ink-900 p-5" data-reveal>
+                <dt class="font-medium">{s.name}</dt>
+                <dd class="mt-3 flex flex-wrap gap-1.5">
+                  {s.places.map((p) => (
+                    <a
+                      href={p.href}
+                      class:list={[
+                        "inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors",
+                        p.kind === "trabalho" ? "border-ok/40 bg-ok/10 text-ok hover:bg-ok/20" : "border-line-strong text-fg-muted hover:text-fg",
+                      ]}
+                    >
+                      {p.kind === "trabalho" ? "●" : "○"} {p.label}
+                    </a>
+                  ))}
+                  {s.more > 0 && (
+                    <a href="#onde-usei" class="inline-flex min-h-8 items-center px-2 py-1 font-mono text-[11px] text-fg-subtle transition-colors hover:text-fg">+{s.more} em "Onde usei"</a>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mt-4 font-mono text-[11px] text-fg-subtle">● usada no trabalho · ○ usada em projeto · a lista completa está em "Onde usei cada tecnologia".</p>
+        </div>
+      )
+    }
+
+    <!-- Qualidade medida: este site é a amostra de código que posso mostrar -->
+    <div class="mt-16" id="qualidade">
+      <h3 class="display text-[clamp(1.75rem,3.5vw,2.5rem)]" data-split>
+        Qualidade, <span class="accent-serif">medida.</span>
+      </h3>
+      <p class="mt-3 max-w-2xl text-fg-muted">O código das empresas não é público. Este site é: o que está abaixo foi medido nele, nesta máquina, em 16/12/2026.</p>
+      <ul class="swipe-row mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          quality.map((q) => (
+            <li class="rounded-2xl border border-line bg-ink-900 p-5" data-reveal>
+              <span class="display block text-4xl text-accent-soft">{q.n}</span>
+              <span class="mt-2 block text-sm font-medium">{q.label}</span>
+              <span class="mt-1 block text-xs text-fg-subtle">{q.note}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="swipe-hint" aria-hidden="true">{quality.length} medidas · deslize →</p>
+      <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
+        <a href="/?para=dev#como-construo" class="inline-flex min-h-8 items-center gap-2 py-1 font-mono text-xs text-fg transition-colors hover:text-accent-soft">Ver a arquitetura em código <span aria-hidden="true">→</span></a>
+        <a href={`https://github.com/${githubUser}`} class="inline-flex min-h-8 items-center gap-2 py-1 font-mono text-xs text-fg transition-colors hover:text-accent-soft">GitHub <span aria-hidden="true">↗</span></a>
+        <span class="text-xs text-fg-subtle">Medida de laboratório, não de usuários reais.</span>
+      </div>
+    </div>
 
     {
       recognitions.length > 0 && (

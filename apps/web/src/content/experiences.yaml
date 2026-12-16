@@ -5,12 +5,12 @@
   order: 1
   org: Entende.ai
   role: Desenvolvedor Full Stack Jr
-  since: 21 de agosto de 2026
+  since: agosto de 2026
   current: true
   # Descrição tirada do site oficial (lido em 2026-11-28), aprovada pelo proprietário.
   about: Plataforma de inteligência comercial que une reuniões, e-mails, documentos e sistemas numa leitura única, com módulos de vendas, eventos, tarefas e consultoria em IA.
   site: https://www.entende.ai/pt-BR
-  summary: Peguei o CRM da empresa com cerca de 20% construído e levei até 100%, em time.
+  summary: Fui responsável pelo desenvolvimento do CRM da empresa e o levei de cerca de 20% a 100% em um mês.
   capabilities:
     - title: CRM completo
       body: Pipelines de venda, automações e regras de negócio.
@@ -19,7 +19,7 @@
       body: Contatos e empresas a partir de planilha ou de uma foto de cartão de visita ou cartaz.
       art: card-scan
     - title: Módulo aéreo
-      body: Cotar, emitir bilhetes e organizar eventos, integrado à API da consolidadora Rextur.
+      body: Cotações com consolidadoras, localizadores, fechamento por evento, emissão de bilhetes, faturamento e ordens de pagamento.
       art: flight
     - title: E-mail que se entrega sozinho
       body: Uma automação lê os e-mails e entrega cada um ao sistema da empresa certa.
@@ -47,26 +47,27 @@
     - Cloudflare
   # Case no padrão de 10 pontos. Nada aqui vem de tela, código ou dado interno da empresa:
   # o que está escrito é a participação informada pelo proprietário e a descrição pública do produto.
-  # ❓ A confirmar com o proprietário: vínculo (CLT/PJ), modelo de trabalho, tamanho do time
-  # e a janela exata do "20% → 100%". Enquanto não confirmar, não entra no site.
+  # Vínculo, responsabilidade pelo CRM e prazo confirmados pelo proprietário em 2026-12-16.
+  # Não atribuir a ele sozinho os outros produtos da empresa.
   case:
+    bond: PJ
     stage: producao
     problem: >-
       Numa operação comercial, a informação do cliente fica espalhada: conversa num lugar, e-mail em
       outro, planilha num terceiro. Quem vende perde tempo procurando e esquece de voltar no cliente.
     users: Times comerciais que usam a plataforma no dia a dia.
     mine:
-      - Desenvolvi e evoluí funcionalidades do CRM — pipelines, regras de negócio e automações.
+      - Assumi sozinho o desenvolvimento do CRM, de cerca de 20% até sua conclusão em um mês, incluindo pipelines, regras de negócio e automações.
       - Fiz a importação de contatos e empresas a partir de planilha e de foto de cartão ou cartaz.
-      - Trabalhei no módulo aéreo (cotação, emissão de bilhetes e eventos) integrado à API da consolidadora.
+      - Desenvolvi partes do módulo aéreo para cotações com consolidadoras, localizadores, fechamento por evento, emissão de bilhetes, faturamento e ordens de pagamento.
       # Decisão do proprietário (2026-11-30): sobre o assistente, só por cima — que ele criou e
       # que é um dos principais produtos. Sem entrar em como funciona.
       - Criei o assistente de IA do Hub, hoje um dos principais produtos da empresa.
       - Uso Docker para subir o ambiente local de todos os projetos da empresa (imagens e contêineres) e testar antes de ir para produção.
       - Cuidei de partes do back-end e do deploy (Supabase Edge Functions, Coolify, Cloudflare).
     team: >-
-      O produto é da empresa e foi construído em time. Peguei o CRM com cerca de 20% pronto e ele chegou
-      a 100% com a equipe; o que está acima é a minha parte, não o produto inteiro.
+      Fiquei responsável pelo desenvolvimento do CRM e executei essa evolução sozinho em um mês.
+      Os demais produtos da empresa têm outras contribuições; aqui descrevo somente a minha parte.
     flow:
       - label: Entrada
         note: planilha, foto de cartão, e-mail ou cadastro na mão
@@ -76,35 +77,32 @@
         note: pipeline, regras de negócio e histórico do cliente
       - label: Automações
         note: o e-mail que chega é entregue ao sistema da empresa certa
-      - label: Agente de IA
-        note: busca nos documentos (RAG) e responde com o que encontrou
+      # Só por cima (decisão do proprietário, 2026-11-30): o que o assistente faz para quem usa,
+      # não como ele funciona por dentro.
+      - label: Assistente
+        note: responde as dúvidas de quem usa a plataforma
     flowNote: Desenho conceitual do caminho da informação. Não representa a arquitetura interna da empresa.
     decisions:
       - choice: Back-end em Supabase Edge Functions, junto do banco
         why: A regra roda ao lado dos dados, sem servidor para manter nem máquina para escalar à mão.
         tradeoff: Limite de tempo e de memória por execução, e o código fica preso ao jeito da plataforma.
-      - choice: Agente de IA com RAG em vez de instrução fixa no prompt
-        why: A resposta fica presa aos documentos consultados, em vez de depender da memória do modelo.
-        tradeoff: A qualidade passa a depender da busca — documento mal indexado é resposta ruim.
-      - choice: Agente organizado como grafo de passos (LangChain)
-        why: Cada passo é explícito, dá para ver onde parou e repetir só a parte que falhou.
-        tradeoff: Mais código e mais latência do que uma chamada única ao modelo.
       - choice: Módulo aéreo ligado à API da consolidadora
-        why: Preço e emissão vêm da fonte oficial, sem tabela paralela para manter.
+        why: Cotações e emissão usam a integração com a consolidadora, sem tabela paralela para manter.
         tradeoff: A disponibilidade e o formato são de terceiros; quando a API muda, o módulo muda.
     challenges:
       - Transformar a foto de um cartão de visita em contato e empresa com os campos no lugar certo.
       - Decidir, sozinho, para qual sistema cada e-mail que chega deve ser entregue.
-      - Fazer o agente seguir um caminho previsível em vez de responder de improviso.
+      - Entregar um assistente que as pessoas confiassem o bastante para usar no dia a dia.
+      - Relacionar cotação, localizador, bilhete, fechamento por evento, faturamento e ordem de pagamento numa jornada coerente para quem opera o módulo aéreo.
     limits:
       - Código, telas e dados da empresa não são públicos — aqui só há descrição e ilustração conceitual.
       - Os testes e a observabilidade do produto são internos; não posso mostrá-los.
-      - A qualidade do agente depende dos documentos indexados — não é conhecimento geral.
+      - "O assistente é da empresa: não há código, tela nem métrica de uso públicos para mostrar aqui."
     results:
-      - title: CRM de cerca de 20% para 100%
+      - title: CRM de cerca de 20% para 100% em um mês
         note: >-
-          Participei dessa evolução nos meus primeiros meses na empresa, trabalhando em time. Não é um
-          resultado individual nem uma medida de desempenho do produto.
+          Fui responsável pelo desenvolvimento do CRM nesse período. A porcentagem descreve o avanço
+          da construção informado por mim, não uma medida de desempenho ou adoção do produto.
         source: Informado pelo proprietário; medida interna da empresa, sem auditoria pública.
     evidence:
       - label: entende.ai
@@ -191,6 +189,13 @@
       - Os fluxos e os painéis são do cliente — não há print, número nem nome aqui.
       - Volume e resultado comercial das campanhas são dados do cliente; não divulgo.
       - A automação depende das regras das plataformas (janela de 24 h do WhatsApp, limites da Meta).
+    # Sem número de desempenho: o proprietário pediu estimativas, mas medida inventada apresentada
+    # como real é o que o site não faz (regra do projeto). Só contagem do que está descrito no case.
+    # ❓ Se ele trouxer uma estimativa própria (fluxos, horas poupadas, volume), entra aqui rotulada "estimativa do João".
+    results:
+      - title: "4 frentes de automação: WhatsApp, Instagram, chatbots e workflows"
+        note: "Contagem do que está descrito neste case. Não é medida de desempenho, volume ou resultado comercial."
+        source: "Contagem do conteúdo do case, informado pelo proprietário. Volume e resultado comercial são do cliente e não são divulgados."
     evidence:
       - label: Demonstração da API do WhatsApp
         href: /whatsapp
@@ -248,7 +253,15 @@
         tradeoff: Quando a integração cai, o canal fica com o dado velho até voltar.
     limits:
       - Experiência encerrada em junho de 2026; não tenho acesso para medir resultado hoje.
-      - Dados de venda e de operação são da empresa; não divulgo.
+      - Além do valor de abril, os demais dados de venda e de operação são da empresa; não divulgo.
+    # O valor de R$ 2.100 vem do currículo do proprietário (DOC-20260929-WA0038.pdf), publicado por decisão dele em 2026-12-16.
+    results:
+      - title: "Ajudei a gerar R$ 2.100 em vendas online em abril de 2026, o início das vendas online da operação"
+        note: "É faturamento da empresa, não ganho meu. Contribuí com a integração entre ERP, Shopify e marketplaces e com a customização da Shopify; não é o resultado só do meu trabalho."
+        source: "Informado pelo proprietário no próprio currículo; sem auditoria externa."
+      - title: "5 canais de venda ligados ao mesmo ERP, de março a junho de 2026"
+        note: "Shopify, Mercado Livre, Shopee, TikTok Shop e Magazine Luiza. Contagem das integrações descritas, não medida de vendas."
+        source: "Contagem do conteúdo do case, informado pelo proprietário. Fora o valor de abril, dados de venda e de operação são da empresa e não são divulgados."
     evidence:
       - label: Sem demo pública
         note: Operação interna da empresa, sem repositório ou tela para mostrar.

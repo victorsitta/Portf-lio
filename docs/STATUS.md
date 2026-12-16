@@ -1,8 +1,43 @@
 # Status — Beyond Code
 
+## Foco atual — 2026-12-16
+
+**Publicado em 2026-12-16 (autorizado por ele: "já pode dar push"):** commit + push na `main`; a Cloudflare sobe sozinha (nada de wrangler).
+Valores dos cases vindos do currículo dele: Nanomed "ajudei a gerar R$ 2.100 em vendas online em abril" (venda da empresa, não ganho dele),
+Menino do Vaso "R$ 200 → R$ 5.000" (confirmado como feito dele, de volta ao currículo), Entende.ai sem número. Inglês: Básico.
+PDF do currículo conferido **desenhado** (não só o texto): 1 página A4, sem telefone, e-mail nem CPF.
+Pendências só dele: data de emissão do AWS AI Practitioner e do Amazon Connect.
+
+O proprietário confirmou vínculo PJ na Entende.ai, responsabilidade individual pelo CRM e evolução de cerca de 20% a 100% em um mês. Case ampliado com cotações, localizadores, fechamento por evento, bilhetes, faturamento e ordens de pagamento. Vídeo e exemplo do painel ficaram fora a pedido do proprietário porque exibem dados reais. Currículo atualizado com projetos complementares; PDF regenerado em uma página A4.
+Os cases de experiência ganharam resumo de contribuição, resultado e evidência; VIDA+ e CloudScale agora explicitam o que demonstram para recrutadores. AWS Certified AI Practitioner e Amazon Connect Fundamentals foram incluídos com os badges enviados pelo proprietário e links individuais de verificação. A data de emissão não foi informada. Alterações locais, ainda não publicadas.
+O proprietário quer priorizar recrutadores. A visão Recrutador agora destaca projetos entre os motivos de contratação.
+
+**Fechado em 2026-12-16 (11h, depois que o Codex parou por limite de uso às 01:13):** a visão Recrutador ganhou três blocos
+(`features/portfolio/home/ForRecruiters.astro`): "IA aplicada, sem misturar" (assistente do Hub em produção × protótipos CloudScale e agente RAG no n8n),
+"O que cada credencial comprova" (4 credenciais AWS, com o aviso de que credencial não é experiência de entrega) e "A stack, com contexto"
+(TypeScript, Node.js, Python, React, AWS, Docker ligados aos cases por `tech-usage.ts`, nada digitado à mão).
+Currículo (`pages/resumo.astro`): cabeçalho sem Credly duplicado, "Ver contexto" na linha do resumo, Idiomas dentro de Competências.
+**PDF regenerado nesta máquina: 1 página A4, sem telefone, e-mail nem CPF** (conferido por extração de texto).
+Corrigido: o cartão "Full stack de verdade" e a FAQ citavam RAG/Gemini/LangChain no assistente da Entende.ai; voltou ao "só por cima" decidido em 2026-11-30.
+`pnpm check` 0 erros (3 avisos antigos de `!important` em `global.css`), 52 + 184 testes, build 83 páginas, 9.569 links sem quebra.
+Conferido no site local (1024 px): os blocos aparecem e não há rolagem lateral. **Não conferido:** celular (375 px), auditoria completa (`pnpm --filter @beyond/web auditoria`), leitura visual do PDF (sem leitor de PDF aqui). **Nada publicado, sem commit.**
+Próximos passos: revisar o PDF olhando a folha e, se o proprietário aprovar, commit + push (regra 7).
+
+**Segunda passada (2026-12-16, 12h) — leitura como recrutador, líder técnico e RH:**
+- Ilustração e limite do assistente da Entende.ai corrigidos para o "só por cima" (sem RAG/Gemini/"aprende com cada erro").
+- Visão Recrutador: 37.500 → ~29.000 px. `#como-construo` agora só na visão Dev (menu e FAQ apontam para `/?para=dev#como-construo`);
+  Competências recolhe 43 itens estudados (serviços AWS, IA generativa, IA na nuvem) em "Estudado e certificado, ainda sem uso em produção".
+- Novo bloco `#qualidade` ("Qualidade, medida"), com menu "Provas > Qualidade medida". Números **digitados** em `ForRecruiters.astro` (`quality`).
+- Cartão "Resultado" dos cases sem número diz que o volume é da empresa; `since` da Entende.ai = "agosto de 2026".
+- Blocos novos no celular: faixa que desliza (qualidade, credenciais) e "Ver mais" (stack). 375 px sem rolagem lateral.
+- Auditoria de 2026-12-16 em `docs/auditoria/2026-12-16.md`: 0 violações axe nas 11 páginas, LCP 188–944 ms, 0 erros de console, teclado e erros de entrada ok.
+  (O script sai com erro por causa dos dois itens conhecidos de /ferramentas, já explicados no relatório.)
+- `pnpm check` 0 erros, 52 + 184 testes, build 83 páginas, 9.733 links sem quebra. **Nada publicado, sem commit.**
+- **Só o proprietário resolve:** um número real da Draiven e da Nanomed, datas de emissão de dois badges, modelo de trabalho, tamanho do time.
+
 > Leia este arquivo no começo de cada sessão. Atualize no fim.
 
-**Última atualização:** 2026-11-30
+**Última atualização:** 2026-12-16
 **Fase atual:** site no ar (https://portif-lio.joaositta28.workers.dev), 67 páginas com rascunhos, Worker com testador de webhook
 **Próxima ação:** proprietário responde as perguntas abertas de `REVISAO-CRITICA.md` (preço, suporte, depoimentos,
 Docker, contexto do CRM, modelo de trabalho), liga `PUBLIC_ALLOW_INDEX=true` e revisa os textos. Do meu lado:

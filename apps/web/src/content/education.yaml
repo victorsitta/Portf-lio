@@ -65,7 +65,19 @@
   title: AWS Certified AI Practitioner
   institution: Amazon Web Services
   detail: IA generativa, modelos de base, Bedrock, IA responsável e governança
-  state: em_preparacao
+  badgeImage: aws-aip.png
+  state: conquistada
+  verifyUrl: https://www.credly.com/badges/dbfc1263-efe2-4889-9e43-90e72d7d1e0c/public_url
+  status: draft
+- id: aws-connect-fundamentals
+  order: 14
+  kind: badge
+  title: Amazon Connect Fundamentals
+  institution: Amazon Web Services
+  detail: Badge AWS Knowledge · Trained
+  badgeImage: aws-connect-fundamentals.png
+  state: conquistada
+  verifyUrl: https://www.credly.com/badges/40b3a71a-4e96-4f30-93ae-d00cde3b33ed/public_url
   status: draft
 - id: escola-da-nuvem
   order: 13

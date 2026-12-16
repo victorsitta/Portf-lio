@@ -173,7 +173,14 @@ const glance = {
   <Origin />
   <Marquee />
   {career.length > 0 && <Snapshot career={career} glance={glance} />}
-  <ForRecruiters total={cred.total} sentence={cred.sentence} recognitions={recognitions} recommendations={recommendations} />
+  <ForRecruiters
+    recognitions={recognitions}
+    recommendations={recommendations}
+    education={education}
+    experiences={experiences}
+    repos={repos}
+    withPage={withPage}
+  />
   {steps.length > 0 && <Journey steps={steps} />}
   {experiences.length > 0 && <Engineering experiences={experiences} />}
   {repos.length > 0 && <OpenSource repos={repos} />}

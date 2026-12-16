@@ -187,6 +187,7 @@
   order: 19
   name: Sistema bancário
   repo: SistemaBancario-Python
+  description: Exercício de programação em Python com operações de um sistema bancário.
   stack: [Python]
   theme: estudos
   featured: false

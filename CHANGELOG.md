@@ -2,6 +2,36 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Nada foi publicado ainda.
 
+### Adicionado — 2026-12-16 (visão Recrutador e currículo)
+- Visão Recrutador: "IA aplicada, sem misturar" (assistente do Hub em produção × protótipos CloudScale e agente RAG),
+  "O que cada credencial comprova" (AWS Cloud Practitioner, AI Practitioner, re/Start e Amazon Connect Fundamentals) e
+  "A stack, com contexto" (tecnologias principais ligadas aos cases, calculadas das stacks).
+- Currículo: projetos principais com links, portfólio, LinkedIn, GitHub e Credly no cabeçalho, quatro credenciais com
+  link de verificação. PDF regenerado em 1 página A4 (Idiomas passou para Competências; Credly não repete).
+- Formatação dos arquivos que o Codex deixou fora do padrão (`resumo.astro`, `ProjectContext.astro`).
+
+### Melhorado — 2026-12-16 (leitura como recrutador)
+- Novo bloco "Qualidade, medida" na visão Recrutador (testes, acessibilidade, links, LCP) e item "Qualidade medida" no menu.
+- Visão Recrutador mais curta: "Como eu construo" só na visão Dev; Competências recolhe os itens estudados e ainda sem uso em produção.
+- "A stack, com contexto": no máximo 4 lugares por tecnologia, trabalho primeiro.
+- Celular: faixa que desliza nas credenciais e nas medidas, "Ver mais" na stack.
+- Cartão "Resultado" dos cases sem número deixa de apontar para o case e diz que o volume é da empresa.
+- Início da Entende.ai passou de "21 de agosto de 2026" para "agosto de 2026", como as outras datas.
+- Auditoria local de 2026-12-16 (`docs/auditoria/2026-12-16.md`).
+- Inglês passou de "profissional limitado" para "básico" (site, FAQ, competências e currículo).
+- Currículo: Menino do Vaso com "de R$ 200 para R$ 5.000" (confirmado pelo proprietário); R$ sem quebra de linha; PDF
+  regenerado e conferido desenhado, 1 página.
+- Nanomed: "Ajudei a gerar R$ 2.100 em vendas online em abril de 2026" (do currículo do proprietário), dito como
+  faturamento da empresa e não ganho dele, no case e no currículo; PDF regenerado, 1 página.
+- Draiven e Nanomed ganharam "Resultado": contagem do que o case descreve (4 frentes de automação; 5 canais de venda
+  ligados ao ERP), rotulada como contagem, não como medida.
+
+### Corrigido — 2026-12-16
+- A ilustração do assistente da Entende.ai mostrava "Busca (RAG)", "Gemini" e "aprende com cada erro", e o limite do
+  case citava "documentos indexados"; agora é "Dúvida, Assistente, Resposta, Quem usa", só por cima.
+- O cartão "Full stack de verdade" e a FAQ citavam RAG, Gemini e LangChain no assistente da Entende.ai; agora dizem só
+  o que foi decidido (criou o assistente, um dos principais produtos). Nada publicado.
+
 ### Corrigido — 2026-11-30
 - A capa de escolha de perfil permite rolar até a última opção em telas pequenas.
 
@@ -309,3 +339,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Simulação de retries com e sem jitter (determinística, com semente).
 - Conteúdo em YAML com status `draft | review | published`; rascunhos nunca aparecem no build de produção.
 - 32 testes unitários.
+# 2026-12-16
+
+- Case Entende.ai corrigido com dados confirmados pelo proprietário: PJ, CRM sob sua responsabilidade, evolução em um mês e detalhes do módulo aéreo. Currículo passou a destacar projetos complementares e foi regenerado.
+- Adicionados AWS Certified AI Practitioner e Amazon Connect Fundamentals com imagens sem fundo e links Credly individuais.
+- Cases de experiência agora mostram contribuição, resultado e evidência logo no topo; VIDA+ e CloudScale ganharam leitura dirigida a recrutadores.
+- Visão Recrutador: projetos substituem a contagem de certificados entre os motivos de contratação.
+

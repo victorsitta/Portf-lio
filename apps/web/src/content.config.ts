@@ -246,6 +246,8 @@ const showcases = defineCollection({
     /** De onde o projeto veio (curso, projeto integrador, negócio próprio, TCC). */
     context: z.string().optional(),
     problem: z.string().optional(),
+    /** Entrega observável; não confundir com impacto medido. */
+    result: z.string().optional(),
     decisions: z
       .array(z.object({ choice: z.string(), why: z.string(), tradeoff: z.string() }))
       .default([]),

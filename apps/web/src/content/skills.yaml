@@ -137,5 +137,5 @@
 - id: idiomas
   order: 14
   group: Idiomas
-  items: [Português (nativo), Inglês (profissional limitado)]
+  items: [Português (nativo), Inglês (básico)]
   status: draft

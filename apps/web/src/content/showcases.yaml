@@ -12,6 +12,7 @@
     desenvolvi a plataforma inteira, sozinho; o time entrou com o conhecimento da área de saúde.
   problem: >-
     Quem está mal precisa ser ouvido agora, e ter de se identificar para pedir ajuda já é uma barreira.
+  result: Protótipo navegável com demonstração pública e código disponível; ainda não opera atendimento com voluntários.
   decisions:
     - choice: Anonimato por padrão
       why: Diminui a barreira de pedir ajuda para quem tem vergonha ou medo de ser reconhecido.
@@ -26,12 +27,16 @@
     - Não substitui atendimento de saúde nem acompanhamento profissional.
     - Demonstração pública, sem operação real com voluntários.
     - Trabalho voluntário para o TCC de um time de enfermagem — o desenvolvimento é meu, a pesquisa e o conteúdo da área são deles.
-  intro: Uma plataforma de acolhimento emocional gratuita, que conecta quem precisa ser ouvido a voluntários treinados, com anonimato por padrão.
+  intro: Protótipo de uma plataforma gratuita de acolhimento emocional, pensado para conectar pessoas a voluntários treinados, com anonimato por padrão. Não opera atendimentos reais.
   highlights:
     - Conversa anônima com voluntários, em fila com posição e tempo estimado
     - Classificação de risco e comunidades temáticas
     - Backend em Supabase Edge Functions
     - Emergência sempre à vista (CVV 188, SAMU 192)
+  forRecruiters:
+    - "Desenvolvi sozinho o protótipo completo; o time de enfermagem definiu o conteúdo da área de saúde."
+    - "Anonimato, denúncia e contatos de emergência foram decisões de produto para um contexto sensível."
+    - "Há demonstração pública, mas a plataforma não opera atendimento real com voluntários."
   shots:
     - file: 01-inicio.jpg
       title: Início
@@ -56,11 +61,13 @@
       caption: Acesso simples, com o lembrete de emergência presente em todas as telas.
 
 - id: cloudscale-saas
+  role: Projeto próprio de estudo e implementação
   stage: prototipo
   context: Projeto próprio para estudar RAG na prática, com demonstração pública no Streamlit.
   problem: >-
     Achar uma resposta em manual, FAQ e política interna toma tempo, e o que o modelo responde de
     cabeça não dá para conferir.
+  result: Demonstração pública e código aberto de consulta a documentos de exemplo com citação de fontes; não há implantação empresarial.
   decisions:
     - choice: Busca por similaridade com FAISS, no próprio aplicativo
       why: Resolve a recuperação sem serviço pago nem banco vetorial para manter.
@@ -74,12 +81,16 @@
   limits:
     - Demonstração pública com documentos de exemplo; não roda em nenhuma empresa.
     - A qualidade da resposta depende do que está indexado, não de conhecimento geral.
-  intro: Um assistente corporativo que responde perguntas sobre manuais, planos, FAQs, LGPD e APIs, sempre com base nos documentos da empresa e citando as fontes.
+  intro: Protótipo de assistente para consultar manuais, planos, FAQs, LGPD e APIs com respostas baseadas em documentos de exemplo e citações verificáveis.
   highlights:
     - RAG com busca por similaridade (FAISS)
     - Modelo de linguagem da Cohere
     - Mais de 8 formatos de documento
     - Área administrativa para reindexar a base
+  forRecruiters:
+    - "Implementei recuperação com FAISS e respostas com fonte para permitir conferência."
+    - "A demonstração pública usa documentos de exemplo; não é uma implantação empresarial."
+    - "A escolha de manter o índice na aplicação simplifica o protótipo e limita a escala."
   shots:
     - file: 01-assistente.jpg
       title: O assistente
@@ -93,6 +104,7 @@
   problem: >-
     Loja pronta cobra mensalidade e trava o que dá para mudar. Fazer um site só para o meu negócio
     resolveria uma vez e não serviria para a próxima loja.
+  result: Plataforma em uso por uma loja real, o Menino do Vaso; a loja pública permite verificar a experiência de compra, enquanto o painel é mostrado por telas do meu ambiente.
   decisions:
     - choice: Várias lojas no mesmo sistema, em vez de um site por cliente
       why: Uma correção vale para todas as lojas, e uma loja nova começa pronta.
@@ -190,12 +202,33 @@
       caption: "O cliente avalia o produto; a avaliação espera aprovação antes de aparecer e entra na nota do produto."
 
 - id: menino-do-vaso-loja
+  role: Criei a loja do meu negócio na plataforma que desenvolvi
+  stage: producao
+  context: Loja em uso no Menino do Vaso, meu negócio desde 2018; é a primeira loja da plataforma de e-commerce multiempresa que construí.
+  problem: >-
+    As vendas presenciais e por mensagens limitavam o acesso ao catálogo, a consulta de entrega
+    e a conclusão de pedidos fora do horário de atendimento.
+  result: Loja pública em operação, com catálogo, páginas de produto, carrinho e consulta de entrega; não há medição isolada do impacto nas vendas.
+  decisions:
+    - choice: Usar a plataforma multiempresa que construí
+      why: A loja serve ao negócio e testa o produto em uma operação real.
+      tradeoff: Eu assumo manutenção, disponibilidade e correções da loja e da plataforma.
+    - choice: Priorizar a navegação no celular
+      why: O cliente pode consultar catálogo, produto e entrega pelo telefone.
+      tradeoff: A tela pequena exige escolhas mais rígidas de navegação e conteúdo.
+  limits:
+    - Esta loja é a primeira implantação da plataforma; não representa uma base de dezenas de clientes.
+    - Os resultados comerciais do negócio não isolam o efeito da loja online.
   intro: A loja online do meu próprio negócio, rodando na plataforma de e-commerce que eu construí. Ela leva os vasos que antes eram vendidos na garagem e em feiras para qualquer pessoa da cidade, com catálogo, carrinho e entrega.
   highlights:
     - Catálogo com coleções, filtros e busca
     - Página de produto com parcelamento, carrinho e pedido pelo WhatsApp
     - Consulta de entrega por CEP, com taxa por região
     - Versão pensada primeiro para o celular
+  forRecruiters:
+    - "Loja em uso real no negócio que mantenho desde 2018; é a primeira implantação da plataforma que desenvolvi."
+    - "Catálogo, produto, carrinho e consulta de entrega formam um caminho completo de compra no celular."
+    - "O case mostra operação real, mas não atribui o crescimento do negócio apenas ao site."
   shots:
     - file: 01-inicio.jpg
       title: Início
@@ -226,6 +259,7 @@
   problem: >-
     Quem trabalha na informalidade tem renda e não tem como provar. Sem comprovação, fica de fora do
     crédito — e acaba no empréstimo mais caro.
+  result: Protótipo público da proposta, com quiz, conteúdo e apresentação em vídeo; nenhuma decisão real de crédito foi tomada.
   decisions:
     - choice: Score alternativo a partir da regularidade financeira
       why: O que essa pessoa tem é histórico de entrada e saída de dinheiro, não holerite.
@@ -239,12 +273,16 @@
   limits:
     - É uma proposta de programa, não um produto no ar — nenhuma análise de crédito real foi feita.
     - Os números das telas vêm da pesquisa do projeto; não são resultados obtidos.
-  intro: Renda Visível propõe tornar visível a renda de quem trabalha na informalidade, para abrir caminho ao crédito com um score alternativo.
+  intro: Protótipo do Renda Visível, uma proposta de score alternativo para trabalhadores informais. O projeto apresenta a ideia; não concede crédito nem calcula risco para pessoas reais.
   highlights:
     - Score alternativo a partir da regularidade financeira
     - Quiz "Seu CPF é invisível?"
     - Cursos e gamificação com pontos
     - Vídeo de apresentação gravado por mim
+  forRecruiters:
+    - "Liderei a proposta no programa Transforme-se e gravei o vídeo de apresentação."
+    - "O protótipo traduz um problema de inclusão financeira em fluxo, quiz e explicação para o usuário."
+    - "O score é uma hipótese de produto, sem validação para decisões reais de crédito."
   shots:
     - file: 01-inicio.jpg
       title: Início
@@ -271,6 +309,7 @@
   context: Projeto integrador em grupo, no programa Transforme-se (Serasa Experian).
   problem: >-
     Conteúdo ambiental costuma ser texto longo que quase ninguém lê até o fim.
+  result: Demonstração pública do projeto integrador com jogos, desafios e conteúdo interativo; não há medição de uso ou impacto.
   decisions:
     - choice: Conteúdo em desafios e progresso, não em texto corrido
       why: Quem responde e acerta lembra mais do que quem só lê.
@@ -291,6 +330,10 @@
     - Denúncia ambiental por foto e localização
     - Gráfico interativo e linha do tempo
     - Menu de acessibilidade
+  forRecruiters:
+    - "Atuei como desenvolvedor em um projeto integrador em grupo; o conteúdo ambiental não é de minha autoria."
+    - "A demonstração reúne navegação temática, desafios, chatbot e recursos de acessibilidade."
+    - "É um protótipo de formação, sem usuários reais ou medição de impacto."
   shots:
     - file: 01-inicio.jpg
       title: Impactos ambientais
@@ -312,10 +355,12 @@
       caption: Impactos pouco falados, explorados num gráfico interativo de ocupação do solo.
 
 - id: agente-rag-n8n
+  role: Construí os fluxos durante a imersão
   stage: prototipo
   context: Imersão Agentes de IA (Alura + Oracle ONE). Não há repositório público — a prova são os prints dos fluxos.
   problem: >-
     Responder dúvidas sobre documentos longos no canal onde a pessoa já está, sem ela precisar ler tudo.
+  result: Fluxos documentados por capturas de tela da ingestão e das conversas no chat e no Telegram; não há repositório público nem uso real.
   decisions:
     - choice: Base vetorial e MySQL como duas ferramentas do mesmo agente
       why: Documento e dado estruturado respondem perguntas diferentes.
@@ -335,6 +380,10 @@
     - Base vetorial com busca semântica
     - Consulta a banco MySQL como ferramenta do agente
     - Memória da conversa
+  forRecruiters:
+    - "Os fluxos mostram ingestão de documentos, embeddings, busca vetorial e resposta pelo chat ou Telegram."
+    - "O agente combina consulta a documento e a MySQL, escolhendo a ferramenta conforme a pergunta."
+    - "É um exercício de formação documentado por capturas dos fluxos, sem repositório público ou uso real."
   shots:
     - file: 01-ingestao.png
       title: Ingestão

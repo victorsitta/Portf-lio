@@ -11,35 +11,33 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { visibleCollection } from "../lib/content";
 import { CV_PDF, profiles } from "../lib/site";
 
-const [experiences, career, education, skills, repos, recognitions, recommendations] =
-  await Promise.all([
-    visibleCollection("experiences"),
-    visibleCollection("career"),
-    visibleCollection("education"),
-    visibleCollection("skills"),
-    visibleCollection("repos"),
-    visibleCollection("recognitions"),
-    visibleCollection("recommendations"),
-  ]);
+const [experiences, career, education, repos] = await Promise.all([
+  visibleCollection("experiences"),
+  visibleCollection("career"),
+  visibleCollection("education"),
+  visibleCollection("repos"),
+]);
 const site = Astro.site?.href.replace(/\/$/, "") ?? "";
 const host = site.replace("https://", "");
+const credly = "https://www.credly.com/users/joao-sitta.f56f3ec0";
+const githubUser = "victorsitta";
 const periodOf = (id: string) => {
   const c = career.find((x) => x.id === id);
   return c ? formatSpan(c.data) : "";
 };
-const projects = repos.filter((r) => r.data.demo || r.data.featured).slice(0, 4);
+// Amostra complementar: produto em uso, IA com demo e aplicação social.
+const projectIds = ["plataforma-de-lojas", "cloudscale-saas", "vida-acolhimento"];
+const projects = projectIds.flatMap((id) => repos.filter((r) => r.id === id));
 const formation = education.filter((e) => e.data.kind === "graduacao" || e.data.kind === "tecnico");
-const certs = education.filter(
-  (e) => e.data.kind === "certificacao" && e.data.state === "conquistada",
-);
-const badges = education.filter(
-  (e) => e.data.kind === "badge" && e.data.state === "conquistada",
-).length;
-const courses = education.filter((e) => e.data.kind === "curso").length;
-const mainSkills = skills.filter((s) =>
-  ["linguagens", "front", "back", "dados", "cloud", "ia"].includes(s.id),
-);
-const awards = recognitions.filter((r) => r.data.kind === "premio");
+const keySkills = [
+  { title: "Linguagens", text: "TypeScript, JavaScript, Python e SQL" },
+  { title: "Aplicações", text: "React, Node.js, APIs REST, Supabase e PostgreSQL" },
+  { title: "IA aplicada", text: "RAG, LangChain, Gemini, FAISS e agentes com ferramentas" },
+  { title: "Nuvem", text: "AWS, Docker, Cloudflare e CI/CD" },
+  { title: "Idiomas", text: "Português nativo · Inglês básico" },
+];
+const keyCertIds = ["aws-ccp", "aws-aip", "aws-restart", "aws-connect-fundamentals"];
+const keyCerts = keyCertIds.flatMap((id) => education.filter((e) => e.id === id));
 const shortTitle = (t: string) =>
   t.replace("Ensino médio integrado ao ", "").replace("Tecnólogo em ", "");
 ---
@@ -65,113 +63,89 @@ const shortTitle = (t: string) =>
           <p class="cv-meta">São Carlos, SP · Node.js · TypeScript · Python · React · AWS</p>
         </div>
         <ul class="cv-links">
-          {site && <li><a href={site}>{host}</a></li>}
-          {profiles.map((p) => <li><a href={p.href}>{p.href.replace("https://", "").replace("www.", "")}</a></li>)}
-          {site && <li><a href={`${site}/#contato`}>Contato: {host}/#contato</a></li>}
+          {site && <li><a href={site}>Portfólio · {host}</a></li>}
+          {profiles.map((p) => <li><a href={p.href}>{p.label} ↗</a></li>)}
+          {site && <li><a href={`${site}/#contato`}>Contato pelo portfólio ↗</a></li>}
         </ul>
       </header>
 
       <div class="cv-body">
-        <div class="cv-main">
-          <section>
-            <h2 class="cv-h">Resumo</h2>
-            <p class="cv-text">
-              Desenvolvedor full stack com formação em Análise e Desenvolvimento de Sistemas. Levei o CRM da Entende.ai de
-              cerca de 20% a 100% em time e construo integrações, automações e agentes de IA (RAG, LangChain) com Node.js,
-              TypeScript e serviços AWS. Empreendedor desde 2018 com o Menino do Vaso, onde também criei uma plataforma
-              que monta lojas online sem código.
-            </p>
-          </section>
+        <section>
+          <h2 class="cv-h">Resumo profissional</h2>
+          <p class="cv-text">
+            Desenvolvedor full stack formado em Análise e Desenvolvimento de Sistemas. Na Entende.ai, assumi sozinho o desenvolvimento do CRM e o levei de cerca de 20% a 100% em um mês. Também criei o assistente de IA do Hub, em produção. Desenvolvo aplicações, integrações e automações com TypeScript, Node.js, React, Python e nuvem. Desde 2018 empreendo com o Menino do Vaso e construí a plataforma de e-commerce usada pela loja.
+          </p>
+        </section>
 
-          <section>
-            <h2 class="cv-h">Experiência</h2>
-            <ul class="cv-list">
-              {
-                experiences.map((e) => (
-                  <li class="cv-item">
-                    <div class="cv-item-head">
-                      <p class="cv-item-title">
-                        {e.data.role.split("·")[0]?.trim()} · <span class="cv-accent">{e.data.org}</span>
-                      </p>
-                      <p class="cv-date">{periodOf(e.id)}</p>
-                    </div>
-                    <p class="cv-text">{e.data.summary}</p>
-                    {e.data.capabilities.length > 0 && (
-                      <p class="cv-small">{e.data.capabilities.map((c) => c.title).join(" · ")}</p>
-                    )}
-                    {e.data.stack.length > 0 && <p class="cv-stack">{e.data.stack.slice(0, 8).join(" · ")}</p>}
-                  </li>
-                ))
-              }
-            </ul>
-          </section>
+        <section>
+          <h2 class="cv-h">Formação acadêmica</h2>
+          <ul class="cv-list-tight cv-formation">
+            {formation.map((f) => (
+              <li><span class="cv-strong">{shortTitle(f.data.title)}</span> · {f.data.institution} <span class="cv-date">{f.data.date}</span></li>
+            ))}
+          </ul>
+        </section>
 
-          {
-            projects.length > 0 && (
-              <section>
-                <h2 class="cv-h">Projetos</h2>
-                <ul class="cv-list">
-                  {projects.map((p) => (
-                    <li class="cv-item">
-                      <p class="cv-item-title">{p.data.name}</p>
-                      {p.data.description && <p class="cv-text">{p.data.description}</p>}
-                    </li>
-                  ))}
-                </ul>
-                <p class="cv-small">Telas explicadas, ferramentas e laboratório em {host}.</p>
-              </section>
-            )
-          }
-        </div>
+        <section>
+          <h2 class="cv-h">Competências técnicas</h2>
+          <div class="cv-skills">
+            {keySkills.map((s) => (
+              <p><span class="cv-strong">{s.title}</span> · {s.text}</p>
+            ))}
+          </div>
+          <p class="cv-small cv-proof">Aplicações e tecnologias com contexto no <a href={`${site}/#onde-usei`}>portfólio ↗</a>.</p>
+        </section>
 
-        <aside class="cv-side">
-          <section>
-            <h2 class="cv-h">Competências</h2>
-            {
-              mainSkills.map((s) => (
-                <div class="cv-skill">
-                  <p class="cv-skill-title">{s.data.group}</p>
-                  <p class="cv-small">{s.data.items.slice(0, 7).join(", ")}</p>
+        <section>
+          <h2 class="cv-h">Experiências profissionais</h2>
+          <ul class="cv-list">
+            {experiences.map((e) => (
+              <li class="cv-item">
+                <div class="cv-item-head">
+                  <p class="cv-item-title">{e.data.role.split("·")[0]?.trim()} · <span class="cv-accent">{e.data.org}</span></p>
+                  <p class="cv-date">{periodOf(e.id)}</p>
                 </div>
-              ))
-            }
-          </section>
+                <p class="cv-text">
+                  {e.id === "menino-do-vaso"
+                    ? "Meu primeiro negócio, desde o ensino médio: levei o faturamento mensal de R$ 200 para R$ 5.000. Hoje meu pai cuida da fabricação e eu fico, em paralelo, com o comercial, o marketing e o desenvolvimento, incluindo a loja online."
+                    : e.data.summary}
+                  {e.id === "entende-ai" && " Também desenvolvi partes do módulo aéreo e criei o assistente de IA do Hub, em produção."}
+                  {e.id === "nanomed" && " Ajudei a gerar as primeiras vendas online da operação: R$ 2.100 em abril de 2026."}
+                  {site && <a class="cv-inline-link" href={`${site}/experience/${e.id}`}>Ver contexto ↗</a>}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
+        {projects.length > 0 && (
           <section>
-            <h2 class="cv-h">Formação</h2>
-            <ul class="cv-list-tight">
-              {
-                formation.map((f) => (
-                  <li>
-                    <p class="cv-skill-title">{shortTitle(f.data.title)}</p>
-                    <p class="cv-small">{f.data.institution} · {f.data.date}</p>
-                  </li>
-                ))
-              }
+            <h2 class="cv-h">Projetos selecionados</h2>
+            <ul class="cv-list">
+              {projects.map((p) => (
+                <li class="cv-item">
+                  <p class="cv-item-title">{p.data.name}</p>
+                  <p class="cv-text">{p.id === "plataforma-de-lojas" ? "Plataforma multiempresa que desenvolvi sozinho e que já opera a loja do Menino do Vaso; painel, catálogo, pedidos, entregas e cupons." : p.id === "cloudscale-saas" ? "Protótipo RAG com Python e FAISS: consulta documentos de exemplo e cita fontes; demonstração e código públicos." : "Protótipo de acolhimento digital que desenvolvi como voluntário, com anonimato por padrão; demonstração e código públicos."}</p>
+                  <p class="cv-project-links">
+                    {site && <a href={`${site}/projetos/${p.id}`}>Case no portfólio ↗</a>}
+                    {p.data.demo && <a href={p.data.demo}>Demonstração ↗</a>}
+                    {p.data.repo && <a href={`https://github.com/${githubUser}/${p.data.repo}`}>Código ↗</a>}
+                  </p>
+                </li>
+              ))}
             </ul>
           </section>
+        )}
 
-          <section>
-            <h2 class="cv-h">Certificações</h2>
-            <ul class="cv-list-tight">
-              {certs.map((c) => <li class="cv-small"><span class="cv-strong">{c.data.title}</span></li>)}
-              <li class="cv-small">{badges} badges do Google Cloud e {courses} cursos concluídos</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 class="cv-h">Destaques</h2>
-            <ul class="cv-list-tight">
-              {awards.map((a) => <li class="cv-small"><span class="cv-strong">{a.data.title}</span> · {a.data.by}</li>)}
-              <li class="cv-small"><span class="cv-strong">{recommendations.length} recomendações</span> no LinkedIn</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 class="cv-h">Idiomas</h2>
-            <p class="cv-small">Português (nativo) · Inglês (profissional limitado)</p>
-          </section>
-        </aside>
+        <section>
+          <h2 class="cv-h">Certificações e credenciais</h2>
+          <ul class="cv-list-tight cv-cert-list">
+            {keyCerts.map((c) => (
+              <li><span class="cv-strong">{c.data.title}</span> · {c.data.institution}{c.data.date && ` · ${c.data.date}`} {c.data.verifyUrl && <a href={c.data.verifyUrl}>Verificar ↗</a>}</li>
+            ))}
+          </ul>
+          <p class="cv-small cv-proof">Mais credenciais no <a href={credly}>perfil público do Credly ↗</a>.</p>
+        </section>
       </div>
     </article>
   </div>
@@ -193,8 +167,10 @@ const shortTitle = (t: string) =>
     line-height: 1.5;
   }
   .cv a {
-    color: inherit;
-    text-decoration: none;
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: #c6baf1;
+    text-underline-offset: 2px;
   }
   .cv-head {
     display: flex;
@@ -246,20 +222,19 @@ const shortTitle = (t: string) =>
     }
   }
   .cv-body {
-    display: grid;
-    grid-template-columns: 1fr 15.5rem;
-    gap: 1.75rem;
-    margin-top: 1.25rem;
+    margin-top: 1.4rem;
   }
   .cv-body > * {
     min-width: 0;
   }
   .cv section + section {
-    margin-top: 1.1rem;
+    margin-top: 1.45rem;
   }
   .cv-h {
-    margin-bottom: 0.5rem;
-    font-size: 10.5px;
+    margin-bottom: 0.65rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.3rem;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -282,12 +257,36 @@ const shortTitle = (t: string) =>
     color: var(--subtle);
   }
   .cv-list > * + * {
-    margin-top: 0.75rem;
+    margin-top: 0.85rem;
   }
   .cv-list-tight > * + * {
     margin-top: 0.4rem;
   }
   .cv-item {
+    break-inside: avoid;
+  }
+  .cv-skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem 1.25rem;
+    color: var(--muted);
+  }
+  .cv-proof {
+    margin-top: 0.45rem;
+  }
+  .cv-inline-link {
+    display: inline-block;
+    margin-left: 0.35rem;
+    font-size: 11px;
+  }
+  .cv-project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+    margin-top: 0.2rem;
+    font-size: 11px;
+  }
+  .cv-cert-list li {
     break-inside: avoid;
   }
   .cv-item-head {
@@ -327,9 +326,7 @@ const shortTitle = (t: string) =>
     .cv-links {
       text-align: left;
     }
-    .cv-body {
-      grid-template-columns: 1fr;
-    }
+    .cv-skills { grid-template-columns: 1fr; }
     .cv-side {
       border-left: 0;
       padding-left: 0;
@@ -358,9 +355,9 @@ const shortTitle = (t: string) =>
       min-height: 296mm;
       border-radius: 0;
       box-shadow: none;
-      padding: 11mm 13mm 9mm;
-      font-size: 8.6pt;
-      line-height: 1.38;
+      padding: 10mm 13mm 8mm;
+      font-size: 8.8pt;
+      line-height: 1.35;
     }
     .cv-name {
       font-size: 20pt;
@@ -385,22 +382,16 @@ const shortTitle = (t: string) =>
     .cv-head {
       padding-bottom: 0.7rem;
     }
-    .cv-body {
-      margin-top: 0.8rem;
-      gap: 1.2rem;
-    }
+    .cv-body { margin-top: 0.9rem; }
     .cv section + section {
       margin-top: 0.7rem;
     }
     .cv-list > * + * {
-      margin-top: 0.5rem;
+      margin-top: 0.4rem;
     }
     .cv-h {
-      margin-bottom: 0.3rem;
-      font-size: 7.6pt;
-    }
-    .cv-body {
-      grid-template-columns: 1fr 15rem;
+      margin-bottom: 0.45rem;
+      font-size: 8pt;
     }
     .cv-side {
       border-left: 1px solid var(--line);
@@ -412,6 +403,8 @@ const shortTitle = (t: string) =>
       max-width: 62mm;
       overflow-wrap: anywhere;
     }
+    .cv-project-links,
+    .cv-inline-link { font-size: 8pt; }
     @page {
       size: A4;
       margin: 0;

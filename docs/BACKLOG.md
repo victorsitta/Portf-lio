@@ -4,6 +4,26 @@ Status: `todo` · `doing` · `done` · `blocked` · `cut`
 IDs entre parênteses são do plano mestre (`referencia/MASTER_PLAN_V1_1.md`). Não renumerar.
 
 - [x] Corrigir a rolagem da capa de escolha de perfil no celular.
+- [x] Visão Recrutador: IA em produção × protótipos, o que cada credencial comprova e stack com contexto (2026-12-16).
+- [x] Currículo atualizado e PDF de 1 página regenerado (2026-12-16).
+- [ ] Conferir a visão Recrutador e `/resumo` a 375 px e rodar a auditoria local desta rodada.
+- [ ] Olhar o PDF do currículo folha a folha (extração de texto confere 1 página, mas ninguém viu o desenho).
+- [ ] ❓ Proprietário: data de emissão do AWS AI Practitioner e do Amazon Connect Fundamentals (não informada).
+
+## Leitura como recrutador (2026-12-16, visão Recrutador, 37.500 px de altura)
+- [x] Contradição do assistente da Entende.ai resolvida: ilustração agora "Dúvida → Assistente → Resposta → Quem usa"; limite do case sem "documentos indexados" (2026-12-16). Continua nas stacks da empresa a lista de tecnologias que o proprietário usa (Gemini, LangChain, RAG): é stack, não descrição do assistente. ❓ proprietário confirmar se mantém.
+- [x] Visão Recrutador enxuta: 37.500 → ~29.000 px (desktop) e ~31.600 px no celular; "Como eu construo" só na visão Dev; itens estudados recolhidos.
+- [x] Bloco "Qualidade, medida" (236 testes, 0 violações axe, 9.733 links, LCP 0,19–0,94 s). **Os números são digitados** em `ForRecruiters.astro` (`quality`): atualizar a cada rodada.
+- [x] Datas no mesmo formato ("agosto de 2026").
+- [x] Cartão "Resultado" dos cases sem número deixou de mandar "ver o case" e diz que volume/resultado são da empresa.
+- [x] Draiven e Nanomed: "Resultado" agora é contagem do que o case já descreve (4 frentes de automação; 5 canais ligados ao ERP), rotulada como contagem e não como medida (2026-12-16). O proprietário pediu "só estimativas"; número de desempenho que eu inventasse apareceria como fato para recrutador, então não entrou.
+- [x] Nanomed: "R$ 2.100 de faturamento online em abril de 2026" (valor do currículo do proprietário, `DOC-20260929-WA0038.pdf`), no case e no currículo (PDF de 1 página). Entende.ai: sem número, "não tem como provar" (decisão dele, 2026-12-16). Draiven: o currículo dele não traz número, ficou a contagem de 4 frentes.
+- [x] Diferenças currículo × site resolvidas por ele (2026-12-16): inglês Básico, Menino do Vaso 2018, Entende.ai 21 de agosto.
+- [x] Menino do Vaso: "R$ 200 → R$ 5.000" confirmado por ele como feito dele (2026-12-16). Vale no site e no currículo (o "até R$ 2.500" do currículo antigo fica superado). PDF do currículo conferido desenhado, 1 página.
+- [ ] ❓ Se o proprietário quiser uma estimativa de desempenho (fluxos, horas poupadas, volume), ela é **dele** e entra rotulada "estimativa do João": ele diz o valor, eu escrevo.
+- [ ] ❓ Proprietário: data de emissão do AWS AI Practitioner e do Amazon Connect (ler no Credly exigiria abrir site externo: só com seu aval).
+- [ ] Sem versão em inglês do site e do currículo; inglês declarado "profissional limitado". Currículo em inglês é traduzível sem fato novo: fazer se o proprietário quiser vagas internacionais.
+- [ ] ❓ Proprietário (já abertas): modelo de trabalho (remoto/híbrido), tamanho do time, nomes de quem recomendou.
 
 ## Plano de refatoração (2026-11-30) — `docs/referencia/plano-refatoracao-2026-11-30.md`
 - [x] P0: diagnóstico e inventário conferidos (`docs/DIAGNOSTICO-REFATORACAO.md`).
@@ -160,3 +180,8 @@ Detalhar quando a Fase 6 terminar. Resumo em [`PLANO.md`](PLANO.md) §4:
 - [ ] "Cole a vaga" com encaixe decidido pela prova encontrada.
 - [ ] Ciclo do recado quando ele não sabe; Ctrl+K; copiar a conversa.
 - [ ] Bateria de ~40 perguntas rodando nesta máquina.
+# Foco em recrutadores (2026-12-16)
+
+- Completar os principais cases com papel individual, decisões e resultados verificáveis.
+- Revisar o currículo e o PDF gerado após confirmar os detalhes pendentes da experiência.
+
