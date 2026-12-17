@@ -18,6 +18,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Cartão "Resultado" dos cases sem número deixa de apontar para o case e diz que o volume é da empresa.
 - Início da Entende.ai passou de "21 de agosto de 2026" para "agosto de 2026", como as outras datas.
 - Auditoria local de 2026-12-16 (`docs/auditoria/2026-12-16.md`).
+- Currículo: nome de cada empresa com site aprovado vira link (Entende.ai, Draiven, Menino do Vaso).
+- Currículo redesenhado (1 página): experiência após o resumo, tópicos por empresa, datas à direita, links dos projetos
+  na linha do título, Transforme-se na formação; e-mail e telefone no cabeçalho (montados no navegador, decisão do
+  proprietário). Fim do ADS corrigido para dez 2024.
 - Inglês passou de "profissional limitado" para "básico" (site, FAQ, competências e currículo).
 - Currículo: Menino do Vaso com "de R$ 200 para R$ 5.000" (confirmado pelo proprietário); R$ sem quebra de linha; PDF
   regenerado e conferido desenhado, 1 página.

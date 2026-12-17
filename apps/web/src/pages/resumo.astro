@@ -2,7 +2,8 @@
 /**
  * Currículo: folha A4 com visual de documento profissional (na tela e no PDF).
  * O PDF para baixar é gerado nesta máquina a partir desta página (pnpm cv) e fica em
- * public/curriculo-joao-victor-sitta.pdf. Sem telefone, e-mail ou endereço (regra do proprietário).
+ * public/curriculo-joao-victor-sitta.pdf. E-mail e telefone entram por decisão do proprietário (2026-12-16),
+ * montados no navegador (não ficam inteiros no HTML). Endereço, CPF e RG nunca entram.
  */
 import { Image } from "astro:assets";
 import { formatSpan } from "../features/portfolio/career";
@@ -28,11 +29,30 @@ const periodOf = (id: string) => {
 // Amostra complementar: produto em uso, IA com demo e aplicação social.
 const projectIds = ["plataforma-de-lojas", "cloudscale-saas", "vida-acolhimento"];
 const projects = projectIds.flatMap((id) => repos.filter((r) => r.id === id));
-const formation = education.filter((e) => e.data.kind === "graduacao" || e.data.kind === "tecnico");
+const formationIds = ["ads", "serasa-transforme-se", "mecatronica", "aeronaves"];
+const formation = formationIds.flatMap((id) => education.filter((e) => e.id === id));
+// Tópicos de cada experiência: só o que o proprietário informou e já está nos cases.
+const bullets: Record<string, string[]> = {
+  "entende-ai": [
+    "Assumi sozinho o desenvolvimento do CRM: de cerca de 20% a 100% em um mês, com pipelines e automações.",
+    "Importação de contatos e empresas por planilha ou foto de cartão; partes do módulo aéreo (cotações, bilhetes e faturamento).",
+    "Criei o assistente de IA do Hub, um dos principais produtos da empresa, em produção.",
+    "Docker no ambiente local, back-end e deploy com Supabase Edge Functions, Coolify e Cloudflare.",
+  ],
+  draiven: [
+    "Fluxos de WhatsApp (segmentação de público e campanhas) e resposta automática no Instagram.",
+    "Chatbots que qualificam o lead e entregam ao vendedor; n8n e webhooks ligando CRM, WhatsApp e planilhas.",
+  ],
+  nanomed: [
+    "Sincronização de produtos, estoque e pedidos entre ERP, Shopify, Mercado Livre, Shopee, TikTok Shop e Magazine Luiza.",
+    "Customização da Shopify (HTML, CSS e JavaScript) e análise do desempenho das vendas.",
+    "Ajudei a gerar as primeiras vendas online da operação: R$ 2.100 em abril de 2026.",
+  ],
+};
 const keySkills = [
   { title: "Linguagens", text: "TypeScript, JavaScript, Python e SQL" },
-  { title: "Aplicações", text: "React, Node.js, APIs REST, Supabase e PostgreSQL" },
-  { title: "IA aplicada", text: "RAG, LangChain, Gemini, FAISS e agentes com ferramentas" },
+  { title: "Aplicações", text: "React, Node.js, APIs REST e PostgreSQL" },
+  { title: "IA aplicada", text: "RAG, LangChain, Gemini e agentes" },
   { title: "Nuvem", text: "AWS, Docker, Cloudflare e CI/CD" },
   { title: "Idiomas", text: "Português nativo · Inglês básico" },
 ];
@@ -61,6 +81,11 @@ const shortTitle = (t: string) =>
           <h1 class="cv-name">João Victor Sitta</h1>
           <p class="cv-role">Desenvolvedor Full Stack · IA e automações</p>
           <p class="cv-meta">São Carlos, SP · Node.js · TypeScript · Python · React · AWS</p>
+          <p class="cv-contact" data-cv-contact hidden>
+            <a data-cv-mail data-u="joaositta28" data-d="gmail.com"></a>
+            <span aria-hidden="true"> · </span>
+            <a data-cv-tel data-p="16,98869,5696"></a>
+          </p>
         </div>
         <ul class="cv-links">
           {site && <li><a href={site}>Portfólio · {host}</a></li>}
@@ -73,27 +98,8 @@ const shortTitle = (t: string) =>
         <section>
           <h2 class="cv-h">Resumo profissional</h2>
           <p class="cv-text">
-            Desenvolvedor full stack formado em Análise e Desenvolvimento de Sistemas. Na Entende.ai, assumi sozinho o desenvolvimento do CRM e o levei de cerca de 20% a 100% em um mês. Também criei o assistente de IA do Hub, em produção. Desenvolvo aplicações, integrações e automações com TypeScript, Node.js, React, Python e nuvem. Desde 2018 empreendo com o Menino do Vaso e construí a plataforma de e-commerce usada pela loja.
+            Desenvolvedor full stack formado em Análise e Desenvolvimento de Sistemas, com experiência em CRM, integração de APIs, automações e IA aplicada em produção. Desenvolvo com TypeScript, Node.js, React, Python e AWS. Empreendo desde 2018 com o Menino do Vaso, onde construí a plataforma de e-commerce da loja.
           </p>
-        </section>
-
-        <section>
-          <h2 class="cv-h">Formação acadêmica</h2>
-          <ul class="cv-list-tight cv-formation">
-            {formation.map((f) => (
-              <li><span class="cv-strong">{shortTitle(f.data.title)}</span> · {f.data.institution} <span class="cv-date">{f.data.date}</span></li>
-            ))}
-          </ul>
-        </section>
-
-        <section>
-          <h2 class="cv-h">Competências técnicas</h2>
-          <div class="cv-skills">
-            {keySkills.map((s) => (
-              <p><span class="cv-strong">{s.title}</span> · {s.text}</p>
-            ))}
-          </div>
-          <p class="cv-small cv-proof">Aplicações e tecnologias com contexto no <a href={`${site}/#onde-usei`}>portfólio ↗</a>.</p>
         </section>
 
         <section>
@@ -102,17 +108,23 @@ const shortTitle = (t: string) =>
             {experiences.map((e) => (
               <li class="cv-item">
                 <div class="cv-item-head">
-                  <p class="cv-item-title">{e.data.role.split("·")[0]?.trim()} · <span class="cv-accent">{e.data.org}</span></p>
+                  <p class="cv-item-title">
+                    {e.data.role.split("·")[0]?.trim()} · {e.data.site ? <a class="cv-accent cv-org-link" href={e.data.site}>{e.data.org} ↗</a> : <span class="cv-accent">{e.data.org}</span>}
+                    {site && <a class="cv-inline-link" href={`${site}/experience/${e.id}`}>Ver contexto ↗</a>}
+                  </p>
                   <p class="cv-date">{periodOf(e.id)}</p>
                 </div>
-                <p class="cv-text">
-                  {e.id === "menino-do-vaso"
-                    ? "Meu primeiro negócio, desde o ensino médio: levei o faturamento mensal de R$ 200 para R$ 5.000. Hoje meu pai cuida da fabricação e eu fico, em paralelo, com o comercial, o marketing e o desenvolvimento, incluindo a loja online."
-                    : e.data.summary}
-                  {e.id === "entende-ai" && " Também desenvolvi partes do módulo aéreo e criei o assistente de IA do Hub, em produção."}
-                  {e.id === "nanomed" && " Ajudei a gerar as primeiras vendas online da operação: R$ 2.100 em abril de 2026."}
-                  {site && <a class="cv-inline-link" href={`${site}/experience/${e.id}`}>Ver contexto ↗</a>}
-                </p>
+                {bullets[e.id] ? (
+                  <ul class="cv-bullets">
+                    {bullets[e.id]?.map((b) => <li>{b}</li>)}
+                  </ul>
+                ) : (
+                  <p class="cv-text">
+                    {e.id === "menino-do-vaso"
+                      ? "Meu primeiro negócio, desde o ensino médio: levei o faturamento mensal de R$ 200 para R$ 5.000. Hoje meu pai cuida da fabricação e eu fico, em paralelo, com o comercial, o marketing e o desenvolvimento, incluindo a loja online."
+                      : e.data.summary}
+                  </p>
+                )}
               </li>
             ))}
           </ul>
@@ -124,13 +136,15 @@ const shortTitle = (t: string) =>
             <ul class="cv-list">
               {projects.map((p) => (
                 <li class="cv-item">
-                  <p class="cv-item-title">{p.data.name}</p>
-                  <p class="cv-text">{p.id === "plataforma-de-lojas" ? "Plataforma multiempresa que desenvolvi sozinho e que já opera a loja do Menino do Vaso; painel, catálogo, pedidos, entregas e cupons." : p.id === "cloudscale-saas" ? "Protótipo RAG com Python e FAISS: consulta documentos de exemplo e cita fontes; demonstração e código públicos." : "Protótipo de acolhimento digital que desenvolvi como voluntário, com anonimato por padrão; demonstração e código públicos."}</p>
-                  <p class="cv-project-links">
-                    {site && <a href={`${site}/projetos/${p.id}`}>Case no portfólio ↗</a>}
-                    {p.data.demo && <a href={p.data.demo}>Demonstração ↗</a>}
-                    {p.data.repo && <a href={`https://github.com/${githubUser}/${p.data.repo}`}>Código ↗</a>}
-                  </p>
+                  <div class="cv-item-head">
+                    <p class="cv-item-title">{p.data.name}</p>
+                    <p class="cv-project-links">
+                      {site && <a href={`${site}/projetos/${p.id}`}>Case ↗</a>}
+                      {p.data.demo && <a href={p.data.demo}>Demonstração ↗</a>}
+                      {p.data.repo && <a href={`https://github.com/${githubUser}/${p.data.repo}`}>Código ↗</a>}
+                    </p>
+                  </div>
+                  <p class="cv-text">{p.id === "plataforma-de-lojas" ? "Desenvolvi sozinho; já opera a loja do Menino do Vaso, com painel, catálogo, pedidos, entregas e cupons." : p.id === "cloudscale-saas" ? "Protótipo RAG com Python e FAISS: consulta documentos de exemplo e cita as fontes." : "Protótipo de acolhimento digital que fiz como voluntário, com anonimato por padrão."}</p>
                 </li>
               ))}
             </ul>
@@ -138,10 +152,31 @@ const shortTitle = (t: string) =>
         )}
 
         <section>
+          <h2 class="cv-h">Competências técnicas</h2>
+          <div class="cv-skills">
+            {keySkills.map((s) => (
+              <p><span class="cv-strong">{s.title}</span> · {s.text}</p>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 class="cv-h">Formação acadêmica</h2>
+          <ul class="cv-list-tight cv-formation">
+            {formation.map((f) => (
+              <li class="cv-row"><span><span class="cv-strong">{shortTitle(f.data.title)}</span> · {f.data.institution}</span> <span class="cv-date">{f.data.date}</span></li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
           <h2 class="cv-h">Certificações e credenciais</h2>
           <ul class="cv-list-tight cv-cert-list">
             {keyCerts.map((c) => (
-              <li><span class="cv-strong">{c.data.title}</span> · {c.data.institution}{c.data.date && ` · ${c.data.date}`} {c.data.verifyUrl && <a href={c.data.verifyUrl}>Verificar ↗</a>}</li>
+              <li class="cv-row">
+                <span><span class="cv-strong">{c.data.title}</span> · {c.data.institution?.replace("Amazon Web Services", "AWS")} {c.data.verifyUrl && <a href={c.data.verifyUrl}>Verificar ↗</a>}</span>
+                {c.data.date && <span class="cv-date">{c.data.date}</span>}
+              </li>
             ))}
           </ul>
           <p class="cv-small cv-proof">Mais credenciais no <a href={credly}>perfil público do Credly ↗</a>.</p>
@@ -150,6 +185,22 @@ const shortTitle = (t: string) =>
     </article>
   </div>
 </BaseLayout>
+
+<script>
+  // E-mail e telefone montados aqui, no navegador: não ficam inteiros no HTML (decisão do proprietário, 2026-12-16).
+  const box = document.querySelector<HTMLElement>("[data-cv-contact]");
+  const mail = box?.querySelector<HTMLAnchorElement>("[data-cv-mail]");
+  const tel = box?.querySelector<HTMLAnchorElement>("[data-cv-tel]");
+  if (box && mail && tel) {
+    const addr = `${mail.dataset.u}@${mail.dataset.d}`;
+    mail.href = `mailto:${addr}`;
+    mail.textContent = addr;
+    const [ddd, a, b] = (tel.dataset.p ?? "").split(",");
+    tel.href = `tel:+55${ddd}${a}${b}`;
+    tel.textContent = `(${ddd}) ${a}-${b}`;
+    box.hidden = false;
+  }
+</script>
 
 <style>
   .cv {
@@ -198,6 +249,29 @@ const shortTitle = (t: string) =>
     font-size: 14px;
     font-weight: 500;
     color: var(--accent);
+  }
+  .cv-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+  .cv-bullets {
+    margin-top: 0.15rem;
+    padding-left: 1rem;
+    list-style: disc;
+    color: var(--muted);
+  }
+  .cv-bullets li + li {
+    margin-top: 0.1rem;
+  }
+  .cv-bullets li::marker {
+    color: var(--accent);
+  }
+  .cv-contact {
+    margin-top: 0.15rem;
+    font-size: 12px;
+    color: var(--muted);
   }
   .cv-meta {
     margin-top: 0.15rem;
@@ -283,7 +357,6 @@ const shortTitle = (t: string) =>
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 0.9rem;
-    margin-top: 0.2rem;
     font-size: 11px;
   }
   .cv-cert-list li {

@@ -2,6 +2,9 @@
 
 ## Foco atual — 2026-12-16
 
+**Local, ainda não publicado (aguarda OK dele):** currículo redesenhado com e-mail e telefone (exceção à regra 3, decisão dele),
+ADS até dez 2024. PDF de 1 página conferido desenhado; sem CPF, RG nem endereço. E-mail/telefone não aparecem inteiros no HTML de `/resumo`.
+
 **Publicado em 2026-12-16 (autorizado por ele: "já pode dar push"):** commit + push na `main`; a Cloudflare sobe sozinha (nada de wrangler).
 Valores dos cases vindos do currículo dele: Nanomed "ajudei a gerar R$ 2.100 em vendas online em abril" (venda da empresa, não ganho dele),
 Menino do Vaso "R$ 200 → R$ 5.000" (confirmado como feito dele, de volta ao currículo), Entende.ai sem número. Inglês: Básico.

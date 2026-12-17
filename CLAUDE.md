@@ -21,7 +21,9 @@ Arquitetura: `docs/ARQUITETURA.md`. Nexus (o agente): `docs/NEXUS-ESPEC.md`. Ime
 3. **Dados pessoais nunca vão para o site:** endereço, telefone, CPF, RG, histórico escolar,
    contratos, status "buscando emprego". E-mail público só com decisão explícita.
    Decisão do proprietário (2026-11-29): WhatsApp e e-mail pessoal entram **só na seção Contato**,
-   montados no navegador (não ficam inteiros no HTML). Nada de telefone ou e-mail em outros lugares.
+   montados no navegador (não ficam inteiros no HTML). Nada de telefone ou e-mail em outros lugares,
+   **exceto o currículo (página `/resumo` e PDF)**, onde o proprietário mandou pôr e-mail e telefone em
+   2026-12-16 (montados no navegador na página; o PDF é público). Endereço, CPF e RG continuam proibidos.
    Antes de publicar um PDF de certificado, abrir e conferir que não tem dado pessoal.
 4. **Nada das empresas** (Entende.ai, Draiven, Nanomed) além do texto aprovado: sem prints,
    código, clientes ou dados internos. O "20% → 100%" do CRM foi informado pelo proprietário.
