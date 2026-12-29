@@ -87,6 +87,12 @@
     line-height: 0.92;
   }
 
+  /* A máscara da animação do título cortava as pernas de g, j, p e y. */
+  [data-split] > div {
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+
   /* Granulado de filme sobre o site inteiro: dá textura sem pesar. */
   .grain {
     position: fixed;

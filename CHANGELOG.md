@@ -16,6 +16,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Link "Prova" em cada grupo de competências.
 
 ### Alterado — 2026-12-29 (AgroMonitor)
+- Página de projeto: imagens primeiro, texto no fim, telas em grade; título não corta mais g, p e y.
 - Nexus responde dúvidas do AgroMonitor (`duvidas.yaml`), sem misturar com as perguntas gerais.
 - AgroMonitor entre os principais, com telas e vídeo; página de projeto aceita vídeo.
 - Loja do Menino do Vaso e plataforma de e-commerce em um projeto só, com redirecionamento do endereço antigo.

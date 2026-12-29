@@ -1,0 +1,81 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+/** Uma tela do projeto: imagem ampliável (janela ou celular) com título e legenda curta embaixo. */
+import type { ImageMetadata } from "astro";
+import ProjectCover from "./ProjectCover.astro";
+
+interface Props {
+  shot: CollectionEntry<"showcases">["data"]["shots"][number];
+  image: ImageMetadata | undefined;
+  n: number;
+  repoId: string;
+  project: string;
+  theme: CollectionEntry<"repos">["data"]["theme"];
+  host: string;
+  phone?: boolean;
+  sizes: string;
+  /** Imagem da abertura: carrega na hora. */
+  eager?: boolean;
+  class?: string;
+}
+
+const {
+  shot,
+  image,
+  n,
+  repoId,
+  project,
+  theme,
+  host,
+  phone,
+  sizes,
+  eager,
+  class: cls,
+} = Astro.props;
+---
+
+<figure class={cls} data-reveal={eager ? undefined : ""}>
+  <div
+    class:list={[
+      "overflow-hidden bg-ink-900 shadow-2xl",
+      image && "cursor-zoom-in",
+      phone ? "rounded-[2rem] border-[5px] border-ink-800" : "rounded-2xl border border-line",
+    ]}
+    role={image ? "button" : undefined}
+    tabindex={image ? 0 : undefined}
+    aria-label={image ? `Ampliar a tela: ${shot.title}` : undefined}
+    data-zoom={image ? "" : undefined}
+  >
+    {!phone && (
+      <div class="flex items-center gap-1.5 border-b border-line px-3 py-2" aria-hidden="true">
+        <span class="h-2 w-2 rounded-full bg-line-strong" />
+        <span class="h-2 w-2 rounded-full bg-line-strong" />
+        <span class="h-2 w-2 rounded-full bg-line-strong" />
+        <span class="ml-2 truncate font-mono text-[10px] text-fg-subtle">{host}</span>
+        {image && <span class="ml-auto shrink-0 font-mono text-[10px] text-fg-subtle">ampliar ⤢</span>}
+      </div>
+    )}
+    {image ? (
+      <Image
+        src={image}
+        alt={`${project}: ${shot.title}`}
+        widths={phone ? [320, 640] : [480, 800, 1200]}
+        sizes={sizes}
+        class="h-auto w-full"
+        loading={eager ? "eager" : "lazy"}
+        fetchpriority={eager ? "high" : undefined}
+      />
+    ) : (
+      <div class="aspect-[16/10]">
+        <ProjectCover id={`${repoId}-${n}`} name={shot.title} theme={theme} />
+      </div>
+    )}
+  </div>
+  <figcaption class="mt-4">
+    <p class="font-medium leading-snug">
+      <span class="mr-2 font-mono text-xs text-accent-soft">{String(n).padStart(2, "0")}</span>{shot.title}
+    </p>
+    <p class="mt-1 text-sm leading-relaxed text-fg-muted">{shot.caption}</p>
+  </figcaption>
+</figure>

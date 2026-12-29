@@ -632,3 +632,9 @@ como agente, o que é legal fazer e como funcionaria."
 - ✅ Na página do AgroMonitor, o chat já sugere perguntas sobre ele.
 - ✅ Preço: não diz valor, porque a tabela do site do AgroMonitor está marcada como estimada.
 - ✅ Título e descrição do AgroMonitor para o LinkedIn: entregues no chat.
+
+### Página de projeto: imagens primeiro (pedido 2026-12-29)
+- ✅ "Tem muito texto em cima até chegar nas fotos": a 1ª tela abre a página, depois vídeo e telas. Explicações no fim.
+- ✅ Abertura enxuta: nome, uma frase, botões e atalhos (Vídeo, Telas, Como funciona, Decisões). Vale para todos os projetos.
+- ✅ Telas em grade, com legenda curta; no AgroMonitor a página caiu de 13.300 para 7.000 px. Nenhuma tela ou texto saiu.
+- ✅ Publicação autorizada em 2026-12-29 ("Pode subir").
