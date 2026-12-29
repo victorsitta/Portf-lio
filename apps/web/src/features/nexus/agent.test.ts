@@ -144,4 +144,55 @@ describe.skipIf(!existsSync(built))("perguntas reais (conhecimento do build)", (
       expect(`${r.text} ${r.links.map((l) => l.label).join(" ")}`).toMatch(re);
     });
   }
+
+  const agro: [string, RegExp][] = [
+    ["o que é o agromonitor?", /guarda grão em silo/],
+    ["como o agromonitor avisa?", /WhatsApp, SMS/],
+    ["o agromonitor manda whatsapp?", /provedor configurado/],
+    ["com quantos graus o agromonitor avisa", /25 °C/],
+    ["o agromonitor funciona sem internet?", /última leitura/],
+    ["quais tecnologias usa no agromonitor?", /Supabase/],
+    ["quanto custa o agromonitor?", /orçamento/],
+    ["o agromonitor tem clientes reais?", /simuladas/],
+    ["o agromonitor liga o ventilador?", /Não liga nada/],
+    ["se o sensor do silo quebrar?", /3 horas/],
+    ["quais grãos o agromonitor aceita, soja e milho?", /feijão/],
+    ["como o motorista usa o agromonitor?", /link/],
+    ["o agromonitor tem relatorio em pdf?", /PDF/],
+    ["agromonitor é seguro? uma fazenda ve a outra?", /RLS/],
+    ["agromonitor substitui o agronomo?", /Não substitui/],
+    ["quem instala os cabos do agromonitor?", /técnico habilitado/],
+    ["pra que serve o agromonitor", /ninguém vê/],
+  ];
+  for (const [q, re] of agro) {
+    it(`AgroMonitor: ${q}`, () => {
+      const r = new NexusAgent(brain).reply(q);
+      expect(r.text).toMatch(re);
+      expect(r.links.map((l) => l.href)).toContain("/projetos/agromonitor");
+    });
+  }
+
+  it("AgroMonitor: continua o assunto e entende a página aberta", () => {
+    const talk = new NexusAgent(brain);
+    talk.reply("o que é o agromonitor?");
+    expect(talk.reply("e quanto custa?").text).toMatch(/tabela de partida/);
+    const page = new NexusAgent(brain);
+    page.page = "/projetos/agromonitor";
+    expect(page.reply("os dados são reais?").text).toMatch(/simuladas/);
+    expect(page.reply("com que temperatura ele avisa?").text).toMatch(/25 °C/);
+  });
+
+  it("AgroMonitor não toma as perguntas gerais", () => {
+    const page = new NexusAgent(brain);
+    page.page = "/projetos/agromonitor";
+    page.reply("como o agromonitor avisa?");
+    for (const [q, re] of [
+      ["Quanto custa um sistema?", /diagnóstico/],
+      ["onde ele trabalha hoje?", /Entende\.ai/],
+      ["o que ele fez na entende?", /CRM/],
+      ["Quem é o João?", /São Carlos/],
+    ] as const)
+      expect(page.reply(q).text).toMatch(re);
+    expect(new NexusAgent(brain).reply("quanto custa?").text).toMatch(/diagnóstico/);
+  });
 });

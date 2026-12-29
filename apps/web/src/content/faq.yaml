@@ -76,14 +76,14 @@
   keys: [loja, ecommerce, plataforma]
   answer: "Sim. Em vez de fazer só a loja do Menino do Vaso, ele construiu a plataforma que monta lojas — em TypeScript, React, Node e Supabase. Quem usa não escreve código; ele escreveu todo. Quer ver as telas?"
   links:
-    - { label: "Ver as 17 telas", href: "/projetos/plataforma-de-lojas" }
+    - { label: "Ver as 22 telas", href: "/projetos/plataforma-de-lojas" }
   status: draft
 
 - id: projetos
   order: 9
   q: Quais projetos ele tem?
   keys: [projeto, portfolio, github]
-  answer: "Tem a plataforma de e-commerce que ele construiu do zero, o CRM da Entende.ai, automações de atendimento e projetos de estudo no GitHub. Dezoito têm página própria: sete com as telas explicadas e onze de estudo, com o passo a passo."
+  answer: "Tem a plataforma de e-commerce que ele construiu do zero, o AgroMonitor (monitoramento de silos), o CRM da Entende.ai, automações de atendimento e projetos de estudo no GitHub. Dezoito têm página própria: sete com as telas explicadas e onze de estudo, com o passo a passo."
   links:
     - { label: "Projetos", href: "/projetos" }
     - { label: "Destaques", href: "/#codigo" }
@@ -375,7 +375,7 @@
   order: 40
   q: Quais projetos têm demonstração no ar?
   keys: [demo, demonstracao, funcionando, online]
-  answer: "A loja do Menino do Vaso está em uso real, na plataforma de e-commerce que ele construiu. CloudScale, VIDA+, EcoS e Renda Visível são protótipos com demonstração pública. Cada página de projeto tem o botão para abrir o site e as telas explicadas."
+  answer: "A loja do Menino do Vaso está em uso real, na plataforma de e-commerce que ele construiu. AgroMonitor, CloudScale, VIDA+, EcoS e Renda Visível são protótipos com demonstração pública. Cada página de projeto tem o botão para abrir o site e as telas explicadas."
   links:
     - { label: "Projetos com tela", href: "/#codigo" }
     - { label: "Plataforma de lojas", href: "/projetos/plataforma-de-lojas" }
@@ -400,4 +400,13 @@
   links:
     - { label: "Como trabalhamos", href: "/?para=empresa#como-trabalhamos" }
     - { label: "Preço e suporte", href: "/solucoes#preco" }
+  status: draft
+
+- id: agromonitor
+  order: 43
+  q: O que é o AgroMonitor?
+  keys: [agromonitor, agro, silo, grao, fazenda]
+  answer: "O AgroMonitor é um sistema que ele criou para quem guarda grão em silo: mostra a temperatura ponto a ponto, avisa quando esquenta e organiza estoque, cargas e relatórios. Está no ar como demonstração, com dados simulados."
+  links:
+    - { label: "Ver o AgroMonitor", href: "/projetos/agromonitor" }
   status: draft

@@ -17,6 +17,9 @@ Draiven; modelo de trabalho e tamanho do time.
 ligada a cada grupo de competências, Nexus corrigido. Check 0 erros, 52 + 184 testes, build 94 páginas, 11.061 links
 sem quebra.
 
+**Depois, no mesmo dia:** Nexus tira dúvidas do AgroMonitor (`duvidas.yaml`). AgroMonitor em 2º nos principais (15 telas e vídeo), Menino do Vaso em um projeto só,
+EcoS fora dos principais. Check 0 erros, 52 + 184 testes, build 94 páginas, 11.084 links sem quebra.
+
 ## Foco anterior — 2026-12-16
 
 **Local, ainda não publicado (aguarda OK dele):** currículo redesenhado com e-mail e telefone (exceção à regra 3, decisão dele),

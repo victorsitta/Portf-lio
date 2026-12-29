@@ -262,6 +262,10 @@ const showcases = defineCollection({
     shots: z
       .array(z.object({ file: z.string(), title: z.string(), caption: z.string() }))
       .default([]),
+    /** Vídeo do projeto em public/videos/. */
+    video: z
+      .object({ file: z.string().startsWith("/videos/"), title: z.string(), caption: z.string() })
+      .optional(),
     /** Endereço mostrado na barra das telas (padrão: o do demo). */
     host: z.string().optional(),
     /** Como funciona, em passos curtos. */
@@ -536,7 +540,22 @@ const faq = defineCollection({
   }),
 });
 
+/** Dúvidas sobre um projeto (o Nexus só usa quando o assunto é aquele projeto). */
+const duvidas = defineCollection({
+  loader: file("src/content/duvidas.yaml"),
+  schema: z.object({
+    project: z.string(),
+    order: z.number().int(),
+    q: z.string(),
+    keys: z.array(z.string()).min(1),
+    answer: z.string(),
+    links: z.array(z.object({ label: z.string(), href: z.string().startsWith("/") })).default([]),
+    status,
+  }),
+});
+
 export const collections = {
+  duvidas,
   voz,
   guia,
   faq,

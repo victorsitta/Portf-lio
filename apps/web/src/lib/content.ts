@@ -17,6 +17,7 @@ type Ordered =
   | "blog"
   | "softskills"
   | "kits"
+  | "duvidas"
   | "faq"
   | "guia";
 

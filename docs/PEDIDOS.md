@@ -613,3 +613,22 @@ como agente, o que é legal fazer e como funcionaria."
 - ✅ Check 0 erros, 52 + 184 testes, build 94 páginas, 11.061 links sem quebra. Publicado por commit + push.
 - ⏳ Continua faltando: prints dos projetos de estudo, mais telas do CloudScale, página do painel n8n (sem código
   público), imagem de 20 badges, e as decisões do proprietário listadas em `docs/STATUS.md`.
+
+### AgroMonitor entre os principais (pedido 2026-12-29)
+- ✅ AgroMonitor volta ao portfólio (estava fora a pedido desde 2026-11-28), em 2º lugar, logo depois do Menino do Vaso.
+  Página com 15 telas, vídeo narrado (3min16, 16 MB, em `public/videos/`), passo a passo, decisões e limites, a partir do
+  README, da wiki e das imagens que ele enviou. Dados das telas conferidos: fictícios.
+- ✅ "Só um": a loja do Menino do Vaso e a plataforma de e-commerce viraram um projeto só, com 22 telas (17 do painel e 5
+  da loja). O endereço antigo `/projetos/menino-do-vaso-loja` redireciona. Saíram 2 telas da loja (Coleções e Sobre).
+- ✅ Saiu dos principais: EcoS (projeto em grupo). Continua em `/projetos`, com página própria.
+- ✅ Nexus: resposta "O que é o AgroMonitor?" e AgroMonitor na lista de demonstrações.
+- ⏳ A wiki e o vídeo não estão no GitHub do AgroMonitor (dão 404), então a página não aponta para eles lá.
+- ✅ Publicação autorizada em 2026-12-29 ("e ai publica tudo"), junto com o Nexus abaixo.
+
+### Nexus tira dúvidas do AgroMonitor (pedido 2026-12-29)
+- ✅ 16 dúvidas com resposta própria em `src/content/duvidas.yaml` (como funciona, avisos, limites, grãos, aeração, sensor
+  parado, internet, instalação, preço, cargas, relatórios, acesso, tecnologia, dados simulados), tiradas do README e da wiki.
+- ✅ Vale para a IA do servidor e para o agente local. Só entra quando a pergunta, a conversa ou a página é do AgroMonitor.
+- ✅ Na página do AgroMonitor, o chat já sugere perguntas sobre ele.
+- ✅ Preço: não diz valor, porque a tabela do site do AgroMonitor está marcada como estimada.
+- ✅ Título e descrição do AgroMonitor para o LinkedIn: entregues no chat.

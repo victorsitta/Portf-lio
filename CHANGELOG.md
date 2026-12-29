@@ -15,6 +15,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Página de projeto funciona sem telas; mais 3 páginas a partir do código (reconhecimento facial, sistema bancário, relógio).
 - Link "Prova" em cada grupo de competências.
 
+### Alterado — 2026-12-29 (AgroMonitor)
+- Nexus responde dúvidas do AgroMonitor (`duvidas.yaml`), sem misturar com as perguntas gerais.
+- AgroMonitor entre os principais, com telas e vídeo; página de projeto aceita vídeo.
+- Loja do Menino do Vaso e plataforma de e-commerce em um projeto só, com redirecionamento do endereço antigo.
+- EcoS sai dos principais e continua na lista completa.
+
 ### Corrigido — 2026-12-29
 - Nexus: duas perguntas respondiam errado. Link de código quebrado do painel n8n removido.
 - Links de verificação da AWS AI Practitioner e do Amazon Connect estavam trocados.

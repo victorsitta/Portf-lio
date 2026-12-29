@@ -4,7 +4,7 @@
 # `featured: true` = destaque (2026-11-30): só os seis com página própria e tela real.
 # Os demais continuam inteiros no arquivo de /projetos, com filtro. Nada foi apagado.
 - id: cloudscale-saas
-  order: 1
+  order: 2
   name: CloudScale · agente RAG corporativo
   repo: CloudScale-SaaS-Solutions
   description: Responde perguntas sobre documentos internos citando as fontes.
@@ -16,7 +16,7 @@
 # Projeto da Imersão Agentes de IA (Alura + ONE), sem repositório público. Prints em src/assets/projetos/agente-rag-n8n/.
 - id: plataforma-de-lojas
   order: 0
-  name: Plataforma de e-commerce multiempresa
+  name: Menino do Vaso · plataforma de e-commerce
   description: Construí a plataforma inteira — painel, construtor visual, catálogo, pedidos, entregas por região, cupons, relatórios e e-mails — para que o lojista monte a loja dele sem escrever uma linha de código. Feita para várias lojas no mesmo sistema; a do Menino do Vaso foi a primeira.
   stack:
     [
@@ -35,14 +35,28 @@
   theme: produto
   featured: true
   status: draft
-- id: menino-do-vaso-loja
-  order: 0
-  name: Menino do Vaso · e-commerce
-  description: Loja online do meu próprio negócio, com catálogo, coleções, carrinho, cupons e versão para celular.
-  stack: [E-commerce, Catálogo, Mobile-first]
-  demo: https://meninodovaso.com.br
+# AgroMonitor voltou a pedido do proprietário em 2026-12-29 (estava fora desde 2026-11-28).
+- id: agromonitor
+  order: 1
+  name: AgroMonitor · monitoramento de silos
+  repo: AgroMonitor
+  description: Mostra a temperatura do grão dentro do silo, avisa quando esquenta e organiza estoque, cargas e relatórios da fazenda.
+  stack:
+    [
+      React,
+      TypeScript,
+      Vite,
+      Tailwind CSS,
+      shadcn/ui,
+      Three.js,
+      Supabase,
+      PostgreSQL,
+      Cloudflare,
+      Vitest,
+    ]
+  demo: https://agromonitor.joaositta28.workers.dev
   theme: produto
-  featured: false
+  featured: true
   status: draft
 - id: agente-rag-n8n
   order: 0
@@ -81,7 +95,6 @@
   featured: true
   status: draft
 # VIDA+ API retirada: o backend agora roda em Supabase Edge Functions (dentro do VIDA+).
-# AgroMonitor e AgroMonitorBackend: fora por enquanto, a pedido do proprietário (em desenvolvimento).
 - id: n8n-projeto
   order: 8
   name: Painel de automações n8n
@@ -162,7 +175,7 @@
   stack: [React, TypeScript, Supabase]
   demo: https://ecosustentabilidade.netlify.app
   theme: produto
-  featured: true
+  featured: false
   status: draft
 - id: cpf-invisivel
   order: 17

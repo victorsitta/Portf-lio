@@ -187,6 +187,17 @@ export function pageHints(path: string): {
       suggestions: ["Quero um orçamento", "Quanto custa um sistema?", "Tem algo para o meu ramo?"],
     };
   }
+  if (path.startsWith("/projetos/agromonitor")) {
+    return {
+      greeting:
+        "Pode perguntar do AgroMonitor: como avisa, o que mede, a tecnologia, o que quiser.",
+      suggestions: [
+        "Como o AgroMonitor avisa?",
+        "Com que temperatura ele avisa?",
+        "Os dados são reais?",
+      ],
+    };
+  }
   if (path.startsWith("/projetos")) {
     return {
       suggestions: [

@@ -137,7 +137,7 @@ const shortTitle = (t: string) =>
               {projects.map((p) => (
                 <li class="cv-item">
                   <div class="cv-item-head">
-                    <p class="cv-item-title">{p.data.name}</p>
+                    <p class="cv-item-title">{p.id === "plataforma-de-lojas" ? "Plataforma de e-commerce multiempresa" : p.data.name}</p>
                     <p class="cv-project-links">
                       {site && <a href={`${site}/projetos/${p.id}`}>Case ↗</a>}
                       {p.data.demo && <a href={p.data.demo}>Demonstração ↗</a>}

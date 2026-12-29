@@ -37,6 +37,10 @@ export interface KnowledgeDoc {
    * Palavras separadas por espaço; a busca só considera o trecho se a pergunta tiver uma delas.
    */
   gate?: string;
+  /** Nome do link quando o título do trecho não serve (ex.: a página do projeto). */
+  label?: string;
+  /** Dúvida com resposta pronta sobre um projeto. */
+  duvida?: { q: string; keys: string[]; links: { label: string; href: string }[] };
 }
 
 /** Campos visuais ou internos que não ajudam a responder. */
@@ -139,6 +143,39 @@ export function docsFrom(
       text: t,
       href: it.href,
     }));
+  });
+}
+
+/** Palavras que dizem que a pergunta é sobre o projeto (a primeira é o nome dele). */
+export const PROJECT_GATES: Record<string, string> = {
+  agromonitor: "agromonitor agro silo grao armazem",
+};
+
+export interface DuvidaEntry {
+  id: string;
+  data: {
+    project: string;
+    q: string;
+    keys: string[];
+    answer: string;
+    links: { label: string; href: string }[];
+  };
+}
+
+/** Dúvidas de um projeto viram trechos que só entram quando o assunto é ele. */
+export function duvidaDocs(entries: DuvidaEntry[], names: Map<string, string>): KnowledgeDoc[] {
+  return entries.map((e) => {
+    const label = names.get(e.data.project) ?? e.data.project;
+    return {
+      id: `duvida:${e.id}`,
+      kind: "projeto" as const,
+      title: `${label.split("·")[0]?.trim()} · ${e.data.q}`,
+      text: e.data.answer,
+      href: `/projetos/${e.data.project}`,
+      gate: PROJECT_GATES[e.data.project] ?? e.data.project,
+      label,
+      duvida: { q: e.data.q, keys: e.data.keys, links: e.data.links },
+    };
   });
 }
 

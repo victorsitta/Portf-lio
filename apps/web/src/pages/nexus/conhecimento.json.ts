@@ -11,6 +11,7 @@ import type { APIRoute } from "astro";
 import { indexTerms } from "../../features/nexus/agent";
 import {
   docsFrom,
+  duvidaDocs,
   type KnowledgeDoc,
   markdownToText,
   vozDocs,
@@ -43,6 +44,7 @@ export const GET: APIRoute = async () => {
     blog,
     guia,
     voz,
+    duvidas,
   ] = await Promise.all([
     visibleCollection("faq"),
     visibleCollection("experiences"),
@@ -61,6 +63,7 @@ export const GET: APIRoute = async () => {
     visibleCollection("blog"),
     visibleCollection("guia"),
     getCollection("voz"),
+    visibleCollection("duvidas"),
   ]);
 
   const certificateHref = (certificate?: string) =>
@@ -129,6 +132,10 @@ export const GET: APIRoute = async () => {
           },
         };
       }),
+    ),
+    ...duvidaDocs(
+      duvidas.filter((d) => projectPage(d.data.project)),
+      new Map(repos.map((r) => [r.id, r.data.name])),
     ),
     ...docsFrom(
       "produto",

@@ -1,0 +1,175 @@
+# Dúvidas sobre um projeto, para o Nexus responder. Fonte: README e wiki do projeto.
+# Só valem quando a pergunta (ou a conversa, ou a página aberta) é sobre aquele projeto.
+- {
+    id: agro-para-quem,
+    project: agromonitor,
+    order: 1,
+    q: "Para quem serve? Que problema resolve?",
+    keys: [serve, problema, resolve, publico, produtor, objetivo, ajuda],
+    answer: "Para quem guarda grão em silo. O calor costuma nascer no meio do grão, onde ninguém vê, e quando o cheiro ou o mofo aparecem parte da carga já se perdeu. O AgroMonitor mostra a temperatura ponto a ponto, avisa quando ela sobe e diz o que fazer.",
+    status: draft,
+  }
+- {
+    id: agro-como-funciona,
+    project: agromonitor,
+    order: 2,
+    q: "Como funciona, do sensor até o celular?",
+    keys: [funciona, funcionamento, caminho, etapas, passo],
+    answer: "Cabos com sensores ficam dentro do grão, em várias alturas. Um módulo por silo manda as leituras para a central, no galpão, e ela envia para a nuvem. A plataforma mostra o mapa do silo e, se passar do limite, avisa quem cuida.",
+    status: draft,
+  }
+- {
+    id: agro-avisos,
+    project: agromonitor,
+    order: 3,
+    q: "Como chegam os avisos? Por WhatsApp?",
+    keys: [aviso, avisa, alerta, whatsapp, sms, ligacao, email, notificacao],
+    answer: "O aviso diz o silo, o ponto, desde quando e o que fazer. O sistema tem envio por e-mail, WhatsApp, SMS e, em caso crítico, ligação. Cada canal só envia de verdade com o provedor configurado no servidor; sem ele, o envio não sai ou fica como simulado.",
+    status: draft,
+  }
+- {
+    id: agro-limites,
+    project: agromonitor,
+    order: 4,
+    q: "Com que temperatura ele avisa?",
+    keys: [temperatura, limite, critico, atencao, graus, quente, esquenta, calor, foco],
+    answer: "O padrão é atenção acima de 25 °C e crítico acima de 35 °C, e dá para mudar por grão. Ele também olha a subida: 5 °C ou mais em 7 dias já é foco de calor, mesmo abaixo do limite. Esses números são uma proposta, ainda sem validação de um agrônomo.",
+    status: draft,
+  }
+- {
+    id: agro-graos,
+    project: agromonitor,
+    order: 5,
+    q: "Quais grãos ele atende?",
+    keys: [soja, milho, trigo, feijao, arroz, cafe, tipos, cultura],
+    answer: "Já vem com soja, milho, trigo, feijão, arroz e café. Cada um tem os próprios limites, que a fazenda pode ajustar.",
+    status: draft,
+  }
+- {
+    id: agro-aeracao,
+    project: agromonitor,
+    order: 6,
+    q: "Ele liga a aeração, o ventilador?",
+    keys: [aeracao, aerar, ventilador, ventilacao, expurgo],
+    answer: "Não liga nada sozinho: ele diz se é um bom momento. A regra de exemplo pede ar de fora 3 °C mais frio que o grão e umidade até 75%, e a tela olha as próximas 24 horas. Durante o expurgo, manda não aerar, porque o ar espalha o gás.",
+    status: draft,
+  }
+- {
+    id: agro-sensor,
+    project: agromonitor,
+    order: 7,
+    q: "E se um sensor ou a central parar?",
+    keys: [sensor, parar, parou, defeito, quebrar, falha, mudo, romper, estragar],
+    answer: "Sensor sem leitura há mais de 3 horas vira aviso, e leitura estranha também. A plataforma mostra ainda se a central está sem contato. Enquanto um ponto está mudo, aquele lugar do silo fica sem aviso de temperatura, e a tela diz isso.",
+    status: draft,
+  }
+- {
+    id: agro-internet,
+    project: agromonitor,
+    order: 8,
+    q: "Funciona sem internet e no celular?",
+    keys: [internet, offline, sinal, wifi, celular, aplicativo, app, instalar],
+    answer: "Funciona no celular e no computador, pelo navegador, e pode ser instalado como aplicativo. Sem internet, ele abre com a última leitura guardada no aparelho; leitura nova só chega quando a conexão volta.",
+    status: draft,
+  }
+- {
+    id: agro-instalacao,
+    project: agromonitor,
+    order: 9,
+    q: "Quem faz a instalação do kit?",
+    keys: [instalacao, instala, kit, equipamento, cabo, central, montar, tecnico],
+    answer: "Pela proposta do projeto, o cliente instala a central e o sensor do ar com um guia. Os cabos dentro do silo ficam só com um técnico habilitado. No portfólio, o que está no ar é o sistema, com dados simulados.",
+    status: draft,
+  }
+- {
+    id: agro-preco,
+    project: agromonitor,
+    order: 10,
+    q: "Quanto custa?",
+    keys: [preco, custa, valor, plano, mensalidade, orcamento, comprar, contratar],
+    answer: "O site do AgroMonitor tem uma tabela de partida, com kit e acompanhamento mensal, mas os valores são estimados e o preço final sai em orçamento. Para tratar disso, fale com o João pelo Contato.",
+    links: [{ label: "Contato", href: "/#contato" }],
+    status: draft,
+  }
+- {
+    id: agro-expedicao,
+    project: agromonitor,
+    order: 11,
+    q: "Como funcionam as cargas e o motorista?",
+    keys: [carga, expedicao, motorista, caminhao, contrato, rota, entrega, mapa],
+    answer: "A tela Expedição junta contratos de venda, cargas e motoristas. O motorista não precisa de conta: recebe um link só daquela carga, marca cada etapa e, se permitir, manda a posição, que aparece no mapa da fazenda.",
+    status: draft,
+  }
+- {
+    id: agro-estoque,
+    project: agromonitor,
+    order: 12,
+    q: "Tem estoque, relatórios e calendário?",
+    keys:
+      [
+        estoque,
+        relatorio,
+        calendario,
+        agenda,
+        pdf,
+        planilha,
+        csv,
+        vistoria,
+        tela,
+        funcionalidade,
+        recurso,
+      ],
+    answer: "Tem. O estoque mostra quanto há em cada silo, com entradas e saídas. O calendário junta vistoria, expurgo, manutenção e cargas. O relatório do mês sai em PDF ou planilha, pronto para mandar ao agrônomo.",
+    status: draft,
+  }
+- {
+    id: agro-seguranca,
+    project: agromonitor,
+    order: 13,
+    q: "Uma fazenda vê os dados da outra? Quem tem acesso?",
+    keys: [seguranca, seguro, acesso, permissao, papel, equipe, usuario, rls, login, privacidade],
+    answer: "Não vê. Cada fazenda só acessa o que é dela, e a regra fica no banco (RLS), não na tela. Dentro da fazenda há três papéis: dono, funcionário e técnico, que só olha. Quem presta o serviço tem uma central de admin com todas as fazendas.",
+    status: draft,
+  }
+- {
+    id: agro-tecnologia,
+    project: agromonitor,
+    order: 14,
+    q: "Com que tecnologia foi feito? Qual a arquitetura?",
+    keys:
+      [stack, tecnologia, arquitetura, linguagem, banco, react, supabase, codigo, api, three, 3d],
+    answer: "React, TypeScript, Vite e Tailwind na interface, com Three.js no silo em 3D e Leaflet no mapa. O banco é Postgres no Supabase, com RLS e tempo real. A central envia as leituras para uma Edge Function, e outra confere os avisos de hora em hora. Publica na Cloudflare e tem testes com Vitest.",
+    status: draft,
+  }
+- {
+    id: agro-real,
+    project: agromonitor,
+    order: 15,
+    q: "Os dados são reais? Já tem clientes usando?",
+    keys:
+      [
+        real,
+        reais,
+        simulado,
+        ficticio,
+        cliente,
+        usando,
+        producao,
+        prototipo,
+        demonstracao,
+        demo,
+        testar,
+        exemplo,
+      ],
+    answer: "O que está no ar é uma demonstração: as fazendas, as pessoas e as leituras são simuladas. No portfólio ele aparece como protótipo, e os limites ainda precisam da validação de um agrônomo. Dá para abrir o site e ver o vídeo pela página do projeto.",
+    status: draft,
+  }
+- {
+    id: agro-garantia,
+    project: agromonitor,
+    order: 16,
+    q: "Substitui o agrônomo ou a vistoria?",
+    keys: [substitui, agronomo, vistoria, inspecao, garante, garantia, confiar, preciso, norma],
+    answer: "Não substitui. O sensor só mede onde há cabo, então um foco longe dele pode não aparecer. O AgroMonitor apoia a decisão; a vistoria e o responsável técnico continuam necessários.",
+    status: draft,
+  }

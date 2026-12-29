@@ -110,12 +110,15 @@ export interface Brain {
   avgLen: number;
   /** Nomes próprios do portfólio (empresas, projetos) para entender "e na Draiven?". */
   entities: Map<string, string>;
+  /** Dúvidas prontas por projeto (chave: endereço da página). */
+  duvidas: Map<string, { gate: Set<string>; index: ReturnType<typeof buildIndex>; label: string }>;
 }
 
 /** Termos de um trecho para o índice: o título vale 3 vezes. */
-export function indexTerms(doc: Pick<KnowledgeDoc, "title" | "text">): string[] {
+export function indexTerms(doc: Pick<KnowledgeDoc, "title" | "text" | "duvida">): string[] {
   const title = terms(doc.title);
-  return [...title, ...title, ...title, ...terms(doc.text)];
+  const keys = doc.duvida ? terms(doc.duvida.keys.join(" ")) : [];
+  return [...title, ...title, ...title, ...keys, ...terms(doc.text)];
 }
 
 export function buildBrain(k: Knowledge): Brain {
@@ -153,7 +156,18 @@ export function buildBrain(k: Knowledge): Brain {
       }
     }
   }
-  return { faq: buildIndex(k.faq), docs, df, avgLen, entities };
+  const duvidas: Brain["duvidas"] = new Map();
+  for (const d of k.docs) {
+    if (!d.duvida) continue;
+    const g = duvidas.get(d.href) ?? {
+      gate: new Set(terms(d.gate ?? "")),
+      index: [],
+      label: d.label ?? d.title,
+    };
+    g.index.push(...buildIndex([{ id: d.id, answer: d.text, ...d.duvida }]));
+    duvidas.set(d.href, g);
+  }
+  return { faq: buildIndex(k.faq), docs, df, avgLen, entities, duvidas };
 }
 
 export function search(
@@ -377,6 +391,8 @@ const AUDIENCE_NAME: Record<Audience, string> = {
 export class NexusAgent {
   private topic: string[] = [];
   audience: Audience;
+  /** Página aberta: numa página de projeto, "quanto custa?" é sobre ele. */
+  page = "";
 
   constructor(
     private brain: Brain,
@@ -460,18 +476,30 @@ export class NexusAgent {
     let qTerms = terms(question);
     const words = q.split(" ");
     const mentionsEntity = qTerms.some((t) => this.brain.entities.has(t));
+    // Pergunta pronta do site ("Quanto custa um sistema?") nunca é continuação.
+    const isReady = this.brain.faq.some((f) => normalize(f.entry.q) === q);
     const isFollow =
       this.topic.length > 0 &&
+      !isReady &&
       !mentionsEntity &&
       (qTerms.length <= 2 || FOLLOW.includes(words[0] ?? ""));
     if (isFollow) qTerms = [...new Set([...qTerms, ...this.topic])];
+
+    // Dúvida sobre um projeto que tem respostas próprias.
+    const own = this.aboutProject(question, qTerms, mentionsEntity, isReady);
+    if (own) return own;
 
     // 4. Resposta aprovada
     const faq: AskResult = ask(
       isFollow ? `${question} ${this.topic.join(" ")}` : question,
       this.brain.faq,
     );
-    const hits = search(this.brain, qTerms, 6, (doc) => doc.kind !== "voz");
+    const hits = search(
+      this.brain,
+      qTerms,
+      6,
+      (doc) => doc.kind !== "voz" && (!doc.duvida || mentionsEntity),
+    );
 
     // Na continuação ("e quais tecnologias usa lá?"), a resposta pronta só vale se for do mesmo assunto.
     const topicNames = isFollow
@@ -523,7 +551,7 @@ export class NexusAgent {
             seen.add(h.doc.href),
         )
         .slice(0, 3)
-        .map((h) => ({ label: h.doc.title, href: h.doc.href }));
+        .map((h) => ({ label: h.doc.label ?? h.doc.title, href: h.doc.href }));
       return {
         text: humanAnswer(top.doc, qTerms),
         links,
@@ -550,6 +578,33 @@ export class NexusAgent {
       suggestions: [...faq.related.map((r) => r.q), ...sug].slice(0, 4),
       source: "nao-sei",
     };
+  }
+
+  /** Dúvida de um projeto: citado na pergunta, assunto da conversa ou página aberta. */
+  private aboutProject(
+    question: string,
+    qTerms: string[],
+    named: boolean,
+    isReady: boolean,
+  ): Reply | null {
+    for (const [href, g] of this.brain.duvidas) {
+      const own = terms(question);
+      const direct = own.some((t) => g.gate.has(t));
+      const context = qTerms.some((t) => g.gate.has(t)) || (!named && this.page === href);
+      if (!direct && !context) continue;
+      if (!direct && isReady) continue;
+      const rest = own.filter((t) => !g.gate.has(t));
+      const hit = ask(rest.join(" "), g.index);
+      if (!hit.entry || hit.confidence < (direct ? 0.35 : 0.5)) continue;
+      this.topic = [...g.gate].slice(0, 1);
+      return {
+        text: hit.entry.answer,
+        links: [{ label: g.label, href }, ...hit.entry.links].slice(0, 3),
+        suggestions: this.followUps(hit.related.map((r) => r.q)),
+        source: "aprovada",
+      };
+    }
+    return null;
   }
 
   private remember(qTerms: string[]) {

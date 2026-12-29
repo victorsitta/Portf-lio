@@ -100,6 +100,10 @@ const GROUPS: Record<string, string[]> = {
     "bedrock",
     "modelo",
   ],
+  // Grupos próprios, para "calor" não ser lido como "valor" nem "carga" como "cargo".
+  calor: ["calor", "quente", "esquenta"],
+  carga: ["carga", "carregamento"],
+  parar: ["parar", "parou"],
   preco: [
     "preco",
     "custa",

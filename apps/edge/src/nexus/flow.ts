@@ -47,7 +47,7 @@ export interface NexusState {
   history: Turn[];
   audience: Audience;
   page: string;
-  context: { title: string; href: string; text: string; quote?: string }[];
+  context: { title: string; href: string; text: string; quote?: string; label?: string }[];
   links: Link[];
   answer: string;
   navigate?: string;
@@ -207,6 +207,7 @@ export function plannerPrompt(s: NexusState, dests: Link[]): ChatMessage[] {
         "- Cumprimento, agradecimento, pergunta sobre o que o Nexus pode fazer ou papo casual: responda PAPO sem ferramentas. Nunca busque produtos para apresentar suas próprias capacidades.",
         "- Para onde trabalha hoje, use listar_trabalhos_atuais. Para uma empresa específica, leia a experiência correspondente. Só corrija informação anterior após consultar a fonte daquela informação. A ausência de um fato nos resultados deste turno não prova que ele estava errado.",
         "- Resolva referências como ‘e lá?’ pelo histórico relevante. Escreva uma consulta autônoma com o nome ou tema certo. Quando mudar de assunto, descarte o tema anterior.",
+        "- Numa página /projetos/…, pergunta solta (‘quanto custa?’, ‘como avisa?’) é sobre aquele projeto, salvo se falar do João: ponha o nome do projeto na consulta. Dúvida sobre o AgroMonitor (silos de grão): busque sempre com o nome AgroMonitor e o tema.",
         "- Recrutamento: busque experiência, projetos, formação, certificações e recomendações conforme a pergunta. Para pedidos de currículo, documentos ou comprovação, use listar_fontes_profissionais; depois pesquise os fatos relevantes. Compare fontes quando a pergunta tiver várias partes.",
         "- Pergunta sobre o trabalho dele num lugar (Entende.ai, Draiven, Nanomed, Menino do Vaso): busque e LEIA a página da experiência (ler_pagina /experience/entende-ai, /experience/draiven, /experience/nanomed ou /experience/menino-do-vaso) para responder com o que ele fez de verdade.",
         "- Se pedir para abrir ou ir a uma página, use abrir_pagina. Páginas: " +
@@ -375,6 +376,7 @@ export function retrieve(brain: Brain, k: Knowledge, query: string, question: st
       title: h.doc.title,
       href: h.doc.href,
       text: h.doc.text,
+      ...(h.doc.label ? { label: h.doc.label } : {}),
       ...(h.doc.quote && wantsQuote && h === hits[0] ? { quote: h.doc.quote } : {}),
     });
   }
@@ -391,7 +393,7 @@ export function retrieve(brain: Brain, k: Knowledge, query: string, question: st
     ...out
       .filter((c) => !c.title.startsWith(VOZ_TITLE))
       .filter((c) => !c.title.startsWith("Nota da FAQ: "))
-      .map((c) => ({ label: c.title, href: c.href })),
+      .map((c) => ({ label: c.label ?? c.title, href: c.href })),
     ...(faq.entry && faq.confidence >= 0.6 ? faq.entry.links : []),
   ]
     .filter((l) => isAllowedHref(k, l.href) && !seen.has(l.href) && seen.add(l.href))
@@ -564,6 +566,7 @@ export function runTool(
 /** Resposta do agente local (quando o modelo não está disponível ou falha). */
 function localReply(s: NexusState, deps: Deps): Partial<NexusState> {
   const agent = new NexusAgent(deps.brain, s.audience);
+  agent.page = s.page.replace(/\/$/, "");
   // Repassa a conversa para o agente local lembrar o assunto.
   for (const t of s.history.filter((t) => t.role === "user").slice(-2)) agent.reply(t.text);
   const r = agent.reply(s.question);

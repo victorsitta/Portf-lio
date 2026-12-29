@@ -148,6 +148,7 @@ async function askLocal(
     for (const t of history.filter((t) => t.role === "user").slice(-2)) localAgent.reply(t.text);
   }
   localAgent.audience = audience;
+  localAgent.page = location.pathname.replace(/\/$/, "");
   const r: Reply = localAgent.reply(question);
   h.onMeta({
     links: r.links,
