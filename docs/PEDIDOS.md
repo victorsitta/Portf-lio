@@ -658,6 +658,15 @@ como agente, o que é legal fazer e como funcionaria."
 - ✅ Celular (375 px): moldura da tela passava da margem quando o nome era longo; corrigido.
 - ✅ Publicação autorizada em 2026-12-29 ("pode subir").
 
+### README do perfil, terceira versão (pedido 2026-12-29)
+Pedido: "ficou feio", "falar sobre mim realmente", "que um especialista vai gostar", "bonitinho mostrando o que sei".
+- ✅ Peças desenhadas (capa com foto, trajetória, o que sei fazer, quatro projetos), com versão de celular. Cada projeto mostra decisão, preço e limite.
+- ✅ Publicado em 2026-12-29 ("Pode publicar"). Prévia em `docs/github-perfil/previa.html`.
+
+### Commits só na conta pessoal (pedido 2026-12-29)
+"isso só dá commit e minha pessoal, não aqui do Claude da empresa".
+- ✅ Commits saem só com o nome e o e-mail pessoal dele. A partir de agora, sem a linha "Co-Authored-By: Claude". Nunca usar o e-mail da empresa.
+
 ### README do perfil refeito (pedido 2026-12-29)
 Pedido: "ta feio", "ta cheio de informação jogada", "fale mais sobre mim", "profissional mesmo".
 - ✅ Versão nova em `docs/github-perfil/` (abrir `previa.html`): sobre ele no começo, quatro projetos, sem botões coloridos, cartões nem tabela de provas.
