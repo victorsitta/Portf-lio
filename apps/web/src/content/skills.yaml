@@ -6,11 +6,13 @@
   order: 1
   group: Linguagens
   items: [TypeScript, JavaScript, Python, HTML, CSS, SQL, C++ (Arduino e ESP32)]
+  proof: { label: "Onde usei cada uma", href: "/?para=recrutador#onde-usei" }
   status: draft
 - id: front
   order: 2
   group: Front-end
   items: [React.js, Tailwind CSS, Vite, shadcn/ui, Framer Motion, Astro]
+  proof: { label: "Onde usei cada uma", href: "/?para=recrutador#onde-usei" }
   status: draft
 - id: back
   order: 3
@@ -25,16 +27,19 @@
       Supabase Edge Functions,
       Automação de processos,
     ]
+  proof: { label: "Onde usei cada uma", href: "/?para=recrutador#onde-usei" }
   status: draft
 - id: dados
   order: 4
   group: Dados
   items: [PostgreSQL, MySQL, Supabase (Postgres), DynamoDB, Pandas, NumPy]
+  proof: { label: "Onde usei cada uma", href: "/?para=recrutador#onde-usei" }
   status: draft
 - id: ia
   order: 5
   group: IA e agentes
   items: [RAG, LangChain, LangGraph, Gemini, FAISS, Streamlit, OpenCV, Redes Bayesianas]
+  proof: { label: "CloudScale, agente RAG com telas", href: "/projetos/cloudscale-saas" }
   status: draft
 - id: cloud
   order: 6
@@ -53,6 +58,7 @@
       Vercel,
       Netlify,
     ]
+  proof: { label: "TCC serverless na AWS", href: "/projetos/cloudformation-tcc" }
   status: draft
 # Serviços cobertos pelo AWS Cloud Practitioner (guia do exame CLF-C02) e pelo AWS re/Start.
 - id: aws
@@ -79,6 +85,7 @@
     - Well-Architected
     - Responsabilidade compartilhada
     - Custos e Budgets
+  proof: { label: "Certificações AWS", href: "/certificacoes" }
   status: draft
 # Estudos para o AWS Certified AI Practitioner (guia do exame AIF-C01) e badges de agentes do Google Cloud.
 - id: ia-fundamentos
@@ -97,6 +104,7 @@
     - Sistemas multiagente
     - IA responsável e vieses
     - Segurança e governança de IA
+  proof: { label: "AWS AI Practitioner e badges de IA", href: "/certificacoes" }
   status: draft
 - id: ia-aws
   order: 9
@@ -113,26 +121,31 @@
     - Transcribe e Polly
     - Gemini Enterprise
     - Agent Development Kit (ADK)
+  proof: { label: "AWS AI Practitioner e badges do Google", href: "/certificacoes" }
   status: draft
 - id: automacao
   order: 10
   group: Automação e atendimento
   items: [n8n, Typebot, ManyChat, Unnichat, Clint, WhatsApp]
+  proof: { label: "Demonstração da API do WhatsApp", href: "/whatsapp" }
   status: draft
 - id: hardware
   order: 11
   group: Hardware
   items: [Arduino, ESP32, Microcontroladores, CLPs, Aviônica, IoT]
+  proof: { label: "Técnicos em Mecatrônica e Aviônicos", href: "/certificacoes" }
   status: draft
 - id: ecommerce
   order: 12
   group: E-commerce e integrações
   items: [Shopify, ERP, Mercado Livre, Shopee, TikTok Shop, Magazine Luiza, Estoque e pedidos]
+  proof: { label: "Case da Nanomed", href: "/experience/nanomed" }
   status: draft
 - id: colaboracao
   order: 13
   group: Colaboração
   items: [Git e GitHub, Controle de versão, Desenvolvimento colaborativo, Kanban, Métodos ágeis]
+  proof: { label: "Cursos de Git, Kanban e Método Ágil", href: "/certificacoes" }
   status: draft
 - id: idiomas
   order: 14

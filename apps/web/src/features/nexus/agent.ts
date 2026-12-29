@@ -418,7 +418,8 @@ export class NexusAgent {
 
     // Quem está perguntando
     for (const [phrases, aud] of AUDIENCE_SAYS) {
-      if (phrases.some((p) => q.includes(p))) {
+      // Pergunta ("ele faz sistema para a minha empresa?") não é apresentação: segue para a resposta.
+      if (!question.includes("?") && phrases.some((p) => q.includes(p))) {
         this.audience = aud;
         return {
           text: `Combinado: vou responder pensando em quem é ${AUDIENCE_NAME[aud] === "empresa" ? "dono de empresa" : AUDIENCE_NAME[aud]}. ${greeting(aud).replace("Oi! Eu sou o Nexus e conheço o portfólio inteiro do João. ", "")}`,

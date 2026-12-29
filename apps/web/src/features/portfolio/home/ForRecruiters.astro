@@ -18,7 +18,9 @@ interface Props {
 const { recognitions, recommendations } = Astro.props;
 
 // Projetos com página própria e telas explicadas (contado, não digitado).
-const withScreens = (await getCollection("showcases")).length;
+const withScreens = (await getCollection("showcases")).filter(
+  (s) => s.data.shots.length > 0,
+).length;
 const kindIcon = { premio: "🏆", convite: "🎤", mentoria: "🧭", reconhecimento: "✦" } as const;
 
 const reasons = [

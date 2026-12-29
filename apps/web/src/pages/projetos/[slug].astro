@@ -182,7 +182,7 @@ const hostLabel = s.host ?? (d.demo ? new URL(d.demo).host : d.name.toLowerCase(
       )
     }
 
-    <section class="mx-auto max-w-7xl space-y-24 px-6 pb-28 md:space-y-32 md:px-10" aria-label="Telas do projeto">
+    <section class="mx-auto max-w-7xl space-y-24 px-6 pb-28 md:space-y-32 md:px-10" aria-label="Telas do projeto" hidden={s.shots.length === 0}>
       {
         s.shots.map((shot, i) => {
           const image = images.get(shot.file);

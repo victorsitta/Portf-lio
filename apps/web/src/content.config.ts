@@ -229,6 +229,8 @@ const skills = defineCollection({
     order: z.number().int(),
     group: z.string(),
     items: z.array(z.string()).min(1),
+    /** Onde ver a prova deste grupo (página do site). */
+    proof: z.object({ label: z.string(), href: z.string().startsWith("/") }).optional(),
     status,
   }),
 });
@@ -256,7 +258,10 @@ const showcases = defineCollection({
     /** Meu papel no projeto (ex.: "Liderei o projeto"). */
     role: z.string().optional(),
     highlights: z.array(z.string()).default([]),
-    shots: z.array(z.object({ file: z.string(), title: z.string(), caption: z.string() })).min(1),
+    /** Telas explicadas. Projeto sem interface (script, infraestrutura) fica sem telas. */
+    shots: z
+      .array(z.object({ file: z.string(), title: z.string(), caption: z.string() }))
+      .default([]),
     /** Endereço mostrado na barra das telas (padrão: o do demo). */
     host: z.string().optional(),
     /** Como funciona, em passos curtos. */

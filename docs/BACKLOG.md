@@ -11,8 +11,10 @@ IDs entre parênteses são do plano mestre (`referencia/MASTER_PLAN_V1_1.md`). N
 - [ ] ❓ Proprietário: data de emissão do AWS AI Practitioner e do Amazon Connect Fundamentals (não informada).
 
 ## Pendências de 2026-12-29
+- [ ] Página do painel n8n (repositório não está mais público; falta descrição do proprietário).
+- [ ] Prints dos projetos de estudo e mais telas do CloudScale.
+- [ ] Prova própria para Docker, CI/CD, Linux e SQL (hoje só o link geral "Onde usei").
 - [ ] Imagem de 17 badges do Google Skills e 3 da Anthropic (falta perfil público ou arquivo).
-- [ ] Nexus: "Como ele organiza o código?" (Dev) e "Ele faz sistema para a minha empresa?" (Empresa) respondem mal.
 - [ ] Rodar verificador de links e auditoria depois desta rodada.
 - [ ] Decisões do proprietário listadas em `docs/STATUS.md`.
 

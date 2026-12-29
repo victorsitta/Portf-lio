@@ -1,6 +1,6 @@
 # Changelog
 
-Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Nada foi publicado ainda.
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Publicado por commit + push na `main`.
 
 ### Melhorado — 2026-12-29 (projetos à frente, menos texto, certificados)
 - Projetos sobem para depois do resumo (Recrutador, Tudo), entram na visão Empresa e ganham "Abrir o site" e "Ver telas".
@@ -10,7 +10,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - 16 badges do Google e 3 da Anthropic cadastrados; datas da AWS AI Practitioner e do Amazon Connect; 6 selos do Google.
 - Nexus: sugestões por visão e 3 respostas novas.
 
+### Adicionado — 2026-12-29 (projetos completos)
+- Página própria para 8 projetos de estudo (problema, funcionalidades, passo a passo, decisões e limites), a partir do README.
+- Página de projeto funciona sem telas; mais 3 páginas a partir do código (reconhecimento facial, sistema bancário, relógio).
+- Link "Prova" em cada grupo de competências.
+
 ### Corrigido — 2026-12-29
+- Nexus: duas perguntas respondiam errado. Link de código quebrado do painel n8n removido.
 - Links de verificação da AWS AI Practitioner e do Amazon Connect estavam trocados.
 - Exemplo de código de idempotência em "Como eu construo"; contagens de testes e ferramentas na visão Dev.
 

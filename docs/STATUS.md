@@ -2,7 +2,7 @@
 
 ## Foco atual — 2026-12-29
 
-**Local, sem commit, nada publicado.** Projetos à frente nas quatro visões, menos texto no Recrutador e na Empresa,
+**Publicado.** Projetos à frente nas quatro visões, menos texto no Recrutador e na Empresa,
 experiência em cartões compactos, formação com os 4 selos AWS, `/certificacoes` com a lista recolhida, 19 badges novos
 (55 credenciais), 6 selos do Google baixados do Credly, Nexus com sugestões por visão. Detalhe em `docs/PEDIDOS.md`.
 Conferido: desktop (1707 px) e celular (375 px) sem rolagem lateral nas quatro visões; `pnpm check` 0 erros; 52 + 184
@@ -12,6 +12,10 @@ Correção: o currículo redesenhado de 2026-12-16 **já está publicado** (comm
 Decisões do proprietário em aberto: AWS e Python aparecem como "stack principal" mas a AWS só está em repositório de
 estudo; tirar "Trajetória" do Recrutador (repete a história do vaso); 12 projetos sem página própria; número real da
 Draiven; modelo de trabalho e tamanho do time.
+
+**Tarde de 2026-12-29:** tudo publicado por commit + push. 18 projetos com página (7 com telas, 11 de estudo), prova
+ligada a cada grupo de competências, Nexus corrigido. Check 0 erros, 52 + 184 testes, build 94 páginas, 11.061 links
+sem quebra.
 
 ## Foco anterior — 2026-12-16
 

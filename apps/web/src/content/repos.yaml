@@ -66,7 +66,7 @@
   name: SaaS serverless na AWS (TCC)
   repo: CloudFormation-TCC
   description: Infraestrutura como código para gestão de documentos multi-tenant.
-  stack: [AWS, CloudFormation, Lambda, API Gateway, DynamoDB, S3, KMS]
+  stack: [AWS, CloudFormation, Lambda, API Gateway, DynamoDB, S3, KMS, IAM, SNS, CloudWatch]
   theme: cloud
   featured: false
   status: draft
@@ -85,7 +85,7 @@
 - id: n8n-projeto
   order: 8
   name: Painel de automações n8n
-  repo: n8n-projeto
+  # repo: n8n-projeto (o repositório não está mais público no GitHub: 404 em 2026-12-29)
   description: Botões que disparam webhooks do n8n e iniciam automações de WhatsApp.
   stack: [Node.js, n8n, Unnichat]
   theme: produto
@@ -96,7 +96,7 @@
   name: StudyQuest
   repo: StudyQuest
   description: Estudos gamificados de Física, Química e Biologia para estudantes com TDAH e Autismo nível 1.
-  stack: [React, TypeScript, Framer Motion, Node.js, JWT]
+  stack: [React, TypeScript, Tailwind CSS, shadcn/ui, Framer Motion, Node.js, Express, JWT]
   theme: produto
   featured: false
   status: draft

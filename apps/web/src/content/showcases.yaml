@@ -439,3 +439,336 @@
     - file: 03-agente-telegram.png
       title: Agente no Telegram
       caption: O mesmo agente atendendo pelo Telegram, recebendo e respondendo mensagens.
+
+# ── Projetos de estudo sem telas (2026-12-29). Fonte: o README público de cada repositório. ──
+- id: agentes-langchain-langgraph
+  role: Autor (estudo no Alura Tech Builder)
+  stage: estudo
+  context: Projeto de estudo construído durante o Alura Tech Builder.
+  problem: >-
+    Uma pergunta de pesquisa pede fontes diferentes: a web para o que é recente e artigos científicos para o que é
+    comprovado. Um modelo sozinho não busca em nenhuma das duas.
+  result: Três versões do mesmo sistema no repositório (agente único, pipeline fixo e supervisor), com interface Gradio e um exemplo de resposta gerada.
+  intro: >-
+    Sistema multiagente que responde perguntas buscando na web (Tavily) e em artigos científicos (ArXiv), com o
+    Gemini 2.5 Flash raciocinando e o LangGraph coordenando quem trabalha em cada pergunta.
+  highlights:
+    - Busca na web em tempo real com Tavily
+    - Busca de artigos científicos no ArXiv, sem chave de API
+    - Supervisor que decide, a cada pergunta, qual agente chamar
+    - Consolidador que junta as respostas em uma só
+    - Interface visual em Gradio
+  flow:
+    - "O usuário pergunta"
+    - "O supervisor decide quem responde"
+    - "Agente web busca no Tavily"
+    - "Agente científico busca no ArXiv"
+    - "O consolidador une as respostas"
+  decisions:
+    - choice: Supervisor dinâmico além do pipeline fixo
+      why: O pipeline fixo roda todos os agentes sempre; o supervisor chama só o necessário.
+      tradeoff: Quem decide o caminho é o modelo, então o fluxo fica menos previsível.
+    - choice: Ferramentas separadas dos agentes
+      why: A mesma busca serve ao agente único, ao pipeline e ao supervisor.
+      tradeoff: Mais arquivos para um projeto pequeno.
+  limits:
+    - Projeto de estudo, sem usuários e sem demonstração no ar.
+    - A busca na web depende de chave da Tavily.
+  forRecruiters:
+    - "Mostra a evolução do estudo: de um prompt simples até um supervisor multiagente."
+    - "Compara no código pipeline fixo e supervisor dinâmico, com os prós e contras de cada um."
+    - "Tool calling de verdade: o modelo escolhe entre duas ferramentas."
+
+- id: cloudformation-tcc
+  role: Equipe de infraestrutura (TCC)
+  stage: estudo
+  context: Trabalho de Conclusão de Curso. A plataforma tem duas equipes; este repositório cobre só a infraestrutura AWS.
+  problem: >-
+    Um SaaS de documentos com várias empresas precisa guardar arquivos com segurança, separar o que é de cada
+    empresa e não pagar caro por documento antigo que quase ninguém abre.
+  result: Infraestrutura inteira descrita em CloudFormation (6 stacks), três funções Lambda, contrato da API, modelo de dados e script de teste local que roda sem conta AWS.
+  intro: >-
+    Infraestrutura serverless na AWS para o DocSaaS, um SaaS de gestão de documentos multi-tenant: API Gateway,
+    Lambda, S3, DynamoDB e KMS, tudo criado por código com CloudFormation.
+  highlights:
+    - API REST com 4 rotas no API Gateway
+    - Upload e download por URL pré-assinada, depois de validar o JWT
+    - Documento vai para o S3 Glacier Deep Archive depois de 365 dias
+    - Criptografia em repouso com chave própria no KMS
+    - Um papel IAM por função Lambda, com menor privilégio
+    - Eventos no SNS (enviado, arquivado, erro) e logs no CloudWatch
+  flow:
+    - "A aplicação chama a API com o JWT"
+    - "A Lambda valida e devolve a URL pré-assinada"
+    - "O arquivo vai para o S3, na pasta da empresa"
+    - "Os metadados ficam no DynamoDB"
+    - "Depois de 365 dias, vai para o Glacier e o SNS avisa"
+  decisions:
+    - choice: Tudo serverless
+      why: Sem servidor para manter; quase tudo cabe na faixa gratuita.
+      tradeoff: A chave KMS é o único custo fixo, cerca de R$ 5 por mês.
+    - choice: Arquivar no Glacier depois de 365 dias
+      why: Documento antigo custa bem menos guardado lá.
+      tradeoff: Recuperar um arquivo do Glacier demora.
+    - choice: Stacks aninhadas, uma por assunto
+      why: IAM, armazenamento, banco, funções e API mudam em ritmos diferentes.
+      tradeoff: A ordem de criação das stacks precisa ser respeitada.
+  limits:
+    - É só a camada de infraestrutura; o front-end e as regras de negócio são da outra equipe.
+    - Trabalho acadêmico, sem clientes reais.
+  forRecruiters:
+    - "Infraestrutura como código de ponta a ponta, com decisões registradas (ADR)."
+    - "Segurança pensada desde o começo: JWT, URL pré-assinada, KMS e menor privilégio."
+    - "Separação por empresa no caminho do arquivo ({tenantId}/{documentId})."
+
+- id: studyquest
+  role: Desenvolvedor
+  stage: estudo
+  context: Projeto educacional, feito para estudantes do Ensino Médio com TDAH e Autismo nível 1.
+  problem: >-
+    Estudar por texto longo é difícil para quem tem TDAH ou autismo: falta foco, sobra estímulo e há escolha demais.
+  result: Front-end e back-end no repositório, com 6 fases de Física, Química e Biologia, login e API documentada.
+  intro: >-
+    Plataforma de estudos em formato de jogo para o 1º ano do Ensino Médio: cada fase segue Aprender, Praticar e
+    Quiz, numa trilha única, com XP e níveis.
+  highlights:
+    - Cada fase em 3 etapas — aprender, praticar e responder o quiz
+    - Trilha linear de 6 fases, desbloqueadas uma a uma
+    - XP por acerto e níveis com barra de progresso
+    - Módulos de Leis de Newton (com simulador) e Esportes Paralímpicos
+    - Login com JWT e rotas protegidas
+    - Fonte Lexend, navegação por teclado e avisos com aria-live
+  flow:
+    - "Entra com login"
+    - "Abre a próxima fase da trilha"
+    - "Aprende com slides e animação"
+    - "Pratica mexendo na simulação"
+    - "Responde o quiz e ganha XP"
+  decisions:
+    - choice: Um caminho só, sem menu de escolhas
+      why: Escolha demais trava quem tem TDAH.
+      tradeoff: Quem quer pular de assunto não consegue.
+    - choice: Paleta suave, sem nada piscando
+      why: Reduz a sobrecarga sensorial.
+      tradeoff: Visual menos chamativo que o de um jogo comum.
+    - choice: Back-end em camadas (rota, controller, service, repository)
+      why: Trocar os dados em memória por um banco não mexe nas regras.
+      tradeoff: Hoje os dados ficam em memória e somem ao reiniciar.
+  limits:
+    - Os dados ficam em memória; ainda não há banco.
+    - A acessibilidade não foi validada com tecnologias assistivas.
+    - Projeto educacional, sem demonstração no ar.
+  forRecruiters:
+    - "Full stack: React com TypeScript no front e API em Express, com JWT, validação e tratamento de erro."
+    - "Acessibilidade tratada como requisito, não como enfeite."
+    - "Arquitetura em camadas no back-end."
+
+- id: pneumologic-ai
+  role: Autor (estudo no Tech Builder)
+  stage: estudo
+  context: Projeto do programa Tech Builder, sobre sistemas baseados em conhecimento.
+  problem: >-
+    Nem toda decisão precisa de estatística: às vezes é preciso chegar a uma conclusão por regras e conseguir
+    explicar cada passo.
+  result: Motor de inferência em Python puro, com um exemplo que parte de três sintomas e deduz o diagnóstico em duas etapas.
+  intro: >-
+    Sistema especialista em Python: guarda fatos e regras e aplica encadeamento para frente até não haver mais nada
+    a deduzir. O exemplo é um diagnóstico médico simples.
+  highlights:
+    - Base de conhecimento separada do motor de inferência
+    - Encadeamento para frente (forward chaining) com Modus Ponens
+    - Dedução em cadeia — uma conclusão vira fato para a próxima regra
+    - Cada dedução é mostrada no terminal, com o motivo
+    - Sem bibliotecas externas
+  flow:
+    - "Registra os sintomas como fatos"
+    - "Testa cada regra contra os fatos"
+    - "Guarda a conclusão como novo fato"
+    - "Repete até não surgir nada novo"
+    - "Mostra o diagnóstico e o caminho"
+  decisions:
+    - choice: Motor separado das regras
+      why: O mesmo código serve para outro assunto, basta trocar as regras.
+      tradeoff: As regras precisam ser escritas à mão.
+  limits:
+    - Exemplo didático com duas regras; não é ferramenta médica.
+    - Só lógica proposicional, sem incerteza.
+  forRecruiters:
+    - "IA simbólica: decisão explicável, passo a passo."
+    - "Separação clara entre dados (regras) e algoritmo."
+
+- id: bayesian-customer-intelligence
+  role: Autor (estudo no Tech Builder)
+  stage: estudo
+  context: Projeto do programa Tech Builder, sobre Redes Bayesianas em e-commerce.
+  problem: >-
+    Uma loja online quer saber, enquanto o cliente navega, qual a chance de ele comprar, para decidir quando oferecer
+    algo.
+  result: Script em Python puro que recebe o comportamento do cliente e devolve a probabilidade de compra.
+  intro: >-
+    Modelo bayesiano simples que calcula a probabilidade de compra a partir de três sinais: se o cliente já comprou
+    antes, quanto tempo ficou no site e se clicou em promoção.
+  highlights:
+    - Três evidências — histórico de compras, tempo no site e clique em promoção
+    - Tabela de probabilidade condicional com as 8 combinações
+    - Consulta direta por tupla, em tempo constante
+    - Devolve a chance de comprar e a de não comprar
+  flow:
+    - "Recebe o comportamento do cliente"
+    - "Monta a combinação das três evidências"
+    - "Consulta a tabela de probabilidades"
+    - "Devolve comprar e não comprar"
+  decisions:
+    - choice: Python puro, sem biblioteca de redes bayesianas
+      why: O objetivo era entender a conta, não esconder em uma função pronta.
+      tradeoff: As probabilidades são digitadas, não aprendidas de dados.
+  limits:
+    - As probabilidades são de exemplo, não vêm de dados reais.
+    - Modelo com três variáveis binárias.
+  forRecruiters:
+    - "Conecta um conceito de IA a um problema de negócio que eu conheço (e-commerce)."
+    - "Escolha consciente de estrutura de dados para a consulta."
+
+- id: recomendacao-a-star
+  role: Autor (estudo no Tech Builder)
+  stage: estudo
+  context: Estudo feito depois da Imersão Agentes de IA da Alura com a Oracle, na fase Tech Builder.
+  problem: >-
+    Como escolher, entre vários produtos ligados entre si, o próximo a recomendar sem testar todos os caminhos.
+  result: Protótipo em Python que percorre um grafo de produtos e devolve o caminho encontrado até o produto objetivo.
+  intro: >-
+    Protótipo de recomendação de produtos com o algoritmo de busca A*: cada produto é um nó do grafo e a
+    probabilidade de conversão serve de heurística.
+  highlights:
+    - Produtos como nós de um grafo, com categoria e chance de conversão
+    - Avaliação f = g + h, com a conversão como heurística
+    - Fila de prioridade com heapq
+    - Controle de visitados, para não repetir produto nem entrar em ciclo
+    - Reconstrução do caminho encontrado
+  flow:
+    - "Parte do produto inicial"
+    - "Olha os produtos ligados a ele"
+    - "Calcula a prioridade de cada um"
+    - "Segue pelo mais promissor"
+    - "Devolve o caminho até o objetivo"
+  limits:
+    - Protótipo com quatro produtos de exemplo.
+    - As chances de conversão são fictícias.
+  forRecruiters:
+    - "Algoritmo clássico de busca implementado à mão, com fila de prioridade."
+    - "Mostra base de estruturas de dados: grafo, heap e conjunto de visitados."
+
+- id: nuvem-de-markov
+  role: Autor (estudo no Tech Builder)
+  stage: estudo
+  context: Projeto do programa Tech Builder, sobre processos estocásticos.
+  problem: >-
+    Simular como algo muda de um dia para o outro quando o amanhã depende só do hoje.
+  result: Script em Python com NumPy que imprime a previsão dia a dia a partir de um estado inicial.
+  intro: >-
+    Simulador de clima com Cadeia de Markov: três estados (ensolarado, nublado e chuvoso) e uma matriz que diz a
+    chance de passar de um para o outro.
+  highlights:
+    - Três estados e matriz de transição 3×3
+    - Cada linha da matriz soma 100%
+    - Sorteio ponderado com NumPy
+    - O dia sorteado vira a base do dia seguinte
+  flow:
+    - "Define o clima de hoje"
+    - "Lê a linha da matriz desse clima"
+    - "Sorteia o clima de amanhã"
+    - "Repete para cada dia"
+  limits:
+    - As probabilidades são de exemplo, não de dados meteorológicos.
+    - Exercício didático, só no terminal.
+  forRecruiters:
+    - "Probabilidade aplicada em código curto e legível."
+
+- id: aws-cloud-engineering
+  role: Autor (estudos de AWS)
+  stage: estudo
+  context: Repositório de estudos, feito junto com a preparação para as certificações AWS.
+  problem: >-
+    O que se estuda para certificação se perde se não for escrito e organizado.
+  result: Base de conhecimento organizada por assunto, com documentação e arquiteturas de estudo.
+  intro: >-
+    Documentação técnica e estudos práticos de AWS, organizados por assunto: computação, armazenamento, banco de
+    dados, rede, segurança e monitoramento.
+  highlights:
+    - Computação — instâncias, containers e serverless
+    - Armazenamento — objetos, backup, versionamento e ciclo de vida
+    - Banco de dados — relacional, NoSQL e alta disponibilidade
+    - Rede — arquitetura e controle de acesso
+    - Segurança — identidade, permissões e menor privilégio
+    - Monitoramento — logs, métricas e alertas
+  limits:
+    - É documentação de estudo, não um sistema rodando.
+  forRecruiters:
+    - "Mostra o hábito de documentar o que estudo."
+    - "Complementa as certificações Cloud Practitioner e AI Practitioner."
+
+- id: reconhecimento-facial
+  role: Autor (estudo)
+  stage: estudo
+  context: Exercício de visão computacional em Python.
+  problem: >-
+    Estimar idade e emoção de várias fotos de uma vez, sem abrir uma por uma.
+  result: Script que analisa todas as fotos da pasta, mostra o resultado no terminal e salva um arquivo JSON por foto.
+  intro: >-
+    Script em Python que lê as fotos de uma pasta e usa a DeepFace para estimar a idade e a emoção de cada rosto.
+  highlights:
+    - Lê todas as imagens JPG da pasta
+    - Estima a idade de cada rosto
+    - Mostra a emoção dominante e a porcentagem de cada emoção
+    - Informa a confiança na detecção do rosto
+    - Salva o resultado de cada foto em JSON
+  flow:
+    - "Lista as fotos da pasta"
+    - "Abre cada imagem com OpenCV"
+    - "Analisa idade e emoção com a DeepFace"
+    - "Mostra o resultado no terminal"
+    - "Salva um JSON por foto"
+  limits:
+    - Usa um modelo pronto (DeepFace); eu não treinei modelo nenhum.
+    - Roda só no terminal, com três fotos de exemplo.
+  forRecruiters:
+    - "Primeiro contato com visão computacional e com bibliotecas de IA prontas."
+
+- id: sistema-bancario
+  role: Autor (exercício)
+  stage: estudo
+  context: Exercício de orientação a objetos em Python, na terceira versão.
+  problem: >-
+    Praticar classes, herança e métodos de classe com um caso conhecido: o cadastro de clientes de um banco.
+  result: Programa de terminal que cadastra clientes e pessoas físicas e lista os cadastrados.
+  intro: >-
+    Exercício de Python com classes: cliente, pessoa física que herda de cliente e um menu no terminal.
+  highlights:
+    - Classe Cliente e classe PessoaFisica, com herança
+    - Método de classe para criar a pessoa física
+    - Menu no terminal
+    - Cadastro e consulta de clientes
+  limits:
+    - O menu mostra depósito, saque e extrato, mas só o cadastro e a consulta estão implementados.
+    - Exercício de estudo, sem banco de dados.
+  forRecruiters:
+    - "É um dos meus primeiros exercícios; mostra de onde eu parti."
+
+- id: relogio-digital
+  role: Autor (primeiros passos)
+  stage: estudo
+  context: Um dos meus primeiros projetos de front-end.
+  problem: >-
+    Aprender a mexer na página com JavaScript: ler a hora do sistema e atualizar a tela sozinha.
+  result: Página única que mostra hora, minuto e segundo e se atualiza sem recarregar.
+  intro: >-
+    Relógio digital em HTML, CSS e JavaScript puro, que lê a hora do sistema e atualiza a tela a cada meio segundo.
+  highlights:
+    - Hora, minuto e segundo em tempo real
+    - Zero à esquerda quando o número é menor que 10
+    - Atualização automática com setInterval
+    - Sem biblioteca nenhuma
+  limits:
+    - Projeto de iniciante, sem demonstração no ar.
+  forRecruiters:
+    - "Mostra o começo: HTML, CSS e JavaScript sem framework."

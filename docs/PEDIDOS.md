@@ -589,3 +589,27 @@ como agente, o que é legal fazer e como funcionaria."
 - ⏳ Não cadastrados, por não ter certeza se já são os mesmos itens do site: "Escola da Nuvem Cloud Practitioner" e
   "Certificado de Conclusão" da Indicium.
 - ⏳ PDF do currículo não foi regenerado (não mudou). Nada commitado nem publicado.
+
+### Publicação e projetos completos (pedidos 2026-12-29, tarde)
+- ✅ "Se tiver perfeito para você pode subir": commit `c9d6e63` e push na `main`; site no ar conferido pelo terminal (200, página de certificados nova).
+- 🔄 "Cada projeto precisa estar completo em todos os sentidos, cada funcionalidade, cada demonstração":
+  - ✅ As 5 demonstrações respondem no ar (CloudScale, Menino do Vaso, VIDA+, EcoS, Renda Visível).
+  - ✅ Página própria para 8 projetos de estudo, escrita a partir do README público de cada repositório (lido pelo
+    terminal): agentes LangChain/LangGraph, TCC na AWS, StudyQuest, PneumoLogic, Bayesian, A*, Markov e AWS Cloud
+    Engineering. São 15 projetos com página; página sem telas não mostra a seção de telas.
+  - ⏳ Sem página: `n8n-projeto`, `reconhecimento-facial` e `sistema-bancario` (sem README) e `relogio-digital` (exercício simples).
+  - ⏳ Sem prints: os 8 novos (não têm tela ou não têm demonstração no ar) e o CloudScale, que tem só 1 tela.
+- 🔄 "Cada coisa que falei que sei (API do WhatsApp e outros) precisa estar completo": Express, shadcn/ui, IAM, SNS e
+  CloudWatch agora apontam para o projeto que comprova. ⏳ Seguem sem prova ligada: Hardware (Arduino, ESP32, CLPs),
+  marketplaces (Mercado Livre, Shopee, TikTok Shop, Magalu), Docker, CI/CD, Linux, SQL, e os itens de estudo de IA e AWS.
+
+### "Corrige tudo que achou e sobe" (pedido 2026-12-29)
+- ✅ Página para mais 3 projetos, a partir do código público (lido pelo terminal): reconhecimento facial, sistema
+  bancário e relógio digital. São 18 projetos com página.
+- ✅ Link quebrado: o repositório `n8n-projeto` dá 404 no GitHub; o botão "Código" desse projeto saiu.
+- ✅ Cada grupo de competências ganhou o link "Prova" (onde usei, projeto, case, demonstração do WhatsApp ou certificado).
+  Hardware aponta para os técnicos em Mecatrônica e Aviônicos; marketplaces, para o case da Nanomed.
+- ✅ Nexus: "Como ele organiza o código?" e "Ele faz sistema para a minha empresa?" agora respondem certo.
+- ✅ Check 0 erros, 52 + 184 testes, build 94 páginas, 11.061 links sem quebra. Publicado por commit + push.
+- ⏳ Continua faltando: prints dos projetos de estudo, mais telas do CloudScale, página do painel n8n (sem código
+  público), imagem de 20 badges, e as decisões do proprietário listadas em `docs/STATUS.md`.

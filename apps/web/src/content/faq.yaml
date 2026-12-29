@@ -83,7 +83,7 @@
   order: 9
   q: Quais projetos ele tem?
   keys: [projeto, portfolio, github]
-  answer: "Tem a plataforma de e-commerce que ele construiu do zero, o CRM da Entende.ai, automações de atendimento e projetos de estudo no GitHub. Sete deles têm página própria, com as telas explicadas."
+  answer: "Tem a plataforma de e-commerce que ele construiu do zero, o CRM da Entende.ai, automações de atendimento e projetos de estudo no GitHub. Dezoito têm página própria: sete com as telas explicadas e onze de estudo, com o passo a passo."
   links:
     - { label: "Projetos", href: "/projetos" }
     - { label: "Destaques", href: "/#codigo" }
@@ -168,7 +168,7 @@
   order: 18
   q: Como ele organiza o código?
   keys: [arquitetura, teste, clean, organiza, camadas]
-  answer: 'Com arquitetura limpa: a regra do negócio no centro, separada do banco, da tela e das integrações, e testes automatizados. A seção "Como eu construo" mostra isso com um exemplo real.'
+  answer: 'Ele organiza o código com arquitetura limpa: a regra do negócio no centro, separada do banco, da tela e das integrações, e testes automatizados. A seção "Como eu construo" mostra isso com um exemplo real.'
   links:
     - { label: "Como eu construo", href: "/?para=dev#como-construo" }
     - { label: "Laboratório", href: "/laboratorio" }
