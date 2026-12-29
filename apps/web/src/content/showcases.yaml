@@ -4,12 +4,12 @@
 # Rascunho: o proprietário revisa os textos.
 
 - id: vida-acolhimento
-  # Papel e contexto informados pelo proprietário em 2026-11-30. Telas e funções conferidas na wiki do repositório em 2026-12-29.
+  # Papel e contexto informados pelo proprietário em 2026-11-30 e confirmados em 2026-12-29. Telas e funções conferidas na wiki do repositório em 2026-12-29.
   role: Desenvolvi a plataforma inteira (voluntário)
   stage: prototipo
   context: >-
     Um time de enfermagem de Carazinho (RS) procurava voluntários para o TCC. Eu me voluntariei e
-    desenvolvi a plataforma inteira, sozinho; o time entrou com o conhecimento da área de saúde.
+    construí a plataforma inteira, sozinho; a turma trouxe as ideias e disse o que precisava.
   problem: >-
     Quem está mal precisa ser ouvido agora, e ter de se identificar para pedir ajuda já é uma barreira.
   intro: >-
@@ -42,7 +42,7 @@
     - Não substitui atendimento de saúde nem acompanhamento profissional.
     - Demonstração pública, sem operação real com voluntários. Pessoas e números das telas são fictícios.
     - Ainda não tem testes automatizados.
-    - Trabalho voluntário para o TCC de um time de enfermagem — o desenvolvimento é meu, a pesquisa e o conteúdo da área são deles.
+    - Trabalho voluntário para o TCC de um time de enfermagem — a construção é minha; as ideias e as necessidades vieram deles.
   forRecruiters:
     - "Quatro áreas no mesmo sistema, cada uma com suas telas e permissões."
     - "Chat, fila, presença e avisos em tempo real com Supabase Realtime."

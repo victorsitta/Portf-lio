@@ -55,7 +55,7 @@ Sou **desenvolvedor full stack** em São Carlos (SP). Hoje trabalho na **Entende
     <td width="50%" valign="top">
       <a href="https://vidamais-digital.netlify.app"><img src="img/vida.jpg" alt="Tela inicial do VIDA+"></a>
       <h3>VIDA+ · escuta emocional</h3>
-      <p>Liga quem precisa conversar a voluntários, com chat em tempo real, fila e moderação. Feito como voluntário, com um time de enfermagem. Demonstração.</p>
+      <p>Liga quem precisa conversar a voluntários, com chat em tempo real, fila e moderação. Construí sozinho, como voluntário, a partir das ideias de uma turma de enfermagem. Demonstração.</p>
       <p><a href="https://vidamais-digital.netlify.app"><b>Abrir</b></a> · <a href="https://github.com/victorsitta/vida-acolhimento-digital"><b>Código</b></a> · <a href="https://github.com/victorsitta/vida-acolhimento-digital/blob/main/docs/wiki/Home.md"><b>Wiki</b></a> · <a href="https://portif-lio.joaositta28.workers.dev/projetos/vida-acolhimento"><b>Detalhes</b></a></p>
     </td>
   </tr>

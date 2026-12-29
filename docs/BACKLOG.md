@@ -11,7 +11,7 @@ IDs entre parênteses são do plano mestre (`referencia/MASTER_PLAN_V1_1.md`). N
 - [ ] ❓ Proprietário: data de emissão do AWS AI Practitioner e do Amazon Connect Fundamentals (não informada).
 
 ## Pendências de 2026-12-29
-- [ ] ❓ Crédito do VIDA+: alinhar o rodapé do site com o portfólio.
+- [x] Crédito do VIDA+ alinhado (2026-12-29).
 - [ ] Página do painel n8n (repositório não está mais público; falta descrição do proprietário).
 - [x] Mais telas do CloudScale e de 5 projetos de estudo (2026-12-29).
 - [ ] Prints dos outros projetos de estudo.

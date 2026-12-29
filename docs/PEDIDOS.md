@@ -646,7 +646,8 @@ como agente, o que é legal fazer e como funcionaria."
 - ✅ Menino do Vaso explica que roda no módulo de Vendas do LoveDev Hub.
 - ✅ Nexus responde o que são o VIDA+ e o LoveDev Hub. PDF do currículo refeito.
 - ✅ README do perfil com os dois. O link do LoveDev Hub só abre depois de publicar o portfólio: **portfólio primeiro**.
-- ❓ Crédito: o site do VIDA+ diz "desenvolvido pela turma 841"; o portfólio diz que ele desenvolveu sozinho. Alinhar.
+- ✅ Crédito do VIDA+ definido por ele: construiu sozinho; a turma de enfermagem deu as ideias e disse o que precisava.
+  Corrigido no portfólio, no README do perfil e no rodapé e README do VIDA+ (publicação autorizada: "Pode publicar").
 - ✅ Publicação autorizada em 2026-12-29 ("pode subir").
 
 ### Seis repositórios com README, wiki e imagens (pedido 2026-12-29, via outra sessão)
