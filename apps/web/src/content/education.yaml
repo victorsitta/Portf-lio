@@ -45,7 +45,7 @@
   detail: Conceitos de nuvem, segurança, serviços principais e custos
   date: ago 2026 · válida até ago 2029
   state: conquistada
-  verifyUrl: https://www.credly.com/users/joao-sitta.f56f3ec0
+  verifyUrl: https://www.credly.com/badges/1d2b9b36-b7d0-4c9b-999d-c62310043015/public_url
   certificate: /certificados/aws-cloud-practitioner.pdf
   status: draft
 - id: aws-restart
@@ -57,7 +57,7 @@
   detail: Linux, redes, Python, bancos de dados, segurança, CloudFormation e serviços AWS
   date: jul 2026
   state: conquistada
-  verifyUrl: https://www.credly.com/users/joao-sitta.f56f3ec0
+  verifyUrl: https://www.credly.com/badges/423a2ee5-9913-4d5c-beaa-91cbd2a2168a/public_url
   status: draft
 - id: aws-aip
   order: 12
@@ -66,8 +66,9 @@
   institution: Amazon Web Services
   detail: IA generativa, modelos de base, Bedrock, IA responsável e governança
   badgeImage: aws-aip.png
+  date: dez 2026 · válida até dez 2029
   state: conquistada
-  verifyUrl: https://www.credly.com/badges/dbfc1263-efe2-4889-9e43-90e72d7d1e0c/public_url
+  verifyUrl: https://www.credly.com/badges/40b3a71a-4e96-4f30-93ae-d00cde3b33ed/public_url
   status: draft
 - id: aws-connect-fundamentals
   order: 14
@@ -76,8 +77,9 @@
   institution: Amazon Web Services
   detail: Badge AWS Knowledge · Trained
   badgeImage: aws-connect-fundamentals.png
+  date: dez 2026
   state: conquistada
-  verifyUrl: https://www.credly.com/badges/40b3a71a-4e96-4f30-93ae-d00cde3b33ed/public_url
+  verifyUrl: https://www.credly.com/badges/dbfc1263-efe2-4889-9e43-90e72d7d1e0c/public_url
   status: draft
 - id: escola-da-nuvem
   order: 13
@@ -90,6 +92,182 @@
   state: concluido
   verifyUrl: https://cursos.escoladanuvem.org/credential-validation
   certificate: /certificados/escola-da-nuvem.pdf
+  status: draft
+# ── Badges de dez 2026 (lista do LinkedIn colada pelo proprietário em 2026-12-29) ──
+- id: anthropic-cowork
+  order: 16
+  kind: badge
+  title: "Claude Academy: Introduction to Claude Cowork"
+  institution: Anthropic
+  date: dez 2026
+  credentialId: "bca78ab9ac0bc0de4ab5c76c2ef67549"
+  state: conquistada
+  status: draft
+- id: anthropic-code-101
+  order: 17
+  kind: badge
+  title: "Claude Academy: Claude Code 101"
+  institution: Anthropic
+  date: dez 2026
+  credentialId: "a2a0fe8a63b43f04229fc2d762215acb"
+  state: conquistada
+  status: draft
+- id: anthropic-101
+  order: 18
+  kind: badge
+  title: "Claude Academy: Claude 101"
+  institution: Anthropic
+  date: dez 2026
+  credentialId: "d56e1ebb41dd36f1e78144436f80eb6a"
+  state: conquistada
+  status: draft
+- id: gcp-agentes-genai
+  order: 19
+  kind: badge
+  title: "Agentes de IA generativa: transforme sua organização"
+  institution: Google
+  date: dez 2026
+  credentialId: "30620625"
+  state: conquistada
+  status: draft
+- id: gcp-apps-genai
+  order: 19
+  kind: badge
+  title: "Apps de IA generativa: transforme seu trabalho"
+  institution: Google
+  date: dez 2026
+  credentialId: "30620600"
+  state: conquistada
+  status: draft
+- id: gcp-genai-cenario
+  order: 19
+  kind: badge
+  title: "IA generativa: entenda o cenário atual"
+  institution: Google
+  date: dez 2026
+  credentialId: "30620579"
+  state: conquistada
+  status: draft
+- id: gcp-genai-basico
+  order: 19
+  kind: badge
+  title: "IA generativa: conceitos básicos"
+  institution: Google
+  date: dez 2026
+  credentialId: "30620567"
+  state: conquistada
+  status: draft
+- id: gcp-genai-alem-chatbot
+  order: 19
+  kind: badge
+  title: "IA generativa: para além do chatbot"
+  institution: Google
+  date: dez 2026
+  credentialId: "30620552"
+  state: conquistada
+  status: draft
+- id: gcp-terraform-infra
+  order: 19
+  kind: badge
+  title: "Como criar infraestrutura com o Terraform no Google Cloud"
+  institution: Google
+  date: dez 2026
+  credentialId: "30620391"
+  badgeImage: gcp-terraform-infra.png
+  verifyUrl: https://www.credly.com/badges/2444ee88-d626-41e0-8403-716f86f10ba1/public_url
+  state: conquistada
+  status: draft
+- id: gcp-rede
+  order: 19
+  kind: badge
+  title: "Como desenvolver sua rede do Google Cloud"
+  institution: Google
+  date: dez 2026
+  credentialId: "30619661"
+  badgeImage: gcp-rede.png
+  verifyUrl: https://www.credly.com/badges/8b8abb9b-5318-4b3d-adb9-fc33d1e3d705/public_url
+  state: conquistada
+  status: draft
+- id: gcp-observabilidade
+  order: 19
+  kind: badge
+  title: "Observabilidade no Google Cloud"
+  institution: Google
+  date: dez 2026
+  credentialId: "30607656"
+  state: conquistada
+  status: draft
+- id: gcp-logging-monitoring
+  order: 19
+  kind: badge
+  title: "Logging and Monitoring in Google Cloud"
+  institution: Google
+  date: dez 2026
+  credentialId: "30607263"
+  state: conquistada
+  status: draft
+- id: gcp-terraform-intro
+  order: 19
+  kind: badge
+  title: "Introdução ao Terraform para Google Cloud"
+  institution: Google
+  date: dez 2026
+  credentialId: "30562834"
+  state: conquistada
+  status: draft
+- id: gcp-gke-intro
+  order: 19
+  kind: badge
+  title: "Introdução ao Google Kubernetes Engine"
+  institution: Google
+  date: dez 2026
+  credentialId: "30562603"
+  state: conquistada
+  status: draft
+- id: gcp-infra-escalonamento
+  order: 19
+  kind: badge
+  title: "Infraestrutura dinâmica do Google Cloud: escalonamento e automação"
+  institution: Google
+  date: dez 2026
+  credentialId: "30562244"
+  state: conquistada
+  status: draft
+- id: gcp-infra-servicos
+  order: 19
+  kind: badge
+  title: "Infraestrutura básica do Google Cloud: serviços principais"
+  institution: Google
+  date: dez 2026
+  credentialId: "30556576"
+  state: conquistada
+  status: draft
+- id: gcp-infra-fundamentos
+  order: 19
+  kind: badge
+  title: "Infraestrutura básica do Google Cloud: fundamentos"
+  institution: Google
+  date: dez 2026
+  credentialId: "30533008"
+  state: conquistada
+  status: draft
+- id: gcp-ace-guia
+  order: 19
+  kind: badge
+  title: "Criação de guia de estudo para certificação: ACE (preparação para o exame)"
+  institution: Google
+  date: dez 2026
+  credentialId: "30515375"
+  state: conquistada
+  status: draft
+- id: gcp-nocoes-infra
+  order: 19
+  kind: badge
+  title: "Noções básicas do Google Cloud: infraestrutura principal"
+  institution: Google
+  date: dez 2026
+  credentialId: "30531147"
+  state: conquistada
   status: draft
 # ── Badges Google Cloud ───────────────────────────────────
 - id: gcp-ia-responsavel
@@ -126,8 +304,9 @@
   institution: Google Cloud Skills Boost
   date: ago 2026
   credentialId: "26227150"
+  badgeImage: gcp-multi-agent.png
   state: conquistada
-  verifyUrl: https://www.credly.com/users/joao-sitta.f56f3ec0
+  verifyUrl: https://www.credly.com/badges/2cfcf133-8ae0-446b-b00d-39c2ea2167bb/public_url
   status: draft
 - id: gcp-gemini-app
   order: 24
@@ -136,8 +315,9 @@
   institution: Google Cloud Skills Boost
   date: ago 2026
   credentialId: "26226639"
+  badgeImage: gcp-gemini-app.png
   state: conquistada
-  verifyUrl: https://www.credly.com/users/joao-sitta.f56f3ec0
+  verifyUrl: https://www.credly.com/badges/daa0a367-0f7a-4250-914e-58bf071e4677/public_url
   status: draft
 - id: gcp-adk
   order: 25
@@ -145,8 +325,9 @@
   title: Engineer AI Agents with Agent Development Kit (ADK)
   institution: Google Cloud Skills Boost
   date: ago 2026
+  badgeImage: gcp-adk.png
   state: conquistada
-  verifyUrl: https://www.credly.com/users/joao-sitta.f56f3ec0
+  verifyUrl: https://www.credly.com/badges/d4c5a2a7-c133-4eec-b66a-74a4b65e7230/public_url
   status: draft
 - id: gcp-fundamentos
   order: 26
@@ -164,8 +345,9 @@
   institution: Google Cloud Skills Boost
   date: jul 2026
   credentialId: "26175744"
+  badgeImage: gcp-load-balancing.png
   state: conquistada
-  verifyUrl: https://www.credly.com/users/joao-sitta.f56f3ec0
+  verifyUrl: https://www.credly.com/badges/70a87ad4-4a9e-4907-adee-0fb6b90bf333/public_url
   status: draft
 - id: gcp-arcade-mar
   order: 28

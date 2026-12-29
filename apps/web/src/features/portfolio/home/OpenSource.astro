@@ -11,6 +11,7 @@ interface Props {
 const { repos } = Astro.props;
 const showcases = await getCollection("showcases");
 const intro = new Map(showcases.map((s) => [s.id, s.data.intro]));
+const stage = new Map(showcases.map((s) => [s.id, s.data.stage]));
 // Trabalhos selecionados (2026-11-30): só os destaques — seis, cada um com página própria
 // e tela real. Os três primeiros em linhas largas; os outros três em cartão. O resto dos
 // projetos continua inteiro em /projetos, com filtro.
@@ -21,9 +22,9 @@ const spotlight = selected.slice(0, 3);
 const rest = selected.slice(3);
 ---
 
-<section data-numbered id="codigo" data-audience="r d" class="relative overflow-hidden z-10 bg-ink-900" aria-labelledby="codigo-title">
+<section data-numbered id="codigo" data-audience="r e d" class="relative overflow-hidden z-10 bg-ink-900" aria-labelledby="codigo-title">
   <span class="bg-word" aria-hidden="true">PROJETOS</span>
-  <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-36">
+  <div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
         <p class="eyebrow"><span data-num></span> — <span data-scramble>Projetos</span></p>
@@ -31,19 +32,19 @@ const rest = selected.slice(3);
           Trabalhos <span class="accent-serif">selecionados.</span>
         </h2>
         <p class="mt-5 max-w-xl text-fg-muted" data-reveal>
-          Projetos selecionados com telas e explicação do que cada um resolve. As demonstrações e os links de código aparecem quando são públicos.
-          Os outros {repos.length - selected.length} ficam no arquivo, com filtro.
+          Abra o site ou veja as telas de cada um.
         </p>
       </div>
       <a
         href={`https://github.com/${githubUser}`}
+        data-lens-only="not-e"
         class="inline-block py-2 font-mono text-sm text-fg-muted underline-offset-4 transition-colors hover:text-fg hover:underline"
         >github.com/{githubUser} ↗</a
       >
     </div>
 
     <div class="mt-20 space-y-28 md:mt-24 md:space-y-36">
-      {spotlight.map((r, i) => <ProjectFeature repo={r} index={i} total={spotlight.length} intro={intro.get(r.id)} />)}
+      {spotlight.map((r, i) => <ProjectFeature repo={r} index={i} total={spotlight.length} intro={intro.get(r.id)} stage={stage.get(r.id)} />)}
     </div>
 
     {
@@ -51,7 +52,7 @@ const rest = selected.slice(3);
         <ul class="mt-28 grid gap-4 md:grid-cols-3">
           {rest.map((r) => (
             <li>
-              <RepoCard repo={r} hasPage={intro.has(r.id)} />
+              <RepoCard repo={r} hasPage={intro.has(r.id)} stage={stage.get(r.id)} />
             </li>
           ))}
         </ul>

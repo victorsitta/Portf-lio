@@ -79,9 +79,8 @@ export const tourSteps: readonly TourStep[] = [
   {
     target: "codigo",
     title: "Projetos com telas explicadas.",
-    text: "Cada destaque abre uma página com as telas reais e o que cada uma faz. Os outros projetos ficam no trilho logo abaixo.",
-    tip: "Use as setas do trilho para ver mais projetos.",
-    action: { label: "Andar o trilho", clicks: ["[data-rail-next]"] },
+    text: "Cada destaque abre uma página com as telas reais e o que cada uma faz.",
+    tip: '"Abrir o site" leva à demonstração no ar; "Ver telas" explica cada tela.',
   },
   {
     target: "como-construo",

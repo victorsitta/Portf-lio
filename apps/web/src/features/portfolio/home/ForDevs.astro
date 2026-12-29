@@ -5,7 +5,11 @@ import TechIcon from "../TechIcon.astro";
 const layers = [
   { t: "Conteúdo", d: "YAML com status draft, review ou published", tech: ["YAML"] },
   { t: "Contrato", d: "Esquemas Zod validam tudo no build", tech: ["Zod", "TypeScript"] },
-  { t: "Páginas", d: "Astro gera HTML estático, sem servidor", tech: ["Astro", "Tailwind CSS"] },
+  {
+    t: "Páginas",
+    d: "Astro gera HTML estático; o Worker só atende /api",
+    tech: ["Astro", "Tailwind CSS"],
+  },
   { t: "Imersão", d: "GSAP e three.js só carregam quando precisam", tech: ["GSAP", "three.js"] },
   {
     t: "Qualidade",
@@ -34,10 +38,10 @@ const decisions = [
 ];
 
 const numbers = [
-  { v: "1", l: "Worker na borda (só o webhook)" },
+  { v: "1", l: "Worker na borda (webhook e Nexus)" },
   { v: "100%", l: "TypeScript strict" },
-  { v: "110+", l: "testes automatizados" },
-  { v: "21", l: "ferramentas e 6 demos de engenharia" },
+  { v: "184", l: "testes automatizados no site" },
+  { v: "22", l: "ferramentas e 9 simuladores" },
 ];
 ---
 
@@ -49,7 +53,7 @@ const numbers = [
   aria-labelledby="como-foi-feito-title"
 >
   <span class="bg-word" aria-hidden="true">ARQUITETURA</span>
-  <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-36">
+  <div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
     <p class="eyebrow flex flex-wrap items-center gap-3"><span data-num></span> — <span data-scramble>Por dentro do site</span><span class="rounded-full border border-accent-soft/50 bg-accent-soft/10 px-2.5 py-0.5 font-mono text-[10px] normal-case tracking-normal text-accent-soft">visão Dev</span></p>
     <h2 id="como-foi-feito-title" data-split class="display mt-5 max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)]">
       Como este site <span class="accent-serif">foi feito.</span>

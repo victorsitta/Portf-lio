@@ -2,6 +2,18 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Nada foi publicado ainda.
 
+### Melhorado — 2026-12-29 (projetos à frente, menos texto, certificados)
+- Projetos sobem para depois do resumo (Recrutador, Tudo), entram na visão Empresa e ganham "Abrir o site" e "Ver telas".
+- Visão Recrutador sem os quatro blocos de texto; experiência em cartões compactos; "Por que me contratar" em 4 cartões;
+  linha do tempo com o atual em cima; espaçamento das seções menor.
+- Formação: 4 selos AWS na home; `/certificacoes` com destaques, mural e lista recolhida por tipo.
+- 16 badges do Google e 3 da Anthropic cadastrados; datas da AWS AI Practitioner e do Amazon Connect; 6 selos do Google.
+- Nexus: sugestões por visão e 3 respostas novas.
+
+### Corrigido — 2026-12-29
+- Links de verificação da AWS AI Practitioner e do Amazon Connect estavam trocados.
+- Exemplo de código de idempotência em "Como eu construo"; contagens de testes e ferramentas na visão Dev.
+
 ### Adicionado — 2026-12-16 (visão Recrutador e currículo)
 - Visão Recrutador: "IA aplicada, sem misturar" (assistente do Hub em produção × protótipos CloudScale e agente RAG),
   "O que cada credencial comprova" (AWS Cloud Practitioner, AI Practitioner, re/Start e Amazon Connect Fundamentals) e

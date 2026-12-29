@@ -25,6 +25,10 @@ const kindStyle = {
   estudo: { bar: "bg-ok/80", dot: "bg-ok", label: "Estudo" },
   negocio: { bar: "bg-concrete/80", dot: "bg-concrete", label: "Negócio próprio" },
 } as const;
+// Mais recente primeiro (2026-12-29): quem recruta quer ver o que é atual antes do que é antigo.
+const rows = [...career].sort(
+  (a, b) => Number(!b.data.end) - Number(!a.data.end) || b.data.start.localeCompare(a.data.start),
+);
 const yearLeft = (y: number) => barGeometry({ start: `${y}-01`, end: `${y}-01` }, from, to).left;
 ---
 
@@ -36,7 +40,7 @@ const yearLeft = (y: number) => barGeometry({ start: `${y}-01`, end: `${y}-01` }
   aria-labelledby="resumo-title"
 >
   <span class="bg-word" aria-hidden="true">RESUMO</span>
-  <div class="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
+  <div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
         <p class="eyebrow"><span data-num></span> — <span data-scramble>Em 30 segundos</span></p>
@@ -161,7 +165,7 @@ const yearLeft = (y: number) => barGeometry({ start: `${y}-01`, end: `${y}-01` }
       </div>
 
       <div class="relative mt-8">
-        <div class="relative ml-0 h-6 md:ml-[13rem]" aria-hidden="true">
+        <div class="relative ml-0 h-6 md:ml-[17rem]" aria-hidden="true">
           {
             years.map((y) => (
               <span class="absolute top-0 -translate-x-1/2 font-mono text-[11px] text-fg-subtle md:text-[10px]" style={`left:${yearLeft(y)}%`}>
@@ -171,16 +175,19 @@ const yearLeft = (y: number) => barGeometry({ start: `${y}-01`, end: `${y}-01` }
             ))
           }
         </div>
-        <ol class="space-y-2.5">
+        <ol class="space-y-3">
           {
-            career.map((c) => {
+            rows.map((c) => {
               const g = barGeometry({ start: c.data.start, end: c.data.end }, from, to);
               const k = kindStyle[c.data.kind];
               return (
-                <li class="group grid items-center gap-1.5 md:grid-cols-[13rem_1fr] md:gap-0">
+                <li class="group grid items-center gap-1.5 md:grid-cols-[17rem_1fr] md:gap-0">
                   <div class="pr-4">
-                    <p class="truncate text-sm">{c.data.label}</p>
-                    <p class="truncate font-mono text-[10px] text-fg-subtle md:hidden">{formatSpan(c.data)}</p>
+                    <p class="text-sm leading-snug">{c.data.label}</p>
+                    <p class="mt-0.5 font-mono text-[10px] text-fg-subtle">
+                      {formatSpan(c.data)}
+                      {!c.data.end && <span class="ml-1.5 text-ok">· atual</span>}
+                    </p>
                   </div>
                   <div class="relative h-7 rounded-full bg-ink-900">
                     {years.map((y) => (

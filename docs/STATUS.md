@@ -1,6 +1,19 @@
 # Status — Beyond Code
 
-## Foco atual — 2026-12-16
+## Foco atual — 2026-12-29
+
+**Local, sem commit, nada publicado.** Projetos à frente nas quatro visões, menos texto no Recrutador e na Empresa,
+experiência em cartões compactos, formação com os 4 selos AWS, `/certificacoes` com a lista recolhida, 19 badges novos
+(55 credenciais), 6 selos do Google baixados do Credly, Nexus com sugestões por visão. Detalhe em `docs/PEDIDOS.md`.
+Conferido: desktop (1707 px) e celular (375 px) sem rolagem lateral nas quatro visões; `pnpm check` 0 erros; 52 + 184
+testes; build 83 páginas. **Não rodado:** verificador de links, auditoria, PDF do currículo.
+Correção: o currículo redesenhado de 2026-12-16 **já está publicado** (commit 43799fb); a nota abaixo ficou velha.
+
+Decisões do proprietário em aberto: AWS e Python aparecem como "stack principal" mas a AWS só está em repositório de
+estudo; tirar "Trajetória" do Recrutador (repete a história do vaso); 12 projetos sem página própria; número real da
+Draiven; modelo de trabalho e tamanho do time.
+
+## Foco anterior — 2026-12-16
 
 **Local, ainda não publicado (aguarda OK dele):** currículo redesenhado com e-mail e telefone (exceção à regra 3, decisão dele),
 ADS até dez 2024. PDF de 1 página conferido desenhado; sem CPF, RG nem endereço. E-mail/telefone não aparecem inteiros no HTML de `/resumo`.

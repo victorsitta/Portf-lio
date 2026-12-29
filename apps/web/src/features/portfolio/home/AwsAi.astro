@@ -19,7 +19,7 @@ const services = [
     need: "Impedir que a IA fale o que não deve",
     how: "Filtros de tema, palavras e dados pessoais aplicados antes e depois da resposta.",
     flow: ["Pergunta", "Filtro de entrada", "Modelo", "Filtro de saída"],
-    biz: "IA no atendimento sem risco de expor dados ou sair do assunto.",
+    biz: "IA no atendimento com filtros para reduzir o risco de expor dados ou sair do assunto.",
     href: "/solucoes/assistente-whatsapp-ia",
   },
   {
@@ -81,7 +81,7 @@ const services = [
 const credentials = [
   { name: "AWS Certified Cloud Practitioner", state: "Conquistada · ago 2026", ok: true },
   { name: "AWS re/Start Graduate", state: "Conquistada · jul 2026", ok: true },
-  { name: "AWS Certified AI Practitioner", state: "Em preparação", ok: false },
+  { name: "AWS Certified AI Practitioner", state: "Conquistada", ok: true },
 ];
 
 const devQa = [
@@ -106,7 +106,7 @@ const devQa = [
 
 <section data-numbered id="ia-aws" data-audience="e d" data-deep class="relative z-10 overflow-hidden bg-ink-950" aria-labelledby="ia-aws-title" data-aws>
   <span class="bg-word" aria-hidden="true">AWS</span>
-  <div class="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-36">
+  <div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
         <p class="eyebrow"><span data-num></span> — <span data-scramble>IA na AWS</span></p>
@@ -204,7 +204,7 @@ const devQa = [
                   ))}
                 </ol>
                 <a href={s.href} class="mt-8 inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">
-                  {mode === "d" ? "Ver uma solução que usa isso" : "Quero isso na minha empresa"} <span aria-hidden="true">→</span>
+                  {mode === "d" ? "Ver solução relacionada" : "Quero isso na minha empresa"} <span aria-hidden="true">→</span>
                 </a>
               </article>
             ))}

@@ -37,6 +37,11 @@
     - "Desenvolvi sozinho o protótipo completo; o time de enfermagem definiu o conteúdo da área de saúde."
     - "Anonimato, denúncia e contatos de emergência foram decisões de produto para um contexto sensível."
     - "Há demonstração pública, mas a plataforma não opera atendimento real com voluntários."
+  flow:
+    - "Pede para conversar, sem se identificar"
+    - "Entra na fila e vê a posição e o tempo estimado"
+    - "Conversa com um voluntário treinado"
+    - "CVV 188 e SAMU 192 ficam à vista o tempo todo"
   shots:
     - file: 01-inicio.jpg
       title: Início
@@ -91,6 +96,16 @@
     - "Implementei recuperação com FAISS e respostas com fonte para permitir conferência."
     - "A demonstração pública usa documentos de exemplo; não é uma implantação empresarial."
     - "A escolha de manter o índice na aplicação simplifica o protótipo e limita a escala."
+  flow:
+    - "Os documentos de exemplo são indexados com FAISS"
+    - "Você faz a pergunta"
+    - "A busca por similaridade encontra os trechos certos"
+    - "O modelo da Cohere responde com base neles"
+    - "A resposta mostra as fontes"
+  forBusiness:
+    - "É um protótipo, mas mostra o tipo de assistente que dá para montar sobre manuais, FAQs e políticas de uma empresa."
+    - "A resposta vem com a fonte, para a equipe conferir em vez de confiar no modelo."
+    - "Quando um documento muda, a base é reindexada pela área administrativa."
   shots:
     - file: 01-assistente.jpg
       title: O assistente
@@ -136,7 +151,7 @@
     - Vende e acompanha pedidos, funil e relatórios
   forRecruiters:
     - "Produto inteiro, do zero: painel, loja pública, checkout, e-mails e analytics, em uso por um negócio real."
-    - "Multiempresa: cada consulta é filtrada pela empresa e pela loja; nenhum dado de uma aparece na outra."
+    - "Multiempresa: cada consulta é filtrada pela empresa e pela loja, para o dado de uma não aparecer na outra."
     - "Regras de dinheiro no servidor: frete, cupons e promoções são recalculados no fechamento, a tela só mostra o mesmo resultado."
     - "Publicação com versão: o dono edita um rascunho e a loja só muda ao publicar."
     - "Integrações com Supabase (Edge Functions), Resend (fila de e-mail com cota) e Cloudflare, com domínio próprio por loja."
@@ -229,6 +244,15 @@
     - "Loja em uso real no negócio que mantenho desde 2018; é a primeira implantação da plataforma que desenvolvi."
     - "Catálogo, produto, carrinho e consulta de entrega formam um caminho completo de compra no celular."
     - "O case mostra operação real, mas não atribui o crescimento do negócio apenas ao site."
+  flow:
+    - "Navega pelo catálogo e pelas coleções"
+    - "Abre a página do produto"
+    - "Consulta a entrega pelo CEP"
+    - "Põe no carrinho ou pede pelo WhatsApp"
+  forBusiness:
+    - "Catálogo aberto fora do horário de atendimento."
+    - "O cliente consulta a taxa de entrega pelo CEP antes de pedir."
+    - "Pedido pelo carrinho ou pelo WhatsApp, direto do celular."
   shots:
     - file: 01-inicio.jpg
       title: Início
@@ -283,6 +307,11 @@
     - "Liderei a proposta no programa Transforme-se e gravei o vídeo de apresentação."
     - "O protótipo traduz um problema de inclusão financeira em fluxo, quiz e explicação para o usuário."
     - "O score é uma hipótese de produto, sem validação para decisões reais de crédito."
+  flow:
+    - 'Faz o quiz "Seu CPF é invisível?"'
+    - "Entende o problema e a proposta de score alternativo"
+    - "Aprende com cursos e ganha pontos"
+    - "Assiste ao vídeo de apresentação"
   shots:
     - file: 01-inicio.jpg
       title: Início
@@ -334,6 +363,12 @@
     - "Atuei como desenvolvedor em um projeto integrador em grupo; o conteúdo ambiental não é de minha autoria."
     - "A demonstração reúne navegação temática, desafios, chatbot e recursos de acessibilidade."
     - "É um protótipo de formação, sem usuários reais ou medição de impacto."
+  flow:
+    - "Escolhe um tema"
+    - "Explora o conteúdo interativo"
+    - "Joga e responde aos desafios"
+    - "Acompanha o progresso"
+    - "Denuncia com foto e localização ou conversa no feed"
   shots:
     - file: 01-inicio.jpg
       title: Impactos ambientais
@@ -384,6 +419,16 @@
     - "Os fluxos mostram ingestão de documentos, embeddings, busca vetorial e resposta pelo chat ou Telegram."
     - "O agente combina consulta a documento e a MySQL, escolhendo a ferramenta conforme a pergunta."
     - "É um exercício de formação documentado por capturas dos fluxos, sem repositório público ou uso real."
+  flow:
+    - "O documento entra e vira embeddings"
+    - "O conhecimento fica guardado na base vetorial"
+    - "A pessoa pergunta no chat ou no Telegram"
+    - "O agente escolhe entre buscar no documento e consultar o MySQL"
+    - "Responde lembrando da conversa"
+  forBusiness:
+    - "Mostra um atendente que tira dúvidas sobre documentos longos no canal em que a pessoa já está."
+    - "Junta documento e banco de dados na mesma conversa."
+    - "Foi feito num curso: para uso real, ainda precisa de teste de carga e revisão de segurança."
   shots:
     - file: 01-ingestao.png
       title: Ingestão

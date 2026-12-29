@@ -57,7 +57,7 @@
 - id: circuitos
   order: 4
   marker: Circuitos
-  period: 2022 – 2025 · ETEC e UNINTER
+  period: 2022 – 2024 · ETEC e UNINTER
   title: De dia ADS, à noite Mecatrônica
   body: Microcontroladores e Arduino. Código que mexe no mundo físico.
   did:
@@ -93,14 +93,14 @@
   marker: Sistemas
   period: 2026 – hoje
   title: Produtos em produção
-  body: E-commerce na Nanomed; CRM, automações e agentes de IA na Entende.ai e na Draiven.
+  body: E-commerce na Nanomed; CRM e assistente de IA na Entende.ai; automações e chatbots na Draiven.
   did:
     - Na Nanomed, integrei ERP, Shopify e marketplaces.
     - Na Draiven, construo automações de WhatsApp e Instagram, chatbots e workflows.
-    - Na Entende.ai, levei o CRM de cerca de 20% a 100%, com módulo aéreo e agente de IA.
+    - Na Entende.ai, levei o CRM de cerca de 20% a 100%, com módulo aéreo e o assistente de IA.
   learned:
     - Integrações, filas e automações
-    - Agentes de IA com RAG em produção
+    - Assistente de IA em produção
   soft: [Autonomia, Comunicação com o negócio, Trabalho em time, Senso de dono]
   proofLabel: Ver os cases
   proofHref: /#engenharia
@@ -114,7 +114,7 @@
   did:
     - Conquistei a AWS Certified Cloud Practitioner e me formei no AWS re/Start.
     - Ganhei badges do Google Cloud em IA generativa e agentes (Gemini Enterprise, ADK).
-    - Estou me preparando para a AWS Certified AI Practitioner.
+    - Conquistei também a AWS Certified AI Practitioner.
   learned:
     - Serviços AWS, segurança e custos
     - IA generativa, agentes e IA responsável

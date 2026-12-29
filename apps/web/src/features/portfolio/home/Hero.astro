@@ -186,9 +186,9 @@ const { credentials, current } = Astro.props;
   const feedback = document.querySelector<HTMLElement>("[data-lens-feedback]");
   const messages = {
     all: "",
-    r: "Primeiro: resumo, experiência e projetos. Role ↓",
+    r: "Primeiro: resumo, projetos e experiência. Role ↓",
     e: "Primeiro: o que posso construir para sua empresa. Role ↓",
-    d: "Primeiro: código, ferramentas e laboratório. Role ↓",
+    d: "Primeiro: ferramentas, laboratório e projetos. Role ↓",
   } as const;
   const render = () => {
     if (feedback) feedback.textContent = messages[currentLens()];

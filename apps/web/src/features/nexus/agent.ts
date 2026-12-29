@@ -45,17 +45,17 @@ export interface Reply {
 
 const SUGGESTIONS: Record<Audience, string[]> = {
   r: [
-    "Onde ele trabalha hoje?",
     "O que ele fez na Entende.ai?",
+    "Quais projetos têm demonstração no ar?",
     "Quais tecnologias ele usa?",
     "O que dizem sobre ele?",
-    "Qual a formação dele?",
+    "Onde baixo o currículo?",
     "Como contratar o João?",
   ],
   e: [
     "Ele faz sistema para a minha empresa?",
+    "Quais projetos têm demonstração no ar?",
     "Quanto custa um sistema?",
-    "Tem algo para oficina mecânica?",
     "Ele faz automação no WhatsApp?",
     "Ele criou uma plataforma de lojas?",
     "Como funciona trabalhar com ele?",
@@ -64,7 +64,7 @@ const SUGGESTIONS: Record<Audience, string[]> = {
     "Como ele organiza o código?",
     "Que ferramentas tem no site?",
     "Ele trabalha com RAG e agentes?",
-    "Quais projetos ele tem?",
+    "Onde vejo o código dele?",
     "Como este site foi feito?",
     "Ele sabe AWS?",
   ],

@@ -10,6 +10,12 @@ IDs entre parênteses são do plano mestre (`referencia/MASTER_PLAN_V1_1.md`). N
 - [ ] Olhar o PDF do currículo folha a folha (extração de texto confere 1 página, mas ninguém viu o desenho).
 - [ ] ❓ Proprietário: data de emissão do AWS AI Practitioner e do Amazon Connect Fundamentals (não informada).
 
+## Pendências de 2026-12-29
+- [ ] Imagem de 17 badges do Google Skills e 3 da Anthropic (falta perfil público ou arquivo).
+- [ ] Nexus: "Como ele organiza o código?" (Dev) e "Ele faz sistema para a minha empresa?" (Empresa) respondem mal.
+- [ ] Rodar verificador de links e auditoria depois desta rodada.
+- [ ] Decisões do proprietário listadas em `docs/STATUS.md`.
+
 ## Leitura como recrutador (2026-12-16, visão Recrutador, 37.500 px de altura)
 - [x] Contradição do assistente da Entende.ai resolvida: ilustração agora "Dúvida → Assistente → Resposta → Quem usa"; limite do case sem "documentos indexados" (2026-12-16). Continua nas stacks da empresa a lista de tecnologias que o proprietário usa (Gemini, LangChain, RAG): é stack, não descrição do assistente. ❓ proprietário confirmar se mantém.
 - [x] Visão Recrutador enxuta: 37.500 → ~29.000 px (desktop) e ~31.600 px no celular; "Como eu construo" só na visão Dev; itens estudados recolhidos.

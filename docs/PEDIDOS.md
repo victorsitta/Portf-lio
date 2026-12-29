@@ -566,3 +566,26 @@ como agente, o que é legal fazer e como funcionaria."
   publicou sozinha em ~2 min: o site no ar já tem as 13 respostas dele e a IA ligada. As perguntas de teste ficam
   com o proprietário.
 - ✅ Apagados os 5 arquivos que o app do Claude salvou fora da pasta (4 fotos do site local e 1 trecho de texto). Memória do Claude vazia.
+
+### Projetos à frente, menos texto, certificados (pedidos 2026-12-29)
+- ✅ "No Recrutador e na Empresa só tem um monte de texto": projetos ("Trabalhos selecionados") sobem para logo depois do
+  resumo no Recrutador e no Tudo, aparecem na Empresa (antes não apareciam) e ficam em 4º no Dev. Cartão com tela,
+  uma frase, "Abrir o site" e "Ver telas".
+- ✅ Tirados do Recrutador os blocos "IA aplicada, sem misturar", "O que cada credencial comprova", "A stack, com contexto"
+  e "Qualidade, medida". Preço na home da Empresa: só os 3 passos e link para o detalhe.
+- ✅ "Espaço enorme no meio": espaçamento vertical das seções reduzido.
+- ✅ "Refatore o que quiser, globo fica": experiência virou um cartão compacto por empresa; "Por que me contratar" em 4
+  cartões pequenos; linha do tempo com o atual em cima e o período escrito; globo mantido.
+- ✅ "Melhore o chat": sugestões do Nexus por visão e 3 respostas novas (demonstração no ar, onde ver o código, como funciona).
+- ✅ "Mostra os principais selos, o resto clica para ver": home com os 4 selos AWS; `/certificacoes` com os 4 em destaque,
+  mural de badges e a lista completa recolhida por tipo (Formação e Certificações abertas; Badges, Cursos e Carreira fecham).
+- ✅ Lista do LinkedIn colada pelo proprietário: cadastrados 16 badges do Google e 3 da Anthropic (dez 2026) e as datas da
+  AWS AI Practitioner (dez 2026, válida até dez 2029) e do Amazon Connect Fundamentals (dez 2026). Total: 55 credenciais.
+- ✅ "Tente achar na internet o badge de cada um": lido o perfil público do Credly pelo terminal desta máquina; baixados 6
+  selos do Google (Terraform, Rede, Multiagente, Gemini app, ADK, Load Balancing). Links de verificação da AI Practitioner
+  e do Amazon Connect estavam **trocados**: corrigidos. Cloud Practitioner e re/Start agora apontam para o selo exato.
+- ⏳ Sem imagem (não estão no Credly): 17 badges do Google Skills e 3 da Anthropic. Precisa do link do perfil público do
+  Google Skills ou dos arquivos.
+- ⏳ Não cadastrados, por não ter certeza se já são os mesmos itens do site: "Escola da Nuvem Cloud Practitioner" e
+  "Certificado de Conclusão" da Indicium.
+- ⏳ PDF do currículo não foi regenerado (não mudou). Nada commitado nem publicado.

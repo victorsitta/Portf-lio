@@ -173,17 +173,11 @@ const glance = {
   <Origin />
   <Marquee />
   {career.length > 0 && <Snapshot career={career} glance={glance} />}
-  <ForRecruiters
-    recognitions={recognitions}
-    recommendations={recommendations}
-    education={education}
-    experiences={experiences}
-    repos={repos}
-    withPage={withPage}
-  />
+  {/* Projetos antes da experiência em todas as visões (pedido de 2026-12-29). */}
+  {repos.length > 0 && <OpenSource repos={repos} />}
+  <ForRecruiters recognitions={recognitions} recommendations={recommendations} />
   {steps.length > 0 && <Journey steps={steps} />}
   {experiences.length > 0 && <Engineering experiences={experiences} />}
-  {repos.length > 0 && <OpenSource repos={repos} />}
   <Business solutions={solutions} />
   <ForBusiness />
   <PriceSupport />
@@ -231,18 +225,19 @@ const glance = {
   html[data-lens="d"] #competencias { order: -55; }
   html[data-lens="d"] #onde-usei { order: -50; }
   html[data-lens="d"] #engenharia { order: -40; }
-  /* Recrutador: resumo, por que eu, experiência e projetos; a história do vaso vem depois. */
+  /* Recrutador: resumo e logo os projetos com tela (pedido de 2026-12-29); depois por que eu e experiência. */
   html[data-lens="r"] #resumo { order: -90; }
+  html[data-lens="r"] #codigo { order: -88; }
   html[data-lens="r"] #recrutador { order: -85; }
   html[data-lens="r"] #engenharia { order: -80; }
-  html[data-lens="r"] #codigo { order: -75; }
   html[data-lens="r"] #onde-usei { order: -70; }
   html[data-lens="r"] #competencias { order: -68; }
   html[data-lens="r"] #formacao { order: -65; }
   html[data-lens="r"] #trajetoria { order: -60; }
   html[data-lens="r"] #origem { order: -55; }
-  /* Empresa: produtos primeiro, como trabalhamos e cases. */
+  /* Empresa: produtos primeiro, projetos com tela, como trabalhamos e cases. */
   html[data-lens="e"] #empresas { order: -90; }
+  html[data-lens="e"] #codigo { order: -85; }
   html[data-lens="e"] #como-trabalhamos { order: -80; }
   html[data-lens="e"] #preco { order: -79; }
   html[data-lens="e"] #engenharia { order: -78; }

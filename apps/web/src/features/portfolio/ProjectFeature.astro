@@ -16,13 +16,18 @@ interface Props {
   total: number;
   /** Frase de abertura da página do projeto (showcases.yaml). */
   intro?: string | undefined;
+  /** Estado do projeto (showcases.yaml): protótipo não pode parecer produto em uso. */
+  stage?: "producao" | "prototipo" | "estudo" | undefined;
 }
 
-const { repo, index, total, intro } = Astro.props;
+const { repo, index, total, intro, stage } = Astro.props;
+const stageLabel = { producao: "em uso real", prototipo: "protótipo", estudo: "estudo" } as const;
 const d = repo.data;
 const shots = projectShots(repo.id);
 const [main, back] = shots;
 const flip = index % 2 === 1;
+// Na home só a primeira frase (2026-12-29: pouco texto); o texto inteiro está na página do projeto.
+const lead = (intro ?? d.description ?? "").split(/(?<=[.!?])\s+/)[0];
 const host = d.demo ? new URL(d.demo).host : `${repo.id}.local`;
 const themeLabel = {
   ia: "IA e dados",
@@ -88,14 +93,18 @@ const themeLabel = {
     <p class="flex items-center gap-3 font-mono text-[11px]">
       <span class="text-accent-soft">{String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
       <span class="h-px w-8 bg-line-strong"></span>
-      <span class="text-fg-subtle">{themeLabel[d.theme]}</span>
-      {d.demo && <span class="rounded-full border border-ok/40 px-2 py-0.5 text-ok">no ar</span>}
+      <span class="text-fg-subtle" data-lens-only="not-e">{themeLabel[d.theme]}</span>
+      {stage ? (
+        <span class:list={["rounded-full border px-2 py-0.5", stage === "producao" ? "border-ok/40 text-ok" : "border-line-strong text-fg-muted"]}>{stageLabel[stage]}</span>
+      ) : (
+        d.demo && <span class="rounded-full border border-ok/40 px-2 py-0.5 text-ok">no ar</span>
+      )}
     </p>
     <h3 class="display mt-4 text-[clamp(2rem,4vw,3.25rem)]" data-split>{d.name}</h3>
-    <p class="mt-4 text-lg leading-relaxed text-fg-muted" data-reveal>{intro ?? d.description}</p>
+    <p class="mt-4 text-lg leading-relaxed text-fg-muted" data-reveal>{lead}</p>
     {
       d.stack.length > 0 && (
-        <ul class="mt-6 flex flex-wrap gap-1.5" data-chips>
+        <ul class="mt-6 flex flex-wrap gap-1.5" data-chips data-lens-only="not-e">
           {d.stack.slice(0, 6).map((s) => (
             <li class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 font-mono text-[11px] text-fg-muted">
               <TechIcon name={s} size={12} />
@@ -110,12 +119,12 @@ const themeLabel = {
         href={`/projetos/${repo.id}`}
         data-magnetic
         class="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 font-medium text-ink-950 transition-colors hover:bg-accent-soft"
-        >Ver por dentro <span aria-hidden="true">→</span></a
+        >Ver telas <span aria-hidden="true">→</span></a
       >
       {
         d.demo && (
           <a href={d.demo} class="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-2.5 transition-colors hover:border-accent-soft hover:text-accent-soft">
-            Abrir demo <span aria-hidden="true">↗</span>
+            Abrir o site <span aria-hidden="true">↗</span>
           </a>
         )
       }
@@ -123,6 +132,7 @@ const themeLabel = {
         d.repo && (
           <a
             href={`https://github.com/${githubUser}/${d.repo}`}
+            data-lens-only="not-e"
             class="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-2.5 transition-colors hover:border-accent-soft hover:text-accent-soft"
           >
             Código <span aria-hidden="true">↗</span>

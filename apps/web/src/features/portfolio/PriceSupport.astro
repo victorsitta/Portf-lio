@@ -39,7 +39,7 @@ const inclui = [
 const aParte = [
   {
     t: "API oficial do WhatsApp (Meta)",
-    d: "A Meta cobra por conversa, direto de você. O valor muda conforme o tipo de mensagem.",
+    d: "A Meta cobra por mensagem entregue, direto de você. O valor muda conforme o tipo de mensagem.",
   },
   {
     t: "Hospedagem e domínio",
@@ -67,16 +67,16 @@ const varia = [
   class="relative z-10 border-t border-line bg-ink-950"
   aria-labelledby="preco-title"
 >
-  <div class="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
+  <div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
     <p class="eyebrow">{!standalone && <><span data-num></span> — </>}<span data-scramble>Preço e suporte</span></p>
     <div class="mt-5 flex flex-wrap items-end justify-between gap-6">
       <h2 id="preco-title" data-split class="display max-w-3xl text-[clamp(2.25rem,5.5vw,4rem)]">
         Quanto custa, e o que <span class="accent-serif">vem depois.</span>
       </h2>
-      <p class="max-w-md text-sm leading-relaxed text-fg-subtle">
+      {standalone && <p class="max-w-md text-sm leading-relaxed text-fg-subtle">
         Não tem tabela de preço porque não tem sistema de prateleira. Tem um jeito de chegar ao
         valor, e ele está inteiro aqui embaixo.
-      </p>
+      </p>}
     </div>
 
     <!-- Como o valor é fechado -->
@@ -92,7 +92,17 @@ const varia = [
       }
     </ol>
 
-    <div class="mt-12 grid gap-10 lg:grid-cols-2">
+    <!-- Na home só os três passos (2026-12-29: "muito texto"); o detalhe fica em /solucoes#preco. -->
+    {!standalone && (
+      <a
+        href="/solucoes#preco"
+        class="mt-8 inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3.5 text-sm transition-colors hover:border-accent-soft"
+      >
+        O que entra, custos à parte e suporte <span aria-hidden="true">→</span>
+      </a>
+    )}
+
+    {standalone && <><div class="mt-12 grid gap-10 lg:grid-cols-2">
       <!-- O que entra -->
       <div data-reveal>
         <h3 class="font-mono text-xs uppercase tracking-[0.14em] text-accent-soft">O que entra no valor</h3>
@@ -171,6 +181,6 @@ const varia = [
           Pedir um diagnóstico <span aria-hidden="true">→</span>
         </a>
       </div>
-    </div>
+    </div></>}
   </div>
 </section>

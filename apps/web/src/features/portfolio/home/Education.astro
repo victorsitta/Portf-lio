@@ -32,10 +32,11 @@ const formation = pathOrder
   .map((id) => education.find((e) => e.id === id))
   .filter((e): e is CollectionEntry<"education"> => Boolean(e));
 
-// 2) Credencial principal e a próxima.
-const featured = education.find((e) => e.id === "aws-ccp");
-const next = education.find((e) => e.data.state === "em_preparacao");
-const featuredBadge = badgeFor(featured?.data.badgeImage);
+// 2) Credenciais AWS conquistadas, com o selo de cada uma.
+const aws = ["aws-ccp", "aws-aip", "aws-restart", "aws-connect-fundamentals"].flatMap((id) => {
+  const e = education.find((x) => x.id === id && x.data.state === "conquistada");
+  return e ? [{ data: e.data, badge: badgeFor(e.data.badgeImage) }] : [];
+});
 
 // 3) Números por instituição (sem as escolas da formação).
 const earned = education.filter(
@@ -68,7 +69,7 @@ const ribbon = education.filter(
 
 <section data-numbered id="formacao" data-audience="r" class="relative z-10 overflow-hidden bg-ink-950" aria-labelledby="formacao-title">
   <span class="bg-word" aria-hidden="true">FORMAÇÃO</span>
-  <div class="mx-auto max-w-7xl px-6 pb-14 pt-28 md:px-10 md:pt-36">
+  <div class="mx-auto max-w-7xl px-6 pb-14 pt-16 md:px-10 md:pt-24">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
         <p class="eyebrow"><span data-num></span> — <span data-scramble>Formação e credenciais</span></p>
@@ -133,46 +134,39 @@ const ribbon = education.filter(
         </ol>
       </div>
 
-      <!-- Credencial em destaque -->
+      <!-- Credenciais AWS: os quatro selos, cada um com o link de verificação (2026-12-29) -->
       {
-        featured && (
+        aws.length > 0 && (
           <div class="relative flex flex-col overflow-hidden rounded-[2rem] border border-line bg-ink-900 p-7 md:p-10" data-reveal data-spotlight>
             <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(255,153,0,0.18),transparent_70%)]" />
-            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent-soft">Credencial principal</p>
-            <div class="mt-8 flex items-center gap-6">
-              {featuredBadge && (
-                <div class="badge-float relative shrink-0">
-                  <Image src={featuredBadge} alt={`Selo ${featured.data.title}`} width={128} height={128} class="h-28 w-28 object-contain md:h-32 md:w-32" />
-                  <span aria-hidden="true" class="badge-shine absolute inset-0" />
-                </div>
-              )}
-              <div>
-                <h3 class="text-2xl font-medium leading-tight tracking-[-0.02em]">{featured.data.title}</h3>
-                <p class="mt-2 font-mono text-xs text-fg-subtle">{featured.data.date}</p>
-              </div>
-            </div>
-            <p class="mt-6 flex-1 text-fg-muted">{featured.data.detail}</p>
-            <div class="mt-6 flex flex-wrap gap-2">
-              {featured.data.verifyUrl && (
-                <a href={featured.data.verifyUrl} class="inline-flex items-center gap-1.5 rounded-full bg-fg px-4 py-2 text-sm font-medium text-ink-950 transition-colors hover:bg-accent-soft">
-                  Verificar no Credly <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              {publicFileExists(featured.data.certificate) && (
-                <a href={featured.data.certificate} class="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 text-sm transition-colors hover:border-accent-soft">
-                  Certificado (PDF) <span aria-hidden="true">↗</span>
-                </a>
-              )}
-            </div>
-            {next && (
-              <p class="mt-8 flex items-center gap-3 border-t border-line pt-5 text-sm text-fg-muted">
-                <span aria-hidden="true" class="relative flex h-2.5 w-2.5">
-                  <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-soft/60" />
-                  <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent-soft" />
-                </span>
-                Próxima: <span class="text-fg">{next.data.title}</span>
-              </p>
-            )}
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent-soft">Credenciais AWS</p>
+            <ul class="mt-6 grid flex-1 grid-cols-2 gap-3">
+              {aws.map((a, i) => {
+                const Tag = a.data.verifyUrl ? "a" : "div";
+                return (
+                  <li>
+                    <Tag
+                      href={a.data.verifyUrl}
+                      class="group flex h-full flex-col items-center rounded-2xl border border-line bg-ink-950/60 p-4 text-center transition-colors duration-300 hover:border-accent-soft"
+                    >
+                      {a.badge && (
+                        <span class:list={["relative", i === 0 && "badge-float"]}>
+                          <Image src={a.badge} alt={`Selo ${a.data.title}`} width={96} height={96} class="h-20 w-20 object-contain md:h-24 md:w-24" />
+                          {i === 0 && <span aria-hidden="true" class="badge-shine absolute inset-0" />}
+                        </span>
+                      )}
+                      <span class="mt-3 text-sm font-medium leading-snug">{a.data.title.replace("AWS Certified ", "")}</span>
+                      {a.data.date && <span class="mt-1 font-mono text-[10px] text-fg-subtle">{a.data.date}</span>}
+                      {a.data.verifyUrl && (
+                        <span class="mt-2 font-mono text-[10px] text-accent-soft transition-colors group-hover:text-fg">
+                          Verificar <span aria-hidden="true">↗</span>
+                        </span>
+                      )}
+                    </Tag>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         )
       }
@@ -210,8 +204,8 @@ const ribbon = education.filter(
     </div>
   </div>
 
-  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 pb-28 pt-8 md:px-10 md:pb-36">
-    <p class="text-sm text-fg-muted">Cada certificado com link para verificar ou PDF para baixar.</p>
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 pb-16 pt-8 md:px-10 md:pb-24">
+    <p class="text-sm text-fg-muted">Certificados com link de verificação ou PDF, quando disponível.</p>
     <a
       href="/certificacoes"
       data-magnetic

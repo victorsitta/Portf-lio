@@ -41,6 +41,7 @@ export const techKey = (name: string): string => {
 
 /** Termos genéricos que não são tecnologia (não entram na matriz). */
 const IGNORE = new Set([
+  "multiempresa",
   "e-commerce",
   "catálogo",
   "mobile-first",

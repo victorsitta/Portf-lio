@@ -57,7 +57,7 @@
   answer: "Como dev, é júnior, mas com entrega real em 2026: o CRM da Entende.ai, automações na Draiven e o e-commerce da Nanomed. Antes disso, 8 anos empreendendo com o Menino do Vaso."
   links:
     - { label: "Linha do tempo", href: "/#resumo" }
-    - { label: "Trajetória", href: "/#trajetoria" }
+    - { label: "Trajetória", href: "/sobre" }
   status: draft
 
 - id: vaso
@@ -83,10 +83,10 @@
   order: 9
   q: Quais projetos ele tem?
   keys: [projeto, portfolio, github]
-  answer: "Tem a plataforma de e-commerce que ele construiu do zero, o CRM da Entende.ai, automações de atendimento e projetos de estudo no GitHub, todos com as telas explicadas."
+  answer: "Tem a plataforma de e-commerce que ele construiu do zero, o CRM da Entende.ai, automações de atendimento e projetos de estudo no GitHub. Sete deles têm página própria, com as telas explicadas."
   links:
     - { label: "Projetos", href: "/projetos" }
-    - { label: "No GitHub", href: "/#codigo" }
+    - { label: "Destaques", href: "/#codigo" }
   status: draft
 
 - id: stack
@@ -96,7 +96,7 @@
   answer: "O dia a dia dele é Node.js, TypeScript, Python, React e AWS, com SQL, Docker, n8n e IA (LangChain e RAG)."
   links:
     - { label: "Competências", href: "/#competencias" }
-    - { label: "Onde usou cada uma", href: "/#onde-usei" }
+    - { label: "Onde usou cada uma", href: "/?para=recrutador#onde-usei" }
   status: draft
 
 - id: frontend
@@ -131,7 +131,7 @@
   order: 14
   q: Ele sabe AWS?
   keys: [nuvem, aws]
-  answer: "Sabe, sim. Ele tem a AWS Cloud Practitioner e o AWS re/Start (306 horas)."
+  answer: "Sabe, sim. Ele tem a AWS Cloud Practitioner, a AWS AI Practitioner e o AWS re/Start (306 horas)."
   links:
     - { label: "IA na AWS", href: "/#ia-aws" }
     - { label: "Certificações", href: "/certificacoes" }
@@ -167,7 +167,7 @@
 - id: arquitetura
   order: 18
   q: Como ele organiza o código?
-  keys: [arquitetura, teste, clean]
+  keys: [arquitetura, teste, clean, organiza, camadas]
   answer: 'Com arquitetura limpa: a regra do negócio no centro, separada do banco, da tela e das integrações, e testes automatizados. A seção "Como eu construo" mostra isso com um exemplo real.'
   links:
     - { label: "Como eu construo", href: "/?para=dev#como-construo" }
@@ -207,7 +207,7 @@
   keys: [premio, reconhecimento]
   answer: 'Ganhou dois no Transforme-se, da Serasa: "Desempenho Nota 1000" e "Colega para Toda Hora", escolhido pela turma.'
   links:
-    - { label: "Reconhecimentos", href: "/#recrutador" }
+    - { label: "Reconhecimentos", href: "/?para=recrutador#recrutador" }
     - { label: "A história dos prêmios", href: "/blog/01-transforme-se-premios" }
   status: draft
 
@@ -369,4 +369,35 @@
   links:
     - { label: "API do WhatsApp", href: "/whatsapp" }
     - { label: "Experiência na Draiven", href: "/experience/draiven" }
+  status: draft
+
+- id: demos-no-ar
+  order: 40
+  q: Quais projetos têm demonstração no ar?
+  keys: [demo, demonstracao, funcionando, online]
+  answer: "A loja do Menino do Vaso está em uso real, na plataforma de e-commerce que ele construiu. CloudScale, VIDA+, EcoS e Renda Visível são protótipos com demonstração pública. Cada página de projeto tem o botão para abrir o site e as telas explicadas."
+  links:
+    - { label: "Projetos com tela", href: "/#codigo" }
+    - { label: "Plataforma de lojas", href: "/projetos/plataforma-de-lojas" }
+    - { label: "Todos os projetos", href: "/projetos" }
+  status: draft
+
+- id: codigo-publico
+  order: 41
+  q: Onde vejo o código dele?
+  keys: [repositorio, fonte, vejo, ver]
+  answer: "Os projetos públicos têm link para o GitHub na página de cada um. O código das empresas onde ele trabalha não é público; lá o que dá para ver é o case, com o que ele fez e as decisões."
+  links:
+    - { label: "Todos os projetos", href: "/projetos" }
+    - { label: "Como este site foi feito", href: "/?para=dev#como-foi-feito" }
+  status: draft
+
+- id: processo
+  order: 42
+  q: Como funciona trabalhar com ele?
+  keys: [processo, etapa, funciona, contratar]
+  answer: "São cinco etapas: conversa, diagnóstico, proposta por escrito (escopo, prazo e valor), construção em partes que você testa, e entrega com suporte combinado. Nada começa antes do seu aceite."
+  links:
+    - { label: "Como trabalhamos", href: "/?para=empresa#como-trabalhamos" }
+    - { label: "Preço e suporte", href: "/solucoes#preco" }
   status: draft

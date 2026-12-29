@@ -36,7 +36,7 @@ const steps = [
       "Caso de uso: uma ação que o usuário faz (fazer pedido, cancelar, pagar). Conduz o passo a passo, mas não guarda regra nem sabe de banco.",
     why: "Fica fácil achar onde cada coisa acontece, e cada ação pode ser testada sozinha.",
     text: "fazerPedido salva o pedido como aguardando pagamento e só depois cria a cobrança Pix. O pagamento é confirmado mais tarde, pelo webhook do banco. Recebe as dependências de fora (injeção de dependência).",
-    code: `export const fazerPedido = (deps: Deps) => async (dados: NovoPedido, { chave }: Opcoes) => {\n  const existente = await deps.pedidos.porChave(chave);\n  if (existente) return existente;              // reenvio: mesmo pedido\n  const pedido = criarPedido(dados);            // domínio\n  await deps.pedidos.salvar({ ...pedido, chave, status: "aguardando_pagamento" });\n  const cobranca = await deps.pagamento.criarCobranca(pedido.total, { chave });\n  await deps.avisos.enviarPix(pedido, cobranca.copiaECola);\n  return pedido;\n};`,
+    code: `export const fazerPedido = (deps: Deps) => async (dados: NovoPedido, { chave }: Opcoes) => {\n  const existente = await deps.pedidos.porChave(chave);\n  if (existente?.cobranca) return existente;    // reenvio: mesmo pedido, mesma cobrança\n  const pedido = existente ?? criarPedido(dados); // domínio\n  await deps.pedidos.salvar({ ...pedido, chave, status: "aguardando_pagamento" });\n  const cobranca = await deps.pagamento.criarCobranca(pedido.total, { chave }); // falhou? o reenvio retoma daqui\n  await deps.pedidos.salvar({ ...pedido, chave, cobranca: cobranca.txid });\n  await deps.avisos.enviarPix(pedido, cobranca.copiaECola);\n  return pedido;\n};`,
   },
   {
     layer: "dominio",
@@ -66,8 +66,8 @@ const steps = [
     concept:
       "Adaptador: a implementação real de uma porta. Fala com a API do Pix, com o banco, com o WhatsApp.",
     why: "Todo detalhe de fornecedor fica isolado num arquivo só. Se a API mudar, você mexe em um lugar.",
-    text: "O Pix é assíncrono: criar a cobrança não é receber. A mesma chave vira o txid, então repetir a chamada não gera outra cobrança.",
-    code: `class PagamentoPix implements Pagamento {\n  async criarCobranca(valor: Centavos, { chave }: { chave: string }) {\n    const c = await this.api.cob({ valor: emReais(valor), txid: chave });\n    return { txid: c.txid, copiaECola: c.pixCopiaECola }; // pago só quando o banco avisar\n  }\n}`,
+    text: "O Pix é assíncrono: criar a cobrança não é receber. O txid é derivado da mesma chave (o banco exige de 26 a 35 letras e números), então repetir a chamada não gera outra cobrança.",
+    code: `class PagamentoPix implements Pagamento {\n  async criarCobranca(valor: Centavos, { chave }: { chave: string }) {\n    const c = await this.api.cob({ valor: emReais(valor), txid: txidDe(chave) }); // hash da chave, 32 caracteres\n    return { txid: c.txid, copiaECola: c.pixCopiaECola }; // pago só quando o banco avisar\n  }\n}`,
   },
   {
     layer: "teste",
@@ -205,7 +205,7 @@ const principles = [
 
 <section data-numbered id="como-construo" data-audience="d" data-deep class="relative z-10 bg-ink-900 [overflow-x:clip]" aria-labelledby="como-construo-title" data-practices>
   <span class="bg-word" aria-hidden="true">ARQUITETURA</span>
-  <div class="mx-auto max-w-7xl px-6 pt-28 md:px-10 md:pt-36">
+  <div class="mx-auto max-w-7xl px-6 pt-16 md:px-10 md:pt-24">
     <p class="eyebrow"><span data-num></span> — <span data-scramble>Como eu construo</span></p>
     <h2 id="como-construo-title" data-split class="display mt-5 max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)]">
       Um pedido atravessa o sistema. <span class="accent-serif">Acompanhe.</span>
@@ -215,7 +215,7 @@ const principles = [
     </p>
   </div>
 
-  <div class="mx-auto grid max-w-7xl gap-10 px-6 pb-28 pt-16 md:px-10 md:pb-36 lg:grid-cols-[0.85fr_1.15fr]">
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 pb-16 pt-16 md:px-10 md:pb-24 lg:grid-cols-[0.85fr_1.15fr]">
     <!-- Desenho fixo: as camadas e o pedido andando entre elas -->
     <div class="hidden lg:block">
       <div class="sticky top-24">
@@ -304,7 +304,7 @@ const principles = [
     </ul>
   </div>
 
-  <div class="mx-auto max-w-7xl px-6 pb-28 md:px-10 md:pb-36">
+  <div class="mx-auto max-w-7xl px-6 pb-16 md:px-10 md:pb-24">
     <div class="grid gap-8 rounded-[2rem] border border-line bg-ink-950/60 p-7 md:grid-cols-[1.2fr_1fr] md:items-center md:p-10" data-reveal>
       <ul class="flex flex-wrap gap-2" data-chips>
         {principles.map((p) => <li class="rounded-full border border-line-strong px-3.5 py-1.5 text-sm text-fg-muted">{p}</li>)}

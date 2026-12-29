@@ -11,9 +11,12 @@ interface Props {
   large?: boolean;
   /** Existe uma página /projetos/<id> com a explicação completa. */
   hasPage?: boolean;
+  /** Estado do projeto (showcases.yaml), quando houver página. */
+  stage?: "producao" | "prototipo" | "estudo" | undefined;
 }
 
-const { repo, large = false, hasPage = false } = Astro.props;
+const { repo, large = false, hasPage = false, stage } = Astro.props;
+const stageLabel = { producao: "em uso real", prototipo: "protótipo", estudo: "estudo" } as const;
 const d = repo.data;
 const themeLabel = {
   ia: "IA e dados",
@@ -47,7 +50,7 @@ const pageHref = hasPage ? `/projetos/${repo.id}` : undefined;
     {
       d.demo && (
         <span class="absolute right-3 top-3 rounded-full border border-ok/40 bg-ink-950/80 px-2.5 py-1 font-mono text-[10px] text-ok backdrop-blur-sm">
-          demo no ar
+          {stage ? stageLabel[stage] : "demo no ar"}
         </span>
       )
     }
@@ -75,7 +78,7 @@ const pageHref = hasPage ? `/projetos/${repo.id}` : undefined;
 
     {
       d.stack.length > 0 && (
-        <ul class="mt-5 flex flex-wrap gap-1.5">
+        <ul class="mt-5 flex flex-wrap gap-1.5" data-lens-only="not-e">
           {d.stack.slice(0, large ? 8 : 5).map((s) => (
             <li class="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 font-mono text-[10px] text-fg-muted"><TechIcon name={s} size={11} />{s}</li>
           ))}
@@ -90,7 +93,7 @@ const pageHref = hasPage ? `/projetos/${repo.id}` : undefined;
             href={pageHref}
             class="inline-flex items-center gap-1.5 rounded-full bg-fg px-4 py-1.5 font-medium text-ink-950 transition-colors hover:bg-accent-soft"
           >
-            Ver projeto <span aria-hidden="true">→</span>
+            {cover ? "Ver telas" : "Ver projeto"} <span aria-hidden="true">→</span>
           </a>
         )
       }
@@ -100,7 +103,7 @@ const pageHref = hasPage ? `/projetos/${repo.id}` : undefined;
             href={d.demo}
             class="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3.5 py-1.5 transition-colors hover:border-accent-soft hover:text-accent-soft"
           >
-            Demo <span aria-hidden="true">↗</span>
+            Abrir o site <span aria-hidden="true">↗</span>
           </a>
         )
       }
@@ -108,6 +111,7 @@ const pageHref = hasPage ? `/projetos/${repo.id}` : undefined;
         d.repo && (
           <a
             href={`https://github.com/${githubUser}/${d.repo}`}
+            data-lens-only="not-e"
             class="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3.5 py-1.5 transition-colors hover:border-accent-soft hover:text-accent-soft"
           >
             Código <span aria-hidden="true">↗</span>

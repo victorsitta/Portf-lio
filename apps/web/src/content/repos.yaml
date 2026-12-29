@@ -17,7 +17,7 @@
 - id: plataforma-de-lojas
   order: 0
   name: Plataforma de e-commerce multiempresa
-  description: Construí a plataforma inteira — painel, construtor visual, catálogo, pedidos, entregas por região, cupons, relatórios e e-mails — para que o lojista monte a loja dele sem escrever uma linha de código. Várias lojas rodam no mesmo sistema; a do Menino do Vaso foi a primeira.
+  description: Construí a plataforma inteira — painel, construtor visual, catálogo, pedidos, entregas por região, cupons, relatórios e e-mails — para que o lojista monte a loja dele sem escrever uma linha de código. Feita para várias lojas no mesmo sistema; a do Menino do Vaso foi a primeira.
   stack:
     [
       TypeScript,
@@ -66,7 +66,7 @@
   name: SaaS serverless na AWS (TCC)
   repo: CloudFormation-TCC
   description: Infraestrutura como código para gestão de documentos multi-tenant.
-  stack: [CloudFormation, Lambda, API Gateway, DynamoDB, S3, KMS]
+  stack: [AWS, CloudFormation, Lambda, API Gateway, DynamoDB, S3, KMS]
   theme: cloud
   featured: false
   status: draft
