@@ -47,10 +47,10 @@ Sou **desenvolvedor full stack** em São Carlos (SP). Hoje trabalho na **Entende
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://agromonitor.joaositta28.workers.dev"><img src="img/agromonitor.jpg" alt="Mapa de temperatura dentro do silo"></a>
+      <a href="https://portif-lio.joaositta28.workers.dev/projetos/agromonitor#video"><img src="img/agromonitor.webp" alt="Prévia em movimento do AgroMonitor"></a>
       <h3>AgroMonitor · silos de grãos</h3>
       <p>Mostra a temperatura do grão ponto a ponto e avisa quando esquenta. Protótipo com dados simulados.</p>
-      <p><a href="https://agromonitor.joaositta28.workers.dev"><b>Abrir</b></a> · <a href="https://github.com/victorsitta/AgroMonitor"><b>Código</b></a> · <a href="https://portif-lio.joaositta28.workers.dev/projetos/agromonitor"><b>Telas e vídeo</b></a></p>
+      <p><a href="https://agromonitor.joaositta28.workers.dev"><b>Abrir</b></a> · <a href="https://github.com/victorsitta/AgroMonitor"><b>Código</b></a> · <a href="https://portif-lio.joaositta28.workers.dev/projetos/agromonitor#video"><b>Vídeo</b></a> · <a href="https://portif-lio.joaositta28.workers.dev/projetos/agromonitor"><b>Telas</b></a></p>
     </td>
     <td width="50%" valign="top">
       <a href="https://vidamais-digital.netlify.app"><img src="img/vida.jpg" alt="Tela inicial do VIDA+"></a>

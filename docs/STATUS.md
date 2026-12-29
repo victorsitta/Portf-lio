@@ -22,7 +22,7 @@ EcoS fora dos principais. Check 0 erros, 52 + 184 testes, build 94 páginas, 11.
 
 **Publicação autorizada em 2026-12-29 ("pode subir"):** VIDA+ atualizado, LoveDev Hub com página própria, PDF do currículo refeito, telas em mais 6 projetos e
 README do perfil do GitHub pronto. Check 0 erros, 52 + 205 testes, build 95 páginas, 11.241 links sem quebra.
-Ordem: portfólio primeiro, depois o README.
+Os dois foram ao ar em 2026-12-29. Depois: README deste repositório refeito, vídeo novo do AgroMonitor e CI corrigido (testava antes do build).
 
 ## Foco anterior — 2026-12-16
 

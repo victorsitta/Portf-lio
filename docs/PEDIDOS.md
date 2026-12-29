@@ -657,6 +657,10 @@ como agente, o que é legal fazer e como funcionaria."
 - ✅ Celular (375 px): moldura da tela passava da margem quando o nome era longo; corrigido.
 - ✅ Publicação autorizada em 2026-12-29 ("pode subir").
 
+### README do portfólio e vídeo novo do AgroMonitor (pedido 2026-12-29)
+- ✅ README do repositório refeito, com telas do site (`docs/readme/`), Nexus, decisões e como rodar. O antigo dizia "nada publicado".
+- ✅ Vídeo do AgroMonitor trocado pela versão nova que ele mandou; prévia em movimento no README do perfil.
+
 ### README do perfil do GitHub (pedido 2026-12-29)
 - ✅ Novo README em `docs/github-perfil/` (`README.md`, imagens em `img/` e `previa.html` para ver). Só fatos já aprovados no site.
 - ✅ Corrigido em relação ao atual: link quebrado do AgroMonitorBackend, "StudyCast" (é StudyQuest) e AgroMonitor descrito com

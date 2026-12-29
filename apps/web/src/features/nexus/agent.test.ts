@@ -109,6 +109,11 @@ describe("NexusAgent", () => {
 // Com o build feito, confere perguntas reais contra o conhecimento de verdade.
 const built = new URL("../../../dist/nexus/conhecimento.json", import.meta.url);
 describe.skipIf(!existsSync(built))("perguntas reais (conhecimento do build)", () => {
+  // O corpo roda mesmo quando a suíte é pulada; sem o build não há o que ler.
+  if (!existsSync(built)) {
+    it.skip("precisa do build", () => {});
+    return;
+  }
   const k = JSON.parse(readFileSync(built, "utf-8")) as Knowledge;
   const brain = buildBrain(k);
   const cases: [string, RegExp][] = [

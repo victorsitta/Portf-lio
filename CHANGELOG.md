@@ -26,8 +26,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Página do LoveDev Hub com 8 telas; VIDA+ com 15 telas, textos e stack atuais; duas respostas novas no Nexus.
 - Telas nas páginas de CloudScale, TCC na AWS, LangGraph, PneumoLogic, Nuvem de Markov e Bayesian.
 - Cartões da home em 2 colunas quando são quatro. README do perfil do GitHub em `docs/github-perfil/`.
+- README do repositório refeito, com telas. Vídeo novo do AgroMonitor.
 
 ### Corrigido — 2026-12-29
+- CI falhava porque testava antes do build.
 - LangGraph: o supervisor é uma regra, não o modelo. TCC: não está publicado na AWS.
 - Moldura das telas passava da margem no celular.
 - VIDA+ não usa Edge Functions nem mostra tempo estimado na fila.
