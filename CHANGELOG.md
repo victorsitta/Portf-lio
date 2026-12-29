@@ -22,7 +22,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Loja do Menino do Vaso e plataforma de e-commerce em um projeto só, com redirecionamento do endereço antigo.
 - EcoS sai dos principais e continua na lista completa.
 
+### Adicionado — 2026-12-29 (LoveDev Hub e VIDA+)
+- Página do LoveDev Hub com 8 telas; VIDA+ com 15 telas, textos e stack atuais; duas respostas novas no Nexus.
+- Telas nas páginas de CloudScale, TCC na AWS, LangGraph, PneumoLogic, Nuvem de Markov e Bayesian.
+- Cartões da home em 2 colunas quando são quatro. README do perfil do GitHub em `docs/github-perfil/`.
+
 ### Corrigido — 2026-12-29
+- LangGraph: o supervisor é uma regra, não o modelo. TCC: não está publicado na AWS.
+- Moldura das telas passava da margem no celular.
+- VIDA+ não usa Edge Functions nem mostra tempo estimado na fila.
 - Nexus: duas perguntas respondiam errado. Link de código quebrado do painel n8n removido.
 - Links de verificação da AWS AI Practitioner e do Amazon Connect estavam trocados.
 - Exemplo de código de idempotência em "Como eu construo"; contagens de testes e ferramentas na visão Dev.

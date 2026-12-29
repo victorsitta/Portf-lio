@@ -4,7 +4,7 @@
 # Rascunho: o proprietário revisa os textos.
 
 - id: vida-acolhimento
-  # Papel e contexto informados pelo proprietário em 2026-11-30.
+  # Papel e contexto informados pelo proprietário em 2026-11-30. Telas e funções conferidas na wiki do repositório em 2026-12-29.
   role: Desenvolvi a plataforma inteira (voluntário)
   stage: prototipo
   context: >-
@@ -12,58 +12,151 @@
     desenvolvi a plataforma inteira, sozinho; o time entrou com o conhecimento da área de saúde.
   problem: >-
     Quem está mal precisa ser ouvido agora, e ter de se identificar para pedir ajuda já é uma barreira.
-  result: Protótipo navegável com demonstração pública e código disponível; ainda não opera atendimento com voluntários.
+  intro: >-
+    Liga quem precisa conversar a voluntários, por chat em tempo real. Também tem grupos por apelido, bem-estar,
+    agenda e uma equipe de moderação. É escuta, não tratamento.
+  result: Site no ar, código aberto e wiki com todas as telas; ainda não opera atendimento com voluntários.
+  highlights:
+    - Conversa em tempo real, com fila por prioridade
+    - Quatro áreas (usuário, voluntário, moderador e administrador)
+    - Grupos em que só o apelido aparece
+    - Mensagem com sinal de risco avisa a equipe e mostra 188 e 192
+    - Prontuário, agenda, denúncias e relatórios
+    - Instala no celular como aplicativo
+  flow:
+    - "Pede para conversar"
+    - "Entra na fila e vê a posição"
+    - "Um voluntário aceita e a conversa abre"
+    - "A pessoa avalia e o voluntário registra o atendimento"
   decisions:
-    - choice: Anonimato por padrão
+    - choice: Apelido no lugar do nome
       why: Diminui a barreira de pedir ajuda para quem tem vergonha ou medo de ser reconhecido.
-      tradeoff: Dificulta responsabilizar quem abusa — por isso a denúncia fica a poucos cliques.
-    - choice: Fila com posição e tempo estimado
-      why: Esperar sem saber quanto tempo falta é pior do que esperar sabendo.
-      tradeoff: Promete um tempo que depende de haver voluntário disponível.
-    - choice: Contato de emergência sempre à vista (CVV 188, SAMU 192)
-      why: A plataforma não substitui serviço de saúde, e isso precisa estar claro na tela.
-      tradeoff: Nenhum — é um limite assumido de propósito.
+      tradeoff: A equipe autorizada ainda consegue ver a identidade, e por isso precisa justificar e fica registrado.
+    - choice: Permissão no banco (RLS), não só na tela
+      why: Cada papel só lê o que pode, mesmo se a tela tiver um erro.
+      tradeoff: Toda tabela nova precisa nascer com a sua regra.
+    - choice: Aviso automático de risco por palavras
+      why: Coloca a conversa em prioridade de crise e chama a equipe na hora.
+      tradeoff: Pode falhar, então não substitui a atenção de uma pessoa.
   limits:
     - Não substitui atendimento de saúde nem acompanhamento profissional.
-    - Demonstração pública, sem operação real com voluntários.
+    - Demonstração pública, sem operação real com voluntários. Pessoas e números das telas são fictícios.
+    - Ainda não tem testes automatizados.
     - Trabalho voluntário para o TCC de um time de enfermagem — o desenvolvimento é meu, a pesquisa e o conteúdo da área são deles.
-  intro: Protótipo de uma plataforma gratuita de acolhimento emocional, pensado para conectar pessoas a voluntários treinados, com anonimato por padrão. Não opera atendimentos reais.
-  highlights:
-    - Conversa anônima com voluntários, em fila com posição e tempo estimado
-    - Classificação de risco e comunidades temáticas
-    - Backend em Supabase Edge Functions
-    - Emergência sempre à vista (CVV 188, SAMU 192)
   forRecruiters:
-    - "Desenvolvi sozinho o protótipo completo; o time de enfermagem definiu o conteúdo da área de saúde."
-    - "Anonimato, denúncia e contatos de emergência foram decisões de produto para um contexto sensível."
-    - "Há demonstração pública, mas a plataforma não opera atendimento real com voluntários."
-  flow:
-    - "Pede para conversar, sem se identificar"
-    - "Entra na fila e vê a posição e o tempo estimado"
-    - "Conversa com um voluntário treinado"
-    - "CVV 188 e SAMU 192 ficam à vista o tempo todo"
+    - "Quatro áreas no mesmo sistema, cada uma com suas telas e permissões."
+    - "Chat, fila, presença e avisos em tempo real com Supabase Realtime."
+    - "Regras de acesso no Postgres (RLS), anexos em armazenamento privado e ações sensíveis nos logs."
+    - "Código aberto, com wiki de 12 páginas que explica as telas, o banco e a segurança."
   shots:
-    - file: 01-inicio.jpg
+    - file: 01-inicio.webp
       title: Início
-      caption: Uma mensagem direta de acolhimento e dois caminhos claros, conversar agora ou ser voluntário. Tudo gratuito, privado e no ritmo de cada pessoa.
-    - file: 02-conversa.jpg
+      caption: "A primeira tela: conversar agora ou ser voluntário, sem jargão."
+    - file: 02-conversa.webp
       title: A conversa
-      caption: Prévia de como é falar com um voluntário. O foco é escutar, sem julgamento e sem pressa.
-    - file: 03-como-funciona.jpg
-      title: Como funciona
-      caption: Cinco passos, da criação da conta ao pós-conversa, explicados sem jargão para quem chega fragilizado.
-    - file: 04-sobre.jpg
-      title: Sobre
-      caption: Propósito e valores (empatia, anonimato e cuidado) e um limite honesto, a plataforma não substitui serviço de saúde.
-    - file: 05-seguranca.jpg
+      caption: "Chat em tempo real, com aviso de digitação, resposta a uma mensagem e o botão de denunciar sempre perto."
+    - file: 03-fila-voluntario.webp
+      title: Fila do voluntário
+      caption: "Crise primeiro, depois quem espera há mais tempo. Ao aceitar, a conversa sai da fila dos outros."
+    - file: 04-bem-estar.webp
+      title: Bem-estar
+      caption: "Check-in de humor, gráfico dos últimos 7 dias e respiração guiada."
+    - file: 05-grupo.webp
+      title: Grupos de apoio
+      caption: "Os participantes só veem o apelido uns dos outros. Telefone, e-mail e link são bloqueados."
+    - file: 06-prontuario.webp
+      title: Prontuário
+      caption: "O registro de cada acolhimento, visto só pela equipe, com os acessos gravados nos logs."
+    - file: 07-denuncia.webp
+      title: Moderação
+      caption: "Cada denúncia vira um caso com medidas e decisão. Ver a identidade de alguém exige justificativa."
+    - file: 08-administracao.webp
+      title: Administração
+      caption: "Atendimentos, horários de pico e satisfação em uma tela. Os números são fictícios."
+    - file: 09-sos.webp
+      title: Botão SOS
+      caption: "CVV 188 e SAMU 192 a um toque, de qualquer tela."
+    - file: 10-agendar.webp
+      title: Agendar uma conversa
+      caption: "A pessoa escolhe o horário, e o sistema encontra um voluntário livre."
+    - file: 11-plano.webp
+      title: Plano de segurança
+      caption: "Um plano particular para dias difíceis: sinais, o que ajuda e contatos de confiança."
+    - file: 12-acessibilidade.webp
+      title: Acessibilidade
+      caption: "Tamanho do texto, contraste, fonte fácil de ler e menos animação."
+    - file: 13-seguranca.webp
       title: Segurança e privacidade
-      caption: Ninguém precisa informar nome real, os voluntários são orientados, há denúncia em poucos cliques e contatos de emergência.
-    - file: 06-cadastro.jpg
-      title: Criar conta
-      caption: O nome completo fica privado; nos grupos aparece só o apelido público. Privacidade pensada desde o formulário.
-    - file: 07-entrar.jpg
-      title: Entrar
-      caption: Acesso simples, com o lembrete de emergência presente em todas as telas.
+      caption: "A página que explica como a identidade é protegida e o que a plataforma não faz."
+    - file: 14-celular-inicio.webp
+      title: Início no celular
+      caption: "A mesma plataforma na mão, e dá para instalar como aplicativo."
+    - file: 15-celular-conversa.webp
+      title: Conversa no celular
+      caption: "O atendimento inteiro pelo telefone."
+
+- id: lovedev-hub
+  # Pedido do proprietário em 2026-12-29. Fatos conferidos na wiki e nos testes do projeto. O repositório é privado: não linkar.
+  role: Criei o sistema
+  stage: producao
+  context: Produto próprio. A loja do Menino do Vaso roda no módulo de Vendas dele.
+  problem: >-
+    Empresa pequena guarda cliente numa planilha, projeto em outra, dinheiro num aplicativo e a loja num quarto lugar.
+  intro: >-
+    Clientes, projetos, dinheiro e vendas da empresa em um só sistema. O módulo de Vendas já está em uso real,
+    na loja do Menino do Vaso.
+  result: Módulo de Vendas em uso por uma loja real; os outros módulos são mostrados com dados fictícios.
+  highlights:
+    - CRM com funil, atividades, automações e campanhas de WhatsApp
+    - Projetos com tarefas, marcos e Gantt
+    - Fluxo de caixa e conciliação do extrato do banco (OFX ou CSV)
+    - Preço, margem e simulador de metas
+    - Construtor de loja virtual com 10 modelos
+  decisions:
+    - choice: Regras de acesso no banco (RLS), sem servidor próprio no meio
+      why: Cada empresa e cada papel só enxergam o que podem, mesmo se a tela tiver um erro.
+      tradeoff: Toda tabela nova precisa nascer com a sua regra.
+    - choice: Um cadastro de contatos para todos os módulos
+      why: O cliente do CRM é o mesmo das finanças e da loja, sem digitar de novo.
+      tradeoff: Mudar esse cadastro mexe em todos os módulos.
+  limits:
+    - Hoje só o módulo de Vendas tem uso real, com uma loja.
+    - O sistema e o código são privados. As telas são do modo demonstração, com dados fictícios.
+    - O atendimento de WhatsApp em equipe ainda está em preparação.
+  forRecruiters:
+    - "Cinco módulos no mesmo sistema: Hub, Projetos, Finanças, CRM e Marketing, e Vendas."
+    - "434 testes automáticos passando (dezembro de 2026)."
+    - "Papéis de proprietário, administrador, membro e visualizador, com acesso por módulo."
+    - "Postgres com RLS, funções e gatilhos; Edge Functions para e-mail, 3D e webhook do WhatsApp."
+  forBusiness:
+    - "Você vê o que está parado no funil e quem precisa ligar para o cliente."
+    - "O extrato do banco entra por arquivo e é conferido com os lançamentos."
+    - "Você sabe quanto vender para bater a meta, com o custo e a taxa já na conta."
+  shots:
+    - file: 01-funil.webp
+      title: Funil de vendas
+      caption: "Vendas, encomendas e serviços por etapa, com valor, entrada, responsável e tempo parado."
+    - file: 02-agenda-projetos.webp
+      title: Agenda de projetos
+      caption: "Marcos e tarefas de todos os projetos em um cronograma Gantt."
+    - file: 03-construtor-loja.webp
+      title: Construtor de loja
+      caption: "O módulo que criou a loja do Menino do Vaso: 10 modelos e edição na tela."
+    - file: 04-simulador-metas.webp
+      title: Simulador de metas
+      caption: "Diz quanto vender de cada produto para chegar ao faturamento ou ao lucro que você quer."
+    - file: 05-automacoes.webp
+      title: Automações comerciais
+      caption: "Regras que criam tarefa, etiqueta ou lembrete quando o negócio muda de situação."
+    - file: 06-campanhas.webp
+      title: Campanhas de WhatsApp
+      caption: "Mensagem para um público, fila de envio e taxa de resposta."
+    - file: 07-projetos.webp
+      title: Projetos
+      caption: "Prazo, responsável e progresso, em lista, cartões, kanban ou linha do tempo."
+    - file: 08-equipe.webp
+      title: Equipe e acessos
+      caption: "Quatro papéis e acesso por módulo: cada pessoa vê só o que precisa."
 
 - id: cloudscale-saas
   role: Projeto próprio de estudo e implementação
@@ -84,14 +177,15 @@
       why: A demonstração fica no ar sem eu manter um front-end próprio.
       tradeoff: Interface limitada — é uma demonstração, não um produto.
   limits:
-    - Demonstração pública com documentos de exemplo; não roda em nenhuma empresa.
+    - Demonstração pública com documentos de exemplo; não roda em nenhuma empresa. Ela hiberna sem uso e demora um pouco para acordar.
     - A qualidade da resposta depende do que está indexado, não de conhecimento geral.
   intro: Protótipo de assistente para consultar manuais, planos, FAQs, LGPD e APIs com respostas baseadas em documentos de exemplo e citações verificáveis.
   highlights:
     - RAG com busca por similaridade (FAISS)
     - Modelo de linguagem da Cohere
-    - Mais de 8 formatos de documento
-    - Área administrativa para reindexar a base
+    - Lê oito formatos de documento
+    - Diz que não encontrou quando a resposta não está na base
+    - Área administrativa com senha para reindexar a base
   forRecruiters:
     - "Implementei recuperação com FAISS e respostas com fonte para permitir conferência."
     - "A demonstração pública usa documentos de exemplo; não é uma implantação empresarial."
@@ -107,15 +201,24 @@
     - "A resposta vem com a fonte, para a equipe conferir em vez de confiar no modelo."
     - "Quando um documento muda, a base é reindexada pela área administrativa."
   shots:
-    - file: 01-assistente.jpg
-      title: O assistente
-      caption: À esquerda, o status da conexão com o modelo e da base vetorial; ao centro, o chat que responde só com o que está nos documentos carregados.
+    - file: 01-resposta.webp
+      title: A resposta com a fonte
+      caption: "Uma pergunta sobre benefícios, respondida com o nome do documento de onde saiu."
+    - file: 02-fontes.webp
+      title: Fontes consultadas
+      caption: "Os quatro trechos que o modelo recebeu, com o nome de cada arquivo."
+    - file: 03-fora-da-base.webp
+      title: Fora da base
+      caption: "Se a resposta não está nos documentos, ele diz que não encontrou."
+    - file: 04-inicio.webp
+      title: Tela inicial
+      caption: "A lateral mostra se o modelo está conectado e se a base está pronta."
 
 - id: plataforma-de-lojas
   role: Construí a plataforma inteira, sozinho
   host: painel da plataforma
   stage: producao
-  context: Produto próprio. Nasceu da necessidade da loja do Menino do Vaso e hoje é a plataforma em que ela roda.
+  context: Produto próprio. Nasceu da necessidade da loja do Menino do Vaso, que hoje roda nela. É o módulo de Vendas do LoveDev Hub, meu sistema de gestão.
   problem: >-
     Loja pronta cobra mensalidade e trava o que dá para mudar. Fazer um site só para o meu negócio
     resolveria uma vez e não serviria para a próxima loja.
@@ -502,26 +605,26 @@
   problem: >-
     Uma pergunta de pesquisa pede fontes diferentes: a web para o que é recente e artigos científicos para o que é
     comprovado. Um modelo sozinho não busca em nenhuma das duas.
-  result: Três versões do mesmo sistema no repositório (agente único, pipeline fixo e supervisor), com interface Gradio e um exemplo de resposta gerada.
+  result: Três versões do mesmo sistema no repositório (agente único, pipeline fixo e supervisor), com interface Gradio e wiki.
   intro: >-
     Sistema multiagente que responde perguntas buscando na web (Tavily) e em artigos científicos (ArXiv), com o
-    Gemini 2.5 Flash raciocinando e o LangGraph coordenando quem trabalha em cada pergunta.
+    Gemini 2.5 Flash escrevendo e o LangGraph organizando a ordem do trabalho.
   highlights:
     - Busca na web em tempo real com Tavily
     - Busca de artigos científicos no ArXiv, sem chave de API
-    - Supervisor que decide, a cada pergunta, qual agente chamar
+    - Supervisor que confere o que falta e chama o próximo agente
     - Consolidador que junta as respostas em uma só
     - Interface visual em Gradio
   flow:
     - "O usuário pergunta"
-    - "O supervisor decide quem responde"
+    - "O supervisor vê o que falta"
     - "Agente web busca no Tavily"
     - "Agente científico busca no ArXiv"
     - "O consolidador une as respostas"
   decisions:
-    - choice: Supervisor dinâmico além do pipeline fixo
-      why: O pipeline fixo roda todos os agentes sempre; o supervisor chama só o necessário.
-      tradeoff: Quem decide o caminho é o modelo, então o fluxo fica menos previsível.
+    - choice: Supervisor como regra em Python, não como decisão do modelo
+      why: O caminho é previsível e não gasta chamada de IA para escolher o próximo passo.
+      tradeoff: Passa sempre pelas duas fontes, mesmo quando uma bastaria.
     - choice: Ferramentas separadas dos agentes
       why: A mesma busca serve ao agente único, ao pipeline e ao supervisor.
       tradeoff: Mais arquivos para um projeto pequeno.
@@ -529,9 +632,13 @@
     - Projeto de estudo, sem usuários e sem demonstração no ar.
     - A busca na web depende de chave da Tavily.
   forRecruiters:
-    - "Mostra a evolução do estudo: de um prompt simples até um supervisor multiagente."
-    - "Compara no código pipeline fixo e supervisor dinâmico, com os prós e contras de cada um."
-    - "Tool calling de verdade: o modelo escolhe entre duas ferramentas."
+    - "Mostra a evolução do estudo: agente único, sequência fixa e supervisor."
+    - "Sabe quando não usar o modelo: a ordem dos agentes é uma regra simples."
+    - "Tool calling no agente único: ali o Gemini escolhe entre as duas buscas."
+  shots:
+    - file: 01-interface.webp
+      title: A interface
+      caption: "Tela em Gradio com uma pergunta de exemplo preenchida."
 
 - id: cloudformation-tcc
   role: Equipe de infraestrutura (TCC)
@@ -540,20 +647,20 @@
   problem: >-
     Um SaaS de documentos com várias empresas precisa guardar arquivos com segurança, separar o que é de cada
     empresa e não pagar caro por documento antigo que quase ninguém abre.
-  result: Infraestrutura inteira descrita em CloudFormation (6 stacks), três funções Lambda, contrato da API, modelo de dados e script de teste local que roda sem conta AWS.
+  result: Seis templates CloudFormation que passam no cfn-lint, três funções Lambda, contrato da API e teste local sem conta AWS. Não está publicado na AWS.
   intro: >-
     Infraestrutura serverless na AWS para o DocSaaS, um SaaS de gestão de documentos multi-tenant: API Gateway,
-    Lambda, S3, DynamoDB e KMS, tudo criado por código com CloudFormation.
+    Lambda, S3, DynamoDB e KMS, tudo descrito em código com CloudFormation.
   highlights:
     - API REST com 4 rotas no API Gateway
-    - Upload e download por URL pré-assinada, depois de validar o JWT
+    - Upload e download por URL temporária, com a empresa lida do token
     - Documento vai para o S3 Glacier Deep Archive depois de 365 dias
     - Criptografia em repouso com chave própria no KMS
     - Um papel IAM por função Lambda, com menor privilégio
     - Eventos no SNS (enviado, arquivado, erro) e logs no CloudWatch
   flow:
     - "A aplicação chama a API com o JWT"
-    - "A Lambda valida e devolve a URL pré-assinada"
+    - "A Lambda lê a empresa no token e devolve a URL temporária"
     - "O arquivo vai para o S3, na pasta da empresa"
     - "Os metadados ficam no DynamoDB"
     - "Depois de 365 dias, vai para o Glacier e o SNS avisa"
@@ -569,11 +676,17 @@
       tradeoff: A ordem de criação das stacks precisa ser respeitada.
   limits:
     - É só a camada de infraestrutura; o front-end e as regras de negócio são da outra equipe.
-    - Trabalho acadêmico, sem clientes reais.
+    - Trabalho acadêmico, sem clientes reais e sem publicação na AWS.
+    - "Falta para funcionar de ponta a ponta: empacotar o código das Lambdas, criar a rota de registro do documento e ajustar permissões."
+    - A assinatura do token ainda não é conferida.
   forRecruiters:
-    - "Infraestrutura como código de ponta a ponta, com decisões registradas (ADR)."
-    - "Segurança pensada desde o começo: JWT, URL pré-assinada, KMS e menor privilégio."
+    - "Infraestrutura como código, com decisões registradas (ADR) e a lista do que falta."
+    - "Segurança no desenho: URL temporária, KMS e um papel por função."
     - "Separação por empresa no caminho do arquivo ({tenantId}/{documentId})."
+  shots:
+    - file: 01-arquitetura.webp
+      title: A arquitetura
+      caption: "Desenho do que os templates definem: API, três funções, arquivos, banco, avisos e criptografia."
 
 - id: studyquest
   role: Desenvolvedor
@@ -650,6 +763,10 @@
   forRecruiters:
     - "IA simbólica: decisão explicável, passo a passo."
     - "Separação clara entre dados (regras) e algoritmo."
+  shots:
+    - file: 01-terminal.webp
+      title: O caminho da conclusão
+      caption: "A saída do programa: três sintomas, duas deduções e o motivo de cada uma."
 
 - id: bayesian-customer-intelligence
   role: Autor (estudo no Tech Builder)
@@ -682,6 +799,13 @@
   forRecruiters:
     - "Conecta um conceito de IA a um problema de negócio que eu conheço (e-commerce)."
     - "Escolha consciente de estrutura de dados para a consulta."
+  shots:
+    - file: 01-tabela.webp
+      title: Chance de compra
+      caption: "As oito combinações dos três sinais, da menor para a maior. Números de exemplo."
+    - file: 02-terminal.webp
+      title: Uma consulta
+      caption: "Já comprou, ficou pouco tempo e clicou na promoção: 70%."
 
 - id: recomendacao-a-star
   role: Autor (estudo no Tech Builder)
@@ -737,6 +861,16 @@
     - Exercício didático, só no terminal.
   forRecruiters:
     - "Probabilidade aplicada em código curto e legível."
+  shots:
+    - file: 01-matriz.webp
+      title: A matriz
+      caption: "A chance de cada clima amanhã, dado o clima de hoje."
+    - file: 02-longo-prazo.webp
+      title: No longo prazo
+      caption: "Para onde as proporções vão depois de muitos dias."
+    - file: 03-terminal.webp
+      title: Uma execução
+      caption: "Quinze dias sorteados. Cada vez sai uma sequência diferente."
 
 - id: aws-cloud-engineering
   role: Autor (estudos de AWS)

@@ -35,7 +35,7 @@ const {
 } = Astro.props;
 ---
 
-<figure class={cls} data-reveal={eager ? undefined : ""}>
+<figure class:list={["min-w-0", cls]} data-reveal={eager ? undefined : ""}>
   <div
     class:list={[
       "overflow-hidden bg-ink-900 shadow-2xl",

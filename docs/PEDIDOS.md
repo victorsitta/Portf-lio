@@ -638,3 +638,31 @@ como agente, o que é legal fazer e como funcionaria."
 - ✅ Abertura enxuta: nome, uma frase, botões e atalhos (Vídeo, Telas, Como funciona, Decisões). Vale para todos os projetos.
 - ✅ Telas em grade, com legenda curta; no AgroMonitor a página caiu de 13.300 para 7.000 px. Nenhuma tela ou texto saiu.
 - ✅ Publicação autorizada em 2026-12-29 ("Pode subir").
+
+### VIDA+ e LoveDev Hub no portfólio e no README (pedido 2026-12-29, via outras duas sessões)
+- ✅ VIDA+: 15 telas novas (antes só páginas públicas), textos e stack conferidos na wiki do repositório. Saíram duas
+  informações erradas: Supabase Edge Functions e tempo estimado na fila.
+- ✅ LoveDev Hub: página nova com 8 telas do modo demonstração. O repositório é privado, então não há link para código.
+- ✅ Menino do Vaso explica que roda no módulo de Vendas do LoveDev Hub.
+- ✅ Nexus responde o que são o VIDA+ e o LoveDev Hub. PDF do currículo refeito.
+- ✅ README do perfil com os dois. O link do LoveDev Hub só abre depois de publicar o portfólio: **portfólio primeiro**.
+- ❓ Crédito: o site do VIDA+ diz "desenvolvido pela turma 841"; o portfólio diz que ele desenvolveu sozinho. Alinhar.
+- ✅ Publicação autorizada em 2026-12-29 ("pode subir").
+
+### Seis repositórios com README, wiki e imagens (pedido 2026-12-29, via outra sessão)
+- ✅ Telas em 6 páginas: CloudScale (4), TCC na AWS (1), LangGraph (1), PneumoLogic (1), Nuvem de Markov (3), Bayesian (2).
+- ✅ Corrigido, conferido no código: no LangGraph o supervisor é uma regra em Python, não decisão do modelo; não há exemplo de
+  resposta no repositório. No TCC, fica escrito que não está publicado na AWS e o que falta.
+- ✅ README do perfil: capa nova do CloudScale, link da wiki e textos corrigidos.
+- ✅ Celular (375 px): moldura da tela passava da margem quando o nome era longo; corrigido.
+- ✅ Publicação autorizada em 2026-12-29 ("pode subir").
+
+### README do perfil do GitHub (pedido 2026-12-29)
+- ✅ Novo README em `docs/github-perfil/` (`README.md`, imagens em `img/` e `previa.html` para ver). Só fatos já aprovados no site.
+- ✅ Corrigido em relação ao atual: link quebrado do AgroMonitorBackend, "StudyCast" (é StudyQuest) e AgroMonitor descrito com
+  ESP32/MQTT, que não está no código.
+- ✅ Versão completa ("mostre tudo que eu sei, credenciais, provas, não só texto"): 4 cartões de prova clicáveis, tabela
+  "o que sei fazer → prova", 6 projetos com imagem, 10 selos oficiais, stack com logos, formação e uma recomendação.
+- ✅ Navegador: quando precisar, usar o Chrome desta máquina ("João Entende.ai").
+- ⏳ Proprietário vai mandar mais coisas para entrar.
+- ✅ Publicação em github.com/victorsitta/victorsitta autorizada em 2026-12-29 ("pode subir"). Não vai a `previa.html`.

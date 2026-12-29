@@ -12,8 +12,8 @@ const { repos } = Astro.props;
 const showcases = await getCollection("showcases");
 const intro = new Map(showcases.map((s) => [s.id, s.data.intro]));
 const stage = new Map(showcases.map((s) => [s.id, s.data.stage]));
-// Trabalhos selecionados (2026-11-30): só os destaques — seis, cada um com página própria
-// e tela real. Os três primeiros em linhas largas; os outros três em cartão. O resto dos
+// Trabalhos selecionados: só os destaques, cada um com página própria e tela real.
+// Os três primeiros em linhas largas; os outros em cartão (quatro ficam 2 a 2). O resto dos
 // projetos continua inteiro em /projetos, com filtro.
 const selected = repos
   .filter((r) => r.data.featured && intro.has(r.id))
@@ -49,7 +49,7 @@ const rest = selected.slice(3);
 
     {
       rest.length > 0 && (
-        <ul class="mt-28 grid gap-4 md:grid-cols-3">
+        <ul class:list={["mt-28 grid gap-4", rest.length % 2 === 0 ? "md:grid-cols-2" : "md:grid-cols-3"]}>
           {rest.map((r) => (
             <li>
               <RepoCard repo={r} hasPage={intro.has(r.id)} stage={stage.get(r.id)} />

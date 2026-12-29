@@ -20,6 +20,10 @@ sem quebra.
 **Depois, no mesmo dia:** página de projeto com imagens primeiro e explicações no fim. Nexus tira dúvidas do AgroMonitor (`duvidas.yaml`). AgroMonitor em 2º nos principais (15 telas e vídeo), Menino do Vaso em um projeto só,
 EcoS fora dos principais. Check 0 erros, 52 + 184 testes, build 94 páginas, 11.084 links sem quebra.
 
+**Publicação autorizada em 2026-12-29 ("pode subir"):** VIDA+ atualizado, LoveDev Hub com página própria, PDF do currículo refeito, telas em mais 6 projetos e
+README do perfil do GitHub pronto. Check 0 erros, 52 + 205 testes, build 95 páginas, 11.241 links sem quebra.
+Ordem: portfólio primeiro, depois o README.
+
 ## Foco anterior — 2026-12-16
 
 **Local, ainda não publicado (aguarda OK dele):** currículo redesenhado com e-mail e telefone (exceção à regra 3, decisão dele),

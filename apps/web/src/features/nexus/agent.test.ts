@@ -145,6 +145,18 @@ describe.skipIf(!existsSync(built))("perguntas reais (conhecimento do build)", (
     });
   }
 
+  const outros: [string, RegExp, string][] = [
+    ["o que é o vida+?", /escuta emocional/, "/projetos/vida-acolhimento"],
+    ["o que é o lovedev hub?", /sistema de gestão/, "/projetos/lovedev-hub"],
+  ];
+  for (const [q, re, href] of outros) {
+    it(`Projeto: ${q}`, () => {
+      const r = new NexusAgent(brain).reply(q);
+      expect(r.text).toMatch(re);
+      expect(r.links.map((l) => l.href)).toContain(href);
+    });
+  }
+
   const agro: [string, RegExp][] = [
     ["o que é o agromonitor?", /guarda grão em silo/],
     ["como o agromonitor avisa?", /WhatsApp, SMS/],

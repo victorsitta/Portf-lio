@@ -402,6 +402,25 @@
     - { label: "Preço e suporte", href: "/solucoes#preco" }
   status: draft
 
+- id: vida-mais
+  order: 44
+  q: O que é o VIDA+?
+  keys: [vida, acolhimento, voluntario, escuta, emocional]
+  answer: "O VIDA+ é uma plataforma de escuta emocional que ele desenvolveu como voluntário: liga quem precisa conversar a voluntários, com chat em tempo real, grupos por apelido, bem-estar e moderação. É uma demonstração, não um atendimento em operação. Se você precisa de ajuda agora, ligue 188 (CVV, 24 horas) ou 192 (SAMU)."
+  links:
+    - { label: "Ver o VIDA+", href: "/projetos/vida-acolhimento" }
+  status: draft
+
+- id: lovedev-hub
+  order: 45
+  q: O que é o LoveDev Hub?
+  keys: [lovedev, lovedevhub, hub, gestao]
+  answer: "O LoveDev Hub é o sistema de gestão que ele criou: CRM, projetos, finanças, marketing e vendas no mesmo lugar. A loja do Menino do Vaso roda no módulo de Vendas. O sistema é privado, e as telas usam dados fictícios."
+  links:
+    - { label: "Ver o LoveDev Hub", href: "/projetos/lovedev-hub" }
+    - { label: "A plataforma de lojas", href: "/projetos/plataforma-de-lojas" }
+  status: draft
+
 - id: agromonitor
   order: 43
   q: O que é o AgroMonitor?
