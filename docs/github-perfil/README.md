@@ -1,4 +1,4 @@
-<a href="https://portif-lio.joaositta28.workers.dev"><picture><source media="(max-width: 600px)" srcset="img/capa-cel.webp"><img src="img/capa.webp" width="100%" alt="João Victor Sitta. Do vaso ao algoritmo. Desenvolvedor full stack: sistemas, integrações e agentes de IA, do banco à tela."></picture></a>
+<a href="https://portif-lio.joaositta28.workers.dev"><picture><source media="(max-width: 600px)" srcset="img/abertura-cel.webp"><img src="img/abertura.webp" width="100%" alt="João Victor Sitta. Do vaso ao algoritmo. Desenvolvedor full stack: sistemas, integrações e agentes de IA, do banco à tela."></picture></a>
 
 <p align="center">
   <a href="https://portif-lio.joaositta28.workers.dev"><b>Portfólio</b></a> &nbsp;·&nbsp;
