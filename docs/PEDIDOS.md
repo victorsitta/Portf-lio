@@ -658,6 +658,11 @@ como agente, o que é legal fazer e como funcionaria."
 - ✅ Celular (375 px): moldura da tela passava da margem quando o nome era longo; corrigido.
 - ✅ Publicação autorizada em 2026-12-29 ("pode subir").
 
+### README do perfil refeito (pedido 2026-12-29)
+Pedido: "ta feio", "ta cheio de informação jogada", "fale mais sobre mim", "profissional mesmo".
+- ✅ Versão nova em `docs/github-perfil/` (abrir `previa.html`): sobre ele no começo, quatro projetos, sem botões coloridos, cartões nem tabela de provas.
+- ✅ Publicado no perfil em 2026-12-29 ("Pode publicar").
+
 ### README do portfólio e vídeo novo do AgroMonitor (pedido 2026-12-29)
 - ✅ README do repositório refeito, com telas do site (`docs/readme/`), Nexus, decisões e como rodar. O antigo dizia "nada publicado".
 - ✅ Vídeo do AgroMonitor trocado pela versão nova que ele mandou; prévia em movimento no README do perfil.
