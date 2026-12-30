@@ -1,95 +1,103 @@
-<a href="https://portif-lio.joaositta28.workers.dev"><picture><source media="(max-width: 600px)" srcset="img/abertura-cel.webp"><img src="img/abertura.webp" width="100%" alt="João Victor Sitta. Do vaso ao algoritmo. Desenvolvedor full stack: sistemas, integrações e agentes de IA, do banco à tela."></picture></a>
+<h1 align="center">Olá, eu sou o João Victor 👋</h1>
 
 <p align="center">
-  <a href="https://portif-lio.joaositta28.workers.dev"><b>Portfólio</b></a> &nbsp;·&nbsp;
-  <a href="https://portif-lio.joaositta28.workers.dev/curriculo-joao-victor-sitta.pdf"><b>Currículo</b></a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/joao-victor-sitta/"><b>LinkedIn</b></a> &nbsp;·&nbsp;
-  <a href="https://portif-lio.joaositta28.workers.dev/#contato"><b>Contato</b></a>
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="img/parado.svg"><img src="img/digitando.svg" alt="Desenvolvedor full stack, criador de agentes de IA, automação e integrações, 2x AWS Certified"></picture>
 </p>
 
-> Sou um menino que começou a fabricar vasos de cimento com 14 anos pra ajudar em casa, porque sentia obrigação de ajudar e gostava muito de estudar.
+<p align="center">
+  <a href="https://portif-lio.joaositta28.workers.dev"><img src="img/b-site.svg" height="34" alt="Portfólio"></a>
+  <a href="https://www.linkedin.com/in/joao-victor-sitta/"><img src="img/b-linkedin.svg" height="34" alt="LinkedIn"></a>
+  <a href="https://portif-lio.joaositta28.workers.dev/curriculo-joao-victor-sitta.pdf"><img src="img/b-cv.svg" height="34" alt="Currículo em PDF"></a>
+  <a href="https://wa.me/5516988695696?text=Oi%2C%20Jo%C3%A3o!%20Vi%20o%20seu%20GitHub%20e%20quero%20conversar."><img src="img/b-whatsapp.svg" height="34" alt="Conversar no WhatsApp"></a>
+  <br>
+  <a href="https://www.credly.com/users/joao-sitta.f56f3ec0"><img src="img/b-credly.svg" height="34" alt="Badges no Credly"></a>
+  <a href="https://www.skills.google/public_profiles/bc64774c-22ed-4b2c-a257-5977c6b36034"><img src="img/b-google.svg" height="34" alt="Perfil no Google Skills"></a>
+</p>
 
-O vaso virou negócio, o [Menino do Vaso](https://meninodovaso.com.br), que toco até hoje em São Carlos (SP). E foi nele que comecei a transformar problema em sistema: a loja virtual, o CRM e os disparos de WhatsApp que ele usa, eu construí.
+## Sobre mim
 
-<picture><source media="(max-width: 600px)" srcset="img/historia-cel.webp"><img src="img/historia.webp" width="100%" alt="Minha trajetória. 2018, vaso: uma forma de cimento, aos 14 anos. Até 2021, avião: manutenção de aeronaves no IFSP. Até 2024, circuito: Análise de Sistemas de dia e Mecatrônica à noite. Hoje, sistema: CRM, integrações e assistente de IA em produção."></picture>
+- 🏺 Comecei aos 14 anos, fazendo vasos de cimento para ajudar em casa. O negócio existe até hoje, com a loja que eu mesmo programei
+- 💼 Full stack na **Entende.ai** e freelance de automação na **Draiven**
+- 🚀 Levei o CRM da empresa de cerca de 20% a **100% em um mês**
+- 🤖 Crio agentes de IA. [Converse com o Nexus](https://portif-lio.joaositta28.workers.dev), que responde sobre mim
+- 🎓 Formado em Análise e Desenvolvimento de Sistemas, técnico em Mecatrônica e em Aeronaves
+- 🏆 Dois prêmios no Transforme-se, da Serasa Experian: **Desempenho Nota 1000** e **Colega para Toda Hora**, este votado pela turma
+- 📍 São Carlos, SP
 
-Hoje sou desenvolvedor full stack na **[Entende.ai](https://portif-lio.joaositta28.workers.dev/experience/entende-ai)**. Assumi o CRM em cerca de 20% e o levei a 100% em um mês. Também criei o assistente de IA do Hub, hoje um dos principais produtos da empresa. Como freelance na **[Draiven](https://portif-lio.joaositta28.workers.dev/experience/draiven)**, faço automações de WhatsApp e Instagram.
+## Experiência
 
-## O que sei fazer
+- **[Entende.ai](https://portif-lio.joaositta28.workers.dev/experience/entende-ai)** · Full Stack Jr · desde ago 2026<br>CRM completo, partes do módulo aéreo e o assistente de IA do Hub, hoje um dos principais produtos da empresa
+- **[Draiven](https://portif-lio.joaositta28.workers.dev/experience/draiven)** · Freelance · desde jun 2026<br>Automações de WhatsApp e Instagram, chatbots e fluxos em n8n
+- **[Nanomed](https://portif-lio.joaositta28.workers.dev/experience/nanomed)** · E-commerce · mar a jun 2026<br>ERP ligado a Shopify, Mercado Livre, Shopee, TikTok Shop e Magalu
+- **[Menino do Vaso](https://meninodovaso.com.br)** · Fundador · desde 2018<br>Da fabricação e da venda ao código da loja
 
-<picture><source media="(max-width: 600px)" srcset="img/stack-cel.webp"><img src="img/stack.webp" width="100%" alt="Interface: TypeScript, React, Tailwind e Astro. Servidor: Node.js, Edge Functions e Workers. Dados: PostgreSQL com RLS, Supabase e MySQL. Agentes de IA: Python, LangChain, LangGraph e Claude. Automação: n8n, WhatsApp e Shopify. Nuvem: AWS, Docker e Cloudflare."></picture>
+## Tecnologias
 
-## O que construí, e por que assim
+<p align="center">
+  <picture><source media="(max-width: 600px)" srcset="img/tecnologias-cel.svg"><img src="img/tecnologias.svg" width="100%" alt="TypeScript, React, Node.js, Python, Tailwind, Astro, PostgreSQL, Supabase, AWS, Docker, Cloudflare, n8n, LangChain, Claude, WhatsApp, Shopify"></picture>
+</p>
 
-Todo projeto tem uma escolha difícil e um preço. Aqui estão os meus.
+- **Front-end:** TypeScript, JavaScript, React, Tailwind CSS, Astro, Three.js
+- **Back-end:** Node.js, Python, APIs REST, webhooks, Supabase Edge Functions
+- **Dados:** SQL, PostgreSQL com RLS, Supabase, MySQL, DynamoDB
+- **IA:** agentes, RAG, LangChain, LangGraph, embeddings, Claude, Gemini
+- **Automação:** n8n, API do WhatsApp, chatbots, Shopify, marketplaces
+- **Nuvem:** AWS, CloudFormation, Docker, Cloudflare, Git
 
-<a href="https://portif-lio.joaositta28.workers.dev/projetos/agromonitor"><picture><source media="(max-width: 600px)" srcset="img/agro-cel.webp"><img src="img/agro.webp" width="100%" alt="AgroMonitor: mapa de temperatura dentro do silo"></picture></a>
+## Projetos
 
-**Decisão:** sem leitura do sensor, a tela diz que não há leitura. Um número inventado daria uma segurança falsa.<br>
-**Preço:** a tela fica vazia quando a central para de enviar.<br>
-**Limite:** é um protótipo com dados simulados, e um agrônomo ainda precisa validar os alertas.
+<p align="center">
+  <a href="https://portif-lio.joaositta28.workers.dev/projetos/agromonitor"><img src="img/cartao-agro.webp" width="404" alt="AgroMonitor: mostra onde o silo está esquentando"></a>
+  <a href="https://portif-lio.joaositta28.workers.dev/projetos/plataforma-de-lojas"><img src="img/cartao-loja.webp" width="404" alt="Menino do Vaso: minha loja virtual, em uso real"></a>
+  <a href="https://portif-lio.joaositta28.workers.dev/projetos/vida-acolhimento"><img src="img/cartao-vida.webp" width="404" alt="VIDA+: conversa com voluntários, em tempo real"></a>
+  <a href="https://portif-lio.joaositta28.workers.dev/projetos/lovedev-hub"><img src="img/cartao-hub.webp" width="404" alt="LoveDev Hub: CRM, projetos, finanças e vendas"></a>
+</p>
 
-[Abrir](https://agromonitor.joaositta28.workers.dev) · [Código](https://github.com/victorsitta/AgroMonitor) · [Vídeo de 2 minutos](https://portif-lio.joaositta28.workers.dev/projetos/agromonitor#video)
+<p align="center">Código aberto: <a href="https://github.com/victorsitta/AgroMonitor">AgroMonitor</a> · <a href="https://github.com/victorsitta/vida-acolhimento-digital">VIDA+</a> · <a href="https://portif-lio.joaositta28.workers.dev/projetos/agromonitor#video">vídeo do AgroMonitor</a></p>
 
-<br>
+### 🤖 Agentes de IA
 
-<a href="https://meninodovaso.com.br"><picture><source media="(max-width: 600px)" srcset="img/loja-cel.webp"><img src="img/loja.webp" width="100%" alt="Menino do Vaso: construtor visual da loja e a loja no celular"></picture></a>
-
-**Decisão:** frete, cupom e promoção são recalculados no servidor. O que a tela mostra não decide o valor cobrado.<br>
-**Preço:** mais uma ida ao servidor no fechamento do pedido.<br>
-**Limite:** uma loja real em uso, a minha. O código é privado.
-
-[Visitar a loja](https://meninodovaso.com.br) · [Ver as telas](https://portif-lio.joaositta28.workers.dev/projetos/plataforma-de-lojas)
-
-<br>
-
-<a href="https://portif-lio.joaositta28.workers.dev/projetos/vida-acolhimento"><picture><source media="(max-width: 600px)" srcset="img/vida-cel.webp"><img src="img/vida.webp" width="100%" alt="VIDA+: conversa entre uma pessoa e um voluntário"></picture></a>
-
-**Decisão:** a permissão fica no banco (RLS), não só na tela. Cada papel lê apenas o que pode, mesmo se a tela tiver um erro.<br>
-**Preço:** toda tabela nova precisa nascer com a sua regra.<br>
-**Limite:** demonstração, ainda sem testes automatizados. Construí sozinho, com as ideias de uma turma de enfermagem.
-
-[Abrir](https://vidamais-digital.netlify.app) · [Código](https://github.com/victorsitta/vida-acolhimento-digital) · [Regras do banco](https://github.com/victorsitta/vida-acolhimento-digital/tree/main/supabase)
-
-<br>
-
-<a href="https://portif-lio.joaositta28.workers.dev/projetos/lovedev-hub"><picture><source media="(max-width: 600px)" srcset="img/hub-cel.webp"><img src="img/hub.webp" width="100%" alt="LoveDev Hub: funil de vendas"></picture></a>
-
-**Decisão:** um cadastro de contatos para todos os módulos. O cliente do CRM é o mesmo das finanças e da loja.<br>
-**Preço:** mudar esse cadastro mexe em todos os módulos.<br>
-**Limite:** só o módulo de vendas tem uso real hoje. O código é privado.
-
-[Ver as telas](https://portif-lio.joaositta28.workers.dev/projetos/lovedev-hub)
-
-## Agentes de IA
-
-- **[Nexus](https://github.com/victorsitta/Portf-lio)**, o agente do meu portfólio. Um modelo pequeno pesquisa e um maior escreve, num grafo próprio em TypeScript. Se a IA cair, um agente local responde. [Converse com ele](https://portif-lio.joaositta28.workers.dev)
-- **[CloudScale](https://github.com/victorsitta/CloudScale-SaaS-Solutions)**, RAG sobre documentos. Responde citando a fonte e avisa quando não encontra. [Abrir](https://cloudscalesolutions.streamlit.app)
-- **[Pesquisa multiagente](https://github.com/victorsitta/Agentes-inteligentes-langchain-langgraph)**, com LangGraph. Um agente busca na web, outro em artigos, e um terceiro junta tudo.
-- **[RAG no n8n](https://portif-lio.joaositta28.workers.dev/projetos/agente-rag-n8n)**. Consulta documentos e MySQL e responde no Telegram.
+- **[Nexus](https://github.com/victorsitta/Portf-lio)**: o agente do meu portfólio. Um modelo pesquisa, outro responde, e um agente local assume se a IA cair
+- **[CloudScale](https://github.com/victorsitta/CloudScale-SaaS-Solutions)**: responde sobre documentos citando a fonte ([testar](https://cloudscalesolutions.streamlit.app))
+- **[Pesquisa multiagente](https://github.com/victorsitta/Agentes-inteligentes-langchain-langgraph)**: um agente busca na web, outro em artigos, e um terceiro junta tudo
+- **[RAG no n8n](https://portif-lio.joaositta28.workers.dev/projetos/agente-rag-n8n)**: consulta documentos e MySQL e responde no Telegram
 
 <details>
-<summary><b>Mais projetos e estudos</b></summary>
+<summary><b>Ver mais projetos</b></summary>
 <br>
 
-- [Renda Visível](https://portif-lio.joaositta28.workers.dev/projetos/cpf-invisivel): avalia a regularidade financeira de quem trabalha por conta ([abrir](https://cpf-invisivel.vercel.app))
-- [SaaS serverless na AWS](https://github.com/victorsitta/CloudFormation-TCC): a infraestrutura do meu TCC descrita em CloudFormation
-- [StudyQuest](https://github.com/victorsitta/StudyQuest): estudo em formato de jogo para estudantes com TDAH e autismo
-- [EcoS](https://github.com/victorsitta/Ecos-Projeto-Integrador): sustentabilidade em formato de jogo, projeto em grupo
-- Estudos em Python: [redes bayesianas](https://github.com/victorsitta/Bayesian-Customer-Intelligence-BCI-), [busca A*](https://github.com/victorsitta/Sistema-recomendacao-produtos-a-star), [lógica proposicional](https://github.com/victorsitta/PneumoLogic-AI) e [cadeias de Markov](https://github.com/victorsitta/NuvemDeMarkov)
+- **[Renda Visível](https://portif-lio.joaositta28.workers.dev/projetos/cpf-invisivel)**: regularidade financeira de quem trabalha por conta. Liderei o projeto ([abrir](https://cpf-invisivel.vercel.app))
+- **[SaaS serverless na AWS](https://github.com/victorsitta/CloudFormation-TCC)**: infraestrutura do meu TCC em CloudFormation
+- **[StudyQuest](https://github.com/victorsitta/StudyQuest)**: estudo em formato de jogo para estudantes com TDAH e autismo
+- **[EcoS](https://github.com/victorsitta/Ecos-Projeto-Integrador)**: sustentabilidade em formato de jogo, projeto em grupo
+- **Estudos em Python**: [redes bayesianas](https://github.com/victorsitta/Bayesian-Customer-Intelligence-BCI-), [busca A*](https://github.com/victorsitta/Sistema-recomendacao-produtos-a-star), [lógica proposicional](https://github.com/victorsitta/PneumoLogic-AI) e [cadeias de Markov](https://github.com/victorsitta/NuvemDeMarkov)
+
+[Todos os projetos, com telas](https://portif-lio.joaositta28.workers.dev/projetos)
 
 </details>
 
-## Formação e reconhecimento
+## Formação e certificações
 
 <p align="center">
-  <a href="https://www.credly.com/users/joao-sitta.f56f3ec0"><img src="img/aws-aip.png" height="96" alt="AWS Certified AI Practitioner"></a>&nbsp;
-  <a href="https://www.credly.com/users/joao-sitta.f56f3ec0"><img src="img/aws-ccp.png" height="96" alt="AWS Certified Cloud Practitioner"></a>&nbsp;
-  <a href="https://www.credly.com/users/joao-sitta.f56f3ec0"><img src="img/aws-restart.png" height="96" alt="AWS re/Start Graduate"></a>
+  <a href="https://portif-lio.joaositta28.workers.dev/certificacoes"><img src="img/aws-aip.png" height="88" alt="AWS Certified AI Practitioner"></a>&nbsp;
+  <a href="https://portif-lio.joaositta28.workers.dev/certificacoes"><img src="img/aws-ccp.png" height="88" alt="AWS Certified Cloud Practitioner"></a>&nbsp;
+  <a href="https://portif-lio.joaositta28.workers.dev/certificacoes"><img src="img/aws-restart.png" height="88" alt="AWS re/Start Graduate"></a>&nbsp;
+  <a href="https://portif-lio.joaositta28.workers.dev/certificacoes"><img src="img/aws-connect-fundamentals.png" height="88" alt="Amazon Connect Fundamentals"></a>&nbsp;
+  <a href="https://portif-lio.joaositta28.workers.dev/certificacoes"><img src="img/one-oracle.png" height="88" alt="Agentes de IA, Alura e Oracle ONE"></a>
 </p>
 
-Duas certificações AWS, tecnólogo em Análise e Desenvolvimento de Sistemas (UNINTER) e dois cursos técnicos: Mecatrônica (ETEC) e Manutenção de Aeronaves (IFSP). No Transforme-se, da Serasa Experian, recebi o prêmio Desempenho Nota 1000 e o Colega para Toda Hora, este votado pela turma. [Ver os certificados](https://portif-lio.joaositta28.workers.dev/certificacoes)
+- **AWS**: AI Practitioner, Cloud Practitioner, re/Start e Amazon Connect ([conferir no Credly](https://www.credly.com/users/joao-sitta.f56f3ec0))
+- **Google Cloud**: Gold League no Google Skills, com selos de agentes de IA, fluxos multiagente, Terraform e redes ([conferir no Google Skills](https://www.skills.google/public_profiles/bc64774c-22ed-4b2c-a257-5977c6b36034))
+- **Análise e Desenvolvimento de Sistemas**, UNINTER
+- **Técnico em Mecatrônica**, ETEC, e **em Manutenção de Aeronaves**, IFSP
+- **Transforme-se**, Serasa Experian, e **Escola da Nuvem**
+
+[Ver todos os certificados](https://portif-lio.joaositta28.workers.dev/certificacoes)
+
+## O que dizem de mim
 
 > O que mais se destaca nele é sua mentalidade: está sempre buscando oportunidades para aprender mais, superar desafios e ampliar seus conhecimentos.
 
-Analista de dados, meu mentor no Transforme-se. [Ler as outras recomendações](https://portif-lio.joaositta28.workers.dev/sobre)
+Meu mentor no Transforme-se · [ler todas as recomendações](https://portif-lio.joaositta28.workers.dev/sobre)
+
+<p align="center"><br>Tem uma ideia ou um problema para resolver? <a href="https://wa.me/5516988695696?text=Oi%2C%20Jo%C3%A3o!%20Vi%20o%20seu%20GitHub%20e%20quero%20conversar."><b>Fale comigo no WhatsApp</b></a> 🚀</p>

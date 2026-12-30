@@ -1,0 +1,64 @@
+---
+/**
+ * O conteúdo do modal de entrada, servido como um pedaço de HTML à parte.
+ * A home busca este arquivo depois de carregar (LensWelcome). O robots.txt bloqueia /entrada:
+ * o buscador não consegue carregá-lo e vê só a home completa.
+ */
+import all from "../assets/entrada/all.webp";
+import d from "../assets/entrada/d.webp";
+import e from "../assets/entrada/e.webp";
+import r from "../assets/entrada/r.webp";
+import { lenses } from "../features/audience/lens";
+
+export const partial = true;
+
+const options = [
+  { lens: "r", shot: r, title: "Sou recrutador", what: "Resumo, experiência e currículo" },
+  { lens: "e", shot: e, title: "Tenho uma empresa", what: "O que eu construo e quanto custa" },
+  { lens: "d", shot: d, title: "Sou dev", what: "Ferramentas, código e arquitetura" },
+] as const;
+const shots = [...options, { lens: "all", shot: all }] as const;
+---
+
+<dialog class="entrada" aria-labelledby="entrada-titulo" data-entrada data-lenis-prevent data-nosnippet>
+  <div class="entrada-corpo" data-entrada-corpo>
+    <div class="entrada-tela" aria-hidden="true">
+      <div class="entrada-barra">
+        <i></i><i></i><i></i>
+        <span data-entrada-url>/recrutador</span>
+      </div>
+      <div class="entrada-vista">
+        {
+          shots.map((s) => (
+            <img src={s.shot.src} width={s.shot.width} height={s.shot.height} alt="" data-shot={s.lens} data-on={s.lens === "r" ? "" : undefined} />
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="entrada-lado">
+      <h2 id="entrada-titulo" tabindex="-1" autofocus>Por onde você quer <em>entrar?</em></h2>
+      <ul>
+        {
+          options.map((o) => (
+            <li>
+              <a href={lenses[o.lens].path} class="entrada-opcao" data-entrada-opcao={o.lens}>
+                <span>
+                  <strong>{o.title}</strong>
+                  <small>{o.what}</small>
+                </span>
+                <b aria-hidden="true">→</b>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <button type="button" class="entrada-tudo" data-entrada-opcao="all">Ver tudo, na página completa</button>
+      <p class="entrada-dica">Dá para trocar depois, no topo do site.</p>
+    </div>
+
+    <svg class="entrada-mao" data-entrada-mao aria-hidden="true" viewBox="0 0 24 24" width="34" height="34">
+      <path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10m0 0V8.8a1.5 1.5 0 0 1 3 0V11m0-.8a1.5 1.5 0 0 1 3 0V12m0-.6a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.7 15a1.6 1.6 0 0 1 2.5-2L9 14.8" fill="#fff" stroke="#0b0c11" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"></path>
+    </svg>
+  </div>
+</dialog>

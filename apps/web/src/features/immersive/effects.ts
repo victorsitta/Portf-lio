@@ -26,7 +26,7 @@ export function scramble(el: HTMLElement, duration = 700): () => void {
   };
 }
 
-/** Cursor próprio: um ponto que segue o mouse e cresce sobre links e botões. */
+/** Cursor próprio: um ponto que segue o mouse e vira um anel vazado sobre links e botões, para não cobrir o texto. */
 export function customCursor(): () => void {
   if (!matchMedia("(pointer: fine)").matches) return () => {};
   const dot = document.createElement("div");

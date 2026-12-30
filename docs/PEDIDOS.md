@@ -658,6 +658,21 @@ como agente, o que é legal fazer e como funcionaria."
 - ✅ Celular (375 px): moldura da tela passava da margem quando o nome era longo; corrigido.
 - ✅ Publicação autorizada em 2026-12-29 ("pode subir").
 
+### Site: cursor, páginas por visão e modal de entrada (pedido 2026-12-29)
+Texto enviado por ele. Ordem dada: "faça primeiro o github readme e depois isso no repositório".
+- ✅ Publicado em 2026-12-29. Bolinha do mouse: em cima dos menus vira um anel vazado, sem ampliar, para dar para ler.
+- ✅ Publicado em 2026-12-29. Recrutador, Empresa e Dev viram páginas independentes, com redirecionamento de verdade.
+- ✅ Publicado em 2026-12-29. A home é a que tem tudo. A escolha de visão abre como modal por cima; "ver tudo" só fecha; outra opção vai para a página.
+- ✅ Publicado em 2026-12-29. No modal, animação simulando o clique nas visões, para quem não lê entender.
+- ✅ Publicado em 2026-12-29. Tentar que o indexador do Google não pegue o modal ao carregar a página.
+
+### README do perfil, quarta versão (pedido 2026-12-29)
+"ainda não gostei"; "pense no readme ideal, veja os famosos, o que dá certo pro ramo e faça".
+- Estudo de 13 perfis: pouco texto (até uns 200 palavras), saudação, tópicos curtos, ícones das tecnologias, botões de contato, projetos em cartões pequenos. Imagens de serviços externos quebram: guardar tudo no repositório.
+- "deixe mais completo", "profissional e completo com tudo que precisa ter": entraram experiência, habilidades por área, agentes de IA, mais projetos, formação, prêmios e recomendação.
+- Botões do topo com WhatsApp direto (número enviado por ele para o GitHub, exceção à regra 3), Credly e Google Skills.
+- ✅ Publicado em 2026-12-29 ("Pode publicar tudo").
+
 ### README do perfil, terceira versão (pedido 2026-12-29)
 Pedido: "ficou feio", "falar sobre mim realmente", "que um especialista vai gostar", "bonitinho mostrando o que sei".
 - ✅ Peças desenhadas (capa com foto, trajetória, o que sei fazer, quatro projetos), com versão de celular. Cada projeto mostra decisão, preço e limite.

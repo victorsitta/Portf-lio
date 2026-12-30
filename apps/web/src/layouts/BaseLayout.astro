@@ -2,6 +2,7 @@
 import BackToTop from "../components/BackToTop.astro";
 import QuickSearch from "../components/QuickSearch.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import { lensOfPath } from "../features/audience/lens";
 import NexusChat from "../features/nexus/NexusChat.astro";
 import { profiles } from "../lib/site";
 import "../styles/global.css";
@@ -28,6 +29,8 @@ const site = Astro.site;
 const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
 const ogImage = site ? new URL(image, site).href : image;
 const isHome = Astro.url.pathname === "/";
+// Home, recrutador, empresa e dev: a visão é da página e já sai pronta no HTML.
+const pageLens = lensOfPath(Astro.url.pathname);
 // Política de conteúdo (só no site publicado: o servidor de desenvolvimento injeta scripts próprios).
 // Scripts, estilos, imagens e fontes só do próprio site. Os cabeçalhos do servidor completam
 // com frame-ancestors, object-src e base-uri (ver public/_headers).
@@ -69,7 +72,7 @@ const person = {
 ---
 
 <!doctype html>
-<html lang="pt-BR" data-motion="full">
+<html lang="pt-BR" data-motion="full" data-lens={pageLens ?? "all"} data-lens-page={pageLens ? "" : undefined}>
   <head>
     <meta charset="utf-8" />
     {!isDev && <meta http-equiv="content-security-policy" content={csp} />}
@@ -109,36 +112,27 @@ const person = {
         } catch {
           document.documentElement.dataset.motion = "full";
         }
-        // Lente de público: link (?para=) tem prioridade sobre a escolha salva.
+        // Visão de quem está vendo. Links antigos (/?para=dev) vão para a página própria.
         try {
-          const map = { tudo: "all", recrutador: "r", empresa: "e", dev: "d" };
-          const fromUrl = map[new URLSearchParams(location.search).get("para")];
-          const saved = localStorage.getItem("bc:lens");
-          document.documentElement.dataset.lens =
-            fromUrl || (["r", "e", "d"].includes(saved) ? saved : "all");
-        } catch {
-          document.documentElement.dataset.lens = "all";
-        }
-        // Capa de entrada (só na home): sempre que alguém chega de fora (link, endereço digitado) e ao
-        // recarregar. Não aparece ao voltar para o início por dentro do site, no "voltar" do navegador
-        // nem quando um link compartilhado já diz a visão (?para=). Decidida aqui para não piscar.
-        try {
-          const para = new URLSearchParams(location.search).get("para");
-          const known = ["tudo", "recrutador", "empresa", "dev"].includes(para || "");
-          let inside = false;
-          try {
-            inside = Boolean(document.referrer) && new URL(document.referrer).origin === location.origin;
-          } catch {
-            inside = false;
-          }
-          const nav = performance.getEntriesByType?.("navigation")[0];
-          if (nav && nav.type === "back_forward") inside = true;
-          const reload = nav?.type === "reload";
-          if (location.pathname === "/" && (reload || (!known && !inside))) {
-            document.documentElement.dataset.cover = "on";
+          const root = document.documentElement;
+          const map = { recrutador: ["r", "/recrutador"], empresa: ["e", "/empresa"], dev: ["d", "/dev"] };
+          const query = new URLSearchParams(location.search);
+          const asked = map[query.get("para")];
+          if (root.hasAttribute("data-lens-page")) {
+            if (asked) {
+              query.delete("para");
+              const rest = query.toString();
+              location.replace(asked[1] + (rest ? `?${rest}` : "") + location.hash);
+            } else if (root.dataset.lens !== "all") {
+              localStorage.setItem("bc:lens", root.dataset.lens);
+            }
+          } else {
+            // Página interna: a última visão visitada escolhe o menu.
+            const saved = localStorage.getItem("bc:lens");
+            root.dataset.lens = asked ? asked[0] : ["r", "e", "d"].includes(saved) ? saved : "all";
           }
         } catch {
-          // navegador antigo: sem capa
+          // armazenamento bloqueado: fica o que veio no HTML
         }
       })();
     </script>
@@ -156,7 +150,7 @@ const person = {
       <slot />
     </main>
     <QuickSearch />
-    <NexusChat tour={isHome} />
+    <NexusChat tour={pageLens !== null} />
     <footer class="relative border-t border-line">
       <div
         class="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-10 text-sm text-fg-subtle md:flex-row md:justify-between md:px-10"

@@ -2,6 +2,12 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Publicado por commit + push na `main`.
 
+### Alterado — 2026-12-29 (uma página por visão)
+- Recrutador, Empresa e Dev são páginas próprias, com título, descrição e só as suas seções no HTML; links `?para=` redirecionam.
+- A escolha de visão é um modal sobre a home completa, com demonstração animada, fora do HTML da home e bloqueado no robots.
+- Cursor: anel vazado sobre links e menus, no lugar do círculo que cobria o texto.
+- Rolagem suave também em links como `/dev#kit-dev` quando a pessoa já está em `/dev`.
+
 ### Melhorado — 2026-12-29 (projetos à frente, menos texto, certificados)
 - Projetos sobem para depois do resumo (Recrutador, Tudo), entram na visão Empresa e ganham "Abrir o site" e "Ver telas".
 - Visão Recrutador sem os quatro blocos de texto; experiência em cartões compactos; "Por que me contratar" em 4 cartões;

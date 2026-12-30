@@ -6,13 +6,13 @@
   order: 1
   group: Linguagens
   items: [TypeScript, JavaScript, Python, HTML, CSS, SQL, C++ (Arduino e ESP32)]
-  proof: { label: "Onde usei cada uma", href: "/?para=recrutador#onde-usei" }
+  proof: { label: "Onde usei cada uma", href: "/recrutador#onde-usei" }
   status: draft
 - id: front
   order: 2
   group: Front-end
   items: [React.js, Tailwind CSS, Vite, shadcn/ui, Framer Motion, Astro]
-  proof: { label: "Onde usei cada uma", href: "/?para=recrutador#onde-usei" }
+  proof: { label: "Onde usei cada uma", href: "/recrutador#onde-usei" }
   status: draft
 - id: back
   order: 3
@@ -27,13 +27,13 @@
       Supabase Edge Functions,
       Automação de processos,
     ]
-  proof: { label: "Onde usei cada uma", href: "/?para=recrutador#onde-usei" }
+  proof: { label: "Onde usei cada uma", href: "/recrutador#onde-usei" }
   status: draft
 - id: dados
   order: 4
   group: Dados
   items: [PostgreSQL, MySQL, Supabase (Postgres), DynamoDB, Pandas, NumPy]
-  proof: { label: "Onde usei cada uma", href: "/?para=recrutador#onde-usei" }
+  proof: { label: "Onde usei cada uma", href: "/recrutador#onde-usei" }
   status: draft
 - id: ia
   order: 5

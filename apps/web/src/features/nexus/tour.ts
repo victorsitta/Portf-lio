@@ -42,7 +42,7 @@ export const tourSteps: readonly TourStep[] = [
     target: "topo",
     title: "Oi, eu sou o Nexus.",
     text: "",
-    tip: 'No topo, "Ver como" muda o site para recrutador, empresa ou dev. Arraste a esfera para girar.',
+    tip: "No topo, você abre a página para recrutador, empresa ou dev. Arraste a esfera para girar.",
   },
   {
     target: "origem",
@@ -151,7 +151,7 @@ export const tourSteps: readonly TourStep[] = [
   {
     target: "contato",
     title: "Agora é com você.",
-    text: "Fim do tour. Explore à vontade, mude a visão no topo ou fale com o João.",
+    text: "Fim do tour. Explore à vontade, abra outra visão no topo ou fale com o João.",
   },
 ];
 

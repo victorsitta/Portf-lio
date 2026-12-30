@@ -199,7 +199,7 @@ export const GET: APIRoute = async () => {
       recognitions.map((r) => ({
         id: r.id,
         title: r.data.title,
-        href: r.data.post ? `/blog/${r.data.post}` : "/#recrutador",
+        href: r.data.post ? `/blog/${r.data.post}` : "/recrutador#recrutador",
         data: pick(r.data, ["title", "by", "detail", "date"]),
       })),
     ),
@@ -217,7 +217,7 @@ export const GET: APIRoute = async () => {
       ...timeline.map((t) => ({
         id: t.id,
         title: t.data.title,
-        href: "/#trajetoria",
+        href: "/recrutador#trajetoria",
         data: t.data,
       })),
     ]),

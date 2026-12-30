@@ -39,13 +39,13 @@
   order: 7
   name: Resiliência e gestão do tempo
   proof: Fiz ADS de dia e o técnico em Mecatrônica à noite.
-  href: /#trajetoria
+  href: /recrutador#trajetoria
   status: draft
 - id: atencao
   order: 8
   name: Atenção a detalhes
   proof: Formação em aviônica, com procedimentos rígidos de segurança.
-  href: /#trajetoria
+  href: /recrutador#trajetoria
   status: draft
 - id: desempenho
   order: 9

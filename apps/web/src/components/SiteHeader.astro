@@ -1,9 +1,14 @@
 ---
+import { type Lens, lenses, lensOfPath } from "../features/audience/lens";
 import { githubUser } from "../lib/site";
 
-const isHome = Astro.url.pathname === "/";
-const prefix = isHome ? "" : "/";
-const home = { label: "Início", href: isHome ? "#topo" : "/" };
+const pageLens = lensOfPath(Astro.url.pathname);
+/** Âncora de uma seção da página da visão: "#codigo" nela mesma, "/dev#codigo" de fora. */
+const at = (lens: Lens, id: string) => `${pageLens === lens ? "" : lenses[lens].path}#${id}`;
+const home = (lens: Lens) => ({
+  label: "Início",
+  href: pageLens === lens ? "#topo" : lenses[lens].path,
+});
 
 interface Link {
   label: string;
@@ -19,16 +24,16 @@ interface Item {
 /** Cada visão tem o seu menu: no máximo 5 itens no topo; o resto fica em submenus. */
 const menus: Record<"all" | "r" | "e" | "d", Item[]> = {
   all: [
-    home,
+    home("all"),
     {
       label: "Sobre mim",
       children: [
         {
           label: "Experiência",
-          href: `${prefix}#engenharia`,
+          href: at("all", "engenharia"),
           hint: "Onde trabalho e o que entrego",
         },
-        { label: "Formação", href: `${prefix}#formacao`, hint: "Certificações, cursos e badges" },
+        { label: "Formação", href: at("all", "formacao"), hint: "Certificações, cursos e badges" },
         // A trajetória em 7 peças saiu da home "Tudo" (2026-11-30): vive em /sobre e na visão Recrutador.
         { label: "Trajetória", href: "/sobre", hint: "Do vaso ao algoritmo, em 7 peças" },
         { label: "Blog", href: "/blog", hint: "Diário e artigos" },
@@ -37,7 +42,7 @@ const menus: Record<"all" | "r" | "e" | "d", Item[]> = {
     {
       label: "Projetos",
       children: [
-        { label: "Destaques", href: `${prefix}#codigo`, hint: "Os projetos com telas explicadas" },
+        { label: "Destaques", href: at("all", "codigo"), hint: "Os projetos com telas explicadas" },
         { label: "Todos os projetos", href: "/projetos", hint: "Código, demos e negócio" },
         { label: "Área dev", href: "/ferramentas", hint: "Ferramentas que rodam no navegador" },
         {
@@ -60,29 +65,29 @@ const menus: Record<"all" | "r" | "e" | "d", Item[]> = {
         // A seção de IA fica nas visões Empresa e Dev; em "Tudo" o caminho é o link da visão.
         {
           label: "IA na AWS",
-          href: "/?para=empresa#ia-aws",
+          href: "/empresa#ia-aws",
           hint: "Inteligência artificial na nuvem",
         },
       ],
     },
-    { label: "Daqui em diante", href: `${prefix}#explorar` },
-    { label: "Contato", href: `${prefix}#contato` },
+    { label: "Daqui em diante", href: at("all", "explorar") },
+    { label: "Contato", href: at("all", "contato") },
   ],
   r: [
-    home,
+    home("r"),
     {
       label: "Quem sou",
       children: [
-        { label: "Resumo", href: `${prefix}#resumo`, hint: "O essencial em 30 segundos" },
+        { label: "Resumo", href: at("r", "resumo"), hint: "O essencial em 30 segundos" },
         {
           label: "Por que eu",
-          href: `${prefix}#recrutador`,
+          href: at("r", "recrutador"),
           hint: "Pontos fortes e reconhecimentos",
         },
-        { label: "Trajetória", href: `${prefix}#trajetoria`, hint: "7 fases, com soft skills" },
+        { label: "Trajetória", href: at("r", "trajetoria"), hint: "7 fases, com soft skills" },
         {
           label: "Competências",
-          href: `${prefix}#competencias`,
+          href: at("r", "competencias"),
           hint: "Stack e soft skills com prova",
         },
       ],
@@ -92,13 +97,13 @@ const menus: Record<"all" | "r" | "e" | "d", Item[]> = {
       children: [
         {
           label: "Onde trabalho",
-          href: `${prefix}#engenharia`,
+          href: at("r", "engenharia"),
           hint: "Entende.ai, Draiven, Nanomed e Menino do Vaso",
         },
-        { label: "Projetos", href: `${prefix}#codigo`, hint: "Projetos com telas explicadas" },
+        { label: "Projetos", href: at("r", "codigo"), hint: "Projetos com telas explicadas" },
         {
           label: "Como eu construo",
-          href: "/?para=dev#como-construo",
+          href: "/dev#como-construo",
           hint: "Arquitetura e clean code, em código",
         },
         {
@@ -111,50 +116,50 @@ const menus: Record<"all" | "r" | "e" | "d", Item[]> = {
     {
       label: "Provas",
       children: [
-        { label: "Formação", href: `${prefix}#formacao`, hint: "Credencial AWS em destaque" },
+        { label: "Formação", href: at("r", "formacao"), hint: "Credencial AWS em destaque" },
         { label: "Certificações", href: "/certificacoes", hint: "Todas, com verificação" },
         { label: "Blog", href: "/blog", hint: "Prêmios, mentoria e artigos" },
         { label: "Currículo", href: "/resumo", hint: "1 página · baixar em PDF" },
       ],
     },
-    { label: "Contato", href: `${prefix}#contato` },
+    { label: "Contato", href: at("r", "contato") },
   ],
   e: [
-    home,
+    home("e"),
     {
       label: "Soluções",
       children: [
-        { label: "Para empresas", href: `${prefix}#empresas`, hint: "O que eu construo para você" },
+        { label: "Para empresas", href: at("e", "empresas"), hint: "O que eu construo para você" },
         { label: "Catálogo completo", href: "/solucoes", hint: "27 soluções, pelo seu problema" },
         { label: "Abrir um negócio", href: "/negocios", hint: "8 ramos com demonstração ao vivo" },
-        { label: "IA para empresas", href: `${prefix}#ia-aws`, hint: "Serviços de IA da AWS" },
+        { label: "IA para empresas", href: at("e", "ia-aws"), hint: "Serviços de IA da AWS" },
       ],
     },
-    { label: "Projetos", href: `${prefix}#codigo` },
-    { label: "Cases", href: `${prefix}#engenharia` },
+    { label: "Projetos", href: at("e", "codigo") },
+    { label: "Cases", href: at("e", "engenharia") },
     {
       label: "Como funciona",
       children: [
         {
           label: "Etapas do projeto",
-          href: `${prefix}#como-trabalhamos`,
+          href: at("e", "como-trabalhamos"),
           hint: "Da primeira conversa à entrega",
         },
         {
           label: "Preço e suporte",
-          href: `${prefix}#preco`,
+          href: at("e", "preco"),
           hint: "Orçamento, manutenção e acompanhamento",
         },
       ],
     },
-    { label: "Orçamento", href: `${prefix}#contato` },
+    { label: "Orçamento", href: at("e", "contato") },
   ],
   d: [
-    home,
+    home("d"),
     {
       label: "Ferramentas",
       children: [
-        { label: "Bancada", href: `${prefix}#bancada`, hint: "JSON, JWT, UUID, PIX e mais" },
+        { label: "Bancada", href: at("d", "bancada"), hint: "JSON, JWT, UUID, PIX e mais" },
         { label: "Área dev completa", href: "/ferramentas", hint: "Todas as ferramentas" },
         {
           label: "Cliente HTTP e webhook",
@@ -171,7 +176,7 @@ const menus: Record<"all" | "r" | "e" | "d", Item[]> = {
     {
       label: "Projetos",
       children: [
-        { label: "Destaques", href: `${prefix}#codigo`, hint: "Com telas explicadas" },
+        { label: "Destaques", href: at("d", "codigo"), hint: "Com telas explicadas" },
         { label: "Todos os projetos", href: "/projetos", hint: "Filtre por tema" },
         {
           label: "GitHub ↗",
@@ -185,49 +190,50 @@ const menus: Record<"all" | "r" | "e" | "d", Item[]> = {
       children: [
         {
           label: "Por dentro do site",
-          href: `${prefix}#como-foi-feito`,
+          href: at("d", "como-foi-feito"),
           hint: "Camadas e decisões",
         },
         {
           label: "Como eu construo",
-          href: `${prefix}#como-construo`,
+          href: at("d", "como-construo"),
           hint: "Um pedido atravessa o sistema",
         },
-        { label: "IA na AWS", href: `${prefix}#ia-aws`, hint: "Qual serviço usar" },
-        { label: "Stack", href: `${prefix}#competencias`, hint: "Tecnologias que uso" },
+        { label: "IA na AWS", href: at("d", "ia-aws"), hint: "Qual serviço usar" },
+        { label: "Stack", href: at("d", "competencias"), hint: "Tecnologias que uso" },
       ],
     },
     { label: "Artigos", href: "/blog" },
   ],
 };
 
-const lensOptions = [
-  { lens: "all", title: "Tudo" },
-  { lens: "r", title: "Recrutador" },
-  { lens: "e", title: "Empresa" },
-  { lens: "d", title: "Dev" },
-] as const;
+const lensOptions = (Object.keys(lenses) as Lens[]).map((lens) => ({ lens, ...lenses[lens] }));
+/** Página de uma visão leva só o menu dela; página interna leva todos e mostra o da última visão. */
+const shownMenus = (Object.keys(menus) as Lens[])
+  .filter((lens) => !pageLens || lens === pageLens)
+  .map((lens) => [lens, menus[lens]] as const);
 ---
 
 <header class="fixed inset-x-0 top-0 z-50" data-header>
   <nav aria-label="Principal" class="mx-auto mt-3 flex h-12 max-w-[90rem] items-center justify-between gap-3 px-4 md:px-10">
     <div class="flex items-center gap-2">
       <a
-        href={isHome ? "#topo" : "/"}
+        href="/"
+        data-lens-home
         class="rounded-full border border-line bg-ink-950/70 px-3.5 py-1.5 font-mono text-xs tracking-wide text-fg backdrop-blur-md"
         >JVS</a
       >
       <div class="hidden items-center rounded-full border border-line bg-ink-950/70 p-0.5 backdrop-blur-md md:inline-flex" role="group" aria-label="Ver o site como">
         {
           lensOptions.map((o) => (
-            <button
-              type="button"
+            <a
+              href={o.path}
               data-lens-option={o.lens}
-              aria-pressed="false"
-              class="rounded-full px-2.5 py-1.5 font-mono text-[10px] text-fg-muted transition-colors duration-300 hover:text-fg aria-pressed:bg-accent-soft aria-pressed:text-ink-950"
+              data-on={o.lens === pageLens ? "" : undefined}
+              aria-current={o.lens === pageLens ? "page" : undefined}
+              class="rounded-full px-2.5 py-1.5 font-mono text-[10px] text-fg-muted transition-colors duration-300 hover:text-fg data-[on]:bg-accent-soft data-[on]:text-ink-950"
             >
               {o.title}
-            </button>
+            </a>
           ))
         }
       </div>
@@ -243,7 +249,7 @@ const lensOptions = [
     </div>
 
     {
-      Object.entries(menus).map(([lens, items]) => (
+      shownMenus.map(([lens, items]) => (
         <ul data-menu-lens={lens} class="hidden items-center gap-0.5 rounded-full border border-line bg-ink-950/70 p-1 text-[13px] text-fg-muted backdrop-blur-md xl:flex">
           {items.map((it) =>
             it.children ? (
@@ -331,19 +337,20 @@ const lensOptions = [
     <div class="flex flex-wrap gap-1.5" role="group" aria-label="Ver o site como">
       {
         lensOptions.map((o) => (
-          <button
-            type="button"
+          <a
+            href={o.path}
             data-lens-option={o.lens}
-            aria-pressed="false"
-            class="rounded-full border border-line-strong px-3.5 py-1.5 font-mono text-xs text-fg-muted aria-pressed:border-accent-soft aria-pressed:bg-accent-soft aria-pressed:text-ink-950"
+            data-on={o.lens === pageLens ? "" : undefined}
+            aria-current={o.lens === pageLens ? "page" : undefined}
+            class="rounded-full border border-line-strong px-3.5 py-1.5 font-mono text-xs text-fg-muted data-[on]:border-accent-soft data-[on]:bg-accent-soft data-[on]:text-ink-950"
           >
             {o.title}
-          </button>
+          </a>
         ))
       }
     </div>
     {
-      Object.entries(menus).map(([lens, items]) => (
+      shownMenus.map(([lens, items]) => (
         <ul class="mt-8 space-y-5" data-menu-lens={lens}>
           {items.map((it, i) => (
             <li style={`--i:${i}`} class="menu-item">
@@ -382,7 +389,7 @@ const lensOptions = [
   nav > div, nav > ul {
     flex-shrink: 0;
   }
-  nav button, nav > ul a {
+  nav button, nav > div a, nav > ul a {
     white-space: nowrap;
   }
   /* Só o menu da visão atual aparece. */
@@ -440,8 +447,7 @@ const lensOptions = [
     share.textContent = "Copiar link";
   };
   share?.addEventListener("click", async () => {
-    const url = new URL(window.location.pathname, window.location.origin);
-    url.searchParams.set("para", lenses[currentLens()].param);
+    const url = new URL(lenses[currentLens()].path, window.location.origin);
     try {
       await navigator.clipboard.writeText(url.toString());
       share.textContent = "Copiado ✓";

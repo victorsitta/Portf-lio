@@ -10,6 +10,9 @@ import { visibleCollection } from "../lib/content";
 export const GET: APIRoute = async ({ site }) => {
   const statics = [
     "/",
+    "/recrutador/",
+    "/empresa/",
+    "/dev/",
     "/projetos/",
     "/solucoes/",
     "/negocios/",

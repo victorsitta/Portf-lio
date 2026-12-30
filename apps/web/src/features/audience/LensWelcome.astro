@@ -1,269 +1,420 @@
 ---
 /**
- * Capa de entrada da home: quem é o João, do que se trata o site e "como você quer ver?".
- * Aparece a cada nova visita (sessão); links com ?para= pulam direto para a visão.
- * A decisão de mostrar é tomada no <head> (BaseLayout) para o site não piscar por trás.
- * Ao escolher, o cartão acende, a capa sobe como uma cortina e o topo do site anima.
- * Sem JavaScript, nada aparece: o site abre normal, em "Tudo".
+ * Modal de entrada: abre por cima da home completa e pergunta por onde a pessoa quer entrar.
+ * Uma mãozinha simula o clique em cada opção e a miniatura mostra a página que abriria: dá para
+ * entender sem ler. "Ver tudo" só fecha; as outras opções são links para as páginas próprias.
+ *
+ * Nada do modal está no HTML da home. Ele vem de /entrada depois que a página carregou, e o
+ * robots.txt bloqueia esse endereço: para o buscador, existe só a home inteira.
+ * Sem JavaScript (ou se a busca falhar), o site abre normal.
  */
-import { Image } from "astro:assets";
-import { portraitImage } from "../portfolio/home/portrait";
-
-interface Props {
-  /** Anos empreendendo (desde o Menino do Vaso). */
-  years: number;
-  /** Quantas recomendações no LinkedIn. */
-  recommendations: number;
-}
-const { years, recommendations } = Astro.props;
-
-const options = [
-  {
-    lens: "r",
-    icon: "👔",
-    title: "Sou recrutador",
-    what: "O essencial em 2 minutos: resumo, experiência, projetos, recomendações e currículo.",
-  },
-  {
-    lens: "e",
-    icon: "🏪",
-    title: "Tenho uma empresa",
-    what: "O que posso construir para o seu negócio, como funciona e quanto custa.",
-  },
-  {
-    lens: "d",
-    icon: "⌨️",
-    title: "Sou dev",
-    what: "Ferramentas, código, arquitetura e o laboratório de engenharia.",
-  },
-  {
-    lens: "all",
-    icon: "🌱",
-    title: "Quero ver tudo",
-    what: "A história completa, do vaso ao algoritmo.",
-  },
-] as const;
-
-const proofs = [
-  "Dev Full Stack Jr na Entende.ai",
-  `${years} anos empreendendo`,
-  `${recommendations} recomendações no LinkedIn`,
-];
 ---
 
-<div
-  class="lens-cover fixed inset-0 z-[90] hidden overflow-y-auto overflow-x-hidden overscroll-contain bg-ink-950"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="lc-title"
-  data-lens-cover
-  data-lenis-prevent
->
-  <div aria-hidden="true" class="lc-glow pointer-events-none absolute inset-0"></div>
-  <div class="relative mx-auto flex min-h-full max-w-6xl flex-col justify-center px-5 py-6 md:px-10 md:py-12">
-    <div class="grid items-center gap-6 md:gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-      <div class="lc-intro">
-        <div class="flex items-center gap-4">
-          {
-            portraitImage && (
-              <Image
-                src={portraitImage}
-                alt=""
-                widths={[96, 192]}
-                sizes="4.5rem"
-                class="h-12 w-12 rounded-full md:h-16 md:w-16 border border-line-strong object-cover object-[50%_25%] md:h-[4.5rem] md:w-[4.5rem]"
-                loading="eager"
-              />
-            )
-          }
-          <div>
-            <p class="text-lg font-medium">João Victor Sitta</p>
-            <p class="font-mono text-xs text-fg-muted">Desenvolvedor full stack e empreendedor · São Carlos, SP</p>
-          </div>
-        </div>
-        <h2 id="lc-title" class="display mt-5 text-[clamp(2.25rem,7vw,5rem)] md:mt-8">
-          Do vaso ao <span class="accent-serif">algoritmo.</span>
-        </h2>
-        <p class="mt-3 max-w-xl text-[15px] leading-relaxed text-fg-muted md:mt-5 md:text-lg">
-          Comecei fabricando vasos de cimento em casa, no ensino médio. Hoje construo sistemas, automações e agentes de
-          IA para empresas. Este site mostra esse caminho, os projetos e o que posso construir para você.
-        </p>
-        <ul class="lc-proofs -mx-5 mt-4 flex gap-2 overflow-x-auto px-5 md:mx-0 md:mt-6 md:flex-wrap md:overflow-visible md:px-0">
-          {
-            proofs.map((p) => (
-              <li class="shrink-0 rounded-full border border-line-strong bg-ink-900 px-3.5 py-1.5 font-mono text-[11px] text-fg">{p}</li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <div>
-        <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent-soft">Como você quer ver o site?</p>
-        <ul class="mt-3 grid gap-2 md:mt-4 md:gap-2.5">
-          {
-            options.map((o, i) => (
-              <li>
-                <button
-                  type="button"
-                  class="lc-option group relative flex w-full items-center gap-3 rounded-[1.25rem] border border-line bg-ink-900/80 px-3.5 py-3 text-left md:gap-4 md:p-4 transition-[border-color,background-color] duration-300 hover:border-accent-soft hover:bg-ink-900 focus-visible:border-accent-soft md:p-5"
-                  data-lc-lens={o.lens}
-                  style={`--i:${i}`}
-                >
-                  <span aria-hidden="true" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink-950 text-xl md:h-12 md:w-12 md:rounded-2xl md:text-2xl">{o.icon}</span>
-                  <span class="min-w-0">
-                    <span class="flex flex-wrap items-center gap-2 font-medium md:text-lg">
-                      {o.title}
-                      <span class="lc-last hidden rounded-full border border-accent-soft/50 px-2 py-0.5 font-mono text-[10px] text-accent-soft">última escolha</span>
-                    </span>
-                    <span class="mt-0.5 block text-xs text-fg-muted md:text-sm">{o.what}</span>
-                  </span>
-                  <span aria-hidden="true" class="ml-auto hidden text-xl text-fg-subtle transition-transform group-hover:translate-x-1 sm:block">→</span>
-                </button>
-              </li>
-            ))
-          }
-        </ul>
-        <p class="mt-4 font-mono text-[11px] text-fg-subtle">Dá para trocar a qualquer momento no topo do site.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<style>
-  html[data-cover="on"] .lens-cover,
-  html[data-cover="leaving"] .lens-cover {
-    display: block;
+<style is:global>
+  .entrada {
+    --suave: cubic-bezier(0.16, 1, 0.3, 1);
+    width: min(60rem, calc(100vw - 1.5rem));
+    max-width: none;
+    max-height: calc(100dvh - 1.5rem);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 1.75rem;
+    background: var(--color-ink-900);
+    color: var(--color-fg);
+    box-shadow: 0 40px 120px -20px rgb(0 0 0 / 0.8);
   }
-  .lc-proofs {
-    scrollbar-width: none;
+  .entrada::backdrop {
+    background: color-mix(in oklab, var(--color-ink-950) 72%, transparent);
+    backdrop-filter: blur(6px);
   }
-  .lc-glow {
-    background:
-      radial-gradient(40% 50% at 15% 20%, color-mix(in oklab, var(--color-accent) 22%, transparent), transparent 70%),
-      radial-gradient(35% 45% at 90% 85%, color-mix(in oklab, var(--color-accent-soft) 14%, transparent), transparent 70%);
-    animation: lc-glow 12s ease-in-out infinite alternate;
+  .entrada[open] {
+    animation: entrada-abre 0.6s var(--suave);
   }
-  @keyframes lc-glow {
-    to {
-      transform: scale(1.08) translateY(-2%);
-    }
+  .entrada[open]::backdrop {
+    animation: entrada-fundo 0.4s ease;
   }
-  .lc-intro > * {
-    animation: lc-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  .entrada[data-saindo],
+  .entrada[data-saindo]::backdrop {
+    opacity: 0;
+    transition: opacity 0.24s ease, transform 0.24s ease;
   }
-  .lc-intro > :nth-child(2) {
-    animation-delay: 0.08s;
+  .entrada[data-saindo] {
+    transform: translateY(-14px) scale(0.98);
   }
-  .lc-intro > :nth-child(3) {
-    animation-delay: 0.16s;
-  }
-  .lc-intro > :nth-child(4) {
-    animation-delay: 0.24s;
-  }
-  .lc-option {
-    animation: lc-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: calc(var(--i) * 80ms + 300ms);
-  }
-  @keyframes lc-up {
+  @keyframes entrada-abre {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(28px) scale(0.97);
     }
   }
-  .lc-option.is-picked {
+  @keyframes entrada-fundo {
+    from {
+      opacity: 0;
+    }
+  }
+  .entrada-corpo {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    padding: 1rem;
+  }
+  .entrada-tela {
+    overflow: hidden;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 1.1rem;
+    background: var(--color-ink-950);
+  }
+  .entrada-barra {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .entrada-barra i {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: var(--color-line-strong);
+  }
+  .entrada-barra span {
+    margin-left: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-fg-muted);
+  }
+  .entrada-vista {
+    position: relative;
+    overflow: hidden;
+    height: min(27dvh, 15rem);
+  }
+  /* A miniatura troca com um corte suave e depois rola, como quem abriu a página e desceu. */
+  .entrada-vista img {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: auto;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .entrada-vista img[data-on] {
+    opacity: 1;
+    animation: entrada-rola 1.5s 0.45s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  @keyframes entrada-rola {
+    from {
+      transform: none;
+    }
+    to {
+      transform: translateY(-50%);
+    }
+  }
+  .entrada h2 {
+    font-size: clamp(1.6rem, 5.5vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    outline: none;
+  }
+  .entrada h2 em {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    color: var(--color-accent-soft);
+  }
+  .entrada ul {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .entrada-opcao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1.1rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 1.1rem;
+    background: var(--color-ink-950);
+    transition: border-color 0.25s, background-color 0.25s, transform 0.25s var(--suave);
+  }
+  .entrada-opcao strong {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+  .entrada-opcao small {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.85rem;
+    color: var(--color-fg-muted);
+  }
+  .entrada-opcao b {
+    font-weight: 400;
+    color: var(--color-accent-soft);
+    transition: transform 0.25s var(--suave);
+  }
+  .entrada-tudo {
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: 9999px;
+    background: var(--color-fg);
+    color: var(--color-ink-950);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background-color 0.25s, transform 0.25s var(--suave), box-shadow 0.25s;
+  }
+  .entrada [data-entrada-opcao]:focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 2px;
+  }
+  .entrada-opcao[data-on] {
     border-color: var(--color-accent-soft);
-    background: color-mix(in oklab, var(--color-accent) 22%, var(--color-ink-900));
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent-soft) 25%, transparent);
+    background: color-mix(in oklab, var(--color-accent) 20%, var(--color-ink-950));
   }
-  .lens-cover.is-leaving .lc-option:not(.is-picked),
-  .lens-cover.is-leaving .lc-intro {
-    opacity: 0.25;
-    transition: opacity 0.3s;
+  .entrada-opcao[data-on] b {
+    transform: translateX(4px);
   }
-  :global(html[data-motion="reduced"]) .lens-cover *,
-  :global(html[data-motion="reduced"]) .lc-glow {
+  .entrada-tudo[data-on] {
+    background: var(--color-accent-soft);
+  }
+  .entrada [data-clique] {
+    transform: scale(0.97);
+  }
+  .entrada-dica {
+    margin-top: 0.75rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--color-fg-subtle);
+  }
+  .entrada-mao {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.55));
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.3s;
+  }
+  .entrada-onda {
+    position: absolute;
+    z-index: 1;
+    width: 3rem;
+    height: 3rem;
+    margin: -1.5rem 0 0 -1.5rem;
+    border: 2px solid var(--color-accent-soft);
+    border-radius: 9999px;
+    pointer-events: none;
+    animation: entrada-onda 0.6s ease-out both;
+  }
+  @keyframes entrada-onda {
+    from {
+      opacity: 1;
+      transform: scale(0.2);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.3);
+    }
+  }
+  /* Tentou rolar: as opções se mexem de leve para mostrar que a escolha é ali. */
+  .entrada[data-aviso] ul {
+    animation: entrada-aviso 0.5s ease;
+  }
+  @keyframes entrada-aviso {
+    30% {
+      transform: translateY(-8px);
+    }
+    65% {
+      transform: translateY(4px);
+    }
+  }
+  @media (min-width: 768px) {
+    .entrada-corpo {
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+      gap: 2rem;
+      padding: 1.5rem 2rem 1.5rem 1.5rem;
+    }
+    .entrada-vista {
+      height: auto;
+      aspect-ratio: 720 / 450;
+    }
+    .entrada-tela {
+      align-self: center;
+    }
+  }
+  @media (max-height: 600px) and (max-width: 767px) {
+    .entrada-tela {
+      display: none;
+    }
+  }
+  html[data-motion="reduced"] .entrada,
+  html[data-motion="reduced"] .entrada::backdrop,
+  html[data-motion="reduced"] .entrada * {
     animation: none;
+    transition: none;
   }
 </style>
 
 <script>
-  import { type Lens, setLens } from "./lens";
+  import { type Lens, lenses, rememberLens, savedLens, shouldWelcome } from "./lens";
 
-  const cover = document.querySelector<HTMLElement>("[data-lens-cover]");
   const html = document.documentElement;
+  const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
+  const asLens = (el: HTMLElement) => (el.dataset.entradaOpcao ?? "all") as Lens;
 
-  if (cover && html.dataset.cover === "on") {
-    const reduced = html.dataset.motion === "reduced";
-    let last: string | null = null;
+  function fromInside(): boolean {
     try {
-      last = localStorage.getItem("bc:lens");
+      return document.referrer !== "" && new URL(document.referrer).origin === location.origin;
     } catch {
-      last = null;
+      return false;
     }
-    // Sugere a última visão escolhida em outra visita.
-    const lastBtn = cover.querySelector<HTMLElement>(`[data-lc-lens="${last ?? "-"}"]`);
-    lastBtn?.querySelector(".lc-last")?.classList.remove("hidden");
-    (lastBtn ?? cover.querySelector<HTMLElement>("[data-lc-lens]"))?.focus({ preventScroll: true });
+  }
 
-    // O site por trás não recebe foco nem cliques enquanto a capa está aberta.
-    const lockable = [...document.querySelectorAll<HTMLElement>("body > *, #conteudo > *")].filter(
-      (el) => el !== cover && !el.contains(cover),
-    );
-    for (const el of lockable) el.setAttribute("inert", "");
-    const unlock = () => {
-      for (const el of lockable) el.removeAttribute("inert");
+  function setup(dialog: HTMLDialogElement) {
+    const body = dialog.querySelector<HTMLElement>("[data-entrada-corpo]");
+    const hand = dialog.querySelector<SVGElement>("[data-entrada-mao]");
+    const url = dialog.querySelector<HTMLElement>("[data-entrada-url]");
+    const options = [...dialog.querySelectorAll<HTMLElement>("[data-entrada-opcao]")];
+    const still = html.dataset.motion === "reduced";
+    let demo = !still;
+    let closed = false;
+
+    const show = (lens: Lens) => {
+      for (const o of options) o.toggleAttribute("data-on", asLens(o) === lens);
+      for (const i of dialog.querySelectorAll<HTMLElement>("[data-shot]"))
+        i.toggleAttribute("data-on", i.dataset.shot === lens);
+      if (url) url.textContent = lenses[lens].path;
     };
 
-    let done = false;
-    const choose = (lens: Lens, btn?: HTMLElement) => {
-      if (done) return;
-      done = true;
-      try {
-        sessionStorage.setItem("bc:cover", "1");
-      } catch {
-        // sem armazenamento: a capa volta na próxima visita
-      }
-      setLens(lens);
-      for (const b of document.querySelectorAll<HTMLElement>("[data-lens-option]")) {
-        b.setAttribute("aria-pressed", String(b.dataset.lensOption === lens));
-      }
-      btn?.classList.add("is-picked");
-      cover.classList.add("is-leaving");
-      window.scrollTo({ top: 0 });
+    const stopDemo = () => {
+      demo = false;
+      if (hand) hand.style.opacity = "0";
+    };
 
-      const end = () => {
-        html.dataset.cover = "off";
-        cover.remove();
-        unlock();
+    const finish = () => {
+      if (closed) return;
+      closed = true;
+      stopDemo();
+      dialog.close();
+      dialog.remove();
+      html.dataset.cover = "off";
+      window.dispatchEvent(new CustomEvent("bc:cover-done"));
+    };
+    /** "Ver tudo": a pessoa já está na página completa, então o modal só sai da frente. */
+    const close = async () => {
+      if (dialog.hasAttribute("data-saindo")) return;
+      rememberLens("all");
+      dialog.setAttribute("data-saindo", "");
+      if (!still) await wait(240);
+      finish();
+    };
+
+    /** A mãozinha vai até cada opção, clica, e a miniatura mostra a página que abriria. */
+    const play = async () => {
+      if (!hand || !body) return;
+      await wait(700);
+      for (let round = 0; round < 3 && demo; round++) {
+        for (const o of options) {
+          if (!demo) return;
+          const a = o.getBoundingClientRect();
+          const b = body.getBoundingClientRect();
+          const x = a.left - b.left + a.width * 0.78;
+          const y = a.top - b.top + a.height * 0.5;
+          hand.style.opacity = "1";
+          hand.style.transform = `translate(${x - 12}px, ${y - 4}px)`;
+          await wait(760);
+          if (!demo) return;
+          const ring = document.createElement("span");
+          ring.className = "entrada-onda";
+          ring.style.left = `${x}px`;
+          ring.style.top = `${y}px`;
+          body.append(ring);
+          hand.style.transform += " scale(0.82)";
+          o.setAttribute("data-clique", "");
+          await wait(170);
+          o.removeAttribute("data-clique");
+          hand.style.transform = hand.style.transform.replace(" scale(0.82)", "");
+          if (demo) show(asLens(o));
+          await wait(2100);
+          ring.remove();
+        }
+      }
+      stopDemo();
+    };
+
+    // Quem pega no mouse ou no teclado assume o controle: a demonstração para e a miniatura acompanha.
+    for (const o of options) {
+      const mine = () => {
+        stopDemo();
+        show(asLens(o));
       };
-      const reveal = () => window.dispatchEvent(new CustomEvent("bc:cover-done", { detail: lens }));
-      if (reduced) {
-        end();
-        reveal();
-        return;
-      }
-      // O site aparece por trás e a capa sobe como uma cortina.
-      window.setTimeout(() => {
-        html.dataset.cover = "leaving";
-        const anim = cover.animate(
-          [
-            { clipPath: "inset(0 0 0 0)", transform: "none" },
-            { clipPath: "inset(0 0 100% 0)", transform: "translateY(-4%)" },
-          ],
-          { duration: 850, easing: "cubic-bezier(0.76, 0, 0.24, 1)", fill: "forwards" },
-        );
-        window.setTimeout(reveal, 250);
-        anim.onfinish = end;
-      }, 380);
-    };
-
-    for (const b of cover.querySelectorAll<HTMLButtonElement>("[data-lc-lens]")) {
-      const v = b.dataset.lcLens;
-      b.addEventListener("click", () => choose(v === "r" || v === "e" || v === "d" ? v : "all", b));
+      o.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && mine());
+      o.addEventListener("focus", mine);
+      o.addEventListener("click", () => (asLens(o) === "all" ? void close() : stopDemo()));
     }
-    // Esc: entra em "Tudo".
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && html.dataset.cover === "on") choose("all");
+    dialog.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      void close();
     });
+    dialog.addEventListener("click", (e) => e.target === dialog && void close());
+
+    // Rolar é o gesto natural: na primeira vez as opções se mexem; insistiu, a pessoa quer ler a página.
+    let lastMove = 0;
+    let gestures = 0;
+    const onScroll = (e: Event) => {
+      if (dialog.scrollHeight > dialog.clientHeight + 2) return;
+      const fresh = e.timeStamp - lastMove > 280;
+      lastMove = e.timeStamp;
+      if (!fresh) return;
+      gestures += 1;
+      if (gestures >= 3) return void close();
+      dialog.removeAttribute("data-aviso");
+      void dialog.offsetWidth;
+      dialog.setAttribute("data-aviso", "");
+    };
+    dialog.addEventListener("wheel", onScroll, { passive: true });
+    dialog.addEventListener("touchmove", onScroll, { passive: true });
+
+    // Saiu para outra página e voltou pelo navegador: a home reaparece sem o modal.
+    window.addEventListener("pagehide", finish, { once: true });
+
+    show(savedLens() === "e" ? "e" : savedLens() === "d" ? "d" : "r");
+    document.body.append(dialog);
+    html.dataset.cover = "on";
+    window.dispatchEvent(new CustomEvent("bc:cover-open"));
+    dialog.showModal();
+    if (demo) void play();
+  }
+
+  async function welcome() {
+    try {
+      const res = await fetch("/entrada/");
+      if (!res.ok) return;
+      const page = new DOMParser().parseFromString(await res.text(), "text/html");
+      const dialog = page.querySelector<HTMLDialogElement>("dialog[data-entrada]");
+      // Já desceu a página enquanto carregava: não interrompe quem está lendo.
+      if (dialog && window.scrollY < window.innerHeight * 0.6) setup(document.adoptNode(dialog));
+    } catch {
+      // sem rede ou bloqueado: a home completa já está na tela
+    }
+  }
+
+  const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  const { search, hash } = location;
+  if (shouldWelcome({ search, hash, fromInside: fromInside(), type: nav?.type ?? "navigate" })) {
+    const later = () => {
+      // O Safari antigo não tem requestIdleCallback.
+      if (typeof window.requestIdleCallback === "function")
+        window.requestIdleCallback(() => void welcome(), { timeout: 1200 });
+      else setTimeout(() => void welcome(), 600);
+    };
+    if (document.readyState === "complete") later();
+    else window.addEventListener("load", later, { once: true });
   }
 </script>

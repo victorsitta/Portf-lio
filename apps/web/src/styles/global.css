@@ -170,22 +170,23 @@ section:has(> .bg-word) > :not(.bg-word) {
   width: 12px;
   height: 12px;
   border-radius: 9999px;
+  border: 1.5px solid var(--color-accent-soft);
   background: var(--color-accent-soft);
-  mix-blend-mode: difference;
   pointer-events: none;
   transition:
     width 300ms cubic-bezier(0.16, 1, 0.3, 1),
     height 300ms cubic-bezier(0.16, 1, 0.3, 1),
     left 300ms cubic-bezier(0.16, 1, 0.3, 1),
     top 300ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 300ms;
+    background-color 200ms;
 }
+/* Sobre menus, links e botões: só o contorno, para o texto continuar legível. */
 .cursor-dot.is-hover {
-  left: -22px;
-  top: -22px;
-  width: 44px;
-  height: 44px;
-  opacity: 0.55;
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  background-color: transparent;
 }
 
 /* Numeração automática das seções visíveis (some junto quando a lente esconde uma seção). */
@@ -394,15 +395,9 @@ body {
   overflow-x: clip;
 }
 
-/* Capa de entrada: enquanto ela está na tela, o site fica escondido e parado por trás. */
+/* Modal de entrada aberto: a página atrás não rola. */
 html[data-cover="on"] {
   overflow: hidden;
-}
-html[data-cover="on"] body {
-  visibility: hidden;
-}
-html[data-cover] .lens-cover {
-  visibility: visible;
 }
 
 /* Celular: rótulos de 9–10px ficam ilegíveis numa tela pequena. Sobem para 11px,

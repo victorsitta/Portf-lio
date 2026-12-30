@@ -3,6 +3,19 @@ export type SiteItem = { t: string; d: string; h: string; g: string };
 
 export const sitePages: SiteItem[] = [
   { g: "Páginas", t: "Início", d: "Do vaso ao algoritmo", h: "/" },
+  {
+    g: "Páginas",
+    t: "Para recrutadores",
+    d: "Resumo, experiência, projetos e currículo",
+    h: "/recrutador",
+  },
+  {
+    g: "Páginas",
+    t: "Para empresas",
+    d: "O que eu construo, etapas e preço",
+    h: "/empresa",
+  },
+  { g: "Páginas", t: "Para devs", d: "Ferramentas, código e arquitetura", h: "/dev" },
   { g: "Páginas", t: "Sobre", d: "Quem sou, trajetória e reconhecimentos", h: "/sobre" },
   { g: "Páginas", t: "Projetos", d: "Telas explicadas, código e negócio", h: "/projetos" },
   {
@@ -25,7 +38,7 @@ export const sitePages: SiteItem[] = [
     d: "Agentes de IA, RAG, MCP, segurança e IA para empresas",
     h: "/guia",
   },
-  { g: "Seções", t: "Kit do dev", d: "22 ferramentas e 9 simuladores", h: "/?para=dev#kit-dev" },
+  { g: "Seções", t: "Kit do dev", d: "22 ferramentas e 9 simuladores", h: "/dev#kit-dev" },
   {
     g: "Páginas",
     t: "API do WhatsApp",
@@ -41,20 +54,20 @@ export const sitePages: SiteItem[] = [
     g: "Seções",
     t: "Onde usei cada tecnologia",
     d: "Trabalho e projetos, por tecnologia",
-    h: "/?para=recrutador#onde-usei",
+    h: "/recrutador#onde-usei",
   },
   {
     g: "Seções",
     t: "Como eu construo",
     d: "Código limpo, arquitetura e escala",
-    h: "/?para=dev#como-construo",
+    h: "/dev#como-construo",
   },
-  { g: "Seções", t: "IA na AWS", d: "Bedrock, agentes e RAG", h: "/?para=empresa#ia-aws" },
+  { g: "Seções", t: "IA na AWS", d: "Bedrock, agentes e RAG", h: "/empresa#ia-aws" },
   {
     g: "Seções",
     t: "Por que me contratar",
     d: "Para recrutadores",
-    h: "/?para=recrutador#recrutador",
+    h: "/recrutador#recrutador",
   },
   {
     g: "Seções",

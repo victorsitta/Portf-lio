@@ -656,7 +656,7 @@ const roles = [
 <script>
   import { whatsappLink } from "../../lib/site";
   import { MAX_QUESTION } from "./limits";
-  import { currentLens, setLens } from "../audience/lens";
+  import { cleanPath, currentLens, type Lens, lenses, lensOfPath, rememberLens } from "../audience/lens";
   import { type Audience, greeting, suggestionsFor } from "./agent";
   import { askNexus, type Link, loadTurns, resetConversation, saveTurns, type Turn } from "./chat-client";
   import {
@@ -691,10 +691,9 @@ const roles = [
   let lead: { step: number; answers: LeadAnswers } | null = null;
   const hints = pageHints(location.pathname);
 
-  const audience = (): Audience => {
-    const l = currentLens();
-    return l === "r" || l === "e" || l === "d" ? l : "all";
-  };
+  /** Quem a pessoa disse ser na conversa; sem isso, vale a visão da página. */
+  let said: Lens | null = null;
+  const audience = (): Audience => said ?? currentLens();
 
   /** Só links internos do site viram link. */
   const safeHref = (href: string) => href.startsWith("/") && !href.startsWith("//");
@@ -898,8 +897,10 @@ const roles = [
   function go(href: string) {
     if (!safeHref(href)) return;
     const [path, hash] = href.split("#");
-    const samePage = (path || "/") === location.pathname;
-    if (samePage && hash) {
+    const samePage = cleanPath(path || "/") === cleanPath(location.pathname);
+    // "/#contato" existe em toda página de visão: rola até ele em vez de sair daqui.
+    const home = !path || path === "/" ? lensOfPath(location.pathname) !== null : false;
+    if (hash && (samePage || (home && document.getElementById(hash)))) {
       const a = document.createElement("a");
       a.href = `#${hash}`;
       document.body.append(a);
@@ -969,7 +970,16 @@ const roles = [
         answer.links = m.links as Link[];
         if (m.by) answer.by = m.by;
         navigate = m.navigate;
-        if (m.audience && m.audience !== audience()) setLens(m.audience);
+        if (m.audience && m.audience !== audience()) {
+          said = m.audience;
+          rememberLens(m.audience);
+          // Cada visão é uma página: a resposta termina aqui e o link leva até lá.
+          if (lensOfPath(location.pathname) !== m.audience)
+            answer.links = [
+              { label: `Página para ${lenses[m.audience].label}`, href: lenses[m.audience].path },
+              ...answer.links,
+            ];
+        }
       },
       onDelta: (t) => {
         if (!answer.text) box.classList.add("msg-streaming");
@@ -1074,8 +1084,12 @@ const roles = [
   for (const b of root?.querySelectorAll<HTMLElement>("[data-chat-role]") ?? []) {
     b.addEventListener("click", () => {
       const v = b.dataset.chatRole;
-      if (v === "r" || v === "e" || v === "d") setLens(v);
-      renderWelcome();
+      if (v !== "r" && v !== "e" && v !== "d") return;
+      said = v;
+      rememberLens(v);
+      const here = lensOfPath(location.pathname);
+      if (here && here !== v) go(lenses[v].path);
+      else renderWelcome();
     });
   }
   root?.querySelector("[data-chat-teaser-open]")?.addEventListener("click", open);

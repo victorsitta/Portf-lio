@@ -8,7 +8,7 @@ import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
-import { onLensChange } from "../audience/lens";
+import { cleanPath, lensOfPath, onLensChange } from "../audience/lens";
 import { customCursor, magnetic, scramble } from "./effects";
 import { currentMotion, onMotionChange } from "./motion-preference";
 import type { StageHandle } from "./stage/particle-stage";
@@ -23,28 +23,7 @@ const qa = <T extends Element = HTMLElement>(sel: string, root: ParentNode = doc
 
 const cleanups: Array<() => void> = [];
 
-/** Com a capa de entrada na tela, a animação do topo espera a capa sair ("bc:cover-done"). */
-const coverOn = () => document.documentElement.dataset.cover === "on";
-
 function hero(): void {
-  const held: gsap.core.Animation[] = [];
-  const waiting = coverOn();
-  const hold = <T extends gsap.core.Animation>(a: T): T => {
-    if (waiting) {
-      a.pause();
-      held.push(a);
-    }
-    return a;
-  };
-  if (waiting) {
-    window.addEventListener(
-      "bc:cover-done",
-      () => {
-        for (const a of held) a.play();
-      },
-      { once: true },
-    );
-  }
   const title = q("[data-hero-title]");
   if (title) {
     SplitText.create(title, {
@@ -52,69 +31,60 @@ function hero(): void {
       mask: "lines",
       autoSplit: true,
       onSplit: (self) =>
-        hold(
-          gsap.from(self.lines, {
-            yPercent: 115,
-            duration: 1.3,
-            ease: "expo.out",
-            stagger: 0.1,
-            delay: 0.15,
-          }),
-        ),
+        gsap.from(self.lines, {
+          yPercent: 115,
+          duration: 1.3,
+          ease: "expo.out",
+          stagger: 0.1,
+          delay: 0.15,
+        }),
     });
   }
-  hold(
-    gsap.from(qa("[data-hero-fade]"), {
-      opacity: 0,
-      y: 16,
-      duration: 1,
-      ease: "power3.out",
-      stagger: 0.12,
-      delay: 0.3,
-    }),
-  );
-  hold(
-    gsap.from(qa("[data-hero-door]"), {
-      opacity: 0,
-      y: 20,
-      duration: 0.9,
-      ease: "power3.out",
-      stagger: 0.08,
-      delay: 0.75,
-    }),
-  );
+  gsap.from(qa("[data-hero-fade]"), {
+    opacity: 0,
+    y: 16,
+    duration: 1,
+    ease: "power3.out",
+    stagger: 0.12,
+    delay: 0.3,
+  });
+  gsap.from(qa("[data-hero-door]"), {
+    opacity: 0,
+    y: 20,
+    duration: 0.9,
+    ease: "power3.out",
+    stagger: 0.08,
+    delay: 0.75,
+  });
   // Contadores dos números reais da capa.
   for (const el of qa("[data-count]")) {
     const target = Number(el.dataset.count ?? 0);
     const state = { v: 0 };
-    hold(
-      gsap.to(state, {
-        v: target,
-        duration: 1.6,
-        ease: "power3.out",
-        delay: 0.9,
-        onUpdate: () => {
-          el.textContent = String(Math.round(state.v));
-        },
-      }),
-    );
-  }
-  hold(
-    gsap.from("[data-hero-graph]", {
-      opacity: 0,
-      y: 30,
+    gsap.to(state, {
+      v: target,
       duration: 1.6,
-      ease: "expo.out",
-      delay: 0.25,
-    }),
-  );
+      ease: "power3.out",
+      delay: 0.9,
+      onUpdate: () => {
+        el.textContent = String(Math.round(state.v));
+      },
+    });
+  }
+  gsap.from("[data-hero-graph]", {
+    opacity: 0,
+    y: 30,
+    duration: 1.6,
+    ease: "expo.out",
+    delay: 0.25,
+  });
 
-  // A capa sobe e esmaece enquanto a Origem entra.
+  // A capa sobe e esmaece enquanto a próxima seção entra (cada página tem a sua).
+  const next = q("#topo ~ section") ?? "#contato";
   gsap.to("#topo > div", {
     yPercent: -12,
     opacity: 0,
     ease: "none",
-    scrollTrigger: { trigger: "#origem", start: "top 95%", end: "top 25%", scrub: true },
+    scrollTrigger: { trigger: next, start: "top 95%", end: "top 25%", scrub: true },
   });
   gsap.to("[data-portrait]", {
     yPercent: 10,
@@ -557,12 +527,14 @@ async function enable(kind: MotionPage): Promise<() => void> {
   // Links internos (#secao): rola suave e, no fim, confere se o destino está mesmo no topo.
   // Se a página mudou de altura no caminho (imagens, seções fixadas), corrige a posição.
   const onAnchor = (e: MouseEvent) => {
-    const a = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>(
-      'a[href^="#"], a[href^="/#"]',
-    );
+    const a = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href*="#"]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
-    const href = a.getAttribute("href") ?? "";
-    if (href.startsWith("/#") && location.pathname !== "/") return;
+    // "#x" e "/dev#x" dentro de /dev são a mesma coisa; "/#contato" serve em qualquer página de visão.
+    const samePage =
+      cleanPath(a.pathname) === cleanPath(location.pathname) && a.search === location.search;
+    const home = a.pathname === "/" && !a.search && lensOfPath(location.pathname) !== null;
+    if (a.origin !== location.origin || !(samePage || home)) return;
+    const href = a.hash;
     const id = decodeURIComponent(href.slice(href.indexOf("#") + 1));
     const target = id ? document.getElementById(id) : null;
     if (!target) return;
@@ -578,11 +550,16 @@ async function enable(kind: MotionPage): Promise<() => void> {
   };
   document.addEventListener("click", onAnchor);
   cleanups.push(() => document.removeEventListener("click", onAnchor));
-  // A capa de entrada segura a rolagem até a pessoa escolher a visão.
-  if (coverOn()) {
-    lenis.stop();
-    window.addEventListener("bc:cover-done", () => lenis.start(), { once: true });
-  }
+  // O modal de entrada segura a rolagem da página enquanto está aberto.
+  const hold = () => lenis.stop();
+  const release = () => lenis.start();
+  if (document.documentElement.dataset.cover === "on") hold();
+  window.addEventListener("bc:cover-open", hold);
+  window.addEventListener("bc:cover-done", release);
+  cleanups.push(() => {
+    window.removeEventListener("bc:cover-open", hold);
+    window.removeEventListener("bc:cover-done", release);
+  });
   const raf = (time: number) => lenis.raf(time * 1000);
   gsap.ticker.add(raf);
   gsap.ticker.lagSmoothing(0);

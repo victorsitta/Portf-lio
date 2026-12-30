@@ -314,7 +314,7 @@ const PLACES: [string[], string, string][] = [
   [["experiencia", "trabalho", "empresas"], "/#engenharia", "Experiência"],
   [["formacao", "faculdade"], "/#formacao", "Formação"],
   [["competencias", "stack", "tecnologias"], "/#competencias", "Competências"],
-  [["arquitetura", "construo", "constroi"], "/?para=dev#como-construo", "Como ele constrói"],
+  [["arquitetura", "construo", "constroi"], "/dev#como-construo", "Como ele constrói"],
   [["inicio", "comeco", "topo", "home"], "/", "Início"],
 ];
 

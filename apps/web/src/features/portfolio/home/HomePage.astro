@@ -1,0 +1,292 @@
+---
+/**
+ * As quatro portas do site: a home (tudo) e as páginas de recrutador, empresa e dev.
+ * Cada página traz no HTML só as seções dela, na ordem em que aparecem (lista `order`).
+ */
+import { getCollection } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { visibleCollection } from "../../../lib/content";
+import { credentialStats } from "../../../lib/credentials";
+import LensWelcome from "../../audience/LensWelcome.astro";
+import type { Lens } from "../../audience/lens";
+import NexusGuide from "../../nexus/NexusGuide.astro";
+import PriceSupport from "../PriceSupport.astro";
+import TechIcon from "../TechIcon.astro";
+import { readableHex, techIcon } from "../tech-icons";
+import AwsAi from "./AwsAi.astro";
+import Business from "./Business.astro";
+import Contact from "./Contact.astro";
+import DevKit from "./DevKit.astro";
+import Education from "./Education.astro";
+import Engineering from "./Engineering.astro";
+import Explore from "./Explore.astro";
+import ForBusiness from "./ForBusiness.astro";
+import ForDevs from "./ForDevs.astro";
+import ForRecruiters from "./ForRecruiters.astro";
+import Guides from "./Guides.astro";
+import Hero from "./Hero.astro";
+import Journey from "./Journey.astro";
+import Marquee from "./Marquee.astro";
+import OpenSource from "./OpenSource.astro";
+import Origin from "./Origin.astro";
+import Practices from "./Practices.astro";
+import Reliability from "./Reliability.astro";
+import Skills from "./Skills.astro";
+import Snapshot from "./Snapshot.astro";
+import TechMatrix from "./TechMatrix.astro";
+import Workbench from "./Workbench.astro";
+
+interface Props {
+  lens: Lens;
+  title: string;
+  description: string;
+}
+const { lens, title, description } = Astro.props;
+
+const [
+  steps,
+  experiences,
+  education,
+  repos,
+  solutions,
+  skills,
+  career,
+  recognitions,
+  softskills,
+  recommendations,
+  guides,
+] = await Promise.all([
+  visibleCollection("timeline"),
+  visibleCollection("experiences"),
+  visibleCollection("education"),
+  visibleCollection("repos"),
+  visibleCollection("solutions"),
+  visibleCollection("skills"),
+  visibleCollection("career"),
+  visibleCollection("recognitions"),
+  visibleCollection("softskills"),
+  visibleCollection("recommendations"),
+  visibleCollection("guia"),
+]);
+
+// Projetos com página própria (para os links de "onde usei cada tecnologia").
+const withPage = new Set((await getCollection("showcases")).map((x) => x.id));
+
+// Tecnologias que surgem em balões no globo da capa.
+const stageTech = [
+  "TypeScript",
+  "React",
+  "Node.js",
+  "Python",
+  "Supabase",
+  "PostgreSQL",
+  "Docker",
+  "AWS",
+  "n8n",
+  "LangChain",
+  "Gemini",
+  "RAG",
+  "Tailwind CSS",
+  "Astro",
+  "WhatsApp",
+  "Cloudflare",
+  "Shopify",
+  "Typebot",
+  "Git",
+  "Vite",
+];
+
+const stageAll = [
+  ...new Set([
+    ...stageTech,
+    ...skills
+      .filter((s) => !["idiomas", "colaboracao"].includes(s.id))
+      .flatMap((s) => s.data.items)
+      .map((t) => t.replace(/\s*\(.*\)/, "")),
+  ]),
+];
+
+// Números reais, derivados do conteúdo (nada digitado à mão).
+const cred = credentialStats(education);
+// Os contadores saíram do topo em 2026-11-30 (ficam no "Essencial, de relance").
+// No lugar deles, as duas credenciais confirmadas, lidas de education.yaml.
+const heroCredentials = ["ads", "aws-ccp"].flatMap((id) => {
+  const e = education.find((x) => x.id === id);
+  if (!e) return [];
+  const date = e.data.date ?? "";
+  // "ago 2022 – fev 2025" → "fev 2025"; "ago 2026 · válida até ago 2029" → "válida até ago 2029".
+  const when = date.includes("·") ? date.split("·").pop()?.trim() : date.split("–").pop()?.trim();
+  return [{ title: e.data.title, detail: [e.data.institution, when].filter(Boolean).join(" · ") }];
+});
+// Onde estou hoje (experiences.yaml), para a linha de status do topo.
+const heroCurrent = experiences
+  .filter((e) => e.data.current)
+  // Só a primeira parte do cargo no topo ("Freelance · automação (RPA)…" fica longo demais);
+  // o cargo inteiro continua na página do case.
+  .map((e) => ({
+    id: e.id,
+    org: e.data.org,
+    role: (e.data.role.split("·")[0] ?? e.data.role).trim(),
+  }));
+
+// "Em 30 segundos": o que um recrutador precisa saber primeiro.
+const current = experiences.filter((e) => e.data.current);
+// "O essencial, de relance": cada coisa no seu cartão (antes era tudo numa linha só).
+const glance = {
+  current: current.map((e) => ({
+    id: e.id,
+    org: e.data.org,
+    role: e.data.role,
+    since: e.data.since,
+  })),
+  stack: ["Node.js", "TypeScript", "Python", "React", "AWS"],
+  formation: [
+    { title: "Análise e Desenvolvimento de Sistemas", where: "UNINTER · graduação" },
+    { title: "Técnico em Mecatrônica", where: "ETEC" },
+    { title: "Técnico em Manutenção de Aeronaves (aviônicos)", where: "IFSP" },
+  ],
+  credentials: { total: cred.total, sentence: cred.sentence },
+};
+/** As seções de cada página, na ordem da tela. */
+const order: Record<Lens, string[]> = {
+  // Tudo: a história e o essencial; o "Daqui em diante" leva às outras páginas.
+  all: [
+    "hero",
+    "origem",
+    "resumo",
+    "projetos",
+    "experiencia",
+    "formacao",
+    "competencias",
+    "explorar",
+    "contato",
+  ],
+  // Recrutador: resumo e logo os projetos com tela (pedido de 2026-12-29); depois por que eu e experiência.
+  r: [
+    "hero",
+    "resumo",
+    "projetos",
+    "por-que-eu",
+    "experiencia",
+    "onde-usei",
+    "competencias",
+    "formacao",
+    "trajetoria",
+    "origem",
+    "faixa",
+    "contato",
+  ],
+  // Empresa: produtos primeiro, projetos com tela, como trabalhamos e cases.
+  e: [
+    "hero",
+    "solucoes",
+    "projetos",
+    "como-trabalhamos",
+    "preco",
+    "experiencia",
+    "ia-aws",
+    "guias",
+    "trajetoria",
+    "contato",
+  ],
+  // Dev: primeiro o que dá para usar, depois projetos e arquitetura; onde trabalho no fim.
+  d: [
+    "hero",
+    "kit-dev",
+    "bancada",
+    "laboratorio",
+    "projetos",
+    "como-construo",
+    "por-dentro",
+    "guias",
+    "ia-aws",
+    "competencias",
+    "onde-usei",
+    "experiencia",
+    "contato",
+  ],
+};
+---
+
+<BaseLayout {title} {description}>
+  <!-- Palco 3D (partículas). Fica atrás da capa e da Origem; some depois. -->
+  <canvas
+    data-stage
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-0 h-svh w-full opacity-0 transition-opacity duration-700"
+  ></canvas>
+  <!-- Balões de tecnologia que surgem presos ao globo (o palco posiciona; só desktop). -->
+  <div data-stage-labels aria-hidden="true" class="pointer-events-none fixed inset-0 z-[1] opacity-0">
+    {
+      stageAll.map((t) => {
+        const icon = techIcon(t);
+        const brand = (icon && readableHex(icon.hex)) ?? "var(--color-accent-soft)";
+        return (
+          <span data-stage-label data-on="0" class="stage-label" style={`--brand:${brand}`}>
+            <span class="stage-bubble">
+              <span class="stage-ico">
+                <TechIcon name={t} size={14} fallback />
+              </span>
+              {t}
+            </span>
+          </span>
+        );
+      })
+    }
+  </div>
+
+  {
+    order[lens].map((s) => (
+      <>
+        {s === "hero" && <Hero lens={lens} credentials={heroCredentials} current={heroCurrent} />}
+        {s === "origem" && <Origin />}
+        {s === "faixa" && <Marquee />}
+        {s === "resumo" && <Snapshot career={career} glance={glance} />}
+        {s === "projetos" && <OpenSource repos={repos} />}
+        {s === "por-que-eu" && <ForRecruiters recognitions={recognitions} recommendations={recommendations} />}
+        {s === "trajetoria" && <Journey steps={steps} />}
+        {s === "experiencia" && <Engineering experiences={experiences} />}
+        {s === "solucoes" && <Business solutions={solutions} />}
+        {s === "como-trabalhamos" && <ForBusiness />}
+        {s === "preco" && <PriceSupport />}
+        {s === "formacao" && <Education education={education} />}
+        {s === "como-construo" && <Practices />}
+        {s === "ia-aws" && <AwsAi />}
+        {s === "guias" && <Guides guides={guides} />}
+        {s === "competencias" && <Skills skills={skills} softskills={softskills} />}
+        {s === "onde-usei" && <TechMatrix experiences={experiences} repos={repos} withPage={withPage} />}
+        {s === "por-dentro" && <ForDevs />}
+        {s === "kit-dev" && <DevKit />}
+        {s === "bancada" && <Workbench />}
+        {s === "laboratorio" && <Reliability />}
+        {s === "explorar" && <Explore />}
+        {s === "contato" && <Contact />}
+      </>
+    ))
+  }
+  <NexusGuide />
+  {lens === "all" && <LensWelcome />}
+</BaseLayout>
+
+<style is:global>
+  main#conteudo {
+    display: flex;
+    flex-direction: column;
+  }
+  /* Celular: a esfera fica atrás do texto do topo; mais suave para não atrapalhar a leitura. */
+  @media (max-width: 767px) {
+    canvas[data-stage] {
+      filter: opacity(0.45);
+    }
+  }
+</style>
+
+<script>
+  import { startMotion } from "../../immersive/home-motion";
+  startMotion("home");
+
+  // Numeração das seções, na ordem da página.
+  document.querySelectorAll<HTMLElement>("[data-numbered]").forEach((s, i) => {
+    for (const n of s.querySelectorAll("[data-num]")) n.textContent = String(i + 1).padStart(2, "0");
+  });
+</script>

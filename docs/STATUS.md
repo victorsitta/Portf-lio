@@ -24,6 +24,15 @@ EcoS fora dos principais. Check 0 erros, 52 + 184 testes, build 94 páginas, 11.
 README do perfil do GitHub pronto. Check 0 erros, 52 + 205 testes, build 95 páginas, 11.241 links sem quebra.
 Os dois foram ao ar em 2026-12-29. Depois: README deste repositório refeito, vídeo novo do AgroMonitor e CI corrigido (testava antes do build).
 
+**Noite de 2026-12-29, publicado ("Pode publicar tudo"):**
+- README do perfil do GitHub, 4ª versão, em `docs/github-perfil/` (abrir `previa.html`).
+- Visões viraram páginas: `/recrutador`, `/empresa` e `/dev`; a home é a completa. Um componente só (`home/HomePage.astro`),
+  com a lista de seções de cada página. `/?para=dev` redireciona.
+- Entrada em modal por cima da home, com mãozinha simulando cliques. Vem de `/entrada` depois do carregamento e o
+  `robots.txt` bloqueia esse endereço. Miniaturas em `src/assets/entrada/` (refazer se o topo das páginas mudar muito).
+- Bolinha do mouse vira anel vazado sobre links e menus.
+Conferido: `pnpm check` 0 erros, 52 + 207 testes, build 99 páginas.
+
 ## Foco anterior — 2026-12-16
 
 **Local, ainda não publicado (aguarda OK dele):** currículo redesenhado com e-mail e telefone (exceção à regra 3, decisão dele),

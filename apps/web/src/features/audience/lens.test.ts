@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { lenses, lensFromParam, shouldWelcome } from "./lens";
+import { cleanPath, lenses, lensFromParam, lensOfPath, shouldWelcome } from "./lens";
 
 describe("lensFromParam", () => {
-  it("entende os parâmetros de link", () => {
+  it("entende os links antigos (?para=)", () => {
     expect(lensFromParam("recrutador")).toBe("r");
     expect(lensFromParam("empresa")).toBe("e");
     expect(lensFromParam("dev")).toBe("d");
@@ -14,19 +14,37 @@ describe("lensFromParam", () => {
     expect(lensFromParam("")).toBeNull();
     expect(lensFromParam(null)).toBeNull();
   });
+});
 
-  it("cada lente tem parâmetro único", () => {
-    const params = Object.values(lenses).map((l) => l.param);
-    expect(new Set(params).size).toBe(params.length);
+describe("cada visão é uma página", () => {
+  it("tem endereço próprio, com ou sem a barra do fim", () => {
+    expect(lensOfPath("/")).toBe("all");
+    expect(lensOfPath("/recrutador")).toBe("r");
+    expect(lensOfPath("/empresa/")).toBe("e");
+    expect(lensOfPath("/dev/")).toBe("d");
+    expect(new Set(Object.values(lenses).map((l) => l.path)).size).toBe(4);
+  });
+
+  it("página interna não é de nenhuma visão", () => {
+    expect(lensOfPath("/projetos")).toBeNull();
+    expect(lensOfPath("/dev/outra")).toBeNull();
+    expect(cleanPath("/projetos/")).toBe("/projetos");
   });
 });
 
 describe("shouldWelcome", () => {
-  it("a cada chegada de fora, sem visão no link", () => {
-    expect(shouldWelcome("", false)).toBe(true);
-    expect(shouldWelcome("?utm=linkedin", false)).toBe(true);
-    expect(shouldWelcome("?para=recrutador", false)).toBe(false);
-    expect(shouldWelcome("?para=xyz", false)).toBe(true);
-    expect(shouldWelcome("", true)).toBe(false);
+  const base = { search: "", hash: "", fromInside: false, type: "navigate" };
+  it("abre a cada chegada de fora e ao recarregar", () => {
+    expect(shouldWelcome(base)).toBe(true);
+    expect(shouldWelcome({ ...base, search: "?utm=linkedin" })).toBe(true);
+    expect(shouldWelcome({ ...base, search: "?para=xyz" })).toBe(true);
+    expect(shouldWelcome({ ...base, fromInside: true, type: "reload" })).toBe(true);
+  });
+
+  it("não abre para quem já está dentro ou veio com destino certo", () => {
+    expect(shouldWelcome({ ...base, fromInside: true })).toBe(false);
+    expect(shouldWelcome({ ...base, type: "back_forward" })).toBe(false);
+    expect(shouldWelcome({ ...base, search: "?para=tudo" })).toBe(false);
+    expect(shouldWelcome({ ...base, hash: "#contato" })).toBe(false);
   });
 });

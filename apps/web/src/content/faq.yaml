@@ -96,7 +96,7 @@
   answer: "O dia a dia dele é Node.js, TypeScript, Python, React e AWS, com SQL, Docker, n8n e IA (LangChain e RAG)."
   links:
     - { label: "Competências", href: "/#competencias" }
-    - { label: "Onde usou cada uma", href: "/?para=recrutador#onde-usei" }
+    - { label: "Onde usou cada uma", href: "/recrutador#onde-usei" }
   status: draft
 
 - id: frontend
@@ -115,7 +115,7 @@
   answer: "Faz: Node.js, Express, APIs REST, webhooks e Supabase Edge Functions. O testador de webhook deste site roda num Worker da Cloudflare."
   links:
     - { label: "Testar a API", href: "/ferramentas#api" }
-    - { label: "Como ele constrói", href: "/?para=dev#como-construo" }
+    - { label: "Como ele constrói", href: "/dev#como-construo" }
   status: draft
 
 - id: banco
@@ -133,7 +133,7 @@
   keys: [nuvem, aws]
   answer: "Sabe, sim. Ele tem a AWS Cloud Practitioner, a AWS AI Practitioner e o AWS re/Start (306 horas)."
   links:
-    - { label: "IA na AWS", href: "/#ia-aws" }
+    - { label: "IA na AWS", href: "/empresa#ia-aws" }
     - { label: "Certificações", href: "/certificacoes" }
   status: draft
 
@@ -143,7 +143,7 @@
   keys: [ia, agente, rag]
   answer: "Sim. Ele trabalha com agentes de IA, RAG e LangChain, usando Claude, Gemini e Codex no dia a dia."
   links:
-    - { label: "IA na AWS", href: "/#ia-aws" }
+    - { label: "IA na AWS", href: "/empresa#ia-aws" }
   status: draft
 
 - id: automacao
@@ -170,7 +170,7 @@
   keys: [arquitetura, teste, clean, organiza, camadas]
   answer: 'Ele organiza o código com arquitetura limpa: a regra do negócio no centro, separada do banco, da tela e das integrações, e testes automatizados. A seção "Como eu construo" mostra isso com um exemplo real.'
   links:
-    - { label: "Como eu construo", href: "/?para=dev#como-construo" }
+    - { label: "Como eu construo", href: "/dev#como-construo" }
     - { label: "Laboratório", href: "/laboratorio" }
   status: draft
 
@@ -207,7 +207,7 @@
   keys: [premio, reconhecimento]
   answer: 'Ganhou dois no Transforme-se, da Serasa: "Desempenho Nota 1000" e "Colega para Toda Hora", escolhido pela turma.'
   links:
-    - { label: "Reconhecimentos", href: "/?para=recrutador#recrutador" }
+    - { label: "Reconhecimentos", href: "/recrutador#recrutador" }
     - { label: "A história dos prêmios", href: "/blog/01-transforme-se-premios" }
   status: draft
 
@@ -339,7 +339,7 @@
   keys: [site, nexus]
   answer: "Astro, TypeScript e Tailwind, com GSAP, uma esfera 3D e um Worker da Cloudflare. E eu, o Nexus, respondo com base no que está no site."
   links:
-    - { label: "Como ele constrói", href: "/?para=dev#como-construo" }
+    - { label: "Como ele constrói", href: "/dev#como-construo" }
   status: draft
 
 - id: site-arquitetura
@@ -389,7 +389,7 @@
   answer: "Os projetos públicos têm link para o GitHub na página de cada um. O código das empresas onde ele trabalha não é público; lá o que dá para ver é o case, com o que ele fez e as decisões."
   links:
     - { label: "Todos os projetos", href: "/projetos" }
-    - { label: "Como este site foi feito", href: "/?para=dev#como-foi-feito" }
+    - { label: "Como este site foi feito", href: "/dev#como-foi-feito" }
   status: draft
 
 - id: processo
@@ -398,7 +398,7 @@
   keys: [processo, etapa, funciona, contratar]
   answer: "São cinco etapas: conversa, diagnóstico, proposta por escrito (escopo, prazo e valor), construção em partes que você testa, e entrega com suporte combinado. Nada começa antes do seu aceite."
   links:
-    - { label: "Como trabalhamos", href: "/?para=empresa#como-trabalhamos" }
+    - { label: "Como trabalhamos", href: "/empresa#como-trabalhamos" }
     - { label: "Preço e suporte", href: "/solucoes#preco" }
   status: draft
 
