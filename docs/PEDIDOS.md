@@ -666,6 +666,14 @@ Texto enviado por ele. Ordem dada: "faça primeiro o github readme e depois isso
 - ✅ Publicado em 2026-12-29. No modal, animação simulando o clique nas visões, para quem não lê entender.
 - ✅ Publicado em 2026-12-29. Tentar que o indexador do Google não pegue o modal ao carregar a página.
 
+### Currículo completo como o README (pedido 2026-12-29)
+"veja se o currículo tá profissional, mostra tudo que sou; recrutador não fica em dúvida do que eu faço e do que sou capaz".
+- Título com "Automação e agentes de IA" e "2x AWS Certified"; resumo com o resultado do CRM e o assistente de IA do Hub.
+- Projetos: AgroMonitor, plataforma de e-commerce, VIDA+ e um item com os agentes de IA (Nexus, CloudScale, multiagente, RAG no n8n).
+- Competências em 6 áreas, iguais ao README; prêmios do Transforme-se na formação; Google Cloud Skill Badges e Imersão Alura/ONE nas credenciais; link do Google Skills no cabeçalho (saiu o "Contato pelo portfólio", que repetia e-mail e telefone).
+- Sem "Ver contexto" na impressão. PDF regenerado nesta máquina (`pnpm cv`), uma página.
+- ✅ Publicado em 2026-12-29 ("Pode publicar").
+
 ### README do perfil, quinta versão, minimalista (pedido 2026-12-29)
 "projetos com cara de animação, criança; quer coisa profissional"; "deixa à vista a stack principal"; "minimalista, bonito"; "bem completo".
 - Stack principal em destaque: Node.js, Python, TypeScript, Webservices e 2x AWS Certified. Tecnologias por área, com Google Cloud, Vercel, Netlify, Airtable, GPT, Gemini, MiniMax, LangGraph e machine learning.

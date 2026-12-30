@@ -26,9 +26,36 @@ const periodOf = (id: string) => {
   const c = career.find((x) => x.id === id);
   return c ? formatSpan(c.data) : "";
 };
-// Amostra complementar: produto em uso, IA com demo e aplicação social.
-const projectIds = ["plataforma-de-lojas", "cloudscale-saas", "vida-acolhimento"];
-const projects = projectIds.flatMap((id) => repos.filter((r) => r.id === id));
+const googleSkills =
+  "https://www.skills.google/public_profiles/bc64774c-22ed-4b2c-a257-5977c6b36034";
+const repoOf = (id: string) => repos.find((r) => r.id === id);
+// Amostra: produto com 3D, produto em uso real, aplicação social e os agentes de IA.
+const projects = [
+  {
+    title: "AgroMonitor · monitoramento de silos",
+    text: "Temperatura do grão em 3D, alertas antes da perda, estoque, cargas e relatórios. React, Three.js, Supabase e Cloudflare.",
+    repo: repoOf("agromonitor"),
+    extra: "",
+  },
+  {
+    title: "Plataforma de e-commerce multiempresa",
+    text: "Desenvolvi sozinho; opera a loja do Menino do Vaso: construtor visual, catálogo, pedidos, entregas e cupons. Node.js e React.",
+    repo: repoOf("plataforma-de-lojas"),
+    extra: "",
+  },
+  {
+    title: "VIDA+ · acolhimento digital",
+    text: "Chat em tempo real, fila de voluntários, grupos, agenda, moderação e quatro papéis de acesso. Fiz sozinho, como voluntário.",
+    repo: repoOf("vida-acolhimento"),
+    extra: "",
+  },
+  {
+    title: "Agentes de IA",
+    text: "Nexus, o agente do meu portfólio (TypeScript e Cloudflare); CloudScale, RAG com Python e FAISS que cita as fontes; pesquisa multiagente com LangGraph e Gemini; RAG no n8n respondendo no Telegram.",
+    repo: repoOf("cloudscale-saas"),
+    extra: site ? `${site}/projetos` : "",
+  },
+];
 const formationIds = ["ads", "serasa-transforme-se", "mecatronica", "aeronaves"];
 const formation = formationIds.flatMap((id) => education.filter((e) => e.id === id));
 // Tópicos de cada experiência: só o que o proprietário informou e já está nos cases.
@@ -50,10 +77,18 @@ const bullets: Record<string, string[]> = {
   ],
 };
 const keySkills = [
-  { title: "Linguagens", text: "TypeScript, JavaScript, Python e SQL" },
-  { title: "Aplicações", text: "React, Node.js, APIs REST e PostgreSQL" },
-  { title: "IA aplicada", text: "RAG, LangChain, Gemini e agentes" },
-  { title: "Nuvem", text: "AWS, Docker, Cloudflare e CI/CD" },
+  { title: "Front-end", text: "React, TypeScript, Tailwind CSS, Astro, Vite e Three.js" },
+  { title: "Back-end", text: "Node.js, Python, Express, APIs REST, webservices, webhooks e JWT" },
+  { title: "Dados", text: "PostgreSQL, Supabase (RLS), MySQL, DynamoDB e Airtable" },
+  { title: "Nuvem", text: "AWS, Google Cloud, Cloudflare, Docker, Terraform, Linux e CI/CD" },
+  {
+    title: "IA",
+    text: "Agentes, RAG, LangChain, LangGraph, Gemini, GPT e Claude; ML supervisionado e não supervisionado",
+  },
+  {
+    title: "Automação",
+    text: "n8n, WhatsApp API, Typebot, ManyChat, Unnichat e Clint; Shopify e marketplaces",
+  },
   { title: "Idiomas", text: "Português nativo · Inglês básico" },
 ];
 const keyCertIds = ["aws-ccp", "aws-aip", "aws-restart", "aws-connect-fundamentals"];
@@ -79,8 +114,8 @@ const shortTitle = (t: string) =>
         {portraitImage && <Image src={portraitImage} alt="" widths={[160]} sizes="72px" class="cv-photo" loading="eager" />}
         <div class="min-w-0 flex-1">
           <h1 class="cv-name">João Victor Sitta</h1>
-          <p class="cv-role">Desenvolvedor Full Stack · IA e automações</p>
-          <p class="cv-meta">São Carlos, SP · Node.js · TypeScript · Python · React · AWS</p>
+          <p class="cv-role">Desenvolvedor Full Stack · Automação e agentes de IA</p>
+          <p class="cv-meta">São Carlos, SP · 2x AWS Certified · Node.js · TypeScript · Python · React</p>
           <p class="cv-contact" data-cv-contact hidden>
             <a data-cv-mail data-u="joaositta28" data-d="gmail.com"></a>
             <span aria-hidden="true"> · </span>
@@ -90,7 +125,7 @@ const shortTitle = (t: string) =>
         <ul class="cv-links">
           {site && <li><a href={site}>Portfólio · {host}</a></li>}
           {profiles.map((p) => <li><a href={p.href}>{p.label} ↗</a></li>)}
-          {site && <li><a href={`${site}/#contato`}>Contato pelo portfólio ↗</a></li>}
+          <li><a href={googleSkills}>Google Skills ↗</a></li>
         </ul>
       </header>
 
@@ -98,7 +133,7 @@ const shortTitle = (t: string) =>
         <section>
           <h2 class="cv-h">Resumo profissional</h2>
           <p class="cv-text">
-            Desenvolvedor full stack formado em Análise e Desenvolvimento de Sistemas, com experiência em CRM, integração de APIs, automações e IA aplicada em produção. Desenvolvo com TypeScript, Node.js, React, Python e AWS. Empreendo desde 2018 com o Menino do Vaso, onde construí a plataforma de e-commerce da loja.
+            Desenvolvedor full stack, formado em Análise e Desenvolvimento de Sistemas e 2x AWS Certified (Cloud Practitioner e AI Practitioner). Construo CRMs, integrações, automações de WhatsApp e agentes de IA que rodam em produção: na Entende.ai levei o CRM de cerca de 20% a 100% em um mês e criei o assistente de IA do Hub. Empreendo desde 2018 com o Menino do Vaso, cuja loja online eu mesmo desenvolvi.
           </p>
         </section>
 
@@ -110,7 +145,7 @@ const shortTitle = (t: string) =>
                 <div class="cv-item-head">
                   <p class="cv-item-title">
                     {e.data.role.split("·")[0]?.trim()} · {e.data.site ? <a class="cv-accent cv-org-link" href={e.data.site}>{e.data.org} ↗</a> : <span class="cv-accent">{e.data.org}</span>}
-                    {site && <a class="cv-inline-link" href={`${site}/experience/${e.id}`}>Ver contexto ↗</a>}
+                    {site && <a class="cv-inline-link print:hidden" href={`${site}/experience/${e.id}`}>Ver contexto ↗</a>}
                   </p>
                   <p class="cv-date">{periodOf(e.id)}</p>
                 </div>
@@ -137,14 +172,14 @@ const shortTitle = (t: string) =>
               {projects.map((p) => (
                 <li class="cv-item">
                   <div class="cv-item-head">
-                    <p class="cv-item-title">{p.id === "plataforma-de-lojas" ? "Plataforma de e-commerce multiempresa" : p.data.name}</p>
+                    <p class="cv-item-title">{p.title}</p>
                     <p class="cv-project-links">
-                      {site && <a href={`${site}/projetos/${p.id}`}>Case ↗</a>}
-                      {p.data.demo && <a href={p.data.demo}>Demonstração ↗</a>}
-                      {p.data.repo && <a href={`https://github.com/${githubUser}/${p.data.repo}`}>Código ↗</a>}
+                      {p.extra ? <a href={p.extra}>Todos os projetos ↗</a> : site && p.repo && <a href={`${site}/projetos/${p.repo.id}`}>Case ↗</a>}
+                      {p.repo?.data.demo && <a href={p.repo.data.demo}>Demonstração ↗</a>}
+                      {p.repo?.data.repo && <a href={`https://github.com/${githubUser}/${p.repo.data.repo}`}>Código ↗</a>}
                     </p>
                   </div>
-                  <p class="cv-text">{p.id === "plataforma-de-lojas" ? "Desenvolvi sozinho; já opera a loja do Menino do Vaso, com painel, catálogo, pedidos, entregas e cupons." : p.id === "cloudscale-saas" ? "Protótipo RAG com Python e FAISS: consulta documentos de exemplo e cita as fontes." : "Protótipo de escuta emocional que fiz como voluntário: chat em tempo real, fila, moderação e quatro papéis de acesso."}</p>
+                  <p class="cv-text">{p.text}</p>
                 </li>
               ))}
             </ul>
@@ -164,7 +199,7 @@ const shortTitle = (t: string) =>
           <h2 class="cv-h">Formação acadêmica</h2>
           <ul class="cv-list-tight cv-formation">
             {formation.map((f) => (
-              <li class="cv-row"><span><span class="cv-strong">{shortTitle(f.data.title)}</span> · {f.data.institution}</span> <span class="cv-date">{f.data.date}</span></li>
+              <li class="cv-row"><span><span class="cv-strong">{shortTitle(f.data.title)}</span> · {f.data.institution}{f.id === "serasa-transforme-se" && <span> · prêmios Nota 1000 e Colega para Toda Hora</span>}</span> <span class="cv-date">{f.data.date}</span></li>
             ))}
           </ul>
         </section>
@@ -178,8 +213,16 @@ const shortTitle = (t: string) =>
                 {c.data.date && <span class="cv-date">{c.data.date}</span>}
               </li>
             ))}
+            <li class="cv-row">
+              <span><span class="cv-strong">Google Cloud Skill Badges</span> · Terraform, redes, agentes com ADK e multiagentes com Gemini <a href={googleSkills}>Ver perfil ↗</a></span>
+              <span class="cv-date">2026</span>
+            </li>
+            <li class="cv-row">
+              <span><span class="cv-strong">Imersão Agentes de IA</span> · Alura e Oracle Next Education</span>
+              <span class="cv-date">jun 2026</span>
+            </li>
           </ul>
-          <p class="cv-small cv-proof">Mais credenciais no <a href={credly}>perfil público do Credly ↗</a>.</p>
+          <p class="cv-small cv-proof">Todas as credenciais no <a href={credly}>Credly ↗</a> e no <a href={googleSkills}>Google Skills ↗</a>.</p>
         </section>
       </div>
     </article>
@@ -428,9 +471,20 @@ const shortTitle = (t: string) =>
       min-height: 296mm;
       border-radius: 0;
       box-shadow: none;
-      padding: 10mm 13mm 8mm;
-      font-size: 8.8pt;
-      line-height: 1.35;
+      padding: 8mm 13mm 6mm;
+      font-size: 8.4pt;
+      line-height: 1.28;
+    }
+    .cv-inline-link,
+    .cv-proof {
+      display: none;
+    }
+    .cv-skills {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+    .cv-list-tight > * + * {
+      margin-top: 0.25rem;
     }
     .cv-name {
       font-size: 20pt;
@@ -453,14 +507,14 @@ const shortTitle = (t: string) =>
       height: 58px;
     }
     .cv-head {
-      padding-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
     }
-    .cv-body { margin-top: 0.9rem; }
+    .cv-body { margin-top: 0.7rem; }
     .cv section + section {
-      margin-top: 0.7rem;
+      margin-top: 0.55rem;
     }
     .cv-list > * + * {
-      margin-top: 0.4rem;
+      margin-top: 0.3rem;
     }
     .cv-h {
       margin-bottom: 0.45rem;

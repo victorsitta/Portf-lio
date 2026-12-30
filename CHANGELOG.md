@@ -2,6 +2,7 @@
 
 ## 2026-12-29 — README do perfil, 5ª versão
 
+- Currículo (`/resumo` e PDF) tão completo quanto o README: título com automação, agentes de IA e 2x AWS Certified; AgroMonitor e agentes nos projetos; competências em 6 áreas; prêmios do Transforme-se; Google Cloud Skill Badges e Imersão Alura/ONE nas credenciais. Uma página.
 - README do GitHub minimalista e responsivo: stack principal em destaque, tecnologias por área, projetos em coluna com tela real, badges do Credly e do Google Skills (25 baixadas, 6 à vista). Publicado em victorsitta/victorsitta (6e32180).
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Publicado por commit + push na `main`.

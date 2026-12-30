@@ -33,6 +33,8 @@ Os dois foram ao ar em 2026-12-29. Depois: README deste repositório refeito, v�
 - Bolinha do mouse vira anel vazado sobre links e menus.
 Conferido: `pnpm check` 0 erros, 52 + 207 testes, build 99 páginas.
 
+**Publicado 2026-12-29:** currículo (`/resumo` e PDF) completo como o README.
+
 **Publicado 2026-12-29:** 5ª versão do README do perfil (minimalista, responsiva, badges do Credly e Google Skills).
 
 ## Foco anterior — 2026-12-16
