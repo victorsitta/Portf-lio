@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — README do perfil, 5ª versão
+
+- README do GitHub minimalista e responsivo: stack principal em destaque, tecnologias por área, projetos em coluna com tela real, badges do Credly e do Google Skills (25 baixadas, 6 à vista). Publicado em victorsitta/victorsitta (6e32180).
+
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Publicado por commit + push na `main`.
 
 ### Alterado — 2026-12-29 (uma página por visão)

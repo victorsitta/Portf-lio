@@ -16,7 +16,7 @@ IDs entre parênteses são do plano mestre (`referencia/MASTER_PLAN_V1_1.md`). N
 - [x] Mais telas do CloudScale e de 5 projetos de estudo (2026-12-29).
 - [ ] Prints dos outros projetos de estudo.
 - [ ] Prova própria para Docker, CI/CD, Linux e SQL (hoje só o link geral "Onde usei").
-- [ ] Imagem de 17 badges do Google Skills (perfil público enviado em 2026-12-29: skills.google/public_profiles/bc64774c-…) e 3 da Anthropic (falta arquivo).
+- [ ] Usar no site as imagens dos badges do Google Skills, já baixadas em `docs/github-perfil/img/g-*.webp`; 3 da Anthropic ainda sem arquivo.
 - [ ] Rodar verificador de links e auditoria depois desta rodada.
 - [ ] Decisões do proprietário listadas em `docs/STATUS.md`.
 

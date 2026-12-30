@@ -666,6 +666,14 @@ Texto enviado por ele. Ordem dada: "faça primeiro o github readme e depois isso
 - ✅ Publicado em 2026-12-29. No modal, animação simulando o clique nas visões, para quem não lê entender.
 - ✅ Publicado em 2026-12-29. Tentar que o indexador do Google não pegue o modal ao carregar a página.
 
+### README do perfil, quinta versão, minimalista (pedido 2026-12-29)
+"projetos com cara de animação, criança; quer coisa profissional"; "deixa à vista a stack principal"; "minimalista, bonito"; "bem completo".
+- Stack principal em destaque: Node.js, Python, TypeScript, Webservices e 2x AWS Certified. Tecnologias por área, com Google Cloud, Vercel, Netlify, Airtable, GPT, Gemini, MiniMax, LangGraph e machine learning.
+- Projetos com a tela real, sem cartão colorido. Sem emoji, sem animação, sem botão colorido.
+- Badges baixadas do Credly e do Google Skills (25 do Google: 6 à vista, 19 recolhidas).
+- "deixe bonito no celular também; às vezes vem pelo LinkedIn e pelo celular": projetos um embaixo do outro, tela inteira (2:1) e texto embaixo; conferido em 375 px sem rolagem lateral. Certificações logo depois da experiência; e-commerce junto de automação; tela do painel no VIDA+.
+- ✅ Publicado em 2026-12-29 ("Pode publicar"), commit 6e32180 em victorsitta/victorsitta.
+
 ### README do perfil, quarta versão (pedido 2026-12-29)
 "ainda não gostei"; "pense no readme ideal, veja os famosos, o que dá certo pro ramo e faça".
 - Estudo de 13 perfis: pouco texto (até uns 200 palavras), saudação, tópicos curtos, ícones das tecnologias, botões de contato, projetos em cartões pequenos. Imagens de serviços externos quebram: guardar tudo no repositório.
